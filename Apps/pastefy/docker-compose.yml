@@ -6,10 +6,10 @@ services:
     volumes:
     - /DATA/AppData/$AppID/db:/var/lib/mysql
     environment:
-      MYSQL_ROOT_PASSWORD: ZsLPK9kUa2klMgLrF7KVBVGiaXo62h7N
+      MYSQL_ROOT_PASSWORD: P2TLJgTjVyeyV1mdM2XSwyjgFSnL0hhR
       MYSQL_DATABASE: pastefy
       MYSQL_USER: pastefy
-      MYSQL_PASSWORD: BPGVhDFq82GiPpwuRUaIOJKUrjQ1T6Jv
+      MYSQL_PASSWORD: oTUOWjlihiQtSz67efljARo0NrPGL0LW
   pastefy:
     image: interaapps/pastefy:latest
     restart: unless-stopped
@@ -23,7 +23,7 @@ services:
       DATABASE_DRIVER: mysql
       DATABASE_NAME: pastefy
       DATABASE_USER: pastefy
-      DATABASE_PASSWORD: BPGVhDFq82GiPpwuRUaIOJKUrjQ1T6Jv
+      DATABASE_PASSWORD: oTUOWjlihiQtSz67efljARo0NrPGL0LW
       DATABASE_HOST: db
       DATABASE_PORT: '3306'
       SERVER_NAME: https://localhost
@@ -61,7 +61,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-11-28"
+  update_at: "2026-11-29"
   website: https://pastefy.app
   repo: https://github.com/interaapps/pastefy
   docs: https://github.com/interaapps/pastefy/wiki

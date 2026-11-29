@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: freeframe
-      POSTGRES_PASSWORD: WP2MkQhfs046dTRX5PduJBi0rBQMMLrF
+      POSTGRES_PASSWORD: 52vGmhNE6lzJoe6xbTZyiNnB2tyrd1X1
       POSTGRES_DB: freeframe
     volumes:
     - freeframe-postgres-data:/var/lib/postgresql/data
@@ -23,7 +23,7 @@ services:
 
       '
     environment:
-      REDIS_PASSWORD: oGRJ41S1RQrbthAej61577t1IFbSOpPR
+      REDIS_PASSWORD: dQ10Gftz6lqrPvhHHkP9yzFVlbws89dd
     volumes:
     - freeframe-redis-data:/data
     healthcheck:
@@ -39,7 +39,7 @@ services:
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: freeframe
-      MINIO_ROOT_PASSWORD: cp4IqE4j60EGjMsH380cCsPeQIDSLU5j
+      MINIO_ROOT_PASSWORD: 8J4Ji3oYrOBi2vO4z7kw07DKeLBRdcwd
     volumes:
     - freeframe-silo-data:/data
     healthcheck:
@@ -55,15 +55,15 @@ services:
     image: ghcr.io/techiebutler/freeframe-api:1.22.0
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://freeframe:WP2MkQhfs046dTRX5PduJBi0rBQMMLrF@freeframe-postgres:5432/freeframe
-      REDIS_URL: redis://:oGRJ41S1RQrbthAej61577t1IFbSOpPR@freeframe-redis:6379/0
-      JWT_SECRET: 937aac51099244d12bf31d177b960167ed897bac8059b1bf7c86b781373eafbc9f04eb18c9ab7d6fe22039f8a9c1b34de51a66466f0f2e31b93f9b284fe5a06f
+      DATABASE_URL: postgresql://freeframe:52vGmhNE6lzJoe6xbTZyiNnB2tyrd1X1@freeframe-postgres:5432/freeframe
+      REDIS_URL: redis://:dQ10Gftz6lqrPvhHHkP9yzFVlbws89dd@freeframe-redis:6379/0
+      JWT_SECRET: 5d2216597f4e33c32c1e200ba62015bf5106b4a64a789cdb7dee70988f4848e01d57c9d3584d5e6bda7d318b788e6a13afd21881c8df75ecaf586e497fe1af7e
       FRONTEND_URL: http://localhost
       S3_STORAGE: minio
       S3_ENDPOINT: http://freeframe-silo:9000
       S3_PUBLIC_ENDPOINT: http://localhost
       S3_ACCESS_KEY: freeframe
-      S3_SECRET_KEY: cp4IqE4j60EGjMsH380cCsPeQIDSLU5j
+      S3_SECRET_KEY: 8J4Ji3oYrOBi2vO4z7kw07DKeLBRdcwd
       S3_BUCKET: freeframe
       S3_REGION: us-east-1
       MAIL_PROVIDER: smtp
@@ -106,15 +106,15 @@ services:
     image: ghcr.io/techiebutler/freeframe-api:1.22.0
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://freeframe:WP2MkQhfs046dTRX5PduJBi0rBQMMLrF@freeframe-postgres:5432/freeframe
-      REDIS_URL: redis://:oGRJ41S1RQrbthAej61577t1IFbSOpPR@freeframe-redis:6379/0
-      JWT_SECRET: 937aac51099244d12bf31d177b960167ed897bac8059b1bf7c86b781373eafbc9f04eb18c9ab7d6fe22039f8a9c1b34de51a66466f0f2e31b93f9b284fe5a06f
+      DATABASE_URL: postgresql://freeframe:52vGmhNE6lzJoe6xbTZyiNnB2tyrd1X1@freeframe-postgres:5432/freeframe
+      REDIS_URL: redis://:dQ10Gftz6lqrPvhHHkP9yzFVlbws89dd@freeframe-redis:6379/0
+      JWT_SECRET: 5d2216597f4e33c32c1e200ba62015bf5106b4a64a789cdb7dee70988f4848e01d57c9d3584d5e6bda7d318b788e6a13afd21881c8df75ecaf586e497fe1af7e
       FRONTEND_URL: http://localhost
       S3_STORAGE: minio
       S3_ENDPOINT: http://freeframe-silo:9000
       S3_PUBLIC_ENDPOINT: http://localhost
       S3_ACCESS_KEY: freeframe
-      S3_SECRET_KEY: cp4IqE4j60EGjMsH380cCsPeQIDSLU5j
+      S3_SECRET_KEY: 8J4Ji3oYrOBi2vO4z7kw07DKeLBRdcwd
       S3_BUCKET: freeframe
       S3_REGION: us-east-1
       MAIL_PROVIDER: smtp
@@ -142,15 +142,15 @@ services:
     image: ghcr.io/techiebutler/freeframe-api:1.22.0
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://freeframe:WP2MkQhfs046dTRX5PduJBi0rBQMMLrF@freeframe-postgres:5432/freeframe
-      REDIS_URL: redis://:oGRJ41S1RQrbthAej61577t1IFbSOpPR@freeframe-redis:6379/0
-      JWT_SECRET: 937aac51099244d12bf31d177b960167ed897bac8059b1bf7c86b781373eafbc9f04eb18c9ab7d6fe22039f8a9c1b34de51a66466f0f2e31b93f9b284fe5a06f
+      DATABASE_URL: postgresql://freeframe:52vGmhNE6lzJoe6xbTZyiNnB2tyrd1X1@freeframe-postgres:5432/freeframe
+      REDIS_URL: redis://:dQ10Gftz6lqrPvhHHkP9yzFVlbws89dd@freeframe-redis:6379/0
+      JWT_SECRET: 5d2216597f4e33c32c1e200ba62015bf5106b4a64a789cdb7dee70988f4848e01d57c9d3584d5e6bda7d318b788e6a13afd21881c8df75ecaf586e497fe1af7e
       FRONTEND_URL: http://localhost
       S3_STORAGE: minio
       S3_ENDPOINT: http://freeframe-silo:9000
       S3_PUBLIC_ENDPOINT: http://localhost
       S3_ACCESS_KEY: freeframe
-      S3_SECRET_KEY: cp4IqE4j60EGjMsH380cCsPeQIDSLU5j
+      S3_SECRET_KEY: 8J4Ji3oYrOBi2vO4z7kw07DKeLBRdcwd
       S3_BUCKET: freeframe
       S3_REGION: us-east-1
       MAIL_PROVIDER: smtp
@@ -174,15 +174,15 @@ services:
     image: ghcr.io/techiebutler/freeframe-api:1.22.0
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://freeframe:WP2MkQhfs046dTRX5PduJBi0rBQMMLrF@freeframe-postgres:5432/freeframe
-      REDIS_URL: redis://:oGRJ41S1RQrbthAej61577t1IFbSOpPR@freeframe-redis:6379/0
-      JWT_SECRET: 937aac51099244d12bf31d177b960167ed897bac8059b1bf7c86b781373eafbc9f04eb18c9ab7d6fe22039f8a9c1b34de51a66466f0f2e31b93f9b284fe5a06f
+      DATABASE_URL: postgresql://freeframe:52vGmhNE6lzJoe6xbTZyiNnB2tyrd1X1@freeframe-postgres:5432/freeframe
+      REDIS_URL: redis://:dQ10Gftz6lqrPvhHHkP9yzFVlbws89dd@freeframe-redis:6379/0
+      JWT_SECRET: 5d2216597f4e33c32c1e200ba62015bf5106b4a64a789cdb7dee70988f4848e01d57c9d3584d5e6bda7d318b788e6a13afd21881c8df75ecaf586e497fe1af7e
       FRONTEND_URL: http://localhost
       S3_STORAGE: minio
       S3_ENDPOINT: http://freeframe-silo:9000
       S3_PUBLIC_ENDPOINT: http://localhost
       S3_ACCESS_KEY: freeframe
-      S3_SECRET_KEY: cp4IqE4j60EGjMsH380cCsPeQIDSLU5j
+      S3_SECRET_KEY: 8J4Ji3oYrOBi2vO4z7kw07DKeLBRdcwd
       S3_BUCKET: freeframe
       S3_REGION: us-east-1
       MAIL_PROVIDER: smtp
@@ -210,15 +210,15 @@ services:
     image: ghcr.io/techiebutler/freeframe-api:1.22.0
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://freeframe:WP2MkQhfs046dTRX5PduJBi0rBQMMLrF@freeframe-postgres:5432/freeframe
-      REDIS_URL: redis://:oGRJ41S1RQrbthAej61577t1IFbSOpPR@freeframe-redis:6379/0
-      JWT_SECRET: 937aac51099244d12bf31d177b960167ed897bac8059b1bf7c86b781373eafbc9f04eb18c9ab7d6fe22039f8a9c1b34de51a66466f0f2e31b93f9b284fe5a06f
+      DATABASE_URL: postgresql://freeframe:52vGmhNE6lzJoe6xbTZyiNnB2tyrd1X1@freeframe-postgres:5432/freeframe
+      REDIS_URL: redis://:dQ10Gftz6lqrPvhHHkP9yzFVlbws89dd@freeframe-redis:6379/0
+      JWT_SECRET: 5d2216597f4e33c32c1e200ba62015bf5106b4a64a789cdb7dee70988f4848e01d57c9d3584d5e6bda7d318b788e6a13afd21881c8df75ecaf586e497fe1af7e
       FRONTEND_URL: http://localhost
       S3_STORAGE: minio
       S3_ENDPOINT: http://freeframe-silo:9000
       S3_PUBLIC_ENDPOINT: http://localhost
       S3_ACCESS_KEY: freeframe
-      S3_SECRET_KEY: cp4IqE4j60EGjMsH380cCsPeQIDSLU5j
+      S3_SECRET_KEY: 8J4Ji3oYrOBi2vO4z7kw07DKeLBRdcwd
       S3_BUCKET: freeframe
       S3_REGION: us-east-1
       MAIL_PROVIDER: smtp
@@ -284,7 +284,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.22.0"
-  update_at: "2026-11-28"
+  update_at: "2026-11-29"
   website: https://github.com/Techiebutler/freeframe
   repo: https://github.com/Techiebutler/freeframe
   docs: https://github.com/Techiebutler/freeframe/blob/main/docs/deployment.md
