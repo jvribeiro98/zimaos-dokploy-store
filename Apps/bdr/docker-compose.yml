@@ -1,0 +1,128 @@
+name: bdr
+services:
+  bdr:
+    image: ghcr.io/juansoler/bdr-control:v0.16.59
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+    - BDR_ADMIN_TOKEN=4b8c29b7f6c56a170734d1045a55b6584d92541f782798576f6a9e88f9889323
+    - BDR_SECRET_KEY=2XOIOmkCgMhsPeQval9E7HYXFD//BYeSXqx3GRrjG8E=
+    - BDR_KOPIA_PASSWORD=a4ea045094d29a4245b2860767b9bda26c26200c8327a18c67f6abc5081c1de7
+    - BDR_KOPIA_CONTROL_PASSWORD=5fca851cd83f2673a59daf6bde6a0de213142b1abf4818491be2ac80044b3ce4
+    - BDR_PUBLIC_HOST=localhost
+    - BDR_PUBLIC_URL=https://localhost
+    - BDR_AGENT_PORT=8443
+    - BDR_KOPIA_PORT=51515
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "set -e\n[ -n \"$$BDR_ADMIN_TOKEN\" ] && [ -n \"$$BDR_SECRET_KEY\" ] && [ -n \"$$BDR_KOPIA_PASSWORD\" ] && [ -n \"$$BDR_KOPIA_CONTROL_PASSWORD\"\
+      \ ] && [ -n \"$$BDR_PUBLIC_HOST\" ] && [ -n \"$$BDR_PUBLIC_URL\" ] || {\n  echo \"bdr: BDR_ADMIN_TOKEN, BDR_SECRET_KEY,\
+      \ BDR_KOPIA_PASSWORD, BDR_KOPIA_CONTROL_PASSWORD, BDR_PUBLIC_HOST and BDR_PUBLIC_URL are required\" >&2\n  exit 1\n\
+      }\nset -a\n. /data/krs.env\nset +a\nexport BDR_KOPIA_KIND=server \\\n  BDR_KOPIA_SERVER_URL=\"https://$$BDR_PUBLIC_HOST:$$BDR_KOPIA_PORT\"\
+      \ \\\n  BDR_KOPIA_SERVER_CONTROL_USER=bdr-control \\\n  BDR_KOPIA_SERVER_CONTROL_PASSWORD=\"$$BDR_KOPIA_CONTROL_PASSWORD\"\
+      \nexec /opt/bdr/bin/bdr-control \\\n  --addr 0.0.0.0:8080 \\\n  --agent-addr 0.0.0.0:8443 \\\n  --public-url \"$$BDR_PUBLIC_URL\"\
+      \ \\\n  --agent-url \"https://$$BDR_PUBLIC_HOST:$$BDR_AGENT_PORT\" \\\n  --agent-tls-names \"$$BDR_PUBLIC_HOST,localhost\"\
+      \ \\\n  --data-dir /data \\\n  --downloads-dir /opt/bdr/agents \\\n  --kopia-binary /opt/bdr/bin/kopia\n"
+    ports:
+    - '8443'
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+    expose:
+    - 8080
+    volumes:
+    - bdr-data:/data
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -fsS
+      - http://127.0.0.1:8080/healthz
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      kopia-server:
+        condition: service_healthy
+  kopia-server:
+    image: ghcr.io/juansoler/bdr-control:v0.16.59
+    restart: unless-stopped
+    environment:
+    - BDR_KOPIA_PASSWORD=a4ea045094d29a4245b2860767b9bda26c26200c8327a18c67f6abc5081c1de7
+    - BDR_KOPIA_CONTROL_PASSWORD=5fca851cd83f2673a59daf6bde6a0de213142b1abf4818491be2ac80044b3ce4
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "set -e\nmkdir -p /data/repo\n# The control plane never creates its primary repository: without\n# kopia.config it starts\
+      \ without a direct connection and backups fail.\nif [ ! -f /data/kopia.config ]; then\n  echo \"kopia-server: creating\
+      \ the Kopia repository\"\n  KOPIA_CHECK_FOR_UPDATES=false KOPIA_PASSWORD=\"$$BDR_KOPIA_PASSWORD\" /opt/bdr/bin/kopia\
+      \ \\\n    --no-persist-credentials --config-file=/data/kopia.config repository create filesystem \\\n    --path=/data/repo\
+      \ --cache-directory=/data/kcache\nfi\nexport KOPIA_PASSWORD=\"$$BDR_KOPIA_PASSWORD\" KOPIA_CHECK_FOR_UPDATES=false\n\
+      exec /opt/bdr/bin/kopia server start \\\n  --config-file=/data/kopia.config \\\n  --address=0.0.0.0:51515 \\\n  --tls-cert-file=/data/krs.crt\
+      \ \\\n  --tls-key-file=/data/krs.key \\\n  --server-control-username=bdr-control \\\n  --server-control-password=\"\
+      $$BDR_KOPIA_CONTROL_PASSWORD\" \\\n  --refresh-interval=15s \\\n  --cache-directory=/data/krs-cache \\\n  --no-persistent-logs\n"
+    ports:
+    - '51515'
+    expose:
+    - 51515
+    volumes:
+    - bdr-data:/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl -sf -o /dev/null --cacert /data/krs.crt -u "bdr-control:$$BDR_KOPIA_CONTROL_PASSWORD" https://127.0.0.1:51515/api/v1/control/status
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    depends_on:
+      kopia-certs:
+        condition: service_completed_successfully
+  kopia-certs:
+    image: alpine:3.20
+    restart: 'no'
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "set -e\nmkdir -p /data\nif [ ! -s /data/krs.crt ] || [ ! -s /data/krs.key ]; then\n  apk add --no-cache openssl >/dev/null\n\
+      \  openssl genrsa -out /data/krs.key 2048 >/dev/null 2>&1 || { echo \"kopia-certs: could not generate the key\" >&2;\
+      \ exit 1; }\n  openssl req -x509 -new -key /data/krs.key -out /data/krs.crt -days 3650 \\\n    -subj \"/CN=kopia\" -addext\
+      \ \"subjectAltName=DNS:kopia-server,DNS:localhost,IP:127.0.0.1\"\n  echo \"kopia-certs: repository server certificate\
+      \ generated\"\nfi\nfp=\"$$(sed -n '/^-----BEGIN CERTIFICATE-----$$/,/^-----END CERTIFICATE-----$$/p' /data/krs.crt |\
+      \ sed '1d;$$d' | base64 -d | sha256sum | cut -d' ' -f1)\"\nprintf 'BDR_KOPIA_SERVER_FP=sha256:%s\\n' \"$$fp\" > /data/krs.env\n\
+      chown 10001:10001 /data /data/krs.crt /data/krs.key /data/krs.env\nchmod 600 /data/krs.key\n"
+    volumes:
+    - bdr-data:/data
+volumes:
+  bdr-data: null
+x-casaos:
+  id: com.dokploy.bdr
+  main: bdr
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/bdr/icon.svg
+  title:
+    en_US: BDR Self-Hosted
+  tagline:
+    en_US: 'BDR Self-Hosted is an open source backup and disaster recovery platform: a single contr...'
+  description:
+    en_US: 'BDR Self-Hosted is an open source backup and disaster recovery platform: a single control plane with a web panel,
+      agents for Linux, Windows and macOS, and client-side encrypted file backups powered by Kopia. It also runs native SQL
+      Server and PostgreSQL backups and verifies that restore points are recoverable.'
+  author: Dokploy Community
+  developer: BDR Self-Hosted
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.16.59"
+  update_at: "2026-11-30"
+  website: https://juansoler.github.io/bdr/
+  repo: https://github.com/juansoler/bdr
+  docs: https://github.com/juansoler/bdr#readme

@@ -1,0 +1,68 @@
+name: planka
+services:
+  planka:
+    image: ghcr.io/plankanban/planka:2.3.1
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+    - BASE_URL=http://localhost
+    - DATABASE_URL=postgresql://postgres:YOZfYdI6vekq90sA2CkvhMivCccSA9Vv@postgres:5432/planka
+    - SECRET_KEY=kQn1CO+ukVUUGiEETqHCLzijKapUCrPz9aKhzn9EKChZn84mcsVVHGPrAr/CYocW+n3nXRmcjY2Amhvh73DZXw==
+    - TRUST_PROXY=true
+    - DEFAULT_ADMIN_EMAIL=admin@planka.local
+    - DEFAULT_ADMIN_PASSWORD=1PsXKw338KLHoEuhbAx4Z0ShlGpNUwjI
+    - DEFAULT_ADMIN_NAME=Admin
+    - DEFAULT_ADMIN_USERNAME=admin
+    volumes:
+    - planka_data:/app/data
+    expose:
+    - '1337'
+    ports:
+    - target: 1337
+      published: "1337"
+      protocol: tcp
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+    - POSTGRES_DB=planka
+    - POSTGRES_PASSWORD=YOZfYdI6vekq90sA2CkvhMivCccSA9Vv
+    volumes:
+    - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U postgres -d planka
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  planka_data: null
+  pgdata: null
+x-casaos:
+  id: com.dokploy.planka
+  main: planka
+  index: /
+  port_map: "1337"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/planka/icon.png
+  title:
+    en_US: PLANKA
+  tagline:
+    en_US: 'PLANKA is an elegant, Trello-like kanban board for team project tracking: projects, boa...'
+  description:
+    en_US: 'PLANKA is an elegant, Trello-like kanban board for team project tracking: projects, boards, lists and cards with
+      real-time updates, labels, members, due dates, checklists and attachments — self-hosted, with a free Community edition.'
+  author: Dokploy Community
+  developer: PLANKA
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "2.3.1"
+  update_at: "2026-11-30"
+  website: https://planka.app
+  repo: https://github.com/plankanban/planka
+  docs: https://docs.planka.cloud

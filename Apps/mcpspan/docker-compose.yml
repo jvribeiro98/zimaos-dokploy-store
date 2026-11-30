@@ -1,11 +1,11 @@
 name: mcpspan
 services:
   db:
-    image: timescale/timescaledb:2.30.1-pg17
+    image: timescale/timescaledb:2.30.3-pg17
     restart: unless-stopped
     environment:
       POSTGRES_USER: mcpspan
-      POSTGRES_PASSWORD: hLYIj8CB8mfSARi6xfHccZyCBqiWAWLi
+      POSTGRES_PASSWORD: 0mkclGKA8FkOObT8qoPTXyvR1gzL09jH
       POSTGRES_DB: mcpspan
     volumes:
     - db-data:/var/lib/postgresql/data
@@ -17,26 +17,26 @@ services:
       timeout: 5s
       retries: 10
   migrate:
-    image: ghcr.io/mcpspan/core-api:0.16.0
+    image: ghcr.io/mcpspan/core-api:0.17.0
     restart: 'no'
     depends_on:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://mcpspan:hLYIj8CB8mfSARi6xfHccZyCBqiWAWLi@db:5432/mcpspan
+      DATABASE_URL: postgres://mcpspan:0mkclGKA8FkOObT8qoPTXyvR1gzL09jH@db:5432/mcpspan
     command:
     - ./node_modules/.bin/node-pg-migrate
     - up
   api:
-    image: ghcr.io/mcpspan/core-api:0.16.0
+    image: ghcr.io/mcpspan/core-api:0.17.0
     restart: unless-stopped
     depends_on:
       migrate:
         condition: service_completed_successfully
     environment:
-      DATABASE_URL: postgres://mcpspan:hLYIj8CB8mfSARi6xfHccZyCBqiWAWLi@db:5432/mcpspan
+      DATABASE_URL: postgres://mcpspan:0mkclGKA8FkOObT8qoPTXyvR1gzL09jH@db:5432/mcpspan
       PORT: '6271'
-      API_KEY_SECRET: Hf/3Bt+R5zzf6Q4m5hEfYe58+tE7ESnAuK6zshl1Xf5AjXuwPe0rqO0MQACkgWQq
+      API_KEY_SECRET: ODcJMXgkm59B+4+6twa2ks0yaF8qyj+bP3fUSxHTeNycySH0nXOKUzHsMQnE6din
       MCPSPAN_DASHBOARD_URL: http://localhost
     expose:
     - 6271
@@ -51,7 +51,7 @@ services:
       retries: 5
       start_period: 10s
   dashboard:
-    image: ghcr.io/mcpspan/core-dashboard:0.16.0
+    image: ghcr.io/mcpspan/core-dashboard:0.17.0
     restart: unless-stopped
     depends_on:
       api:
@@ -88,8 +88,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "0.16.0"
-  update_at: "2026-11-29"
+  version: "0.17.0"
+  update_at: "2026-11-30"
   website: https://mcpspan.com
   repo: https://github.com/mcpspan/mcpspan
   docs: https://mcpspan.com/docs/self-hosting/

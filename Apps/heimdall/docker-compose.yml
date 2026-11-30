@@ -1,0 +1,44 @@
+name: heimdall
+services:
+  heimdall:
+    image: linuxserver/heimdall:2.8.4
+    restart: unless-stopped
+    environment:
+    - PUID=1000
+    - PGID=1000
+    - TZ=Etc/UTC
+    volumes:
+    - config:/config
+    expose:
+    - '80'
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  config: null
+x-casaos:
+  id: com.dokploy.heimdall
+  main: heimdall
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/heimdall/icon.svg
+  title:
+    en_US: Heimdall
+  tagline:
+    en_US: 'Heimdall is an application dashboard and launcher for your self-hosted services: organi...'
+  description:
+    en_US: 'Heimdall is an application dashboard and launcher for your self-hosted services: organise links into a clean start
+      page with icons, categories, search and optional per-app status pings.'
+  author: Dokploy Community
+  developer: Heimdall
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  version: "2.8.4"
+  update_at: "2026-11-30"
+  website: https://heimdall.site
+  repo: https://github.com/linuxserver/Heimdall
+  docs: https://docs.linuxserver.io/images/docker-heimdall

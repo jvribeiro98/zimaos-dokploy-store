@@ -1,0 +1,111 @@
+name: honcho
+services:
+  honcho:
+    image: ghcr.io/plastic-labs/honcho:v3.0.12
+    restart: unless-stopped
+    entrypoint:
+    - sh
+    - docker/entrypoint.sh
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+    - lancedb-data:/app/lancedb_data
+    environment:
+    - DB_CONNECTION_URI=postgresql+psycopg://postgres:v6DA0ohHG4fFRry3uQdw9fBtdZVigw2H@database:5432/postgres
+    - CACHE_URL=redis://redis:6379/0?suppress=true
+    - CACHE_ENABLED=true
+    - LLM_OPENAI_API_KEY=
+    - AUTH_USE_AUTH=false
+    expose:
+    - '8000'
+    ports:
+    - target: 8000
+      published: "8000"
+      protocol: tcp
+  deriver:
+    image: ghcr.io/plastic-labs/honcho:v3.0.12
+    restart: unless-stopped
+    entrypoint:
+    - /app/.venv/bin/python
+    - -m
+    - src.deriver
+    depends_on:
+      honcho:
+        condition: service_started
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+    - lancedb-data:/app/lancedb_data
+    environment:
+    - DB_CONNECTION_URI=postgresql+psycopg://postgres:v6DA0ohHG4fFRry3uQdw9fBtdZVigw2H@database:5432/postgres
+    - CACHE_URL=redis://redis:6379/0?suppress=true
+    - CACHE_ENABLED=true
+    - LLM_OPENAI_API_KEY=
+    - AUTH_USE_AUTH=false
+  database:
+    image: pgvector/pgvector:pg15
+    restart: unless-stopped
+    command:
+    - postgres
+    - -c
+    - max_connections=200
+    environment:
+    - POSTGRES_DB=postgres
+    - POSTGRES_PASSWORD=v6DA0ohHG4fFRry3uQdw9fBtdZVigw2H
+    volumes:
+    - honcho-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U postgres -d postgres
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+    - honcho-redis:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  lancedb-data: null
+  honcho-db: null
+  honcho-redis: null
+x-casaos:
+  id: com.dokploy.honcho
+  main: honcho
+  index: /
+  port_map: "8000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/honcho/icon.svg
+  title:
+    en_US: Honcho
+  tagline:
+    en_US: Honcho is an open-source memory infrastructure for building stateful AI agents that und...
+  description:
+    en_US: Honcho is an open-source memory infrastructure for building stateful AI agents that understand people, agents and
+      projects over time. It gives agents user-centric memory, reasoning and social cognition through a FastAPI service, with
+      a background deriver that builds representations of peers from their interactions.
+  author: Dokploy Community
+  developer: Honcho
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "3.0.12"
+  update_at: "2026-11-30"
+  website: https://honcho.dev
+  repo: https://github.com/plastic-labs/honcho
+  docs: https://honcho.dev/docs

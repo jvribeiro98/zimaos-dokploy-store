@@ -1,0 +1,44 @@
+name: siyuan
+services:
+  siyuan:
+    image: b3log/siyuan:v3.8.12
+    restart: unless-stopped
+    command: serve --workspace=/siyuan/workspace/ --accessAuthCode=${ACCESS_AUTH_CODE}
+    environment:
+    - PUID=1000
+    - PGID=1000
+    volumes:
+    - siyuan_workspace:/siyuan/workspace
+    expose:
+    - '6806'
+    ports:
+    - target: 6806
+      published: "6806"
+      protocol: tcp
+volumes:
+  siyuan_workspace: null
+x-casaos:
+  id: com.dokploy.siyuan
+  main: siyuan
+  index: /
+  port_map: "6806"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/siyuan/icon.svg
+  title:
+    en_US: SiYuan
+  tagline:
+    en_US: 'SiYuan is a privacy-first, self-hosted personal knowledge management system: block-base...'
+  description:
+    en_US: 'SiYuan is a privacy-first, self-hosted personal knowledge management system: block-based notes with bidirectional
+      links, a visual graph, flashcards and rich export — your own local-first notebook, synced through your server.'
+  author: Dokploy Community
+  developer: SiYuan
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "3.8.12"
+  update_at: "2026-11-30"
+  website: https://siyuan.io
+  repo: https://github.com/siyuan-note/siyuan
+  docs: https://siyuan.io

@@ -1,0 +1,44 @@
+name: itemized
+services:
+  itemized:
+    image: ghcr.io/itemizedapp/itemized:1.2.4
+    restart: unless-stopped
+    expose:
+    - '8080'
+    environment:
+    - BASE_URL=https://localhost
+    - TRUST_PROXY=true
+    - TZ=Etc/UTC
+    volumes:
+    - itemized-data:/data
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  itemized-data: null
+x-casaos:
+  id: com.dokploy.itemized
+  main: itemized
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/itemized/icon.svg
+  title:
+    en_US: Itemized
+  tagline:
+    en_US: Self-hosted household inventory management, expiration tracking, barcode scanning, push...
+  description:
+    en_US: Self-hosted household inventory management, expiration tracking, barcode scanning, push notifications, and universal
+      QR label printing.
+  author: Dokploy Community
+  developer: Itemized
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "1.2.4"
+  update_at: "2026-11-30"
+  website: https://itemizedapp.com
+  repo: https://github.com/itemizedapp/itemized
+  docs: https://itemizedapp.com/docs/

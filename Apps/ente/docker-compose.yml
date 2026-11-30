@@ -1,0 +1,167 @@
+name: ente
+services:
+  museum:
+    image: ghcr.io/ente/server:c2e571c599222ef6f8349dcc638bf23e0d885e21
+    restart: unless-stopped
+    expose:
+    - '8080'
+    environment:
+    - ENTE_HTTP_USE_TLS=false
+    - ENTE_DB_HOST=postgres
+    - ENTE_DB_PORT=5432
+    - ENTE_DB_NAME=ente_db
+    - ENTE_DB_USER=ente
+    - ENTE_DB_PASSWORD=m5AFXT81j0JkoMQ15PHosNhMIYEs6ic2
+    - ENTE_PHOTOS_ORIGIN=http://localhost
+    - ENTE_APPS_PUBLIC_ALBUMS=http://localhost
+    - ENTE_APPS_ACCOUNTS=http://localhost
+    - ENTE_APPS_CAST=http://localhost
+    - ENTE_S3_B2_EU_CEN_ENDPOINT=http://localhost
+    - ENTE_S3_B2_EU_CEN_REGION=us-east-1
+    - ENTE_S3_B2_EU_CEN_KEY=enteadmin
+    - ENTE_S3_B2_EU_CEN_SECRET=LgOWc5UkFjRPpW0V2OKb5PNPZ7sZzCDI
+    - ENTE_S3_B2_EU_CEN_BUCKET=b2-eu-cen
+    - ENTE_S3_B2_EU_CEN_USE_PATH_STYLE_URLS=true
+    - ENTE_S3_B2_EU_CEN_ARE_LOCAL_BUCKETS=true
+    - ENTE_S3_WASABI_EU_CENTRAL_2_V3_ENDPOINT=http://localhost
+    - ENTE_S3_WASABI_EU_CENTRAL_2_V3_REGION=us-east-1
+    - ENTE_S3_WASABI_EU_CENTRAL_2_V3_KEY=enteadmin
+    - ENTE_S3_WASABI_EU_CENTRAL_2_V3_SECRET=LgOWc5UkFjRPpW0V2OKb5PNPZ7sZzCDI
+    - ENTE_S3_WASABI_EU_CENTRAL_2_V3_BUCKET=wasabi-eu-central-2-v3
+    - ENTE_S3_WASABI_EU_CENTRAL_2_V3_USE_PATH_STYLE_URLS=true
+    - ENTE_S3_WASABI_EU_CENTRAL_2_V3_ARE_LOCAL_BUCKETS=true
+    - ENTE_S3_SCW_EU_FR_V3_ENDPOINT=http://localhost
+    - ENTE_S3_SCW_EU_FR_V3_REGION=us-east-1
+    - ENTE_S3_SCW_EU_FR_V3_KEY=enteadmin
+    - ENTE_S3_SCW_EU_FR_V3_SECRET=LgOWc5UkFjRPpW0V2OKb5PNPZ7sZzCDI
+    - ENTE_S3_SCW_EU_FR_V3_BUCKET=scw-eu-fr-v3
+    - ENTE_S3_SCW_EU_FR_V3_USE_PATH_STYLE_URLS=true
+    - ENTE_S3_SCW_EU_FR_V3_ARE_LOCAL_BUCKETS=true
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "set -e\nif [ ! -f /config/keys.env ]; then\n  {\n    echo \"export ENTE_KEY_ENCRYPTION=$$(head -c 32 /dev/urandom |\
+      \ base64 | tr -d '\\n')\"\n    echo \"export ENTE_KEY_HASH=$$(head -c 64 /dev/urandom | base64 | tr -d '\\n')\"\n  \
+      \  echo \"export ENTE_JWT_SECRET=$$(head -c 32 /dev/urandom | base64 | tr -d '\\n' | tr '+/' '-_')\"\n  } > /config/keys.env\n\
+      fi\n. /config/keys.env\nexec ./museum\n"
+    volumes:
+    - museum-data:/data
+    - museum-config:/config
+    depends_on:
+      postgres:
+        condition: service_healthy
+      s3-init:
+        condition: service_completed_successfully
+  ente:
+    image: ghcr.io/ente/web:b665538f70621797702313cabff0db989081eeab
+    restart: unless-stopped
+    expose:
+    - '3000'
+    environment:
+    - ENTE_API_ORIGIN=http://localhost
+    - ENTE_ALBUMS_ORIGIN=http://localhost
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  albums:
+    image: ghcr.io/ente/web:b665538f70621797702313cabff0db989081eeab
+    restart: unless-stopped
+    expose:
+    - '3002'
+    environment:
+    - ENTE_API_ORIGIN=http://localhost
+    - ENTE_ALBUMS_ORIGIN=http://localhost
+    - ENTE_PHOTOS_ORIGIN=http://localhost
+  postgres:
+    image: postgres:15
+    restart: unless-stopped
+    environment:
+    - POSTGRES_USER=ente
+    - POSTGRES_PASSWORD=m5AFXT81j0JkoMQ15PHosNhMIYEs6ic2
+    - POSTGRES_DB=ente_db
+    volumes:
+    - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U ente -d ente_db
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  s3:
+    image: chrislusf/seaweedfs:4.52
+    restart: unless-stopped
+    entrypoint:
+    - /bin/sh
+    - -ec
+    command:
+    - 'mkdir -p /etc/seaweedfs
+
+      printf ''{"identities":[{"name":"ente","credentials":[{"accessKey":"enteadmin","secretKey":"%s"}],"actions":["Admin","Read","Write","List","Tagging"]}]}''
+      "$${S3_SECRET}" > /etc/seaweedfs/s3.json
+
+      exec weed server -dir=/storage -ip.bind=0.0.0.0 -master.volumeSizeLimitMB=1024 -volume.max=0 -s3 -s3.port=9000 -s3.config=/etc/seaweedfs/s3.json
+
+      '
+    environment:
+    - S3_SECRET=LgOWc5UkFjRPpW0V2OKb5PNPZ7sZzCDI
+    volumes:
+    - s3-data:/storage
+    expose:
+    - '9000'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:9000/healthz
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+  s3-init:
+    image: amazon/aws-cli:2.42.6
+    restart: on-failure
+    entrypoint:
+    - sh
+    - -c
+    - for b in b2-eu-cen wasabi-eu-central-2-v3 scw-eu-fr-v3; do aws --endpoint-url http://s3:9000 s3api head-bucket --bucket
+      $$b 2>/dev/null || aws --endpoint-url http://s3:9000 s3 mb s3://$$b || exit 1; done; aws --endpoint-url http://s3:9000
+      s3 ls
+    environment:
+    - AWS_ACCESS_KEY_ID=enteadmin
+    - AWS_SECRET_ACCESS_KEY=LgOWc5UkFjRPpW0V2OKb5PNPZ7sZzCDI
+    - AWS_DEFAULT_REGION=us-east-1
+    depends_on:
+      s3:
+        condition: service_healthy
+volumes:
+  museum-data: {}
+  museum-config: {}
+  pg-data: {}
+  s3-data: {}
+x-casaos:
+  id: com.dokploy.ente
+  main: ente
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/ente/icon.png
+  title:
+    en_US: Ente Photos
+  tagline:
+    en_US: Ente Photos is an end-to-end encrypted, open-source alternative to Google Photos and iC...
+  description:
+    en_US: Ente Photos is an end-to-end encrypted, open-source alternative to Google Photos and iCloud — back up, organize
+      and share your photos and videos with encryption only you control.
+  author: Dokploy Community
+  developer: Ente Photos
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "c2e571c"
+  update_at: "2026-11-30"
+  website: https://ente.io
+  repo: https://github.com/ente-io/ente
+  docs: https://ente.io/help

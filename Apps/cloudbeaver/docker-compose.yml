@@ -1,0 +1,41 @@
+name: cloudbeaver
+services:
+  cloudbeaver:
+    image: dbeaver/cloudbeaver:26.2.5
+    restart: unless-stopped
+    expose:
+    - '8978'
+    volumes:
+    - cloudbeaver-data:/opt/cloudbeaver/workspace
+    ports:
+    - target: 8978
+      published: "8978"
+      protocol: tcp
+volumes:
+  cloudbeaver-data: {}
+x-casaos:
+  id: com.dokploy.cloudbeaver
+  main: cloudbeaver
+  index: /
+  port_map: "8978"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/cloudbeaver/icon.svg
+  title:
+    en_US: CloudBeaver
+  tagline:
+    en_US: CloudBeaver Community is a free, open-source web database manager from the DBeaver team
+  description:
+    en_US: 'CloudBeaver Community is a free, open-source web database manager from the DBeaver team. Connect to PostgreSQL,
+      MySQL, MariaDB, SQL Server, Oracle, ClickHouse and many other databases right from the browser: browse schemas, view
+      and edit data, and run SQL queries.'
+  author: Dokploy Community
+  developer: CloudBeaver
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "26.2.5"
+  update_at: "2026-11-30"
+  website: https://cloudbeaver.io
+  repo: https://github.com/dbeaver/cloudbeaver
+  docs: https://cloudbeaver.io/docs/

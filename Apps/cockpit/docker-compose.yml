@@ -6,8 +6,8 @@ services:
     - '80'
     environment:
     - COCKPIT_SESSION_NAME=cockpit
-    - COCKPIT_SALT=YP8zU4TYqkYQ5SgqLsrPyLCT6EmxZgpQ
-    - COCKPIT_DATABASE_SERVER=mongodb://mongo:32twQlylToEDz8xl@mongo:27017
+    - COCKPIT_SALT=Yg2V3kBezMv2XreF60dLwExUTGOkT0FC
+    - COCKPIT_DATABASE_SERVER=mongodb://mongo:P6VDFGuIxBejzgfN@mongo:27017
     - COCKPIT_DATABASE_NAME=cockpit
     volumes:
     - config:/var/www/html/config
@@ -22,7 +22,7 @@ services:
   mongo:
     image: mongo:4
     environment:
-    - MONGO_INITDB_ROOT_PASSWORD=32twQlylToEDz8xl
+    - MONGO_INITDB_ROOT_PASSWORD=P6VDFGuIxBejzgfN
     - MONGO_INITDB_ROOT_USERNAME=mongo
     volumes:
     - mongo-data:/data/db
@@ -52,7 +52,7 @@ x-casaos:
   - amd64
   - arm64
   version: "core-2.11.0"
-  update_at: "2026-11-29"
+  update_at: "2026-11-30"
   website: https://getcockpit.com
   repo: https://github.com/Cockpit-HQ
   docs: https://getcockpit.com/documentation

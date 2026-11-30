@@ -1,0 +1,68 @@
+name: gathergate
+services:
+  gathergate:
+    image: ghcr.io/faas19/gathergate:1.1.1
+    user: 1000:1000
+    restart: unless-stopped
+    expose:
+    - '3080'
+    environment:
+    - NODE_ENV=production
+    - HOST=0.0.0.0
+    - PORT=3080
+    - DATA_DIR=/data
+    - TRUST_PROXY=true
+    - BASE_URL=https://localhost
+    - MASTER_KEY=ec763a3b2b0e8dacc688cc753aff853508a8a841b1a59230ca6a6d5cbd11b73fb3482752ad6cd661789938d39f8c5bd540c03e9b8bcac76c48b7bf3aa7d23434
+    - TZ=UTC
+    volumes:
+    - gathergate_data:/data
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    read_only: true
+    tmpfs:
+    - /tmp:noexec,nosuid,size=64m
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:3080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    ports:
+    - target: 3080
+      published: "3080"
+      protocol: tcp
+volumes:
+  gathergate_data: {}
+x-casaos:
+  id: com.dokploy.gathergate
+  main: gathergate
+  index: /
+  port_map: "3080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/gathergate/icon.svg
+  title:
+    en_US: GatherGate
+  tagline:
+    en_US: Self-hosted, open-source client document collection portal with passwordless magic link...
+  description:
+    en_US: Self-hosted, open-source client document collection portal with passwordless magic links, deterministic tax and
+      bank ID checksum validation, per-record AES-256-GCM encryption, keyboard-first review, signed webhooks, and a metadata-only
+      MCP 2.0 server.
+  author: Dokploy Community
+  developer: GatherGate
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "1.1.1"
+  update_at: "2026-11-30"
+  website: https://gathergate.app
+  repo: https://github.com/FAAS19/gathergate
+  docs: https://gathergate.app/docs/

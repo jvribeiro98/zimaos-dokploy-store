@@ -1,0 +1,96 @@
+name: foliowiki
+services:
+  foliowiki:
+    image: ghcr.io/evergreen-it-dev/folio:v0.4.6
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: '4870'
+      DATABASE_URL: postgresql://folio:c2bd22ecb1b49a51406d7158362cf628da2f51141765f1e4@postgres:5432/folio
+      REDIS_URL: redis://redis:6379
+      PUBLIC_URL: https://localhost
+      ASSET_BACKEND: local
+      FOLIO_SECRET: a12faa5a36d829c4383b682f0be3d3ad78a2a5b792a6fd078641609b53615b97
+      GOOGLE_CLIENT_ID: ''
+      GOOGLE_CLIENT_SECRET: ''
+      GOOGLE_ALLOWED_DOMAINS: ''
+      CURSOR_API_KEY: ''
+      CURSOR_AGENT_WORKSPACE_ROOT: /app/data/assistant/workspaces
+      CURSOR_AGENT_STATE_DIR: /app/data/assistant/state
+    volumes:
+    - folio-data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:4870/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    ports:
+    - target: 4870
+      published: "4870"
+      protocol: tcp
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: folio
+      POSTGRES_PASSWORD: c2bd22ecb1b49a51406d7158362cf628da2f51141765f1e4
+      POSTGRES_DB: folio
+    volumes:
+    - folio-pg:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U folio -d folio
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --save '' --appendonly no
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  folio-data: {}
+  folio-pg: {}
+x-casaos:
+  id: com.dokploy.foliowiki
+  main: foliowiki
+  index: /
+  port_map: "4870"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/foliowiki/icon.svg
+  title:
+    en_US: Folio Wiki
+  tagline:
+    en_US: Folio (foliowiki) is a git-native collaborative wiki with a built-in AI assistant and a...
+  description:
+    en_US: 'Folio (foliowiki) is a git-native collaborative wiki with a built-in AI assistant and an MCP server for AI agents:
+      pages are plain files in a Git repository, edited together in real time, with access rights and history.'
+  author: Dokploy Community
+  developer: Folio Wiki
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "0.4.6"
+  update_at: "2026-11-30"
+  website: https://foliowiki.online
+  repo: https://github.com/evergreen-it-dev/folio
+  docs: https://github.com/evergreen-it-dev/folio/blob/main/docs/INSTALL.md

@@ -1,0 +1,37 @@
+name: logseq
+services:
+  logseq:
+    image: ghcr.io/logseq/logseq-webapp:latest@sha256:de87c4a26986278b52f778d4d28c03e32d68a7c7f42bae128614bcaa3f26c231
+    restart: unless-stopped
+    expose:
+    - '80'
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.logseq
+  main: logseq
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/logseq/icon.svg
+  title:
+    en_US: Logseq
+  tagline:
+    en_US: Logseq is a privacy-first, open-source knowledge base and outliner that works on top of...
+  description:
+    en_US: 'Logseq is a privacy-first, open-source knowledge base and outliner that works on top of local Markdown and Org-mode
+      files: daily journals, blocks with references and backlinks, tasks, queries and a graph view — an open alternative to
+      Roam Research and Obsidian.'
+  author: Dokploy Community
+  developer: Logseq
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "de87c4a26986278b52f778d4d28c03e32d68a7c7f42bae128614bcaa3f26c231"
+  update_at: "2026-11-30"
+  website: https://logseq.com/
+  repo: https://github.com/logseq/logseq
+  docs: https://docs.logseq.com/

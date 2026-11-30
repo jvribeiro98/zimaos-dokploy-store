@@ -4,10 +4,10 @@ services:
     image: mysql:8.4
     restart: unless-stopped
     environment:
-    - MYSQL_ROOT_PASSWORD=NpkhGZGQt2ClJZyZ4081VGoveElcpUXP
+    - MYSQL_ROOT_PASSWORD=cUWNBjDHrJElgCVCv3yNfTug9vQO2FJF
     - MYSQL_DATABASE=struxa
     - MYSQL_USER=struxa
-    - MYSQL_PASSWORD=Hfe4POBwwVcbEl4dVtFkWCrYO7CctxtN
+    - MYSQL_PASSWORD=CHvx6HDMD4DlmZVEd45OQtxZIUwIwGZg
     volumes:
     - struxa-mysql:/var/lib/mysql
     healthcheck:
@@ -30,7 +30,7 @@ services:
     command: server /data --console-address ":9001"
     environment:
     - MINIO_ROOT_USER=admin
-    - MINIO_ROOT_PASSWORD=Y96CBiYK1yZ6nZH5MidtVLgPeg2XranB
+    - MINIO_ROOT_PASSWORD=wZCC1Y0D53BdBkpFsdM3CXbvMwHCRoXO
     volumes:
     - struxa-minio:/data
     healthcheck:
@@ -46,7 +46,7 @@ services:
     image: ghcr.io/struxadotcloud/migrate:${IMAGE_TAG}
     restart: on-failure:5
     environment:
-    - DATABASE_URL=mysql://struxa:Hfe4POBwwVcbEl4dVtFkWCrYO7CctxtN@mysql:3306/struxa
+    - DATABASE_URL=mysql://struxa:CHvx6HDMD4DlmZVEd45OQtxZIUwIwGZg@mysql:3306/struxa
     depends_on:
       mysql:
         condition: service_healthy
@@ -61,15 +61,15 @@ services:
       ,format:\"pem\"}});\n  console.log(\"export JWT_PRIVATE_KEY=\"+JSON.stringify(privateKey.replace(/\\n/g,\"\\\\n\")));\n\
       \  console.log(\"export JWT_PUBLIC_KEY=\"+JSON.stringify(publicKey.replace(/\\n/g,\"\\\\n\")));\n')\"\nexec node apps/web/server.js\n"
     environment:
-    - DATABASE_URL=mysql://struxa:Hfe4POBwwVcbEl4dVtFkWCrYO7CctxtN@mysql:3306/struxa
-    - BETTER_AUTH_SECRET=jOtKXnLtW5WpvZCwJeGakrwxIYyrjYQcnOIuOtRnfBI=
+    - DATABASE_URL=mysql://struxa:CHvx6HDMD4DlmZVEd45OQtxZIUwIwGZg@mysql:3306/struxa
+    - BETTER_AUTH_SECRET=ScWoc3SkxHfKx1K0eqy0qIP0b2u2iRQmVojrP6wf+yo=
     - BETTER_AUTH_URL=http://localhost
     - CORS_ORIGIN=http://localhost
     - APP_URL=http://localhost
-    - DATABASE_ENCRYPTION_KEY=ed67e49b93b5737f186283f65449c7ddb9108d7d885dce2de3d2b8f88626ea5c9062645f79754f6caa6fccfedd19ca087a92fd535fea7fa7893ccaef077fcd1d
+    - DATABASE_ENCRYPTION_KEY=680fc475cfa15a5de9e512f970e9fe887248ab3bb012d13294d92d26ee489b20ac4ed911522b17af001ef90c919734e657f4aab76793cf4e9735a6147643fb3b
     - MINIO_ENDPOINT=http://minio:9000
     - MINIO_ACCESS_KEY=admin
-    - MINIO_SECRET_KEY=Y96CBiYK1yZ6nZH5MidtVLgPeg2XranB
+    - MINIO_SECRET_KEY=wZCC1Y0D53BdBkpFsdM3CXbvMwHCRoXO
     - MINIO_BUCKET=struxa
     - NODE_ENV=production
     depends_on:
@@ -85,8 +85,8 @@ services:
     image: ghcr.io/struxadotcloud/watchkeeper:${IMAGE_TAG}
     restart: unless-stopped
     environment:
-    - DATABASE_URL=mysql://struxa:Hfe4POBwwVcbEl4dVtFkWCrYO7CctxtN@mysql:3306/struxa
-    - DATABASE_ENCRYPTION_KEY=ed67e49b93b5737f186283f65449c7ddb9108d7d885dce2de3d2b8f88626ea5c9062645f79754f6caa6fccfedd19ca087a92fd535fea7fa7893ccaef077fcd1d
+    - DATABASE_URL=mysql://struxa:CHvx6HDMD4DlmZVEd45OQtxZIUwIwGZg@mysql:3306/struxa
+    - DATABASE_ENCRYPTION_KEY=680fc475cfa15a5de9e512f970e9fe887248ab3bb012d13294d92d26ee489b20ac4ed911522b17af001ef90c919734e657f4aab76793cf4e9735a6147643fb3b
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -113,7 +113,7 @@ x-casaos:
   - amd64
   - arm64
   version: "${IMAGE_TAG}"
-  update_at: "2026-11-29"
+  update_at: "2026-11-30"
   website: https://struxa.cloud
   repo: https://github.com/struxadotcloud/struxa
   docs: https://docs.struxa.cloud

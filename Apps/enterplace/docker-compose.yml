@@ -1,0 +1,44 @@
+name: enterplace
+services:
+  enterplace:
+    image: ghcr.io/eliransu/enterplace:0.2.0
+    restart: unless-stopped
+    environment:
+    - OPENAI_API_KEY=
+    - ANTHROPIC_API_KEY=
+    - GEMINI_API_KEY=
+    volumes:
+    - enterplace-data:/var/lib/enterplace
+    expose:
+    - '8080'
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  enterplace-data: null
+x-casaos:
+  id: com.dokploy.enterplace
+  main: enterplace
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/enterplace/icon.svg
+  title:
+    en_US: Enterplace
+  tagline:
+    en_US: 'Enterplace is your organization''s AI gateway: an OpenAI and Anthropic compatible endpoi...'
+  description:
+    en_US: 'Enterplace is your organization''s AI gateway: an OpenAI and Anthropic compatible endpoint with a name on every
+      call, budgets, guardrails, an MCP gateway and an admin console at /console.'
+  author: Dokploy Community
+  developer: Enterplace
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "0.2.0"
+  update_at: "2026-11-30"
+  website: https://enterplace.dev
+  repo: https://github.com/eliransu/enterplace
+  docs: https://docs.enterplace.dev

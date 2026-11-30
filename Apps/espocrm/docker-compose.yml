@@ -1,0 +1,73 @@
+name: espocrm
+services:
+  espocrm:
+    image: espocrm:10.1.4-apache
+    restart: unless-stopped
+    depends_on:
+    - db
+    environment:
+    - ESPOCRM_DATABASE_HOST=db
+    - ESPOCRM_DATABASE_NAME=espocrm
+    - ESPOCRM_DATABASE_USER=espocrm
+    - ESPOCRM_DATABASE_PASSWORD=YH762Tymosito1uHIG3TWdrINk0Mqehp
+    - ESPOCRM_ADMIN_USERNAME=admin
+    - ESPOCRM_ADMIN_PASSWORD=I0z4Fstai4r3QWZftORxEs6FsErzFST2
+    - ESPOCRM_SITE_URL=https://localhost
+    volumes:
+    - espocrm_data:/var/www/html/data
+    - espocrm_custom:/var/www/html/custom
+    - espocrm_custom_client:/var/www/html/client/custom
+    expose:
+    - '80'
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+  espocrm-daemon:
+    image: espocrm:10.1.4-apache
+    restart: unless-stopped
+    depends_on:
+    - espocrm
+    entrypoint: docker-daemon.sh
+    volumes_from:
+    - espocrm
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+    - MARIADB_DATABASE=espocrm
+    - MARIADB_USER=espocrm
+    - MARIADB_PASSWORD=YH762Tymosito1uHIG3TWdrINk0Mqehp
+    - MARIADB_ROOT_PASSWORD=3zgHuEqLfaK4Ql5IjRadHlcbyZg6cpZ3
+    volumes:
+    - espocrm_db:/var/lib/mysql
+volumes:
+  espocrm_data: null
+  espocrm_custom: null
+  espocrm_custom_client: null
+  espocrm_db: null
+x-casaos:
+  id: com.dokploy.espocrm
+  main: espocrm
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/espocrm/icon.svg
+  title:
+    en_US: EspoCRM
+  tagline:
+    en_US: 'EspoCRM is a free, open-source CRM for managing all your company relationships: contact...'
+  description:
+    en_US: 'EspoCRM is a free, open-source CRM for managing all your company relationships: contacts, companies, leads, opportunities,
+      projects, email and calendars in one customizable web application for sales and support teams.'
+  author: Dokploy Community
+  developer: EspoCRM
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "10.1.4"
+  update_at: "2026-11-30"
+  website: https://www.espocrm.com
+  repo: https://github.com/espocrm/espocrm
+  docs: https://docs.espocrm.com

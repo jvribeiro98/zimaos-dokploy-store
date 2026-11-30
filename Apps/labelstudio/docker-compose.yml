@@ -1,0 +1,43 @@
+name: labelstudio
+services:
+  labelstudio:
+    image: heartexlabs/label-studio:1.23.2
+    restart: unless-stopped
+    environment:
+    - LABEL_STUDIO_HOST=http://localhost
+    - CSRF_TRUSTED_ORIGINS=http://localhost
+    volumes:
+    - labelstudio-data:/label-studio/data
+    expose:
+    - '8080'
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  labelstudio-data: null
+x-casaos:
+  id: com.dokploy.labelstudio
+  main: labelstudio
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/labelstudio/icon.svg
+  title:
+    en_US: Label Studio
+  tagline:
+    en_US: Label Studio is an open-source data labeling and annotation platform for text, images,...
+  description:
+    en_US: Label Studio is an open-source data labeling and annotation platform for text, images, audio, video and time-series
+      data, with ML-assisted pre-labeling — the standard tool for building training datasets.
+  author: Dokploy Community
+  developer: Label Studio
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "1.23.2"
+  update_at: "2026-11-30"
+  website: https://labelstud.io
+  repo: https://github.com/HumanSignal/label-studio
+  docs: https://labelstud.io/guide

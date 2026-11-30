@@ -1,0 +1,44 @@
+name: esphome
+services:
+  esphome:
+    image: ghcr.io/esphome/esphome:2026.11.1
+    restart: unless-stopped
+    environment:
+    - ESPHOME_USERNAME=admin
+    - ESPHOME_PASSWORD=hMJxNGE8T5ZqUYqqP5OQS6Gli4bBroji
+    volumes:
+    - esphome_config:/config
+    expose:
+    - '6052'
+    ports:
+    - target: 6052
+      published: "6052"
+      protocol: tcp
+volumes:
+  esphome_config: null
+x-casaos:
+  id: com.dokploy.esphome
+  main: esphome
+  index: /
+  port_map: "6052"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/esphome/icon.svg
+  title:
+    en_US: ESPHome
+  tagline:
+    en_US: ESPHome is an open-source system to control ESP8266/ESP32 microcontrollers through simp...
+  description:
+    en_US: ESPHome is an open-source system to control ESP8266/ESP32 microcontrollers through simple yet powerful YAML configuration
+      files and manage them remotely through home automation systems. Its web dashboard, the ESPHome Device Builder, lets
+      you create, edit, validate and compile custom firmware and install it wirelessly (OTA) from the browser.
+  author: Dokploy Community
+  developer: ESPHome
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  version: "2026.11.1"
+  update_at: "2026-11-30"
+  website: https://esphome.io/
+  repo: https://github.com/esphome/esphome
+  docs: https://esphome.io/

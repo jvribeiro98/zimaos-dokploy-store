@@ -1,0 +1,74 @@
+name: nocobase
+services:
+  nocobase:
+    image: nocobase/nocobase:2.2.53
+    restart: unless-stopped
+    expose:
+    - '13000'
+    environment:
+    - APP_KEY=44026ba751ed0efb759840775deed92e37351137188fd90214ff6a88e22226cddc97ef782e0c5f021f64bd1969ee88756fc31154700f99316f5a5fab08a29fe3
+    - APP_URL=https://localhost
+    - DB_DIALECT=postgres
+    - DB_HOST=postgres
+    - DB_PORT=5432
+    - DB_DATABASE=nocobase
+    - DB_USER=nocobase
+    - DB_PASSWORD=w68PuARPftYq5YA3SmnU41E0IVyHQsDm
+    - INIT_ROOT_EMAIL=admin@example.com
+    - INIT_ROOT_PASSWORD=CkgmW7qVEIbWMnEzEZtm
+    - INIT_ROOT_USERNAME=admin
+    - INIT_ROOT_NICKNAME=Admin
+    - TZ=UTC
+    volumes:
+    - app-storage:/app/nocobase/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+    - target: 13000
+      published: "13000"
+      protocol: tcp
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+    - POSTGRES_USER=nocobase
+    - POSTGRES_PASSWORD=w68PuARPftYq5YA3SmnU41E0IVyHQsDm
+    - POSTGRES_DB=nocobase
+    volumes:
+    - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U nocobase -d nocobase
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  app-storage: {}
+  pg-data: {}
+x-casaos:
+  id: com.dokploy.nocobase
+  main: nocobase
+  index: /
+  port_map: "13000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/nocobase/icon.png
+  title:
+    en_US: NocoBase
+  tagline:
+    en_US: NocoBase is an open-source no-code / low-code development platform — model your data, t...
+  description:
+    en_US: NocoBase is an open-source no-code / low-code development platform — model your data, then build admin panels,
+      workflows and plugins on top of it, all from the browser.
+  author: Dokploy Community
+  developer: NocoBase
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "2.2.53"
+  update_at: "2026-11-30"
+  website: https://www.nocobase.com
+  repo: https://github.com/nocobase/nocobase
+  docs: https://docs.nocobase.com

@@ -19,8 +19,8 @@ services:
     image: wazuh/wazuh-indexer:4.14.8
     restart: 'no'
     environment:
-    - INDEXER_PASSWORD=4fZmwjNM1bU4u233uWEWPX1gJXADDC5x
-    - DASHBOARD_PASSWORD=BSfzfTpP7fX7ZZDh7YkFnSTFmucMAHFM
+    - INDEXER_PASSWORD=Pa6Dduf6jf8OLK4ycaaqBPdWbbRa2ZdJ
+    - DASHBOARD_PASSWORD=4bUBh33UNqFL8vcJjuRtMIKLtI1UjBmd
     entrypoint:
     - /bin/bash
     - -c
@@ -91,13 +91,13 @@ services:
     environment:
     - INDEXER_URL=https://wazuh.indexer:9200
     - INDEXER_USERNAME=admin
-    - INDEXER_PASSWORD=4fZmwjNM1bU4u233uWEWPX1gJXADDC5x
+    - INDEXER_PASSWORD=Pa6Dduf6jf8OLK4ycaaqBPdWbbRa2ZdJ
     - FILEBEAT_SSL_VERIFICATION_MODE=full
     - SSL_CERTIFICATE_AUTHORITIES=/etc/ssl/wazuh/root-ca-manager.pem
     - SSL_CERTIFICATE=/etc/ssl/wazuh/wazuh.manager.pem
     - SSL_KEY=/etc/ssl/wazuh/wazuh.manager-key.pem
     - API_USERNAME=wazuh-wui
-    - API_PASSWORD=2euIBMNIiYBRmM9OEu9RS4Z2-Aa1.
+    - API_PASSWORD=NzXfhk0yjpwdsnhuoCRJkcEm-Aa1.
     volumes:
     - wazuh-api-configuration:/var/ossec/api/configuration
     - wazuh-etc:/var/ossec/etc
@@ -128,12 +128,12 @@ services:
     - 5601
     environment:
     - INDEXER_USERNAME=admin
-    - INDEXER_PASSWORD=4fZmwjNM1bU4u233uWEWPX1gJXADDC5x
+    - INDEXER_PASSWORD=Pa6Dduf6jf8OLK4ycaaqBPdWbbRa2ZdJ
     - WAZUH_API_URL=https://wazuh.manager
     - DASHBOARD_USERNAME=kibanaserver
-    - DASHBOARD_PASSWORD=BSfzfTpP7fX7ZZDh7YkFnSTFmucMAHFM
+    - DASHBOARD_PASSWORD=4bUBh33UNqFL8vcJjuRtMIKLtI1UjBmd
     - API_USERNAME=wazuh-wui
-    - API_PASSWORD=2euIBMNIiYBRmM9OEu9RS4Z2-Aa1.
+    - API_PASSWORD=NzXfhk0yjpwdsnhuoCRJkcEm-Aa1.
     volumes:
     - type: volume
       source: wazuh-certs
@@ -192,7 +192,7 @@ x-casaos:
   - amd64
   - arm64
   version: "4.14.8"
-  update_at: "2026-11-29"
+  update_at: "2026-11-30"
   website: https://wazuh.com
   repo: https://github.com/wazuh/wazuh
   docs: https://documentation.wazuh.com/current/deployment-options/docker/index.html

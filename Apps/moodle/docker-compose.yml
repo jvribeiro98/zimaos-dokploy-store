@@ -1,0 +1,64 @@
+name: moodle
+services:
+  moodle:
+    image: erseco/alpine-moodle:5.3
+    restart: unless-stopped
+    depends_on:
+    - db
+    environment:
+    - SITE_URL=https://localhost
+    - SSLPROXY=true
+    - DB_TYPE=pgsql
+    - DB_HOST=db
+    - DB_NAME=moodle
+    - DB_USER=moodle
+    - DB_PASS=voTi5qHuErmCSzq6y9z5JQC3aboPumjW
+    - MOODLE_USERNAME=admin
+    - MOODLE_PASSWORD=Md1!MNqtA4ucXeKM67X6agzSF8IO
+    volumes:
+    - moodledata:/var/www/moodledata
+    - moodlehtml:/var/www/html
+    expose:
+    - '8080'
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+    - POSTGRES_DB=moodle
+    - POSTGRES_USER=moodle
+    - POSTGRES_PASSWORD=voTi5qHuErmCSzq6y9z5JQC3aboPumjW
+    volumes:
+    - pgdata:/var/lib/postgresql
+volumes:
+  moodledata: null
+  moodlehtml: null
+  pgdata: null
+x-casaos:
+  id: com.dokploy.moodle
+  main: moodle
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/moodle/icon.svg
+  title:
+    en_US: Moodle
+  tagline:
+    en_US: 'Moodle is the world''s most popular open-source learning management system: build course...'
+  description:
+    en_US: 'Moodle is the world''s most popular open-source learning management system: build courses with activities and
+      resources, quizzes, assignments, grades and certificates for schools, universities and workplace training.'
+  author: Dokploy Community
+  developer: Moodle
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "5.3"
+  update_at: "2026-11-30"
+  website: https://moodle.org
+  repo: https://github.com/moodle/moodle
+  docs: https://docs.moodle.org

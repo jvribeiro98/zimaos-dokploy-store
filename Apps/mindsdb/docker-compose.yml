@@ -1,0 +1,40 @@
+name: mindsdb
+services:
+  mindsdb:
+    image: mindsdb/mindsdb:v26.1.0
+    restart: unless-stopped
+    expose:
+    - '47334'
+    volumes:
+    - mindsdb-data:/root/mdb_storage
+    ports:
+    - target: 47334
+      published: "47334"
+      protocol: tcp
+volumes:
+  mindsdb-data: {}
+x-casaos:
+  id: com.dokploy.mindsdb
+  main: mindsdb
+  index: /
+  port_map: "47334"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/mindsdb/icon.svg
+  title:
+    en_US: MindsDB
+  tagline:
+    en_US: MindsDB turns databases and apps into AI knowledge bases — connect your data sources, t...
+  description:
+    en_US: MindsDB turns databases and apps into AI knowledge bases — connect your data sources, then ask questions and build
+      AI agents over them with SQL and a built-in editor.
+  author: Dokploy Community
+  developer: MindsDB
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "26.1.0"
+  update_at: "2026-11-30"
+  website: https://mindsdb.com
+  repo: https://github.com/mindsdb/mindshub
+  docs: https://docs.mindsdb.com

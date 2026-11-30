@@ -1,0 +1,80 @@
+name: pocketrun
+services:
+  pocketrun:
+    image: odutradev/pocketrun-ui:1.8.0
+    restart: unless-stopped
+    expose:
+    - 80
+    environment:
+      API_URL: http://localhost
+      LINKS_URL: http://localhost
+    depends_on:
+      pocketrun-api:
+        condition: service_healthy
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+  pocketrun-api:
+    image: odutradev/pocketrun-api:1.8.0
+    restart: unless-stopped
+    expose:
+    - 80
+    environment:
+      HOST: 0.0.0.0
+      PORT: '80'
+      APP_ENV: production
+      LINKS_URL: http://localhost
+      CORS_ALLOWED_ORIGINS: '*'
+      ADMIN_CORS_ALLOWED_ORIGINS: http://localhost
+      ALLOW_HTTP: 'true'
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_NAME: pocketrun
+      JWT_SECRET: bfWGcppUraPQtUHnehIIs3VBcQGgiwqVV9cFQa9ln9RBkaA5
+      PAGE_ACCESS_SECRET: hK9Ew9N3o0kXdsO3E0PD83WlPnLugLzgukBb9uUGMcBUMDUJ
+    depends_on:
+      mongo:
+        condition: service_healthy
+  mongo:
+    image: mongo:7.0
+    restart: unless-stopped
+    volumes:
+    - mongo-data:/data/db
+    healthcheck:
+      test:
+      - CMD
+      - mongosh
+      - --quiet
+      - --eval
+      - db.adminCommand('ping')
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+volumes:
+  mongo-data: null
+x-casaos:
+  id: com.dokploy.pocketrun
+  main: pocketrun
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/pocketrun/icon.svg
+  title:
+    en_US: PocketRun
+  tagline:
+    en_US: PocketRun is a self-hosted backend for personal projects
+  description:
+    en_US: PocketRun is a self-hosted backend for personal projects. One instance gives every project a JSON key-value store
+      with access tokens and roles, HTML micro-pages on short slugs and short links with QR codes and visit analytics, all
+      managed from a web panel.
+  author: Dokploy Community
+  developer: PocketRun
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "1.8.0"
+  update_at: "2026-11-30"
+  repo: https://github.com/odutradev/pocketrun
+  docs: https://github.com/odutradev/pocketrun#readme

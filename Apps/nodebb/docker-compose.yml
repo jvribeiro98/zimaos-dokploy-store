@@ -1,0 +1,66 @@
+name: nodebb
+services:
+  nodebb:
+    image: ghcr.io/nodebb/nodebb:4.16.9
+    restart: unless-stopped
+    depends_on:
+    - mongo
+    volumes:
+    - config:/opt/config
+    - build:/usr/src/app/build
+    - uploads:/usr/src/app/public/uploads
+    expose:
+    - '4567'
+    ports:
+    - target: 4567
+      published: "4567"
+      protocol: tcp
+  mongo:
+    image: mongo:7-jammy
+    restart: unless-stopped
+    environment:
+    - MONGO_INITDB_ROOT_USERNAME=nodebb
+    - MONGO_INITDB_ROOT_PASSWORD=myQxRDOOaFAQJeoAlhqBacBxCweOaa3V
+    - MONGO_INITDB_DATABASE=nodebb
+    volumes:
+    - mongo-data:/data/db
+    configs:
+    - source: nodebb-mongo-init
+      target: /docker-entrypoint-initdb.d/10-create-app-user.js
+configs:
+  nodebb-mongo-init:
+    content: "// NodeBB authenticates its user against the application database, while the\n// MONGO_INITDB root user lives\
+      \ in the admin database - so create a dedicated\n// app user inside the nodebb database on first initialisation. The\
+      \ mongo\n// entrypoint runs .js files through mongosh already authenticated as root.\ndb.getSiblingDB('nodebb').createUser({\n\
+      \  user: 'nodebb',\n  pwd: process.env.MONGO_INITDB_ROOT_PASSWORD,\n  roles: [{ role: 'readWrite', db: 'nodebb' }],\n\
+      });\n"
+volumes:
+  config: null
+  build: null
+  uploads: null
+  mongo-data: null
+x-casaos:
+  id: com.dokploy.nodebb
+  main: nodebb
+  index: /
+  port_map: "4567"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/nodebb/icon.svg
+  title:
+    en_US: NodeBB
+  tagline:
+    en_US: NodeBB is a modern forum platform built on Node
+  description:
+    en_US: 'NodeBB is a modern forum platform built on Node.js: real-time posting and notifications, categories, tags, chats,
+      plugins and themes — designed as a successor to classic forum software.'
+  author: Dokploy Community
+  developer: NodeBB
+  category: Social
+  architectures:
+  - amd64
+  - arm64
+  version: "4.16.9"
+  update_at: "2026-11-30"
+  website: https://nodebb.org
+  repo: https://github.com/NodeBB/NodeBB
+  docs: https://docs.nodebb.org

@@ -12,7 +12,7 @@ services:
     - npm run cli db seed -- --swe && npm start
     environment:
       TRUST_PROXY_HEADER: '1'
-      DB_URL: postgres://logto:5Trk1DZGD3Q7ZYmiTR5e09tROBPi6EYY@postgres:5432/logto
+      DB_URL: postgres://logto:vXyCKyjQcfx8HagEK7vbn3USItl6Vwh0@postgres:5432/logto
       ENDPOINT: http://localhost
       ADMIN_ENDPOINT: http://localhost
     volumes:
@@ -26,7 +26,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: logto
-      POSTGRES_PASSWORD: 5Trk1DZGD3Q7ZYmiTR5e09tROBPi6EYY
+      POSTGRES_PASSWORD: vXyCKyjQcfx8HagEK7vbn3USItl6Vwh0
       POSTGRES_DB: logto
     volumes:
     - postgres-data:/var/lib/postgresql/data
@@ -61,7 +61,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.41.0"
-  update_at: "2026-11-29"
+  update_at: "2026-11-30"
   website: https://logto.io/
   repo: https://github.com/logto-io/logto
   docs: https://docs.logto.io/introduction

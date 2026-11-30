@@ -1,0 +1,59 @@
+name: supertokens
+services:
+  supertokens:
+    image: registry.supertokens.io/supertokens/supertokens-postgresql:12.5.1
+    restart: unless-stopped
+    expose:
+    - '3567'
+    environment:
+    - POSTGRESQL_CONNECTION_URI=postgresql://supertokens:CZuc1OUwx0ifpa7lmcY3VZGbpNCFTRRF@postgres:5432/supertokens
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+    - target: 3567
+      published: "3567"
+      protocol: tcp
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+    - POSTGRES_USER=supertokens
+    - POSTGRES_PASSWORD=CZuc1OUwx0ifpa7lmcY3VZGbpNCFTRRF
+    - POSTGRES_DB=supertokens
+    volumes:
+    - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U supertokens -d supertokens
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  pg-data: {}
+x-casaos:
+  id: com.dokploy.supertokens
+  main: supertokens
+  index: /
+  port_map: "3567"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/supertokens/icon.png
+  title:
+    en_US: SuperTokens
+  tagline:
+    en_US: SuperTokens is an open-source authentication core — sign-up, sign-in, sessions, passwor...
+  description:
+    en_US: SuperTokens is an open-source authentication core — sign-up, sign-in, sessions, password reset and MFA — that your
+      own backend talks to over HTTP, with ready-made recipes and SDKs.
+  author: Dokploy Community
+  developer: SuperTokens
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "12.5.1"
+  update_at: "2026-11-30"
+  website: https://supertokens.com
+  repo: https://github.com/supertokens/supertokens-core
+  docs: https://supertokens.com/docs

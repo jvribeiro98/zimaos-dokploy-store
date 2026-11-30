@@ -1,0 +1,137 @@
+name: sure
+services:
+  sure:
+    image: ghcr.io/we-promise/sure:0.7.6-hotfix.2
+    restart: unless-stopped
+    expose:
+    - 3000
+    environment:
+      APP_DOMAIN: localhost
+      SECRET_KEY_BASE: 5640b69d56e1006c0c2a9a98068c22d1f752637e4025362ed85a2757cdfaa24d81d7859546c609538250c7003673608048130e51ba9a191da2e6aafd787aa299
+      POSTGRES_USER: sure
+      POSTGRES_PASSWORD: 2a41ac501ffcbfd8b8d10c582db054c994a09788637d79a65e27bb8ba10e02af
+      POSTGRES_DB: sure
+      REDIS_URL: redis://redis:6379/1
+      DB_HOST: postgresql
+      DB_PORT: '5432'
+      SELF_HOSTED: 'true'
+      RAILS_FORCE_SSL: ${RAILS_FORCE_SSL:-false}
+      RAILS_ASSUME_SSL: ${RAILS_ASSUME_SSL:-false}
+      ONBOARDING_STATE: open
+    depends_on:
+      postgresql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+    - sure-app-storage:/rails/storage
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -fsS
+      - -H
+      - 'X-Forwarded-Proto: https'
+      - http://127.0.0.1:3000/up
+      interval: 15s
+      timeout: 20s
+      retries: 5
+      start_period: 120s
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  worker:
+    image: ghcr.io/we-promise/sure:0.7.6-hotfix.2
+    restart: unless-stopped
+    command: bundle exec sidekiq
+    environment:
+      APP_DOMAIN: localhost
+      SECRET_KEY_BASE: 5640b69d56e1006c0c2a9a98068c22d1f752637e4025362ed85a2757cdfaa24d81d7859546c609538250c7003673608048130e51ba9a191da2e6aafd787aa299
+      POSTGRES_USER: sure
+      POSTGRES_PASSWORD: 2a41ac501ffcbfd8b8d10c582db054c994a09788637d79a65e27bb8ba10e02af
+      POSTGRES_DB: sure
+      REDIS_URL: redis://redis:6379/1
+      DB_HOST: postgresql
+      DB_PORT: '5432'
+      SELF_HOSTED: 'true'
+      RAILS_FORCE_SSL: ${RAILS_FORCE_SSL:-false}
+      RAILS_ASSUME_SSL: ${RAILS_ASSUME_SSL:-false}
+      ONBOARDING_STATE: open
+    volumes:
+    - sure-app-storage:/rails/storage
+    depends_on:
+      sure:
+        condition: service_healthy
+      postgresql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - pgrep
+      - -f
+      - sidekiq
+      interval: 15s
+      timeout: 20s
+      retries: 5
+  postgresql:
+    image: postgres:16.16-alpine
+    restart: unless-stopped
+    volumes:
+    - sure-postgresql-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: sure
+      POSTGRES_PASSWORD: 2a41ac501ffcbfd8b8d10c582db054c994a09788637d79a65e27bb8ba10e02af
+      POSTGRES_DB: sure
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 20s
+      retries: 10
+  redis:
+    image: redis:8.12.0-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+    - sure-redis:/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - redis-cli ping | grep -qx PONG
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 3s
+volumes:
+  sure-app-storage: null
+  sure-postgresql-data: null
+  sure-redis: null
+x-casaos:
+  id: com.dokploy.sure
+  main: sure
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/sure/icon.svg
+  title:
+    en_US: Sure
+  tagline:
+    en_US: Sure is an open-source personal finance application for tracking accounts, transactions...
+  description:
+    en_US: Sure is an open-source personal finance application for tracking accounts, transactions, budgets, investments and
+      net worth. It is a community-maintained fork of Maybe Finance.
+  author: Dokploy Community
+  developer: Sure
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  version: "0.7.6-hotfix.2"
+  update_at: "2026-11-30"
+  website: https://sure.am
+  repo: https://github.com/we-promise/sure
+  docs: https://docs.sure.am

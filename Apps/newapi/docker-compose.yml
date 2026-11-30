@@ -1,0 +1,82 @@
+name: newapi
+services:
+  newapi:
+    image: calciumion/new-api:v0.9.3.0
+    restart: unless-stopped
+    expose:
+    - '3000'
+    environment:
+    - SQL_DSN=postgres://newapi:lePVN4Ii2rzExqGRC5IdwQtqnRDRWSlm@postgresql:5432/newapi?sslmode=disable&TimeZone=UTC
+    - REDIS_CONN_STRING=redis://redis:6379
+    - SESSION_SECRET=2eb02db86707d799553b285601f034099da2bdcf2c18cfa80c2e12bfdc0f8484289794ef792c9f23c7afbc18d6389f85385812c497623273911c63ae7957799b
+    - TZ=UTC
+    - ERROR_LOG_ENABLED=true
+    volumes:
+    - newapi-data:/data
+    depends_on:
+      postgresql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  postgresql:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+    - POSTGRES_USER=newapi
+    - POSTGRES_PASSWORD=lePVN4Ii2rzExqGRC5IdwQtqnRDRWSlm
+    - POSTGRES_DB=newapi
+    volumes:
+    - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U newapi -d newapi
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    volumes:
+    - redis-data:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - PING
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  newapi-data: {}
+  pg-data: {}
+  redis-data: {}
+x-casaos:
+  id: com.dokploy.newapi
+  main: newapi
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/newapi/icon.svg
+  title:
+    en_US: New API
+  tagline:
+    en_US: New API is an open-source AI gateway that unifies 40+ AI providers (OpenAI, Claude, Gem...
+  description:
+    en_US: New API is an open-source AI gateway that unifies 40+ AI providers (OpenAI, Claude, Gemini, Azure, Bedrock and
+      more) behind one OpenAI-compatible API, with billing, token management and rate limiting.
+  author: Dokploy Community
+  developer: New API
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "0.9.3.0"
+  update_at: "2026-11-30"
+  website: https://www.newapi.ai
+  repo: https://github.com/QuantumNous/new-api
+  docs: https://docs.newapi.ai

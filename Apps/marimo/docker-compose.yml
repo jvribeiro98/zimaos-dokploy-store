@@ -1,0 +1,42 @@
+name: marimo
+services:
+  marimo:
+    image: ghcr.io/marimo-team/marimo:0.25.2
+    restart: unless-stopped
+    command: marimo edit --token-password ${MARIMO_TOKEN} --allow-origins ${APP_URL} --host 0.0.0.0 -p 2718
+    volumes:
+    - marimo_data:/app
+    expose:
+    - '2718'
+    ports:
+    - target: 2718
+      published: "2718"
+      protocol: tcp
+volumes:
+  marimo_data: null
+x-casaos:
+  id: com.dokploy.marimo
+  main: marimo
+  index: /
+  port_map: "2718"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/marimo/icon.svg
+  title:
+    en_US: marimo
+  tagline:
+    en_US: 'marimo is an open-source reactive Python notebook: notebooks are stored as pure Python...'
+  description:
+    en_US: 'marimo is an open-source reactive Python notebook: notebooks are stored as pure Python files that version cleanly
+      with git, cells automatically re-run when their inputs change, and any notebook can also be executed as a script or
+      deployed as an interactive web app.'
+  author: Dokploy Community
+  developer: marimo
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "0.25.2"
+  update_at: "2026-11-30"
+  website: https://marimo.io
+  repo: https://github.com/marimo-team/marimo
+  docs: https://docs.marimo.io

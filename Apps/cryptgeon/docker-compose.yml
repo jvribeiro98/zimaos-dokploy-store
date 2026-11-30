@@ -1,0 +1,46 @@
+name: cryptgeon
+services:
+  cryptgeon:
+    image: cupcakearmy/cryptgeon:2.9.3
+    restart: unless-stopped
+    depends_on:
+    - redis
+    environment:
+    - SIZE_LIMIT=4 MiB
+    expose:
+    - '8000'
+    ports:
+    - target: 8000
+      published: "8000"
+      protocol: tcp
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --save "" --appendonly no
+    tmpfs:
+    - /data
+x-casaos:
+  id: com.dokploy.cryptgeon
+  main: cryptgeon
+  index: /
+  port_map: "8000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/cryptgeon/icon.png
+  title:
+    en_US: Cryptgeon
+  tagline:
+    en_US: Cryptgeon is a secure, end-to-end encrypted note and file sharing service inspired by P...
+  description:
+    en_US: 'Cryptgeon is a secure, end-to-end encrypted note and file sharing service inspired by PrivNote: notes are encrypted
+      in the browser, self-destruct after being read, and the server never sees the plain text.'
+  author: Dokploy Community
+  developer: Cryptgeon
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "2.9.3"
+  update_at: "2026-11-30"
+  website: https://cryptgeon.org
+  repo: https://github.com/cupcakearmy/cryptgeon
+  docs: https://github.com/cupcakearmy/cryptgeon#readme

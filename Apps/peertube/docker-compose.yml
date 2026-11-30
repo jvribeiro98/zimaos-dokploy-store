@@ -1,0 +1,90 @@
+name: peertube
+services:
+  peertube:
+    image: chocobozzz/peertube:v8.3.2
+    restart: unless-stopped
+    expose:
+    - '9000'
+    environment:
+    - PEERTUBE_DB_HOSTNAME=postgres
+    - PEERTUBE_DB_USERNAME=peertube
+    - PEERTUBE_DB_PASSWORD=rvw48txObrUdo7Bnl8jglBc5oxet6uTN
+    - PEERTUBE_DB_SSL=false
+    - PEERTUBE_WEBSERVER_HOSTNAME=localhost
+    - PEERTUBE_WEBSERVER_HTTPS=true
+    - PEERTUBE_WEBSERVER_PORT=443
+    - PEERTUBE_REDIS_HOSTNAME=redis
+    - PEERTUBE_ADMIN_EMAIL=admin@example.com
+    - PEERTUBE_SIGNUP_ENABLED=false
+    - PEERTUBE_SECRET=25695245104bdf9acb2c9dee393290b5148ad4bca923929e11bc12541ac23160b5f5c04562b6dbaeabecc7c8f9748f6d5ea386f80cc8b4a9b289a99c7aed4587
+    volumes:
+    - pt-data:/data
+    - pt-config:/config
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+    - target: 9000
+      published: "9000"
+      protocol: tcp
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+    - POSTGRES_USER=peertube
+    - POSTGRES_PASSWORD=rvw48txObrUdo7Bnl8jglBc5oxet6uTN
+    - POSTGRES_DB=peertube
+    volumes:
+    - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U peertube -d peertube
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+    - redis-data:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - PING
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  pt-data: {}
+  pt-config: {}
+  pg-data: {}
+  redis-data: {}
+x-casaos:
+  id: com.dokploy.peertube
+  main: peertube
+  index: /
+  port_map: "9000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/peertube/icon.png
+  title:
+    en_US: PeerTube
+  tagline:
+    en_US: PeerTube is a decentralized, federated video platform (ActivityPub) — host and share vi...
+  description:
+    en_US: PeerTube is a decentralized, federated video platform (ActivityPub) — host and share videos on your own instance,
+      stream with peer-to-peer assistance, and follow channels across the fediverse.
+  author: Dokploy Community
+  developer: PeerTube
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "8.3.2"
+  update_at: "2026-11-30"
+  website: https://joinpeertube.org
+  repo: https://github.com/Chocobozzz/PeerTube
+  docs: https://docs.joinpeertube.org

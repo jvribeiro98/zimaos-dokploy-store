@@ -4,7 +4,7 @@ services:
     image: unleashorg/unleash-server:7.4.0
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgres://unleash:sivn6W8Mae8l10d6lydtFRzifCqleLsg@db/unleash
+      DATABASE_URL: postgres://unleash:6BefpSMEyQ9xqk6KPqpywVgLT41fPrKM@db/unleash
       DATABASE_SSL: 'false'
       LOG_LEVEL: warn
     depends_on:
@@ -26,7 +26,7 @@ services:
     environment:
       POSTGRES_DB: unleash
       POSTGRES_USER: unleash
-      POSTGRES_PASSWORD: sivn6W8Mae8l10d6lydtFRzifCqleLsg
+      POSTGRES_PASSWORD: 6BefpSMEyQ9xqk6KPqpywVgLT41fPrKM
     volumes:
     - db_data:/var/lib/postgresql/data
     healthcheck:
@@ -62,7 +62,7 @@ x-casaos:
   - amd64
   - arm64
   version: "7.4.0"
-  update_at: "2026-11-29"
+  update_at: "2026-11-30"
   website: https://www.getunleash.io/
   repo: https://github.com/unleash/unleash
   docs: https://docs.getunleash.io/

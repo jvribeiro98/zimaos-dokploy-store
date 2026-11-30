@@ -1,0 +1,41 @@
+name: readeck
+services:
+  readeck:
+    image: codeberg.org/readeck/readeck:0.23.6
+    restart: unless-stopped
+    volumes:
+    - readeck_data:/readeck
+    expose:
+    - '8000'
+    ports:
+    - target: 8000
+      published: "8000"
+      protocol: tcp
+volumes:
+  readeck_data: null
+x-casaos:
+  id: com.dokploy.readeck
+  main: readeck
+  index: /
+  port_map: "8000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/readeck/icon.svg
+  title:
+    en_US: Readeck
+  tagline:
+    en_US: 'Readeck is a simple, self-hosted read-it-later app: save web pages and it keeps a clean...'
+  description:
+    en_US: 'Readeck is a simple, self-hosted read-it-later app: save web pages and it keeps a clean, readable copy of the
+      article — text, images and highlights — in your own archive, forever, with labels, collections, full-text search and
+      e-book export.'
+  author: Dokploy Community
+  developer: Readeck
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.23.6"
+  update_at: "2026-11-30"
+  website: https://readeck.org/
+  repo: https://codeberg.org/readeck/readeck
+  docs: https://readeck.org/en/docs/

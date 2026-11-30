@@ -1,0 +1,43 @@
+name: fizzy
+services:
+  fizzy:
+    image: ghcr.io/basecamp/fizzy:sha-071062c
+    restart: unless-stopped
+    environment:
+    - SECRET_KEY_BASE=GHAr38IS9NEzh0BNoTzHpHIpqbBbyd7VIhYHcTlqDnPyhNjYsTZiHQpKgVxjR4N9
+    - BASE_URL=https://localhost
+    volumes:
+    - fizzy_storage:/rails/storage
+    expose:
+    - '80'
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  fizzy_storage: null
+x-casaos:
+  id: com.dokploy.fizzy
+  main: fizzy
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/fizzy/icon.svg
+  title:
+    en_US: Fizzy
+  tagline:
+    en_US: 'Fizzy is the Kanban tracking tool for issues and ideas by 37signals: boards of cards th...'
+  description:
+    en_US: 'Fizzy is the Kanban tracking tool for issues and ideas by 37signals: boards of cards that flow through columns,
+      with comments, mentions, assignments and notifications. Kanban as it should be, not as it has been.'
+  author: Dokploy Community
+  developer: Fizzy
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "sha-071062c"
+  update_at: "2026-11-30"
+  website: https://fizzy.do/
+  repo: https://github.com/basecamp/fizzy
+  docs: https://github.com/basecamp/fizzy/blob/main/docs/docker-deployment.md

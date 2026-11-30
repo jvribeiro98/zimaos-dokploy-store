@@ -1,0 +1,44 @@
+name: dokuwiki
+services:
+  dokuwiki:
+    image: linuxserver/dokuwiki:version-2026-07-14c
+    restart: unless-stopped
+    environment:
+    - PUID=1000
+    - PGID=1000
+    - TZ=Etc/UTC
+    volumes:
+    - dokuwiki_config:/config
+    expose:
+    - '80'
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  dokuwiki_config: null
+x-casaos:
+  id: com.dokploy.dokuwiki
+  main: dokuwiki
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/dokuwiki/icon.svg
+  title:
+    en_US: DokuWiki
+  tagline:
+    en_US: 'DokuWiki is a simple, lightweight wiki that needs no database: pages are stored as plai...'
+  description:
+    en_US: 'DokuWiki is a simple, lightweight wiki that needs no database: pages are stored as plain text files, with version
+      history, access control and hundreds of plugins — ideal for documentation, knowledge bases and team notes.'
+  author: Dokploy Community
+  developer: DokuWiki
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "2026-07-14c"
+  update_at: "2026-11-30"
+  website: https://www.dokuwiki.org/
+  repo: https://github.com/dokuwiki/dokuwiki
+  docs: https://www.dokuwiki.org/manual

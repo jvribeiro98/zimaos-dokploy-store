@@ -1,0 +1,64 @@
+name: pgbackweb
+services:
+  pgbackweb:
+    image: eduardolat/pgbackweb:0.5.2
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+    - PBW_ENCRYPTION_KEY=64jzjUYyPKOPk2g/SWgQ/3M5rtN94auaegMhVFJdJic=
+    - PBW_POSTGRES_CONN_STRING=postgresql://postgres:9kCB1yeVCzRqt2LkZO2zYuSruJrPWvKd@postgres:5432/pgbackweb?sslmode=disable
+    volumes:
+    - backups:/backups
+    expose:
+    - '8085'
+    ports:
+    - target: 8085
+      published: "8085"
+      protocol: tcp
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+    - POSTGRES_USER=postgres
+    - POSTGRES_DB=pgbackweb
+    - POSTGRES_PASSWORD=9kCB1yeVCzRqt2LkZO2zYuSruJrPWvKd
+    volumes:
+    - pgdata:/var/lib/postgresql
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U postgres
+      interval: 5s
+      timeout: 5s
+      retries: 5
+volumes:
+  backups: null
+  pgdata: null
+x-casaos:
+  id: com.dokploy.pgbackweb
+  main: pgbackweb
+  index: /
+  port_map: "8085"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/pgbackweb/icon.png
+  title:
+    en_US: PG Back Web
+  tagline:
+    en_US: PG Back Web is an open-source PostgreSQL backup manager with a user-friendly web interf...
+  description:
+    en_US: 'PG Back Web is an open-source PostgreSQL backup manager with a user-friendly web interface: scheduled backups
+      powered by pg_dump, local and S3 destinations, execution logs, instant download and restore, database health checks
+      and webhooks.'
+  author: Dokploy Community
+  developer: PG Back Web
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "0.5.2"
+  update_at: "2026-11-30"
+  website: https://github.com/eduardolat/pgbackweb
+  repo: https://github.com/eduardolat/pgbackweb
+  docs: https://github.com/eduardolat/pgbackweb#readme

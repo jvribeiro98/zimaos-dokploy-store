@@ -1,0 +1,42 @@
+name: termix
+services:
+  termix:
+    image: ghcr.io/termix-ssh/termix:26.11.1
+    restart: unless-stopped
+    expose:
+    - '8080'
+    environment:
+    - PORT=8080
+    volumes:
+    - termix-data:/app/data
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  termix-data: {}
+x-casaos:
+  id: com.dokploy.termix
+  main: termix
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/termix/icon.svg
+  title:
+    en_US: Termix
+  tagline:
+    en_US: Termix is a self-hosted, plugin-based server management platform — SSH terminal, tunnel...
+  description:
+    en_US: Termix is a self-hosted, plugin-based server management platform — SSH terminal, tunneling, file management and
+      host monitoring for all your servers, right from the browser.
+  author: Dokploy Community
+  developer: Termix
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "26.11.1"
+  update_at: "2026-11-30"
+  website: https://termix.site/
+  repo: https://github.com/Termix-SSH/Termix
+  docs: https://docs.termix.site

@@ -1,0 +1,48 @@
+name: weaviate
+services:
+  weaviate:
+    image: semitechnologies/weaviate:1.41.0
+    restart: unless-stopped
+    expose:
+    - '8080'
+    - '50051'
+    environment:
+    - QUERY_DEFAULTS_LIMIT=25
+    - AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED=true
+    - PERSISTENCE_DATA_PATH=/var/lib/weaviate
+    - DEFAULT_VECTORIZER_MODULE=none
+    - ENABLE_MODULES=
+    - CLUSTER_HOSTNAME=node1
+    volumes:
+    - weaviate-data:/var/lib/weaviate
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  weaviate-data: {}
+x-casaos:
+  id: com.dokploy.weaviate
+  main: weaviate
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/weaviate/icon.svg
+  title:
+    en_US: Weaviate
+  tagline:
+    en_US: Weaviate is an open-source vector database that stores both objects and vectors, lettin...
+  description:
+    en_US: Weaviate is an open-source vector database that stores both objects and vectors, letting you build semantic search,
+      RAG and recommendation features with GraphQL and REST APIs.
+  author: Dokploy Community
+  developer: Weaviate
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "1.41.0"
+  update_at: "2026-11-30"
+  website: https://weaviate.io
+  repo: https://github.com/weaviate/weaviate
+  docs: https://docs.weaviate.io

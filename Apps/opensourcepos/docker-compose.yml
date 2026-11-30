@@ -14,7 +14,7 @@ services:
       FORCE_HTTPS: 'false'
       PHP_TIMEZONE: UTC
       MYSQL_USERNAME: admin
-      MYSQL_PASSWORD: mDKXISwNxC9WraDzw72P828ZjoOOUWrO
+      MYSQL_PASSWORD: ScPoPlubHTyDwyd6RCBUQacZcMneUCZK
       MYSQL_DB_NAME: ospos
       MYSQL_HOST_NAME: opensourcepos-db
     volumes:
@@ -28,10 +28,10 @@ services:
     image: mariadb:10.11
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: OZU6E2VYOqv16mlKUeuBloHrVR1KUxaw
+      MYSQL_ROOT_PASSWORD: ar3KjduDP9ocMIljtUnWmDiELYJxSCFI
       MYSQL_DATABASE: ospos
       MYSQL_USER: admin
-      MYSQL_PASSWORD: mDKXISwNxC9WraDzw72P828ZjoOOUWrO
+      MYSQL_PASSWORD: ScPoPlubHTyDwyd6RCBUQacZcMneUCZK
     volumes:
     - opensourcepos-db:/var/lib/mysql
     healthcheck:
@@ -66,7 +66,7 @@ x-casaos:
   - amd64
   - arm64
   version: "master"
-  update_at: "2026-11-29"
+  update_at: "2026-11-30"
   website: https://opensourcepos.org/
   repo: https://github.com/opensourcepos/opensourcepos
   docs: https://github.com/opensourcepos/opensourcepos/blob/master/README.md

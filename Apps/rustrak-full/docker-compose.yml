@@ -8,9 +8,9 @@ services:
     - PORT=8080
     - RUST_LOG=info
     - SSL_PROXY=true
-    - DATABASE_URL=postgres://rustrak:V7y909qcIhVahklNvlf1iGpEjYBNNdKZ@postgres:5432/rustrak
-    - SESSION_SECRET_KEY=nfy3cc3FptADxBaewwhr69IC81D1KhxJZrHniZ9XnxWtne5pRCyEIVx8CTdIXRpv
-    - CREATE_SUPERUSER=admin@example.com:WlONFSelIM1B8t3f
+    - DATABASE_URL=postgres://rustrak:ICcDAMh6uWVdmUzOuZXdvT07Ly0vAJ0w@postgres:5432/rustrak
+    - SESSION_SECRET_KEY=PhPs1e3gRTPzbdAvreG4GDxBb0LAnjc3FFuQxSK6E9EEmiJMZifHpVmOgVV8iw32
+    - CREATE_SUPERUSER=admin@example.com:UF354kw22LS8fT8n
     expose:
     - 8080
     depends_on:
@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=rustrak
-    - POSTGRES_PASSWORD=V7y909qcIhVahklNvlf1iGpEjYBNNdKZ
+    - POSTGRES_PASSWORD=ICcDAMh6uWVdmUzOuZXdvT07Ly0vAJ0w
     - POSTGRES_DB=rustrak
     volumes:
     - postgres_data:/var/lib/postgresql/data
@@ -70,7 +70,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-11-29"
+  update_at: "2026-11-30"
   website: https://rustrak.github.io/rustrak/
   repo: https://github.com/rustrak/rustrak
   docs: https://rustrak.github.io/rustrak/getting-started/overview

@@ -9,12 +9,12 @@ services:
     volumes:
     - /DATA/AppData/$AppID/superset/superset_config.py:/etc/superset/superset_config.py
     environment:
-      SECRET_KEY: gRww6ZhdFzVK7WO80s1bqcn5k7azYL
+      SECRET_KEY: hgGirjrQvZ0oBvRqGajivTu3HRMpGK
       MAPBOX_API_KEY: ''
       POSTGRES_USER: superset
-      POSTGRES_PASSWORD: fTRSNN4RuHxQqyCiCQ9pO6PvD9Vsya
+      POSTGRES_PASSWORD: YF8wt1LeL8SlzN44pRePSqy8RD41Ob
       POSTGRES_DB: superset
-      REDIS_PASSWORD: JtfszTCC77VRwpRYqgSLHzrRvuTuX8
+      REDIS_PASSWORD: PkrkTjh9FZER7UQLyeCwb07a9NOi5a
       POSTGRES_HOST: superset_postgres
       REDIS_HOST: superset_redis
     ports:
@@ -26,7 +26,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: superset
-      POSTGRES_PASSWORD: fTRSNN4RuHxQqyCiCQ9pO6PvD9Vsya
+      POSTGRES_PASSWORD: YF8wt1LeL8SlzN44pRePSqy8RD41Ob
       POSTGRES_DB: superset
     volumes:
     - superset_postgres_data:/var/lib/postgresql
@@ -73,7 +73,7 @@ x-casaos:
   - amd64
   - arm64
   version: "6.0.0"
-  update_at: "2026-11-29"
+  update_at: "2026-11-30"
   website: https://superset.apache.org
   repo: https://github.com/amancevice/docker-superset
   docs: https://superset.apache.org/docs/intro

@@ -1,0 +1,65 @@
+name: hatchet
+services:
+  hatchet:
+    image: ghcr.io/hatchet-dev/hatchet/hatchet-lite:v0.120.24
+    restart: unless-stopped
+    expose:
+    - '8888'
+    environment:
+    - DATABASE_URL=postgresql://hatchet:mRgYhRpQXSi7nrsxZUAVUPL1saxKL3w1@postgres:5432/hatchet
+    - SERVER_GRPC_BIND_ADDRESS=0.0.0.0
+    - SERVER_GRPC_INSECURE=true
+    - SERVER_URL=http://localhost
+    - SERVER_AUTH_COOKIE_DOMAIN=localhost
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+    - target: 8888
+      published: "8888"
+      protocol: tcp
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    command: postgres -c max_connections=200
+    environment:
+    - POSTGRES_USER=hatchet
+    - POSTGRES_PASSWORD=mRgYhRpQXSi7nrsxZUAVUPL1saxKL3w1
+    - POSTGRES_DB=hatchet
+    volumes:
+    - hatchet-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U hatchet -d hatchet
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  hatchet-data: {}
+x-casaos:
+  id: com.dokploy.hatchet
+  main: hatchet
+  index: /
+  port_map: "8888"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/hatchet/icon.svg
+  title:
+    en_US: Hatchet
+  tagline:
+    en_US: Hatchet is an open-source orchestration engine for background tasks, AI agents and dura...
+  description:
+    en_US: Hatchet is an open-source orchestration engine for background tasks, AI agents and durable workflows — run fast
+      and reliable background jobs at scale on a high-throughput, fault-tolerant queue, with cron schedules and event-driven
+      triggers.
+  author: Dokploy Community
+  developer: Hatchet
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.120.24"
+  update_at: "2026-11-30"
+  website: https://hatchet.run
+  repo: https://github.com/hatchet-dev/hatchet
+  docs: https://docs.hatchet.run
