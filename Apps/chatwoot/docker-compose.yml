@@ -7,7 +7,7 @@ services:
     - chatwoot-storage:/app/storage
     environment:
     - FRONTEND_URL=http://localhost
-    - SECRET_KEY_BASE=daa0a13981247c07f08b45e5bcc720febaa27b4f9ca98c849d567a48ad140dc4ac2a163fe46d2fdf4edf6f384198c87192308ed521a3d4cd44c0c075683117c7
+    - SECRET_KEY_BASE=6ce28b5eacfee51bbf78b5e01225e4f2fe694baa4ef94f9a5cab4590ea4e8bd5987de452a4e69201c7bf2d724831768a7b4f870f5edbfaa960539f9e9c5e9283
     - FORCE_SSL=false
     - DEFAULT_LOCALE=en
     - ACTIVE_STORAGE_SERVICE=local
@@ -21,9 +21,9 @@ services:
     - POSTGRES_PORT=5432
     - POSTGRES_DATABASE=chatwoot
     - POSTGRES_USERNAME=postgres
-    - POSTGRES_PASSWORD=DgOedjpKDIyUt0453IU9lElc93baYMws
-    - REDIS_URL=redis://:uT7tH5YyIZdjhy3E1Uu91lK30e4b7erD@redis:6379
-    - REDIS_PASSWORD=uT7tH5YyIZdjhy3E1Uu91lK30e4b7erD
+    - POSTGRES_PASSWORD=5pASJ6020iskact8gCV4zxilKhPgD9Rp
+    - REDIS_URL=redis://:bUne58eak6tFlcOZ1PM5sY9N8xXOhLsh@redis:6379
+    - REDIS_PASSWORD=bUne58eak6tFlcOZ1PM5sY9N8xXOhLsh
     depends_on:
     - postgres
     - redis
@@ -45,7 +45,7 @@ services:
     - chatwoot-storage:/app/storage
     environment:
     - FRONTEND_URL=http://localhost
-    - SECRET_KEY_BASE=daa0a13981247c07f08b45e5bcc720febaa27b4f9ca98c849d567a48ad140dc4ac2a163fe46d2fdf4edf6f384198c87192308ed521a3d4cd44c0c075683117c7
+    - SECRET_KEY_BASE=6ce28b5eacfee51bbf78b5e01225e4f2fe694baa4ef94f9a5cab4590ea4e8bd5987de452a4e69201c7bf2d724831768a7b4f870f5edbfaa960539f9e9c5e9283
     - FORCE_SSL=false
     - DEFAULT_LOCALE=en
     - ACTIVE_STORAGE_SERVICE=local
@@ -59,9 +59,9 @@ services:
     - POSTGRES_PORT=5432
     - POSTGRES_DATABASE=chatwoot
     - POSTGRES_USERNAME=postgres
-    - POSTGRES_PASSWORD=DgOedjpKDIyUt0453IU9lElc93baYMws
-    - REDIS_URL=redis://:uT7tH5YyIZdjhy3E1Uu91lK30e4b7erD@redis:6379
-    - REDIS_PASSWORD=uT7tH5YyIZdjhy3E1Uu91lK30e4b7erD
+    - POSTGRES_PASSWORD=5pASJ6020iskact8gCV4zxilKhPgD9Rp
+    - REDIS_URL=redis://:bUne58eak6tFlcOZ1PM5sY9N8xXOhLsh@redis:6379
+    - REDIS_PASSWORD=bUne58eak6tFlcOZ1PM5sY9N8xXOhLsh
     depends_on:
     - postgres
     - redis
@@ -79,7 +79,7 @@ services:
     environment:
     - POSTGRES_DB=chatwoot
     - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=DgOedjpKDIyUt0453IU9lElc93baYMws
+    - POSTGRES_PASSWORD=5pASJ6020iskact8gCV4zxilKhPgD9Rp
   redis:
     image: redis:alpine
     restart: unless-stopped
@@ -88,7 +88,7 @@ services:
     - -c
     - redis-server --requirepass "$$REDIS_PASSWORD"
     environment:
-    - REDIS_PASSWORD=uT7tH5YyIZdjhy3E1Uu91lK30e4b7erD
+    - REDIS_PASSWORD=bUne58eak6tFlcOZ1PM5sY9N8xXOhLsh
     volumes:
     - chatwoot-redis-data:/data
 x-chatwoot-base:
@@ -140,7 +140,7 @@ x-casaos:
   - amd64
   - arm64
   version: "4.12.1"
-  update_at: "2026-11-30"
+  update_at: "2026-12-02"
   website: https://www.chatwoot.com
   repo: https://github.com/chatwoot/chatwoot
   docs: https://www.chatwoot.com/docs

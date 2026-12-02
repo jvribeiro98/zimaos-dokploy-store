@@ -7,10 +7,10 @@ services:
     volumes:
     - paymenter-database:/var/lib/mysql
     environment:
-    - MYSQL_ROOT_PASSWORD=4fSsDXuq89wnEo4XQljn
+    - MYSQL_ROOT_PASSWORD=ajabJAerhErUMXeRkFvm
     - MYSQL_DATABASE=paymenter
     - MYSQL_USER=paymenter
-    - MYSQL_PASSWORD=OdE8EkGWrygSyrdm
+    - MYSQL_PASSWORD=W4Q9kfDWt9JUZtjt
   cache:
     image: redis:alpine
     restart: unless-stopped
@@ -31,14 +31,14 @@ services:
     environment:
     - APP_ENV=${APP_ENV:-production}
     - APP_DEBUG=false
-    - APP_KEY=base64:7/gXwcWFFCtEldDA5JpTf/s3V7FZljeB3B4Sn6St8NA=
+    - APP_KEY=base64:SPyreGu6X6hGN/TDuIToDqmgBJhFZpYSAXB6iNdv85E=
     - APP_URL=https://localhost
     - DB_CONNECTION=mysql
     - DB_HOST=database
     - DB_PORT=3306
     - DB_DATABASE=paymenter
     - DB_USERNAME=paymenter
-    - DB_PASSWORD=OdE8EkGWrygSyrdm
+    - DB_PASSWORD=W4Q9kfDWt9JUZtjt
     - CACHE_STORE=redis
     - REDIS_HOST=cache
     - REDIS_PORT=6379
@@ -74,7 +74,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-11-30"
+  update_at: "2026-12-02"
   website: https://paymenter.org/
   repo: https://github.com/Paymenter/Paymenter
   docs: https://paymenter.org/docs/getting-started/introduction

@@ -4,8 +4,8 @@ services:
     image: chiefonboarding/chiefonboarding:v2.2.5
     restart: unless-stopped
     environment:
-    - SECRET_KEY=iFPodYHpwn4adbNF
-    - DATABASE_URL=postgres://postgres:2j9xcQJacXeDk3L6@db:5432/chiefonboarding
+    - SECRET_KEY=5KFq2Z61dFKcShCy
+    - DATABASE_URL=postgres://postgres:fvl3g1jqKhtcwUs1@db:5432/chiefonboarding
     - ALLOWED_HOSTS=localhost
     expose:
     - 8000
@@ -19,7 +19,7 @@ services:
     image: postgres:13
     restart: unless-stopped
     environment:
-    - POSTGRES_PASSWORD=2j9xcQJacXeDk3L6
+    - POSTGRES_PASSWORD=fvl3g1jqKhtcwUs1
     - POSTGRES_DB=chiefonboarding
     volumes:
     - postgres_data:/var/lib/postgresql/data
@@ -46,7 +46,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.2.5"
-  update_at: "2026-11-30"
+  update_at: "2026-12-02"
   website: https://chiefonboarding.com/
   repo: https://github.com/chiefonboarding/chiefonboarding
   docs: https://docs.chiefonboarding.com/

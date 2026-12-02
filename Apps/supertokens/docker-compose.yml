@@ -6,7 +6,7 @@ services:
     expose:
     - '3567'
     environment:
-    - POSTGRESQL_CONNECTION_URI=postgresql://supertokens:CZuc1OUwx0ifpa7lmcY3VZGbpNCFTRRF@postgres:5432/supertokens
+    - POSTGRESQL_CONNECTION_URI=postgresql://supertokens:DSGn31uZotjvbeYH8D0t5W5dGOoB1K6q@postgres:5432/supertokens
     depends_on:
       postgres:
         condition: service_healthy
@@ -19,7 +19,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=supertokens
-    - POSTGRES_PASSWORD=CZuc1OUwx0ifpa7lmcY3VZGbpNCFTRRF
+    - POSTGRES_PASSWORD=DSGn31uZotjvbeYH8D0t5W5dGOoB1K6q
     - POSTGRES_DB=supertokens
     volumes:
     - pg-data:/var/lib/postgresql/data
@@ -53,7 +53,7 @@ x-casaos:
   - amd64
   - arm64
   version: "12.5.1"
-  update_at: "2026-11-30"
+  update_at: "2026-12-02"
   website: https://supertokens.com
   repo: https://github.com/supertokens/supertokens-core
   docs: https://supertokens.com/docs

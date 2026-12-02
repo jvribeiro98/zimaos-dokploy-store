@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: blogfactory
       POSTGRES_USER: blogfactory
-      POSTGRES_PASSWORD: x7OrplTbTvxcpYCSBIFLDLbitsrJ0ncE8Bmzm8A84sGvqktz
+      POSTGRES_PASSWORD: n2vwC2qsGlTvp7SehYxVBBJAR5MAAv0T3KABB81xgfM3YcbL
     volumes:
     - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -22,7 +22,7 @@ services:
     command: server /data --console-address :9001
     environment:
       MINIO_ROOT_USER: blogfactory
-      MINIO_ROOT_PASSWORD: Y7TzZNqpltWvcU3AjNgm8qyd3cPSaHp9OwJaPBnJHKvYK1zQ
+      MINIO_ROOT_PASSWORD: ne0JJ8ohNnrmMq3APdKutOQNNaDXO0puEJYnojmfIkmm6X72
     volumes:
     - minio-data:/data
     healthcheck:
@@ -49,18 +49,18 @@ services:
       NODE_ENV: production
       PORT: '3000'
       BLOGFACTORY_SELF_HOSTED: 'true'
-      DATABASE_URL: postgresql://blogfactory:x7OrplTbTvxcpYCSBIFLDLbitsrJ0ncE8Bmzm8A84sGvqktz@postgres:5432/blogfactory
-      JWT_SECRET: ayxBwdNySxPtcOkPjuA+nj9pls2DIssuQTISNkdCn40p+pGojb80Hvh3ixSZSnEF
-      API_KEY_ENCRYPTION_SECRET: a39GScVUfqDv/3NzGRfsC2XT6nH+gRBB2lM/HSGpJ7aAGQMcbtv0+GmQifOk62+o
+      DATABASE_URL: postgresql://blogfactory:n2vwC2qsGlTvp7SehYxVBBJAR5MAAv0T3KABB81xgfM3YcbL@postgres:5432/blogfactory
+      JWT_SECRET: dwqgaQJf6z2KzKhfm1GLYTVCMBUlirNJ63Ii2b1Tl+qAQP6yWx6ie5jcmf6rclu6
+      API_KEY_ENCRYPTION_SECRET: ABcmIPxDyR3cqn5bFrb30GkFhuP1FjVTjo9Z1VPYIs8/hMijJgaOFEZ+W1wbD1lA
       ADMIN_EMAILS: admin@example.com
       BLOGFACTORY_ALLOW_SIGNUP: 'true'
-      CRON_SECRET: 8Bs7nBPEAdDdYHQHfAabnQfRMlyuY6Vt4vxV7QAtyay8aeko5T9if+sLKsDatjNJ
+      CRON_SECRET: BnDhzw6gA4s4SjYv5dZEOP6LEDwWpjOhVXQ+QJGZKNtYwLF73rmi48zoplyrS9vx
       WEB_APP_URL: https://localhost
       MCP_APP_URL: http://web/mcp-review.html
       MCP_ALLOWED_ORIGINS: https://localhost
       S3_ENDPOINT: http://minio:9000
       S3_ACCESS_KEY_ID: blogfactory
-      S3_SECRET_ACCESS_KEY: Y7TzZNqpltWvcU3AjNgm8qyd3cPSaHp9OwJaPBnJHKvYK1zQ
+      S3_SECRET_ACCESS_KEY: ne0JJ8ohNnrmMq3APdKutOQNNaDXO0puEJYnojmfIkmm6X72
       S3_BUCKET: blogfactory
       S3_REGION: us-east-1
     healthcheck:
@@ -100,7 +100,7 @@ services:
       api:
         condition: service_healthy
     environment:
-      CRON_SECRET: 8Bs7nBPEAdDdYHQHfAabnQfRMlyuY6Vt4vxV7QAtyay8aeko5T9if+sLKsDatjNJ
+      CRON_SECRET: BnDhzw6gA4s4SjYv5dZEOP6LEDwWpjOhVXQ+QJGZKNtYwLF73rmi48zoplyrS9vx
       CRON_INTERVAL_SECONDS: '21600'
     entrypoint:
     - /bin/sh
@@ -131,7 +131,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.1.0"
-  update_at: "2026-11-30"
+  update_at: "2026-12-02"
   website: https://blogfactory.io/
   repo: https://github.com/BlogFactoryHQ/blogfactory
   docs: https://github.com/BlogFactoryHQ/blogfactory/blob/main/docs/self-hosting.md

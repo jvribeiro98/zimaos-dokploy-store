@@ -6,7 +6,7 @@ services:
     - slash-app-data:/var/opt/slash
     environment:
     - SLASH_DRIVER=postgres
-    - SLASH_DSN=postgresql://slash:1PKJwBEC5Bsj52Y1wp0d83Sqb85vXPi0@slash-postgres:5432/slash?sslmode=disable
+    - SLASH_DSN=postgresql://slash:RQjOUWbw07ZxWS5oNmFV3jkHYKN4uHdT@slash-postgres:5432/slash?sslmode=disable
     depends_on:
       slash-postgres:
         condition: service_healthy
@@ -21,7 +21,7 @@ services:
     - slash-postgres-data:/var/lib/postgresql/data
     environment:
     - POSTGRES_USER=slash
-    - POSTGRES_PASSWORD=1PKJwBEC5Bsj52Y1wp0d83Sqb85vXPi0
+    - POSTGRES_PASSWORD=RQjOUWbw07ZxWS5oNmFV3jkHYKN4uHdT
     - POSTGRES_DB=slash
     healthcheck:
       test:
@@ -55,7 +55,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-11-30"
+  update_at: "2026-12-02"
   website: https://github.com/yourselfhosted/slash#readme
   repo: https://github.com/yourselfhosted/slash
   docs: https://github.com/yourselfhosted/slash/wiki
