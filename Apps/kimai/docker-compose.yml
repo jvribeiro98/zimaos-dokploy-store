@@ -5,13 +5,13 @@ services:
     restart: unless-stopped
     environment:
       APP_ENV: prod
-      DATABASE_URL: mysql://kimai:UpkDnNACkV7YYPn1zo0gjs8dl0A9M5N4@db/kimai
+      DATABASE_URL: mysql://kimai:vAwelGyPZ6vZCRXxnJ0pjptopCtENu9R@db/kimai
       TRUSTED_PROXIES: localhost
-      APP_SECRET: qXCkY9h3tJYnhxWyOVcPeTxA3Bu8eYa0
+      APP_SECRET: 1Py4e9HU4uLVhY9jItdyzjykozY0eRSk
       MAILER_FROM: ${KI_MAILER_FROM:-admin@kimai.local}
       MAILER_URL: ${KI_MAILER_URL:-null://null}
       ADMINMAIL: admin@kimai.local
-      ADMINPASS: CXhOGLTif3SEPLnd5Ro672pWihRYSeSM
+      ADMINPASS: iywqFwRKouwZriU9MtuiUGiEsROEs8cP
     volumes:
     - kimai-data:/opt/kimai/var
     depends_on:
@@ -27,8 +27,8 @@ services:
     environment:
     - MYSQL_DATABASE=kimai
     - MYSQL_USER=kimai
-    - MYSQL_PASSWORD=UpkDnNACkV7YYPn1zo0gjs8dl0A9M5N4
-    - MYSQL_ROOT_PASSWORD=OUqIyJVA2OumvrPHXkKjlFJiHk5Ak8Ed
+    - MYSQL_PASSWORD=vAwelGyPZ6vZCRXxnJ0pjptopCtENu9R
+    - MYSQL_ROOT_PASSWORD=WEI187TqAJAIg2bX6RU8y43i3invJb10
     volumes:
     - mysql-data:/var/lib/mysql
     command:
@@ -74,7 +74,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.31.0"
-  update_at: "2026-12-02"
+  update_at: "2026-12-03"
   website: https://www.kimai.org
   repo: https://github.com/kimai/kimai
   docs: https://www.kimai.org/documentation

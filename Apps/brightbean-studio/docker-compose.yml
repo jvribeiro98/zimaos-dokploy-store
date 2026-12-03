@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: brightbean
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: X2TNKuIJ7O3V0iAhm7XX1RfxM0aeAUkT
+      POSTGRES_PASSWORD: sDmGqM2YmlRssxGBea9bC5vNeAAxj6VM
     volumes:
     - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -23,9 +23,9 @@ services:
     restart: 'no'
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.production
-      SECRET_KEY: hLbNmDwZdw7eLMInvi0pHGrYght1i7kFDTNj8DfMApwPf5TctF
-      ENCRYPTION_KEY_SALT: 057ghG0EVWS5LNljMsvWEKp9gDb9mTyg
-      DATABASE_URL: postgres://postgres:X2TNKuIJ7O3V0iAhm7XX1RfxM0aeAUkT@postgres:5432/brightbean
+      SECRET_KEY: RbtVBrW1GDSvBSYOu98z7Cj8rJlN1vsHDtRxcoBCBucP3h70vC
+      ENCRYPTION_KEY_SALT: mzbhWTQWwZgijsOhVFzuOfhnxI3OQJXC
+      DATABASE_URL: postgres://postgres:sDmGqM2YmlRssxGBea9bC5vNeAAxj6VM@postgres:5432/brightbean
       ALLOWED_HOSTS: localhost
       APP_URL: https://localhost
       STORAGE_BACKEND: local
@@ -43,9 +43,9 @@ services:
     - '8000'
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.production
-      SECRET_KEY: hLbNmDwZdw7eLMInvi0pHGrYght1i7kFDTNj8DfMApwPf5TctF
-      ENCRYPTION_KEY_SALT: 057ghG0EVWS5LNljMsvWEKp9gDb9mTyg
-      DATABASE_URL: postgres://postgres:X2TNKuIJ7O3V0iAhm7XX1RfxM0aeAUkT@postgres:5432/brightbean
+      SECRET_KEY: RbtVBrW1GDSvBSYOu98z7Cj8rJlN1vsHDtRxcoBCBucP3h70vC
+      ENCRYPTION_KEY_SALT: mzbhWTQWwZgijsOhVFzuOfhnxI3OQJXC
+      DATABASE_URL: postgres://postgres:sDmGqM2YmlRssxGBea9bC5vNeAAxj6VM@postgres:5432/brightbean
       ALLOWED_HOSTS: localhost
       APP_URL: https://localhost
       STORAGE_BACKEND: local
@@ -67,9 +67,9 @@ services:
     restart: unless-stopped
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.production
-      SECRET_KEY: hLbNmDwZdw7eLMInvi0pHGrYght1i7kFDTNj8DfMApwPf5TctF
-      ENCRYPTION_KEY_SALT: 057ghG0EVWS5LNljMsvWEKp9gDb9mTyg
-      DATABASE_URL: postgres://postgres:X2TNKuIJ7O3V0iAhm7XX1RfxM0aeAUkT@postgres:5432/brightbean
+      SECRET_KEY: RbtVBrW1GDSvBSYOu98z7Cj8rJlN1vsHDtRxcoBCBucP3h70vC
+      ENCRYPTION_KEY_SALT: mzbhWTQWwZgijsOhVFzuOfhnxI3OQJXC
+      DATABASE_URL: postgres://postgres:sDmGqM2YmlRssxGBea9bC5vNeAAxj6VM@postgres:5432/brightbean
       ALLOWED_HOSTS: localhost
       APP_URL: https://localhost
       STORAGE_BACKEND: local
@@ -106,7 +106,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-02"
+  update_at: "2026-12-03"
   website: https://brightbean.xyz/studio/
   repo: https://github.com/brightbeanxyz/brightbean-studio
   docs: https://github.com/brightbeanxyz/brightbean-studio#readme
