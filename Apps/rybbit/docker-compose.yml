@@ -8,7 +8,7 @@ services:
     environment:
     - CLICKHOUSE_DB=analytics
     - CLICKHOUSE_USER=default
-    - CLICKHOUSE_PASSWORD=CvzqECPTVJ0l7DzTw19akmi2C3IEMtB1
+    - CLICKHOUSE_PASSWORD=SA4Noizqx8HI53RucxyF4jnkvKRoFGb4
     healthcheck:
       test:
       - CMD
@@ -27,7 +27,7 @@ services:
     environment:
     - POSTGRES_DB=analytics
     - POSTGRES_USER=frog
-    - POSTGRES_PASSWORD=EYJbYvULTJ93QORIXZMet1dopWsDXu19
+    - POSTGRES_PASSWORD=k0FHK6NWOWiVRH2IZRQja0fTTP5cVL8G
     volumes:
     - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -72,16 +72,16 @@ services:
     - CLICKHOUSE_HOST=http://rybbit_clickhouse:8123
     - CLICKHOUSE_DB=analytics
     - CLICKHOUSE_USER=default
-    - CLICKHOUSE_PASSWORD=CvzqECPTVJ0l7DzTw19akmi2C3IEMtB1
+    - CLICKHOUSE_PASSWORD=SA4Noizqx8HI53RucxyF4jnkvKRoFGb4
     - POSTGRES_HOST=rybbit_postgres
     - POSTGRES_PORT=5432
     - POSTGRES_DB=analytics
     - POSTGRES_USER=frog
-    - POSTGRES_PASSWORD=EYJbYvULTJ93QORIXZMet1dopWsDXu19
+    - POSTGRES_PASSWORD=k0FHK6NWOWiVRH2IZRQja0fTTP5cVL8G
     - REDIS_HOST=rybbit_redis
     - REDIS_PORT=6379
-    - REDIS_PASSWORD=McqPbnikkrt6oV6nKeH9GgdTKm1xs2F0
-    - BETTER_AUTH_SECRET=/VwzqreUcgbA8U2Gh/vG6HWx2QHjTZS5LPHgx/p9cT4=
+    - REDIS_PASSWORD=MmzkZckV1s7V8GxRps7LEb60W2DwDdFQ
+    - BETTER_AUTH_SECRET=9yxjlKw0UFEPEGyLLvdQD30DoiRXWuTL3Stb9l87tJU=
     - BASE_URL=http://localhost
     - DISABLE_SIGNUP=false
     - DISABLE_TELEMETRY=false
@@ -142,7 +142,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.7.0"
-  update_at: "2026-12-03"
+  update_at: "2026-12-04"
   website: https://rybbit.io
   repo: https://github.com/rybbit-io/rybbit
   docs: https://www.rybbit.io/docs

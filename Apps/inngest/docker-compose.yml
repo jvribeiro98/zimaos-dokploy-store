@@ -11,9 +11,9 @@ services:
     environment:
     - INNGEST_PORT=8288
     - INNGEST_HOST=0.0.0.0
-    - INNGEST_EVENT_KEY=da8178a7440ac049ee4e375a9ac94746691061dde1f7c265c56eb5021923807e
-    - INNGEST_SIGNING_KEY=84dc23a86375c042d65484f4a130cfe86620de1be0b34c59eaa16669ec920860
-    - INNGEST_POSTGRES_URI=postgresql://inngest:lagdSfRtkT5M159oTGLTvl6O@postgres:5432/inngest?sslmode=disable
+    - INNGEST_EVENT_KEY=7a569866e09c58ca6c7786cec4f2813242fa879413a6da12be9bf07a13bdb067
+    - INNGEST_SIGNING_KEY=a17292380dfd8bbbdfcc2cc8a30a26a51aaffdbab00750666f7c562ec330ad54
+    - INNGEST_POSTGRES_URI=postgresql://inngest:BzhUPvstVMYVHqwtIUA7O4HV@postgres:5432/inngest?sslmode=disable
     - INNGEST_REDIS_URI=redis://redis:6379
     - INNGEST_POLL_INTERVAL=60
     - INNGEST_QUEUE_WORKERS=100
@@ -51,7 +51,7 @@ services:
     environment:
     - POSTGRES_DB=inngest
     - POSTGRES_USER=inngest
-    - POSTGRES_PASSWORD=lagdSfRtkT5M159oTGLTvl6O
+    - POSTGRES_PASSWORD=BzhUPvstVMYVHqwtIUA7O4HV
     - POSTGRES_INITDB_ARGS=--encoding=UTF-8 --lc-collate=C --lc-ctype=C
     - PGUSER=inngest
     volumes:
@@ -108,7 +108,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.12.1"
-  update_at: "2026-12-03"
+  update_at: "2026-12-04"
   website: https://www.inngest.com/
   repo: https://github.com/inngest/inngest
   docs: https://www.inngest.com/docs/self-hosting

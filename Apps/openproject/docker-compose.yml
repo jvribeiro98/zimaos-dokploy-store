@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: openproject
       POSTGRES_USER: openproject
-      POSTGRES_PASSWORD: 0u2qsKnWaJtrSbPJMKU9xWxPunG8ruKe
+      POSTGRES_PASSWORD: pQEiXSmcnKpQqnhatwxK8EjD5ppWgBUS
     volumes:
     - pgdata:/var/lib/postgresql/data
   cache:
@@ -18,12 +18,12 @@ services:
     command: ./docker/prod/web
     environment:
       OPENPROJECT_HOST__NAME: localhost
-      SECRET_KEY_BASE: v4Z5HQsfGEqary9va9WA9YNTpSrTOfmSHoF9w3cFHhzHDTOilHHeSh3OnSO3RhO+YHfHbFzofArW9gojr3I0MQ==
+      SECRET_KEY_BASE: iwER4J5PtfsJM6FjKawMDvtcJscIoU9qyyAVpYbe5q3pwqWq+iN2oPEojdLA6gJZFsCeRbVBy+RP4suRFqYjqg==
       OPENPROJECT_RAILS__CACHE__STORE: memcache
       OPENPROJECT_CACHE__EXPIRES__IN__SECONDS: '3600'
       OPENPROJECT_CACHE__MEMCACHE__SERVER: cache:11211
       OPENPROJECT_RAILS__RELATIVE__URL__ROOT: ''
-      DATABASE_URL: postgres://openproject:0u2qsKnWaJtrSbPJMKU9xWxPunG8ruKe@db:5432/openproject?pool=20&encoding=unicode&reconnect=true
+      DATABASE_URL: postgres://openproject:pQEiXSmcnKpQqnhatwxK8EjD5ppWgBUS@db:5432/openproject?pool=20&encoding=unicode&reconnect=true
       RAILS_MIN_THREADS: ${RAILS_MIN_THREADS:-4}
       RAILS_MAX_THREADS: ${RAILS_MAX_THREADS:-16}
       OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__URL: ''
@@ -85,12 +85,12 @@ services:
     command: ./docker/prod/seeder
     environment:
       OPENPROJECT_HOST__NAME: localhost
-      SECRET_KEY_BASE: v4Z5HQsfGEqary9va9WA9YNTpSrTOfmSHoF9w3cFHhzHDTOilHHeSh3OnSO3RhO+YHfHbFzofArW9gojr3I0MQ==
+      SECRET_KEY_BASE: iwER4J5PtfsJM6FjKawMDvtcJscIoU9qyyAVpYbe5q3pwqWq+iN2oPEojdLA6gJZFsCeRbVBy+RP4suRFqYjqg==
       OPENPROJECT_RAILS__CACHE__STORE: memcache
       OPENPROJECT_CACHE__EXPIRES__IN__SECONDS: '3600'
       OPENPROJECT_CACHE__MEMCACHE__SERVER: cache:11211
       OPENPROJECT_RAILS__RELATIVE__URL__ROOT: ''
-      DATABASE_URL: postgres://openproject:0u2qsKnWaJtrSbPJMKU9xWxPunG8ruKe@db:5432/openproject?pool=20&encoding=unicode&reconnect=true
+      DATABASE_URL: postgres://openproject:pQEiXSmcnKpQqnhatwxK8EjD5ppWgBUS@db:5432/openproject?pool=20&encoding=unicode&reconnect=true
       RAILS_MIN_THREADS: ${RAILS_MIN_THREADS:-4}
       RAILS_MAX_THREADS: ${RAILS_MAX_THREADS:-16}
       OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__URL: ''
@@ -135,12 +135,12 @@ services:
     command: ./docker/prod/worker
     environment:
       OPENPROJECT_HOST__NAME: localhost
-      SECRET_KEY_BASE: v4Z5HQsfGEqary9va9WA9YNTpSrTOfmSHoF9w3cFHhzHDTOilHHeSh3OnSO3RhO+YHfHbFzofArW9gojr3I0MQ==
+      SECRET_KEY_BASE: iwER4J5PtfsJM6FjKawMDvtcJscIoU9qyyAVpYbe5q3pwqWq+iN2oPEojdLA6gJZFsCeRbVBy+RP4suRFqYjqg==
       OPENPROJECT_RAILS__CACHE__STORE: memcache
       OPENPROJECT_CACHE__EXPIRES__IN__SECONDS: '3600'
       OPENPROJECT_CACHE__MEMCACHE__SERVER: cache:11211
       OPENPROJECT_RAILS__RELATIVE__URL__ROOT: ''
-      DATABASE_URL: postgres://openproject:0u2qsKnWaJtrSbPJMKU9xWxPunG8ruKe@db:5432/openproject?pool=20&encoding=unicode&reconnect=true
+      DATABASE_URL: postgres://openproject:pQEiXSmcnKpQqnhatwxK8EjD5ppWgBUS@db:5432/openproject?pool=20&encoding=unicode&reconnect=true
       RAILS_MIN_THREADS: ${RAILS_MIN_THREADS:-4}
       RAILS_MAX_THREADS: ${RAILS_MAX_THREADS:-16}
       OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__URL: ''
@@ -186,12 +186,12 @@ services:
     command: ./docker/prod/cron
     environment:
       OPENPROJECT_HOST__NAME: localhost
-      SECRET_KEY_BASE: v4Z5HQsfGEqary9va9WA9YNTpSrTOfmSHoF9w3cFHhzHDTOilHHeSh3OnSO3RhO+YHfHbFzofArW9gojr3I0MQ==
+      SECRET_KEY_BASE: iwER4J5PtfsJM6FjKawMDvtcJscIoU9qyyAVpYbe5q3pwqWq+iN2oPEojdLA6gJZFsCeRbVBy+RP4suRFqYjqg==
       OPENPROJECT_RAILS__CACHE__STORE: memcache
       OPENPROJECT_CACHE__EXPIRES__IN__SECONDS: '3600'
       OPENPROJECT_CACHE__MEMCACHE__SERVER: cache:11211
       OPENPROJECT_RAILS__RELATIVE__URL__ROOT: ''
-      DATABASE_URL: postgres://openproject:0u2qsKnWaJtrSbPJMKU9xWxPunG8ruKe@db:5432/openproject?pool=20&encoding=unicode&reconnect=true
+      DATABASE_URL: postgres://openproject:pQEiXSmcnKpQqnhatwxK8EjD5ppWgBUS@db:5432/openproject?pool=20&encoding=unicode&reconnect=true
       RAILS_MIN_THREADS: ${RAILS_MIN_THREADS:-4}
       RAILS_MAX_THREADS: ${RAILS_MAX_THREADS:-16}
       OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__URL: ''
@@ -254,7 +254,7 @@ x-casaos:
   - amd64
   - arm64
   version: "17"
-  update_at: "2026-12-03"
+  update_at: "2026-12-04"
   website: https://www.openproject.org/
   repo: https://github.com/opf/openproject
   docs: https://www.openproject.org/docs/installation-and-operations/installation/docker-compose/

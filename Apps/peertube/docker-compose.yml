@@ -8,7 +8,7 @@ services:
     environment:
     - PEERTUBE_DB_HOSTNAME=postgres
     - PEERTUBE_DB_USERNAME=peertube
-    - PEERTUBE_DB_PASSWORD=udS9Hv0v6NE8Hu5evuJTJwXc61ur6UJw
+    - PEERTUBE_DB_PASSWORD=eP76EjGc5fLevB1aqJ11zVE2l5OSYfjD
     - PEERTUBE_DB_SSL=false
     - PEERTUBE_WEBSERVER_HOSTNAME=localhost
     - PEERTUBE_WEBSERVER_HTTPS=true
@@ -16,7 +16,7 @@ services:
     - PEERTUBE_REDIS_HOSTNAME=redis
     - PEERTUBE_ADMIN_EMAIL=admin@example.com
     - PEERTUBE_SIGNUP_ENABLED=false
-    - PEERTUBE_SECRET=22f99b1b5d0d59c208700dfb127e4a92c8f41e76b20fdee8118a126ba6b3c08a2ddbe8b0d9c9832d72983bebbfef353f29a341dccd93b3f36b3b6ff0cc27d110
+    - PEERTUBE_SECRET=dfe75b299e24da7ad37767e9940301be2f9a73a54931c224aad01f2664d4c54b91d01250d00451258f577b64291efb7f2cd194a5b255c3dd02849520f49491d5
     volumes:
     - pt-data:/data
     - pt-config:/config
@@ -34,7 +34,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=peertube
-    - POSTGRES_PASSWORD=udS9Hv0v6NE8Hu5evuJTJwXc61ur6UJw
+    - POSTGRES_PASSWORD=eP76EjGc5fLevB1aqJ11zVE2l5OSYfjD
     - POSTGRES_DB=peertube
     volumes:
     - pg-data:/var/lib/postgresql/data
@@ -84,7 +84,7 @@ x-casaos:
   - amd64
   - arm64
   version: "8.3.2"
-  update_at: "2026-12-03"
+  update_at: "2026-12-04"
   website: https://joinpeertube.org
   repo: https://github.com/Chocobozzz/PeerTube
   docs: https://docs.joinpeertube.org

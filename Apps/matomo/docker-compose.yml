@@ -7,7 +7,7 @@ services:
     - MATOMO_DATABASE_HOST=db
     - MATOMO_DATABASE_DB=matomo
     - MATOMO_DATABASE_USER=matomo
-    - MATOMO_DATABASE_PASSWORD=3yTyQpXsel4jBmuQYcy68fpvJiFOBcza
+    - MATOMO_DATABASE_PASSWORD=75Wsa1EfwbC1EGa7RHxwlH5HEHxG5exD
     volumes:
     - matomo:/var/www/html
     depends_on:
@@ -21,10 +21,10 @@ services:
     restart: always
     command: --max-allowed-packet=64MB
     environment:
-    - MYSQL_ROOT_PASSWORD=s4SU2jR0EhTnIplCahSU37uU6kr0Brfo
+    - MYSQL_ROOT_PASSWORD=koXt40PLwbXSei8r4fPfRzkASA9ta7KW
     - MYSQL_DATABASE=matomo
     - MYSQL_USER=matomo
-    - MYSQL_PASSWORD=3yTyQpXsel4jBmuQYcy68fpvJiFOBcza
+    - MYSQL_PASSWORD=75Wsa1EfwbC1EGa7RHxwlH5HEHxG5exD
     volumes:
     - db:/var/lib/mysql
 volumes:
@@ -51,7 +51,7 @@ x-casaos:
   - amd64
   - arm64
   version: "5.1-apache"
-  update_at: "2026-12-03"
+  update_at: "2026-12-04"
   website: https://matomo.org
   repo: https://github.com/matomo-org/matomo
   docs: https://matomo.org/docs

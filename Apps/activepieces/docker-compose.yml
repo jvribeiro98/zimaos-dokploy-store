@@ -10,9 +10,9 @@ services:
         condition: service_healthy
     environment:
       AP_ENGINE_EXECUTABLE_PATH: dist/packages/engine/main.js
-      AP_API_KEY: MrmDaF2qHXeZNsW1JZGQXiQEiQma8ncR
-      AP_ENCRYPTION_KEY: vkwiJUfGL65Y3P3FUF2A2QHs6q48nGxV
-      AP_JWT_SECRET: FESUDl9llGRufQgFlP1IMHdsyPamM5HL
+      AP_API_KEY: nsjYpjZ6IMjjcvivwQba1H3BR6NVKCnq
+      AP_ENCRYPTION_KEY: i3nGN5pPTnboS4SmYRuPTAxY88pvDW1k
+      AP_JWT_SECRET: NJbuxC6nDgkehAMxMNPbzGgAodKG6wZW
       AP_ENVIRONMENT: prod
       AP_FRONTEND_URL: https://localhost
       AP_WEBHOOK_TIMEOUT_SECONDS: '30'
@@ -21,7 +21,7 @@ services:
       AP_POSTGRES_HOST: postgres
       AP_POSTGRES_PORT: '5432'
       AP_POSTGRES_USERNAME: activepieces
-      AP_POSTGRES_PASSWORD: GI5MLIXk5K2KvmyfxS4ZMTszNO4R6jD3
+      AP_POSTGRES_PASSWORD: mtj8Un3bUld5aFYYumVBkL35PoCfkKwi
       AP_EXECUTION_MODE: UNSANDBOXED
       AP_REDIS_HOST: redis
       AP_REDIS_PORT: '6379'
@@ -37,7 +37,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_DB: activepieces
-      POSTGRES_PASSWORD: GI5MLIXk5K2KvmyfxS4ZMTszNO4R6jD3
+      POSTGRES_PASSWORD: mtj8Un3bUld5aFYYumVBkL35PoCfkKwi
       POSTGRES_USER: activepieces
     volumes:
     - postgres_data:/var/lib/postgresql/data
@@ -84,7 +84,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.91.2"
-  update_at: "2026-12-03"
+  update_at: "2026-12-04"
   website: https://www.activepieces.com/
   repo: https://github.com/activepieces/activepieces
   docs: https://www.activepieces.com/docs

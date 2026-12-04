@@ -3,11 +3,11 @@ services:
   dash:
     image: ghcr.io/uptimekit/dash:5.2.1
     environment:
-    - DATABASE_URL=postgresql://postgres:Fd0C2RObMIpXGSSg2qKQPK32uZLYUmiF@db:5432/uptimekit
+    - DATABASE_URL=postgresql://postgres:dHOgOcyb6pvDlGR9SLhma8uWF2oI03IC@db:5432/uptimekit
     - TIMESERIES_BACKEND=clickhouse
     - CLICKHOUSE_URL=http://clickhouse:8123
     - CLICKHOUSE_USER=default
-    - CLICKHOUSE_PASSWORD=YY4s1QdlFOPaWgXi4W4PCDH3olEBUkTg
+    - CLICKHOUSE_PASSWORD=PsjIoKDix7cUXsrFxvbml0H7Us3pfDwl
     - REDIS_URL=redis://redis:6379
     depends_on:
       db:
@@ -31,7 +31,7 @@ services:
     image: postgres:18-alpine
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: Fd0C2RObMIpXGSSg2qKQPK32uZLYUmiF
+      POSTGRES_PASSWORD: dHOgOcyb6pvDlGR9SLhma8uWF2oI03IC
       POSTGRES_DB: uptimekit
     volumes:
     - db_data:/var/lib/postgresql
@@ -56,7 +56,7 @@ services:
     environment:
       CLICKHOUSE_DB: uptimekit
       CLICKHOUSE_USER: default
-      CLICKHOUSE_PASSWORD: YY4s1QdlFOPaWgXi4W4PCDH3olEBUkTg
+      CLICKHOUSE_PASSWORD: PsjIoKDix7cUXsrFxvbml0H7Us3pfDwl
       CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: '1'
     user: root
     ulimits:
@@ -88,7 +88,7 @@ x-casaos:
   - amd64
   - arm64
   version: "5.2.1"
-  update_at: "2026-12-03"
+  update_at: "2026-12-04"
   website: https://uptimekit.dev/
   repo: https://github.com/uptimekit/uptimekit
   docs: https://docs.uptimekit.dev/
