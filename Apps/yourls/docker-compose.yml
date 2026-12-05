@@ -5,10 +5,10 @@ services:
     environment:
       YOURLS_SITE: https://localhost
       YOURLS_USER: admin
-      YOURLS_PASS: SzIWUXdoUyINFGbcCMd1Lp3LGeaj4OAE
+      YOURLS_PASS: id0I2UcJRtqMAh76FruUDN5OOIMRXCc3
       YOURLS_DB_HOST: yourls-mysql
       YOURLS_DB_USER: yourls
-      YOURLS_DB_PASS: FDvCB3WXZBgMsXCNK5dWWYjig86Ui0a6
+      YOURLS_DB_PASS: vC0iFiFvxR2QtLJiVCg3errwQgpsJSt5
       YOURLS_DB_NAME: yourls
     volumes:
     - yourls-data:/var/www/html
@@ -23,10 +23,10 @@ services:
   yourls-mysql:
     image: mysql:5.7
     environment:
-      MYSQL_ROOT_PASSWORD: 36KC2MYhIxbodXGy1MprmB0aqUgmE3ah
+      MYSQL_ROOT_PASSWORD: EMxKzs8uz79HchHkxtokoRtzt7QRAUS1
       MYSQL_DATABASE: yourls
       MYSQL_USER: yourls
-      MYSQL_PASSWORD: FDvCB3WXZBgMsXCNK5dWWYjig86Ui0a6
+      MYSQL_PASSWORD: vC0iFiFvxR2QtLJiVCg3errwQgpsJSt5
     volumes:
     - yourls-mysql-data:/var/lib/mysql
     healthcheck:
@@ -66,7 +66,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.9.2"
-  update_at: "2026-12-04"
+  update_at: "2026-12-05"
   website: https://yourls.org/
   repo: https://github.com/YOURLS/YOURLS
   docs: https://yourls.org/#documentation

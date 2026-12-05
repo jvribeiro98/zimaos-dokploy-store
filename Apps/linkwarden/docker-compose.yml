@@ -2,9 +2,9 @@ name: linkwarden
 services:
   linkwarden:
     environment:
-    - NEXTAUTH_SECRET=mK8yCZRaSpQqPCLfeZo4Fb9NmpXZlmhvSaEYQxnZ0Qo=
+    - NEXTAUTH_SECRET=xgJrh15XZV6D/Iu3/ZJM1S2rUWYG6VWK2hg258Q4/BM=
     - NEXTAUTH_URL=http://localhost/api/v1/auth
-    - DATABASE_URL=postgresql://linkwarden:zfc5U5pjbzhJQcPaZ76ufqXt7HGlLo03@postgres:5432/linkwarden
+    - DATABASE_URL=postgresql://linkwarden:V7Kjq99fjTcFb5O1ESDKnRTeqsRgnQOA@postgres:5432/linkwarden
     restart: unless-stopped
     image: ghcr.io/linkwarden/linkwarden:v2.9.3
     expose:
@@ -30,7 +30,7 @@ services:
     environment:
       POSTGRES_USER: linkwarden
       POSTGRES_DB: linkwarden
-      POSTGRES_PASSWORD: zfc5U5pjbzhJQcPaZ76ufqXt7HGlLo03
+      POSTGRES_PASSWORD: V7Kjq99fjTcFb5O1ESDKnRTeqsRgnQOA
     volumes:
     - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -64,7 +64,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.9.3"
-  update_at: "2026-12-04"
+  update_at: "2026-12-05"
   website: https://linkwarden.app/
   repo: https://github.com/linkwarden/linkwarden
   docs: https://docs.linkwarden.app/

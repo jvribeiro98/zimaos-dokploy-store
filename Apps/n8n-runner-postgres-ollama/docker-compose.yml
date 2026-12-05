@@ -11,10 +11,10 @@ services:
     - DB_TYPE=postgresdb
     - DB_POSTGRESDB_HOST=postgres
     - DB_POSTGRESDB_USER=admin
-    - DB_POSTGRESDB_PASSWORD=yKYNwW3rhdjWBbUfXkB8YjNz
+    - DB_POSTGRESDB_PASSWORD=X4WHFPM4ZucoYZRAi1wLmcHD
     - N8N_DIAGNOSTICS_ENABLED=false
     - N8N_PERSONALIZATION_ENABLED=true
-    - N8N_ENCRYPTION_KEY=EJ/4zNaDXN7ZQoa/RB5+XyICFWcJZFvZonW5cewZJh+hiq4y234RXv4lSZK+fVECmP8VOkGYhk2wh9W/DeHXWg==
+    - N8N_ENCRYPTION_KEY=N9L/wgyPFRIIO2saOdeQCe7on9Mp20baSFOOVvScYMOlxKrLe8LLc2sx06norEGxfv7IWlBTrOEETTbEA0Iwmw==
     - N8N_USER_MANAGEMENT_JWT_SECRET
     - N8N_SECURE_COOKIE=true
     - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
@@ -29,7 +29,7 @@ services:
     - N8N_RUNNERS_ENABLED=true
     - N8N_RUNNERS_MODE=external
     - N8N_RUNNERS_BROKER_LISTEN_ADDRESS=0.0.0.0
-    - N8N_RUNNERS_AUTH_TOKEN=KTy3cLMQ39PcaqyA7HpHO9USX99vT7oQPB8fKi7ooR62sdy7nuK2Ah4eqIn/M7RP9hjqYkUxdSBs+EQP570upQ==
+    - N8N_RUNNERS_AUTH_TOKEN=rTbdG+ElshbPV+1iBCgFveV3DijfHRFK5/9PaBr/fS9gImFH/Xe10gvIKntVv513JE7zKaT5qEWJzDxRWwClwQ==
     - N8N_NATIVE_PYTHON_RUNNER=true
     - N8N_RUNNERS_MAX_CONCURRENCY=50
     - EXECUTIONS_DATA_PRUNE=true
@@ -61,8 +61,8 @@ services:
     - DB_TYPE=postgresdb
     - DB_POSTGRESDB_HOST=postgres
     - DB_POSTGRESDB_USER=admin
-    - DB_POSTGRESDB_PASSWORD=yKYNwW3rhdjWBbUfXkB8YjNz
-    - N8N_ENCRYPTION_KEY=EJ/4zNaDXN7ZQoa/RB5+XyICFWcJZFvZonW5cewZJh+hiq4y234RXv4lSZK+fVECmP8VOkGYhk2wh9W/DeHXWg==
+    - DB_POSTGRESDB_PASSWORD=X4WHFPM4ZucoYZRAi1wLmcHD
+    - N8N_ENCRYPTION_KEY=N9L/wgyPFRIIO2saOdeQCe7on9Mp20baSFOOVvScYMOlxKrLe8LLc2sx06norEGxfv7IWlBTrOEETTbEA0Iwmw==
     - N8N_SECURE_COOKIE=true
     - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
     - N8N_BLOCK_ENV_ACCESS_IN_NODE=true
@@ -79,8 +79,8 @@ services:
     restart: always
     environment:
     - N8N_RUNNERS_TASK_BROKER_URI=http://n8n:5679
-    - N8N_RUNNERS_AUTH_TOKEN=KTy3cLMQ39PcaqyA7HpHO9USX99vT7oQPB8fKi7ooR62sdy7nuK2Ah4eqIn/M7RP9hjqYkUxdSBs+EQP570upQ==
-    - N8N_ENCRYPTION_KEY=EJ/4zNaDXN7ZQoa/RB5+XyICFWcJZFvZonW5cewZJh+hiq4y234RXv4lSZK+fVECmP8VOkGYhk2wh9W/DeHXWg==
+    - N8N_RUNNERS_AUTH_TOKEN=rTbdG+ElshbPV+1iBCgFveV3DijfHRFK5/9PaBr/fS9gImFH/Xe10gvIKntVv513JE7zKaT5qEWJzDxRWwClwQ==
+    - N8N_ENCRYPTION_KEY=N9L/wgyPFRIIO2saOdeQCe7on9Mp20baSFOOVvScYMOlxKrLe8LLc2sx06norEGxfv7IWlBTrOEETTbEA0Iwmw==
     - GENERIC_TIMEZONE=Europe/Berlin
     - N8N_RUNNERS_MAX_CONCURRENCY=50
     depends_on:
@@ -121,7 +121,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=admin
-    - POSTGRES_PASSWORD=yKYNwW3rhdjWBbUfXkB8YjNz
+    - POSTGRES_PASSWORD=X4WHFPM4ZucoYZRAi1wLmcHD
     - POSTGRES_DB=n8n
     volumes:
     - postgres_storage:/var/lib/postgresql/data
@@ -158,7 +158,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-04"
+  update_at: "2026-12-05"
   website: https://n8n.io/
   repo: https://github.com/n8n-io/n8n
   docs: https://docs.n8n.io/

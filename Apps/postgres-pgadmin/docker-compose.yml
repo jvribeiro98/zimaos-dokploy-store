@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=admin
-    - POSTGRES_PASSWORD=9nJE03WL59jrsYdP8gl2bi4hGkx7ndtY
+    - POSTGRES_PASSWORD=xYfdX0mC2R1FFXMeNNANOpRaab3HmHhi
     - POSTGRES_DB=postgres
     volumes:
     - postgres-data:/var/lib/postgresql
@@ -28,7 +28,7 @@ services:
     - cp /pgadmin4/pgpass /var/lib/pgadmin/pgpass && chmod 600 /var/lib/pgadmin/pgpass && exec /entrypoint.sh
     environment:
     - PGADMIN_DEFAULT_EMAIL=admin@example.com
-    - PGADMIN_DEFAULT_PASSWORD=djfUHzBKu6XqwDiF
+    - PGADMIN_DEFAULT_PASSWORD=vcL7PBfMWwFJlu6Y
     - PGADMIN_CONFIG_SERVER_MODE=False
     - PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=False
     - PGADMIN_SERVER_JSON_FILE=/pgadmin4/servers.json
@@ -66,7 +66,7 @@ x-casaos:
   - amd64
   - arm64
   version: "18-alpine"
-  update_at: "2026-12-04"
+  update_at: "2026-12-05"
   website: https://www.postgresql.org/
   repo: https://github.com/postgres/postgres
   docs: https://www.pgadmin.org/docs/

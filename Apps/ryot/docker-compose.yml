@@ -3,8 +3,8 @@ services:
   ryot-app:
     image: ignisda/ryot:v7.10
     environment:
-    - DATABASE_URL=postgres://postgres:eX8My42ROYLmfRRuHzrsyANXd4Qok3WJ@ryot-db:5432/postgres
-    - SERVER_ADMIN_ACCESS_TOKEN=uTpdcquhN3TclqzBMhQWIKRAyP1LIoyZV0aVUdfMsiQ=
+    - DATABASE_URL=postgres://postgres:NcyyWoKhAi9GwcBmu8fmd8twNVWlR0dz@ryot-db:5432/postgres
+    - SERVER_ADMIN_ACCESS_TOKEN=K5QKqOF8tzIr9kjDrlyOPPIU8nXOKhD0URRwCy2Cgv4=
     - TZ=UTC
     depends_on:
       ryot-db:
@@ -20,7 +20,7 @@ services:
     volumes:
     - ryot-postgres-data:/var/lib/postgresql/data
     environment:
-    - POSTGRES_PASSWORD=eX8My42ROYLmfRRuHzrsyANXd4Qok3WJ
+    - POSTGRES_PASSWORD=NcyyWoKhAi9GwcBmu8fmd8twNVWlR0dz
     - POSTGRES_USER=postgres
     - POSTGRES_DB=postgres
     - TZ=UTC
@@ -55,7 +55,7 @@ x-casaos:
   - amd64
   - arm64
   version: "7.10"
-  update_at: "2026-12-04"
+  update_at: "2026-12-05"
   website: https://ryot.io/
   repo: https://github.com/IgnisDa/ryot
   docs: https://docs.ryot.io/

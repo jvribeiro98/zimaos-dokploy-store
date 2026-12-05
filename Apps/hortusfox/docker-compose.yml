@@ -11,13 +11,13 @@ services:
     - app_migrate:/var/www/html/app/migrations
     environment:
       APP_ADMIN_EMAIL: admin@example.com
-      APP_ADMIN_PASSWORD: 34Jfzg46gEmDhxqp
+      APP_ADMIN_PASSWORD: A5wVGJloKew7k9QD
       APP_TIMEZONE: UTC
       DB_HOST: db
       DB_PORT: '3306'
       DB_DATABASE: hortusfox
       DB_USERNAME: hortususer
-      DB_PASSWORD: fV3qN0YcCFAu5SNMCfBZ
+      DB_PASSWORD: W8ofqxA2eFYjXbifz1zF
       DB_CHARSET: utf8mb4
     depends_on:
     - db
@@ -29,10 +29,10 @@ services:
     image: mariadb:11
     restart: unless-stopped
     environment:
-      MARIADB_ROOT_PASSWORD: ewlwrL9hyPJZLKLjRLHijpQ3
+      MARIADB_ROOT_PASSWORD: iU9LSx4uQVDDOIbyfUeMMU94
       MARIADB_DATABASE: hortusfox
       MARIADB_USER: hortususer
-      MARIADB_PASSWORD: fV3qN0YcCFAu5SNMCfBZ
+      MARIADB_PASSWORD: W8ofqxA2eFYjXbifz1zF
     volumes:
     - db_data:/var/lib/mysql
 volumes:
@@ -63,7 +63,7 @@ x-casaos:
   - amd64
   - arm64
   version: "5.0"
-  update_at: "2026-12-04"
+  update_at: "2026-12-05"
   website: https://www.hortusfox.com
   repo: https://github.com/danielbrendel/hortusfox-web
   docs: https://github.com/danielbrendel/hortusfox-web#readme

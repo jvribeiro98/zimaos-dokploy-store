@@ -10,11 +10,11 @@ services:
     environment:
     - DISABLE_SIGNUPS
     - NEXTAUTH_URL=http://localhost
-    - NEXTAUTH_SECRET=qTckbX5nua9dL3JlbcbX1lNHhC2+nFBLEt+aiI4Hugc=
+    - NEXTAUTH_SECRET=u4T+vKZ1XwYYxZb5KwrhUvzXySdCPQ3R8xqsPF9PYRI=
     - MEILI_ADDR=http://meilisearch:7700
     - BROWSER_WEB_URL=http://chrome:9222
     - DATA_DIR=/data
-    - MEILI_MASTER_KEY=TrCIPPWUFiYHPc+wrYdPKodBcn9l9abPz8yPCSnHQWM=
+    - MEILI_MASTER_KEY=+9q8LpvZFnnWt8KlzvyBcuLYC5idedOePjsP7IOHBSM=
     ports:
     - target: 3000
       published: "3000"
@@ -33,7 +33,7 @@ services:
     image: getmeili/meilisearch:v1.6
     restart: unless-stopped
     environment:
-    - MEILI_MASTER_KEY=TrCIPPWUFiYHPc+wrYdPKodBcn9l9abPz8yPCSnHQWM=
+    - MEILI_MASTER_KEY=+9q8LpvZFnnWt8KlzvyBcuLYC5idedOePjsP7IOHBSM=
     - MEILI_NO_ANALYTICS=true
     volumes:
     - meilisearch-data:/meili_data
@@ -70,7 +70,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.22.0"
-  update_at: "2026-12-04"
+  update_at: "2026-12-05"
   website: https://hoarder.app/
   repo: https://github.com/hoarder/hoarder
   docs: https://docs.hoarder.app/

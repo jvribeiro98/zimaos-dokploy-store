@@ -6,13 +6,13 @@ telemetry:
 replication:
   connections:
     - type: postgresql
-      uri: postgresql://powersync:hQZSqzchrWv096muigVsbVP5o2DGlfyC@postgres:5432/powersync
+      uri: postgresql://powersync:sdVKEVXDAzVYbMQzJ5zaJ8UBz5ZtcfQS@postgres:5432/powersync
       sslmode: disable
 
 # Bucket storage. Must be a different database than the replication source.
 storage:
   type: postgresql
-  uri: postgresql://powersync:hQZSqzchrWv096muigVsbVP5o2DGlfyC@postgres:5432/powersync_storage
+  uri: postgresql://powersync:sdVKEVXDAzVYbMQzJ5zaJ8UBz5ZtcfQS@postgres:5432/powersync_storage
   sslmode: disable
 
 port: 8080
@@ -34,9 +34,9 @@ client_auth:
       - kty: oct
         alg: HS256
         kid: powersync-dev
-        k: ybnPqJ1OndNqrM6xuesFcaPiHkoEMfN9tXvnlsHk3jjflp3E
+        k: omB5CM7RUO0djzjKwduS2LzGZPxkfdOadJbfVUisXk3O69WM
   audience: ["powersync"]
 
 api:
   tokens:
-    - rrj1ixzFlhDN5JbD7l7HNroTKk9fBMBC
+    - xwUgQpz5MQ0CTzLQCDGYmjtnAgOzjJ13
