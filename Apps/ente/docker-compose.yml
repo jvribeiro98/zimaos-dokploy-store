@@ -11,7 +11,7 @@ services:
     - ENTE_DB_PORT=5432
     - ENTE_DB_NAME=ente_db
     - ENTE_DB_USER=ente
-    - ENTE_DB_PASSWORD=OVzwNiNNp5pei0cQR9UF59u8f2waQLDI
+    - ENTE_DB_PASSWORD=4XqkURVfg2Gnv0lLlQRnwYnxcpNbJo7X
     - ENTE_PHOTOS_ORIGIN=http://localhost
     - ENTE_APPS_PUBLIC_ALBUMS=http://localhost
     - ENTE_APPS_ACCOUNTS=http://localhost
@@ -19,21 +19,21 @@ services:
     - ENTE_S3_B2_EU_CEN_ENDPOINT=http://localhost
     - ENTE_S3_B2_EU_CEN_REGION=us-east-1
     - ENTE_S3_B2_EU_CEN_KEY=enteadmin
-    - ENTE_S3_B2_EU_CEN_SECRET=cI6fTSDnzGro4yTj365u1sqPTzjQssZZ
+    - ENTE_S3_B2_EU_CEN_SECRET=yWYca9G8KZYyJVx4SEUJW1SViYtOhMh3
     - ENTE_S3_B2_EU_CEN_BUCKET=b2-eu-cen
     - ENTE_S3_B2_EU_CEN_USE_PATH_STYLE_URLS=true
     - ENTE_S3_B2_EU_CEN_ARE_LOCAL_BUCKETS=true
     - ENTE_S3_WASABI_EU_CENTRAL_2_V3_ENDPOINT=http://localhost
     - ENTE_S3_WASABI_EU_CENTRAL_2_V3_REGION=us-east-1
     - ENTE_S3_WASABI_EU_CENTRAL_2_V3_KEY=enteadmin
-    - ENTE_S3_WASABI_EU_CENTRAL_2_V3_SECRET=cI6fTSDnzGro4yTj365u1sqPTzjQssZZ
+    - ENTE_S3_WASABI_EU_CENTRAL_2_V3_SECRET=yWYca9G8KZYyJVx4SEUJW1SViYtOhMh3
     - ENTE_S3_WASABI_EU_CENTRAL_2_V3_BUCKET=wasabi-eu-central-2-v3
     - ENTE_S3_WASABI_EU_CENTRAL_2_V3_USE_PATH_STYLE_URLS=true
     - ENTE_S3_WASABI_EU_CENTRAL_2_V3_ARE_LOCAL_BUCKETS=true
     - ENTE_S3_SCW_EU_FR_V3_ENDPOINT=http://localhost
     - ENTE_S3_SCW_EU_FR_V3_REGION=us-east-1
     - ENTE_S3_SCW_EU_FR_V3_KEY=enteadmin
-    - ENTE_S3_SCW_EU_FR_V3_SECRET=cI6fTSDnzGro4yTj365u1sqPTzjQssZZ
+    - ENTE_S3_SCW_EU_FR_V3_SECRET=yWYca9G8KZYyJVx4SEUJW1SViYtOhMh3
     - ENTE_S3_SCW_EU_FR_V3_BUCKET=scw-eu-fr-v3
     - ENTE_S3_SCW_EU_FR_V3_USE_PATH_STYLE_URLS=true
     - ENTE_S3_SCW_EU_FR_V3_ARE_LOCAL_BUCKETS=true
@@ -79,7 +79,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=ente
-    - POSTGRES_PASSWORD=OVzwNiNNp5pei0cQR9UF59u8f2waQLDI
+    - POSTGRES_PASSWORD=4XqkURVfg2Gnv0lLlQRnwYnxcpNbJo7X
     - POSTGRES_DB=ente_db
     volumes:
     - pg-data:/var/lib/postgresql/data
@@ -106,7 +106,7 @@ services:
 
       '
     environment:
-    - S3_SECRET=cI6fTSDnzGro4yTj365u1sqPTzjQssZZ
+    - S3_SECRET=yWYca9G8KZYyJVx4SEUJW1SViYtOhMh3
     volumes:
     - s3-data:/storage
     expose:
@@ -130,7 +130,7 @@ services:
       s3 ls
     environment:
     - AWS_ACCESS_KEY_ID=enteadmin
-    - AWS_SECRET_ACCESS_KEY=cI6fTSDnzGro4yTj365u1sqPTzjQssZZ
+    - AWS_SECRET_ACCESS_KEY=yWYca9G8KZYyJVx4SEUJW1SViYtOhMh3
     - AWS_DEFAULT_REGION=us-east-1
     depends_on:
       s3:
@@ -161,7 +161,7 @@ x-casaos:
   - amd64
   - arm64
   version: "c2e571c"
-  update_at: "2026-12-05"
+  update_at: "2026-12-06"
   website: https://ente.io
   repo: https://github.com/ente-io/ente
   docs: https://ente.io/help

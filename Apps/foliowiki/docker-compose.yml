@@ -6,11 +6,11 @@ services:
     environment:
       NODE_ENV: production
       PORT: '4870'
-      DATABASE_URL: postgresql://folio:eb99f1c49e0d60ea17fd462623d2077b697f4892d7a74569@postgres:5432/folio
+      DATABASE_URL: postgresql://folio:297f643b4ab27ff45b7cba508fb8de5cf41003537fd8aa89@postgres:5432/folio
       REDIS_URL: redis://redis:6379
       PUBLIC_URL: https://localhost
       ASSET_BACKEND: local
-      FOLIO_SECRET: 35698504c7916060f511e6fa2c84ab124327c2dee180b6c8c2f5878bbf2bdcf4
+      FOLIO_SECRET: d8b7847876e1cfa592321f81b0c3cc1451f4b68fbed62988aec4d0338ced4785
       GOOGLE_CLIENT_ID: ''
       GOOGLE_CLIENT_SECRET: ''
       GOOGLE_ALLOWED_DOMAINS: ''
@@ -43,7 +43,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: folio
-      POSTGRES_PASSWORD: eb99f1c49e0d60ea17fd462623d2077b697f4892d7a74569
+      POSTGRES_PASSWORD: 297f643b4ab27ff45b7cba508fb8de5cf41003537fd8aa89
       POSTGRES_DB: folio
     volumes:
     - folio-pg:/var/lib/postgresql/data
@@ -90,7 +90,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.4.6"
-  update_at: "2026-12-05"
+  update_at: "2026-12-06"
   website: https://foliowiki.online
   repo: https://github.com/evergreen-it-dev/folio
   docs: https://github.com/evergreen-it-dev/folio/blob/main/docs/INSTALL.md

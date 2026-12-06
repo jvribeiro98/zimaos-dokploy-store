@@ -4,7 +4,7 @@ services:
     image: postgres:17
     environment:
     - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=a5H69JIEfH5xl1Fsi1ZXbrb8qnWSA5w7
+    - POSTGRES_PASSWORD=LiuhtHQnAdpdCxnsXWwWFXWzWlThZ85D
     - POSTGRES_DB=stackframe
     volumes:
     - stack-auth-db-data:/var/lib/postgresql/data
@@ -23,13 +23,13 @@ services:
     image: stackauth/server:latest
     environment:
     - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=a5H69JIEfH5xl1Fsi1ZXbrb8qnWSA5w7
+    - POSTGRES_PASSWORD=LiuhtHQnAdpdCxnsXWwWFXWzWlThZ85D
     - POSTGRES_DB=stackframe
     - NEXT_PUBLIC_STACK_API_URL=http://localhost
     - NEXT_PUBLIC_STACK_DASHBOARD_URL=http://localhost
-    - STACK_DATABASE_CONNECTION_STRING=postgres://postgres:a5H69JIEfH5xl1Fsi1ZXbrb8qnWSA5w7@stack-auth-db/stackframe
-    - STACK_DIRECT_DATABASE_CONNECTION_STRING=postgres://postgres:a5H69JIEfH5xl1Fsi1ZXbrb8qnWSA5w7@stack-auth-db/stackframe
-    - STACK_SERVER_SECRET=YirElXh6YQeTMgXFuoenUSUItM5QvYIp880MXbUJKI5H04vEB5ygraHK3HGQNIc8
+    - STACK_DATABASE_CONNECTION_STRING=postgres://postgres:LiuhtHQnAdpdCxnsXWwWFXWzWlThZ85D@stack-auth-db/stackframe
+    - STACK_DIRECT_DATABASE_CONNECTION_STRING=postgres://postgres:LiuhtHQnAdpdCxnsXWwWFXWzWlThZ85D@stack-auth-db/stackframe
+    - STACK_SERVER_SECRET=ebZr4fyxJegzafZy1W1xRcyN2O1ak2X2dtxopdX1jchyJokUW6IQNEXRaoK4W3wt
     - STACK_SEED_INTERNAL_PROJECT_ALLOW_LOCALHOST=True
     - STACK_SEED_INTERNAL_PROJECT_SIGN_UP_ENABLED=True
     - STACK_RUN_MIGRATIONS=True
@@ -66,7 +66,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-05"
+  update_at: "2026-12-06"
   website: https://stack-auth.com/
   repo: https://github.com/stack-auth/stack-auth
   docs: https://docs.stack-auth.com/next/overview
