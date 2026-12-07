@@ -7,9 +7,9 @@ services:
     - 3000
     environment:
       APP_DOMAIN: localhost
-      SECRET_KEY_BASE: 22fedb94bd2aef38dea372261f089234869b39788373f36d954637d148e89e547a912907c3a8549a6f76c53a0c2f525fb4d48c6eab8bb5544a9ae0d7c69a89e9
+      SECRET_KEY_BASE: 2729e82fe078abd4bd5b660062ee499d53bf9f35481282a54ed1d2459cbe1a8baf3ccde856f6db8a98518028ab441545932104ec613a1d824d57295b2b6dc26e
       POSTGRES_USER: sure
-      POSTGRES_PASSWORD: 6fe70c5b4d94f338151974541c63d524a147b2e394670b56d6379308bdba4bfb
+      POSTGRES_PASSWORD: 255a8fdee6859b40bd6a369697cccc4f2c9c9170b2ea04d8e6bcdbc027731025
       POSTGRES_DB: sure
       REDIS_URL: redis://redis:6379/1
       DB_HOST: postgresql
@@ -47,9 +47,9 @@ services:
     command: bundle exec sidekiq
     environment:
       APP_DOMAIN: localhost
-      SECRET_KEY_BASE: 22fedb94bd2aef38dea372261f089234869b39788373f36d954637d148e89e547a912907c3a8549a6f76c53a0c2f525fb4d48c6eab8bb5544a9ae0d7c69a89e9
+      SECRET_KEY_BASE: 2729e82fe078abd4bd5b660062ee499d53bf9f35481282a54ed1d2459cbe1a8baf3ccde856f6db8a98518028ab441545932104ec613a1d824d57295b2b6dc26e
       POSTGRES_USER: sure
-      POSTGRES_PASSWORD: 6fe70c5b4d94f338151974541c63d524a147b2e394670b56d6379308bdba4bfb
+      POSTGRES_PASSWORD: 255a8fdee6859b40bd6a369697cccc4f2c9c9170b2ea04d8e6bcdbc027731025
       POSTGRES_DB: sure
       REDIS_URL: redis://redis:6379/1
       DB_HOST: postgresql
@@ -83,7 +83,7 @@ services:
     - sure-postgresql-data:/var/lib/postgresql/data
     environment:
       POSTGRES_USER: sure
-      POSTGRES_PASSWORD: 6fe70c5b4d94f338151974541c63d524a147b2e394670b56d6379308bdba4bfb
+      POSTGRES_PASSWORD: 255a8fdee6859b40bd6a369697cccc4f2c9c9170b2ea04d8e6bcdbc027731025
       POSTGRES_DB: sure
     healthcheck:
       test:
@@ -131,7 +131,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.7.6-hotfix.2"
-  update_at: "2026-12-06"
+  update_at: "2026-12-07"
   website: https://sure.am
   repo: https://github.com/we-promise/sure
   docs: https://docs.sure.am

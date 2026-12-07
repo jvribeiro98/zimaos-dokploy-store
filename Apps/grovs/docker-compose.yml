@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: grovs
-      POSTGRES_PASSWORD: SKn2YVIOwVs8rvDgaisYseP2sggyoB1C
+      POSTGRES_PASSWORD: wilyMHtQWwzyykrqk022CL15oyXpmaOi
       POSTGRES_DB: grovs_production
     command:
     - postgres
@@ -45,7 +45,7 @@ services:
     environment:
       CLICKHOUSE_DB: grovs_production
       CLICKHOUSE_USER: grovs
-      CLICKHOUSE_PASSWORD: p37uww3zIb2oxcL2Gjopep5lAXdkUwwr
+      CLICKHOUSE_PASSWORD: yFqOE7s1P2jzlYcnDPztbtKZuPSigywC
     volumes:
     - clickhouse_data:/var/lib/clickhouse
     ulimits:
@@ -66,32 +66,32 @@ services:
     image: ghcr.io/grovs-io/backend:2.3.1
     restart: 'no'
     environment:
-      ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY: 509565c1fd526a199c27dd31ab8679ae329590d6d6a64df3e9617b1e734d879677f97d70bbdb46a53cfb742b43fa3ca98c931010600e5f212546c792e61a8075
-      ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT: 13ae0e6e9188173b8480f0f441bf949892d4bc9c3d8c9e7734fea631fcf1e5a6a1d5d0f66421954548b15feda6e285dc8defbf47a7a7aa53f0180fcbfd0bf0ab
-      ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: 28cd34e0d0719572553c047d73e7a4016c352d364bdb95f919751964d471bf4f6ef1aea2ab8ddeedd45e8a317defc92a530548515c46a44cca269c716a1bd30d
+      ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY: 28ce325f5d2269afb6793ab31e8e59a97b1e71a436f5ca0899cdf518d24fcded6fb3928a52e93094470082a22b8f14871b658ba66f3c619d18f1c6deee4dfb47
+      ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT: 43446555e202546d7149c61bf61ab08efc53eda6efcc2b9e3b7fd222e1ae2602bac170bd3f9c79c98183a5703a648cdde925d751131441c039ddca450078ae9b
+      ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: 22833bfd9659ce4139ec5655d3d4c7e56cd7128ed26ecf1edd3cb45e446423b000de3cee31a69f4e698b9e2c4b534770511d32858ba97a67580878e39f476b78
       ACTIVE_STORAGE_SERVICE: local
-      ADMIN_API_KEY: 2f418967494c729bc25ef5017c710db5353e818e2077bcd3671676997c65e4d272d4b28ca002a06e4213c53f72cdaa3166cfdfd99445db309c848ffd3f639a62
+      ADMIN_API_KEY: fce0e220c7596035d2d2189e5b7443131d32635ab16e56331e2bc74b6f724fa5c8ba2e7cb5e0956cd0cbcc93a01f0f6f3f657d88315e652914c2f35a6a3d781a
       API_HOST: api.localhost
       BOOTSTRAP_ADMIN_EMAIL: admin@localhost
-      BOOTSTRAP_ADMIN_PASSWORD: BDKmNfuvedXDsp12a0PKVp8h
+      BOOTSTRAP_ADMIN_PASSWORD: MDwBIyd0PQnopGdoTTkbYMko
       CLICKHOUSE_ANALYTICS_ROLLUPS_READ_ENABLED: 'true'
       CLICKHOUSE_ATTRIBUTION_READ_ENABLED: 'true'
       CLICKHOUSE_DATABASE: grovs_production
       CLICKHOUSE_LINK_DIMENSIONS_READ_ENABLED: 'true'
-      CLICKHOUSE_PASSWORD: p37uww3zIb2oxcL2Gjopep5lAXdkUwwr
+      CLICKHOUSE_PASSWORD: yFqOE7s1P2jzlYcnDPztbtKZuPSigywC
       CLICKHOUSE_PRIMARY: 'true'
       CLICKHOUSE_READ_ENABLED: 'true'
       CLICKHOUSE_ROLLUP_FAST_LANE: 'true'
-      CLICKHOUSE_URL: http://grovs:p37uww3zIb2oxcL2Gjopep5lAXdkUwwr@clickhouse:8123
+      CLICKHOUSE_URL: http://grovs:yFqOE7s1P2jzlYcnDPztbtKZuPSigywC@clickhouse:8123
       CLICKHOUSE_WRITE_ENABLED: 'true'
       DASHBOARD_CACHE_TTL_SECONDS: '60'
       DASHBOARD_HOST: dashboard.localhost
-      DATABASE_URL: postgres://grovs:SKn2YVIOwVs8rvDgaisYseP2sggyoB1C@postgres:5432/grovs_production
+      DATABASE_URL: postgres://grovs:wilyMHtQWwzyykrqk022CL15oyXpmaOi@postgres:5432/grovs_production
       DEFAULT_LINK_SUBTITLE: Dynamic links, attributions, and referrals across mobile and web platforms.
       DEFAULT_LINK_TITLE: grovs
       DEFAULT_LOGO_URL: https://appssemble-assets.s3.eu-north-1.amazonaws.com/linksquared/logo-square-new.svg
       DEFAULT_SOCIAL_PREVIEW_URL: https://appssemble-assets.s3.eu-north-1.amazonaws.com/linksquared/social-media-placeholder.jpg
-      DIAGNOSTICS_API_KEY: e1f1b82d91c8832f48e7f28493b4bb9fbaf6db6abf222d8bd336978da073825f9cb14658b6e3dee722e41004d98885a02369412da8e6e8a2e2d547c4ed589dc5
+      DIAGNOSTICS_API_KEY: 0657cc56eaa7964b6195c194e047be527d243bad26be15fc852bf3fb38a07b5f36cf7191f3dff862904a5eb733854beac7e43d2e2a547c64d5687f1c48fa7202
       DOMAIN_LIVE: localhost
       DOMAIN_TEST: test.localhost
       GO_HOST: go.localhost
@@ -103,12 +103,12 @@ services:
       MAILER_FROM: Grovs <noreply@localhost>
       MCP_CONSENT_URL: http://dashboard.localhost/mcp/authorize
       MCP_HOST: mcp.localhost
-      OAUTH_CLIENT_SECRET: d9ba1cca555bde8795ae5cac9c6d7034f60daa3e2ab21d6e14406e4a4767aabfdc1a0bce2b3412113e42896c6909ff11ba27d0d61aafee9f24a2dc6888cdcd59
-      OAUTH_CLIENT_UID: 1dc419ce07d57d3c867313d51a70983856b76712dc5613ea15299b88ad02a9dc6600afb7cdb6889c6574ad3936804694
+      OAUTH_CLIENT_SECRET: ce525e3682e831fee70777507faad4fdb45587125d74e4ecfcf69a162324e4a076bb03bca70adc1172b7c90740c2caf6b630cab0356a110c06003cedfc3bbe37
+      OAUTH_CLIENT_UID: c69db6d63f6957f6fee8807b7a331a38e552639ed51d7c897a96b72b202a7b6234f9fa5ad5f71df5115efc0c7de4e160
       PG_SHADOW_WRITES: 'false'
       POSTGRES_DB: grovs_production
       POSTGRES_MAX_CONNECTIONS: '200'
-      POSTGRES_PASSWORD: SKn2YVIOwVs8rvDgaisYseP2sggyoB1C
+      POSTGRES_PASSWORD: wilyMHtQWwzyykrqk022CL15oyXpmaOi
       POSTGRES_USER: grovs
       PREVIEW_BASE_URL: http://preview.localhost
       PREVIEW_HOST: preview.localhost
@@ -124,8 +124,8 @@ services:
       REVENUE_READS_FROM_LEDGER: 'true'
       S3_ASSET_PREFIX: http://api.localhost
       SDK_HOST: sdk.localhost
-      SECRET_KEY_BASE: 80a347769dd9e42ecde78b1b68c7371c0188950a5d0e83fb0aa85153039c479ceb4845aa6b956c3635d6a89809d4e0ff0ada109cfc639ec2f3c1d95c088bf4b0
-      SENT_QUOTAS_WEBHOOK_KEY: 4dfe962a38d66baa1cf8a75f5435af6c33f87c33b70e2f1c6d554e6698a7fcd188f385f026dbeec25cdb1695211ce6159f459451affdd7b591e92ac62242b691
+      SECRET_KEY_BASE: 51625cccb569e9cf16626e3a80dbaa2a724900fc9ec4555468b13d180ef7aa57c616b141eb22bf58f94ee3feafe2a5da6d830c6ee44fcfd7da1fcae5ae731bac
+      SENT_QUOTAS_WEBHOOK_KEY: 8add1803819f7e34128c3b97836ec0dd1b7c7214e2a93bd21e3e904b82cbb526e1d2de67499a98e029fa0507960abf8f922834256f1efc4003fdfadb51a345bf
       SERVER_HOST: localhost
       SERVER_HOST_PROTOCOL: http://
       SIDEKIQ_EVENTS_CONCURRENCY: '10'
@@ -154,32 +154,32 @@ services:
     image: ghcr.io/grovs-io/backend:2.3.1
     restart: unless-stopped
     environment:
-      ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY: 509565c1fd526a199c27dd31ab8679ae329590d6d6a64df3e9617b1e734d879677f97d70bbdb46a53cfb742b43fa3ca98c931010600e5f212546c792e61a8075
-      ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT: 13ae0e6e9188173b8480f0f441bf949892d4bc9c3d8c9e7734fea631fcf1e5a6a1d5d0f66421954548b15feda6e285dc8defbf47a7a7aa53f0180fcbfd0bf0ab
-      ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: 28cd34e0d0719572553c047d73e7a4016c352d364bdb95f919751964d471bf4f6ef1aea2ab8ddeedd45e8a317defc92a530548515c46a44cca269c716a1bd30d
+      ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY: 28ce325f5d2269afb6793ab31e8e59a97b1e71a436f5ca0899cdf518d24fcded6fb3928a52e93094470082a22b8f14871b658ba66f3c619d18f1c6deee4dfb47
+      ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT: 43446555e202546d7149c61bf61ab08efc53eda6efcc2b9e3b7fd222e1ae2602bac170bd3f9c79c98183a5703a648cdde925d751131441c039ddca450078ae9b
+      ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: 22833bfd9659ce4139ec5655d3d4c7e56cd7128ed26ecf1edd3cb45e446423b000de3cee31a69f4e698b9e2c4b534770511d32858ba97a67580878e39f476b78
       ACTIVE_STORAGE_SERVICE: local
-      ADMIN_API_KEY: 2f418967494c729bc25ef5017c710db5353e818e2077bcd3671676997c65e4d272d4b28ca002a06e4213c53f72cdaa3166cfdfd99445db309c848ffd3f639a62
+      ADMIN_API_KEY: fce0e220c7596035d2d2189e5b7443131d32635ab16e56331e2bc74b6f724fa5c8ba2e7cb5e0956cd0cbcc93a01f0f6f3f657d88315e652914c2f35a6a3d781a
       API_HOST: api.localhost
       BOOTSTRAP_ADMIN_EMAIL: admin@localhost
-      BOOTSTRAP_ADMIN_PASSWORD: BDKmNfuvedXDsp12a0PKVp8h
+      BOOTSTRAP_ADMIN_PASSWORD: MDwBIyd0PQnopGdoTTkbYMko
       CLICKHOUSE_ANALYTICS_ROLLUPS_READ_ENABLED: 'true'
       CLICKHOUSE_ATTRIBUTION_READ_ENABLED: 'true'
       CLICKHOUSE_DATABASE: grovs_production
       CLICKHOUSE_LINK_DIMENSIONS_READ_ENABLED: 'true'
-      CLICKHOUSE_PASSWORD: p37uww3zIb2oxcL2Gjopep5lAXdkUwwr
+      CLICKHOUSE_PASSWORD: yFqOE7s1P2jzlYcnDPztbtKZuPSigywC
       CLICKHOUSE_PRIMARY: 'true'
       CLICKHOUSE_READ_ENABLED: 'true'
       CLICKHOUSE_ROLLUP_FAST_LANE: 'true'
-      CLICKHOUSE_URL: http://grovs:p37uww3zIb2oxcL2Gjopep5lAXdkUwwr@clickhouse:8123
+      CLICKHOUSE_URL: http://grovs:yFqOE7s1P2jzlYcnDPztbtKZuPSigywC@clickhouse:8123
       CLICKHOUSE_WRITE_ENABLED: 'true'
       DASHBOARD_CACHE_TTL_SECONDS: '60'
       DASHBOARD_HOST: dashboard.localhost
-      DATABASE_URL: postgres://grovs:SKn2YVIOwVs8rvDgaisYseP2sggyoB1C@postgres:5432/grovs_production
+      DATABASE_URL: postgres://grovs:wilyMHtQWwzyykrqk022CL15oyXpmaOi@postgres:5432/grovs_production
       DEFAULT_LINK_SUBTITLE: Dynamic links, attributions, and referrals across mobile and web platforms.
       DEFAULT_LINK_TITLE: grovs
       DEFAULT_LOGO_URL: https://appssemble-assets.s3.eu-north-1.amazonaws.com/linksquared/logo-square-new.svg
       DEFAULT_SOCIAL_PREVIEW_URL: https://appssemble-assets.s3.eu-north-1.amazonaws.com/linksquared/social-media-placeholder.jpg
-      DIAGNOSTICS_API_KEY: e1f1b82d91c8832f48e7f28493b4bb9fbaf6db6abf222d8bd336978da073825f9cb14658b6e3dee722e41004d98885a02369412da8e6e8a2e2d547c4ed589dc5
+      DIAGNOSTICS_API_KEY: 0657cc56eaa7964b6195c194e047be527d243bad26be15fc852bf3fb38a07b5f36cf7191f3dff862904a5eb733854beac7e43d2e2a547c64d5687f1c48fa7202
       DOMAIN_LIVE: localhost
       DOMAIN_TEST: test.localhost
       GO_HOST: go.localhost
@@ -191,12 +191,12 @@ services:
       MAILER_FROM: Grovs <noreply@localhost>
       MCP_CONSENT_URL: http://dashboard.localhost/mcp/authorize
       MCP_HOST: mcp.localhost
-      OAUTH_CLIENT_SECRET: d9ba1cca555bde8795ae5cac9c6d7034f60daa3e2ab21d6e14406e4a4767aabfdc1a0bce2b3412113e42896c6909ff11ba27d0d61aafee9f24a2dc6888cdcd59
-      OAUTH_CLIENT_UID: 1dc419ce07d57d3c867313d51a70983856b76712dc5613ea15299b88ad02a9dc6600afb7cdb6889c6574ad3936804694
+      OAUTH_CLIENT_SECRET: ce525e3682e831fee70777507faad4fdb45587125d74e4ecfcf69a162324e4a076bb03bca70adc1172b7c90740c2caf6b630cab0356a110c06003cedfc3bbe37
+      OAUTH_CLIENT_UID: c69db6d63f6957f6fee8807b7a331a38e552639ed51d7c897a96b72b202a7b6234f9fa5ad5f71df5115efc0c7de4e160
       PG_SHADOW_WRITES: 'false'
       POSTGRES_DB: grovs_production
       POSTGRES_MAX_CONNECTIONS: '200'
-      POSTGRES_PASSWORD: SKn2YVIOwVs8rvDgaisYseP2sggyoB1C
+      POSTGRES_PASSWORD: wilyMHtQWwzyykrqk022CL15oyXpmaOi
       POSTGRES_USER: grovs
       PREVIEW_BASE_URL: http://preview.localhost
       PREVIEW_HOST: preview.localhost
@@ -212,8 +212,8 @@ services:
       REVENUE_READS_FROM_LEDGER: 'true'
       S3_ASSET_PREFIX: http://api.localhost
       SDK_HOST: sdk.localhost
-      SECRET_KEY_BASE: 80a347769dd9e42ecde78b1b68c7371c0188950a5d0e83fb0aa85153039c479ceb4845aa6b956c3635d6a89809d4e0ff0ada109cfc639ec2f3c1d95c088bf4b0
-      SENT_QUOTAS_WEBHOOK_KEY: 4dfe962a38d66baa1cf8a75f5435af6c33f87c33b70e2f1c6d554e6698a7fcd188f385f026dbeec25cdb1695211ce6159f459451affdd7b591e92ac62242b691
+      SECRET_KEY_BASE: 51625cccb569e9cf16626e3a80dbaa2a724900fc9ec4555468b13d180ef7aa57c616b141eb22bf58f94ee3feafe2a5da6d830c6ee44fcfd7da1fcae5ae731bac
+      SENT_QUOTAS_WEBHOOK_KEY: 8add1803819f7e34128c3b97836ec0dd1b7c7214e2a93bd21e3e904b82cbb526e1d2de67499a98e029fa0507960abf8f922834256f1efc4003fdfadb51a345bf
       SERVER_HOST: localhost
       SERVER_HOST_PROTOCOL: http://
       SIDEKIQ_EVENTS_CONCURRENCY: '10'
@@ -268,32 +268,32 @@ services:
     image: ghcr.io/grovs-io/backend:2.3.1
     restart: unless-stopped
     environment:
-      ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY: 509565c1fd526a199c27dd31ab8679ae329590d6d6a64df3e9617b1e734d879677f97d70bbdb46a53cfb742b43fa3ca98c931010600e5f212546c792e61a8075
-      ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT: 13ae0e6e9188173b8480f0f441bf949892d4bc9c3d8c9e7734fea631fcf1e5a6a1d5d0f66421954548b15feda6e285dc8defbf47a7a7aa53f0180fcbfd0bf0ab
-      ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: 28cd34e0d0719572553c047d73e7a4016c352d364bdb95f919751964d471bf4f6ef1aea2ab8ddeedd45e8a317defc92a530548515c46a44cca269c716a1bd30d
+      ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY: 28ce325f5d2269afb6793ab31e8e59a97b1e71a436f5ca0899cdf518d24fcded6fb3928a52e93094470082a22b8f14871b658ba66f3c619d18f1c6deee4dfb47
+      ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT: 43446555e202546d7149c61bf61ab08efc53eda6efcc2b9e3b7fd222e1ae2602bac170bd3f9c79c98183a5703a648cdde925d751131441c039ddca450078ae9b
+      ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: 22833bfd9659ce4139ec5655d3d4c7e56cd7128ed26ecf1edd3cb45e446423b000de3cee31a69f4e698b9e2c4b534770511d32858ba97a67580878e39f476b78
       ACTIVE_STORAGE_SERVICE: local
-      ADMIN_API_KEY: 2f418967494c729bc25ef5017c710db5353e818e2077bcd3671676997c65e4d272d4b28ca002a06e4213c53f72cdaa3166cfdfd99445db309c848ffd3f639a62
+      ADMIN_API_KEY: fce0e220c7596035d2d2189e5b7443131d32635ab16e56331e2bc74b6f724fa5c8ba2e7cb5e0956cd0cbcc93a01f0f6f3f657d88315e652914c2f35a6a3d781a
       API_HOST: api.localhost
       BOOTSTRAP_ADMIN_EMAIL: admin@localhost
-      BOOTSTRAP_ADMIN_PASSWORD: BDKmNfuvedXDsp12a0PKVp8h
+      BOOTSTRAP_ADMIN_PASSWORD: MDwBIyd0PQnopGdoTTkbYMko
       CLICKHOUSE_ANALYTICS_ROLLUPS_READ_ENABLED: 'true'
       CLICKHOUSE_ATTRIBUTION_READ_ENABLED: 'true'
       CLICKHOUSE_DATABASE: grovs_production
       CLICKHOUSE_LINK_DIMENSIONS_READ_ENABLED: 'true'
-      CLICKHOUSE_PASSWORD: p37uww3zIb2oxcL2Gjopep5lAXdkUwwr
+      CLICKHOUSE_PASSWORD: yFqOE7s1P2jzlYcnDPztbtKZuPSigywC
       CLICKHOUSE_PRIMARY: 'true'
       CLICKHOUSE_READ_ENABLED: 'true'
       CLICKHOUSE_ROLLUP_FAST_LANE: 'true'
-      CLICKHOUSE_URL: http://grovs:p37uww3zIb2oxcL2Gjopep5lAXdkUwwr@clickhouse:8123
+      CLICKHOUSE_URL: http://grovs:yFqOE7s1P2jzlYcnDPztbtKZuPSigywC@clickhouse:8123
       CLICKHOUSE_WRITE_ENABLED: 'true'
       DASHBOARD_CACHE_TTL_SECONDS: '60'
       DASHBOARD_HOST: dashboard.localhost
-      DATABASE_URL: postgres://grovs:SKn2YVIOwVs8rvDgaisYseP2sggyoB1C@postgres:5432/grovs_production
+      DATABASE_URL: postgres://grovs:wilyMHtQWwzyykrqk022CL15oyXpmaOi@postgres:5432/grovs_production
       DEFAULT_LINK_SUBTITLE: Dynamic links, attributions, and referrals across mobile and web platforms.
       DEFAULT_LINK_TITLE: grovs
       DEFAULT_LOGO_URL: https://appssemble-assets.s3.eu-north-1.amazonaws.com/linksquared/logo-square-new.svg
       DEFAULT_SOCIAL_PREVIEW_URL: https://appssemble-assets.s3.eu-north-1.amazonaws.com/linksquared/social-media-placeholder.jpg
-      DIAGNOSTICS_API_KEY: e1f1b82d91c8832f48e7f28493b4bb9fbaf6db6abf222d8bd336978da073825f9cb14658b6e3dee722e41004d98885a02369412da8e6e8a2e2d547c4ed589dc5
+      DIAGNOSTICS_API_KEY: 0657cc56eaa7964b6195c194e047be527d243bad26be15fc852bf3fb38a07b5f36cf7191f3dff862904a5eb733854beac7e43d2e2a547c64d5687f1c48fa7202
       DOMAIN_LIVE: localhost
       DOMAIN_TEST: test.localhost
       GO_HOST: go.localhost
@@ -305,12 +305,12 @@ services:
       MAILER_FROM: Grovs <noreply@localhost>
       MCP_CONSENT_URL: http://dashboard.localhost/mcp/authorize
       MCP_HOST: mcp.localhost
-      OAUTH_CLIENT_SECRET: d9ba1cca555bde8795ae5cac9c6d7034f60daa3e2ab21d6e14406e4a4767aabfdc1a0bce2b3412113e42896c6909ff11ba27d0d61aafee9f24a2dc6888cdcd59
-      OAUTH_CLIENT_UID: 1dc419ce07d57d3c867313d51a70983856b76712dc5613ea15299b88ad02a9dc6600afb7cdb6889c6574ad3936804694
+      OAUTH_CLIENT_SECRET: ce525e3682e831fee70777507faad4fdb45587125d74e4ecfcf69a162324e4a076bb03bca70adc1172b7c90740c2caf6b630cab0356a110c06003cedfc3bbe37
+      OAUTH_CLIENT_UID: c69db6d63f6957f6fee8807b7a331a38e552639ed51d7c897a96b72b202a7b6234f9fa5ad5f71df5115efc0c7de4e160
       PG_SHADOW_WRITES: 'false'
       POSTGRES_DB: grovs_production
       POSTGRES_MAX_CONNECTIONS: '200'
-      POSTGRES_PASSWORD: SKn2YVIOwVs8rvDgaisYseP2sggyoB1C
+      POSTGRES_PASSWORD: wilyMHtQWwzyykrqk022CL15oyXpmaOi
       POSTGRES_USER: grovs
       PREVIEW_BASE_URL: http://preview.localhost
       PREVIEW_HOST: preview.localhost
@@ -326,8 +326,8 @@ services:
       REVENUE_READS_FROM_LEDGER: 'true'
       S3_ASSET_PREFIX: http://api.localhost
       SDK_HOST: sdk.localhost
-      SECRET_KEY_BASE: 80a347769dd9e42ecde78b1b68c7371c0188950a5d0e83fb0aa85153039c479ceb4845aa6b956c3635d6a89809d4e0ff0ada109cfc639ec2f3c1d95c088bf4b0
-      SENT_QUOTAS_WEBHOOK_KEY: 4dfe962a38d66baa1cf8a75f5435af6c33f87c33b70e2f1c6d554e6698a7fcd188f385f026dbeec25cdb1695211ce6159f459451affdd7b591e92ac62242b691
+      SECRET_KEY_BASE: 51625cccb569e9cf16626e3a80dbaa2a724900fc9ec4555468b13d180ef7aa57c616b141eb22bf58f94ee3feafe2a5da6d830c6ee44fcfd7da1fcae5ae731bac
+      SENT_QUOTAS_WEBHOOK_KEY: 8add1803819f7e34128c3b97836ec0dd1b7c7214e2a93bd21e3e904b82cbb526e1d2de67499a98e029fa0507960abf8f922834256f1efc4003fdfadb51a345bf
       SERVER_HOST: localhost
       SERVER_HOST_PROTOCOL: http://
       SIDEKIQ_EVENTS_CONCURRENCY: '10'
@@ -353,32 +353,32 @@ services:
     image: ghcr.io/grovs-io/backend:2.3.1
     restart: unless-stopped
     environment:
-      ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY: 509565c1fd526a199c27dd31ab8679ae329590d6d6a64df3e9617b1e734d879677f97d70bbdb46a53cfb742b43fa3ca98c931010600e5f212546c792e61a8075
-      ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT: 13ae0e6e9188173b8480f0f441bf949892d4bc9c3d8c9e7734fea631fcf1e5a6a1d5d0f66421954548b15feda6e285dc8defbf47a7a7aa53f0180fcbfd0bf0ab
-      ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: 28cd34e0d0719572553c047d73e7a4016c352d364bdb95f919751964d471bf4f6ef1aea2ab8ddeedd45e8a317defc92a530548515c46a44cca269c716a1bd30d
+      ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY: 28ce325f5d2269afb6793ab31e8e59a97b1e71a436f5ca0899cdf518d24fcded6fb3928a52e93094470082a22b8f14871b658ba66f3c619d18f1c6deee4dfb47
+      ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT: 43446555e202546d7149c61bf61ab08efc53eda6efcc2b9e3b7fd222e1ae2602bac170bd3f9c79c98183a5703a648cdde925d751131441c039ddca450078ae9b
+      ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: 22833bfd9659ce4139ec5655d3d4c7e56cd7128ed26ecf1edd3cb45e446423b000de3cee31a69f4e698b9e2c4b534770511d32858ba97a67580878e39f476b78
       ACTIVE_STORAGE_SERVICE: local
-      ADMIN_API_KEY: 2f418967494c729bc25ef5017c710db5353e818e2077bcd3671676997c65e4d272d4b28ca002a06e4213c53f72cdaa3166cfdfd99445db309c848ffd3f639a62
+      ADMIN_API_KEY: fce0e220c7596035d2d2189e5b7443131d32635ab16e56331e2bc74b6f724fa5c8ba2e7cb5e0956cd0cbcc93a01f0f6f3f657d88315e652914c2f35a6a3d781a
       API_HOST: api.localhost
       BOOTSTRAP_ADMIN_EMAIL: admin@localhost
-      BOOTSTRAP_ADMIN_PASSWORD: BDKmNfuvedXDsp12a0PKVp8h
+      BOOTSTRAP_ADMIN_PASSWORD: MDwBIyd0PQnopGdoTTkbYMko
       CLICKHOUSE_ANALYTICS_ROLLUPS_READ_ENABLED: 'true'
       CLICKHOUSE_ATTRIBUTION_READ_ENABLED: 'true'
       CLICKHOUSE_DATABASE: grovs_production
       CLICKHOUSE_LINK_DIMENSIONS_READ_ENABLED: 'true'
-      CLICKHOUSE_PASSWORD: p37uww3zIb2oxcL2Gjopep5lAXdkUwwr
+      CLICKHOUSE_PASSWORD: yFqOE7s1P2jzlYcnDPztbtKZuPSigywC
       CLICKHOUSE_PRIMARY: 'true'
       CLICKHOUSE_READ_ENABLED: 'true'
       CLICKHOUSE_ROLLUP_FAST_LANE: 'true'
-      CLICKHOUSE_URL: http://grovs:p37uww3zIb2oxcL2Gjopep5lAXdkUwwr@clickhouse:8123
+      CLICKHOUSE_URL: http://grovs:yFqOE7s1P2jzlYcnDPztbtKZuPSigywC@clickhouse:8123
       CLICKHOUSE_WRITE_ENABLED: 'true'
       DASHBOARD_CACHE_TTL_SECONDS: '60'
       DASHBOARD_HOST: dashboard.localhost
-      DATABASE_URL: postgres://grovs:SKn2YVIOwVs8rvDgaisYseP2sggyoB1C@postgres:5432/grovs_production
+      DATABASE_URL: postgres://grovs:wilyMHtQWwzyykrqk022CL15oyXpmaOi@postgres:5432/grovs_production
       DEFAULT_LINK_SUBTITLE: Dynamic links, attributions, and referrals across mobile and web platforms.
       DEFAULT_LINK_TITLE: grovs
       DEFAULT_LOGO_URL: https://appssemble-assets.s3.eu-north-1.amazonaws.com/linksquared/logo-square-new.svg
       DEFAULT_SOCIAL_PREVIEW_URL: https://appssemble-assets.s3.eu-north-1.amazonaws.com/linksquared/social-media-placeholder.jpg
-      DIAGNOSTICS_API_KEY: e1f1b82d91c8832f48e7f28493b4bb9fbaf6db6abf222d8bd336978da073825f9cb14658b6e3dee722e41004d98885a02369412da8e6e8a2e2d547c4ed589dc5
+      DIAGNOSTICS_API_KEY: 0657cc56eaa7964b6195c194e047be527d243bad26be15fc852bf3fb38a07b5f36cf7191f3dff862904a5eb733854beac7e43d2e2a547c64d5687f1c48fa7202
       DOMAIN_LIVE: localhost
       DOMAIN_TEST: test.localhost
       GO_HOST: go.localhost
@@ -390,12 +390,12 @@ services:
       MAILER_FROM: Grovs <noreply@localhost>
       MCP_CONSENT_URL: http://dashboard.localhost/mcp/authorize
       MCP_HOST: mcp.localhost
-      OAUTH_CLIENT_SECRET: d9ba1cca555bde8795ae5cac9c6d7034f60daa3e2ab21d6e14406e4a4767aabfdc1a0bce2b3412113e42896c6909ff11ba27d0d61aafee9f24a2dc6888cdcd59
-      OAUTH_CLIENT_UID: 1dc419ce07d57d3c867313d51a70983856b76712dc5613ea15299b88ad02a9dc6600afb7cdb6889c6574ad3936804694
+      OAUTH_CLIENT_SECRET: ce525e3682e831fee70777507faad4fdb45587125d74e4ecfcf69a162324e4a076bb03bca70adc1172b7c90740c2caf6b630cab0356a110c06003cedfc3bbe37
+      OAUTH_CLIENT_UID: c69db6d63f6957f6fee8807b7a331a38e552639ed51d7c897a96b72b202a7b6234f9fa5ad5f71df5115efc0c7de4e160
       PG_SHADOW_WRITES: 'false'
       POSTGRES_DB: grovs_production
       POSTGRES_MAX_CONNECTIONS: '200'
-      POSTGRES_PASSWORD: SKn2YVIOwVs8rvDgaisYseP2sggyoB1C
+      POSTGRES_PASSWORD: wilyMHtQWwzyykrqk022CL15oyXpmaOi
       POSTGRES_USER: grovs
       PREVIEW_BASE_URL: http://preview.localhost
       PREVIEW_HOST: preview.localhost
@@ -411,8 +411,8 @@ services:
       REVENUE_READS_FROM_LEDGER: 'true'
       S3_ASSET_PREFIX: http://api.localhost
       SDK_HOST: sdk.localhost
-      SECRET_KEY_BASE: 80a347769dd9e42ecde78b1b68c7371c0188950a5d0e83fb0aa85153039c479ceb4845aa6b956c3635d6a89809d4e0ff0ada109cfc639ec2f3c1d95c088bf4b0
-      SENT_QUOTAS_WEBHOOK_KEY: 4dfe962a38d66baa1cf8a75f5435af6c33f87c33b70e2f1c6d554e6698a7fcd188f385f026dbeec25cdb1695211ce6159f459451affdd7b591e92ac62242b691
+      SECRET_KEY_BASE: 51625cccb569e9cf16626e3a80dbaa2a724900fc9ec4555468b13d180ef7aa57c616b141eb22bf58f94ee3feafe2a5da6d830c6ee44fcfd7da1fcae5ae731bac
+      SENT_QUOTAS_WEBHOOK_KEY: 8add1803819f7e34128c3b97836ec0dd1b7c7214e2a93bd21e3e904b82cbb526e1d2de67499a98e029fa0507960abf8f922834256f1efc4003fdfadb51a345bf
       SERVER_HOST: localhost
       SERVER_HOST_PROTOCOL: http://
       SIDEKIQ_EVENTS_CONCURRENCY: '10'
@@ -441,8 +441,8 @@ services:
     - 3000
     environment:
       API_URL: http://api.localhost
-      OAUTH_CLIENT_UID: 1dc419ce07d57d3c867313d51a70983856b76712dc5613ea15299b88ad02a9dc6600afb7cdb6889c6574ad3936804694
-      OAUTH_CLIENT_SECRET: d9ba1cca555bde8795ae5cac9c6d7034f60daa3e2ab21d6e14406e4a4767aabfdc1a0bce2b3412113e42896c6909ff11ba27d0d61aafee9f24a2dc6888cdcd59
+      OAUTH_CLIENT_UID: c69db6d63f6957f6fee8807b7a331a38e552639ed51d7c897a96b72b202a7b6234f9fa5ad5f71df5115efc0c7de4e160
+      OAUTH_CLIENT_SECRET: ce525e3682e831fee70777507faad4fdb45587125d74e4ecfcf69a162324e4a076bb03bca70adc1172b7c90740c2caf6b630cab0356a110c06003cedfc3bbe37
       HOSTNAME: 0.0.0.0
       PORT: '3000'
     depends_on:
@@ -477,7 +477,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.3.1"
-  update_at: "2026-12-06"
+  update_at: "2026-12-07"
   website: https://www.grovs.io
   repo: https://github.com/grovs-io/self-host
   docs: https://github.com/grovs-io/self-host/blob/main/deploy/catalogs/dokploy/README.md

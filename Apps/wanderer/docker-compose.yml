@@ -4,7 +4,7 @@ services:
     image: getmeili/meilisearch:v1.11.3
     environment:
       MEILI_URL: http://search:7700
-      MEILI_MASTER_KEY: lsoIi6SyA2lKgGpDCVccJlKJkF5cFqLX
+      MEILI_MASTER_KEY: 5hXAeBDXr5MM29nqo8VoAbnQGSq348uL
       MEILI_NO_ANALYTICS: 'true'
     volumes:
     - search-data:/meili_data/data.ms
@@ -22,8 +22,8 @@ services:
         condition: service_healthy
     environment:
       MEILI_URL: http://search:7700
-      MEILI_MASTER_KEY: lsoIi6SyA2lKgGpDCVccJlKJkF5cFqLX
-      POCKETBASE_ENCRYPTION_KEY: ByxO6WSBsR13FmQRj80QPGPLSmaeFTiP
+      MEILI_MASTER_KEY: 5hXAeBDXr5MM29nqo8VoAbnQGSq348uL
+      POCKETBASE_ENCRYPTION_KEY: 1rSmpY0Q5qOsfer3qC4plSq1LKnVVfpw
       ORIGIN: http://localhost
     volumes:
     - db-data:/pb_data
@@ -43,14 +43,14 @@ services:
         condition: service_healthy
     environment:
       MEILI_URL: http://search:7700
-      MEILI_MASTER_KEY: lsoIi6SyA2lKgGpDCVccJlKJkF5cFqLX
+      MEILI_MASTER_KEY: 5hXAeBDXr5MM29nqo8VoAbnQGSq348uL
       ORIGIN: http://localhost
       BODY_SIZE_LIMIT: Infinity
       PUBLIC_POCKETBASE_URL: http://db:8090
       PUBLIC_DISABLE_SIGNUP: 'false'
       UPLOAD_FOLDER: /app/uploads
       UPLOAD_USER: admin
-      UPLOAD_PASSWORD: 2E7aGWy3UGWeWnCb
+      UPLOAD_PASSWORD: rW9ZkUuZe9usjqYj
       PUBLIC_VALHALLA_URL: https://valhalla1.openstreetmap.de
       PUBLIC_NOMINATIM_URL: https://nominatim.openstreetmap.org
     volumes:
@@ -90,7 +90,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-06"
+  update_at: "2026-12-07"
   website: https://wanderer.to
   repo: https://github.com/flomp/wanderer
   docs: https://github.com/flomp/wanderer#readme

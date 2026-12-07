@@ -19,14 +19,14 @@ services:
       PORT: '3000'
       SERVER_URL: http://localhost
       FRONT_BASE_URL: http://localhost
-      PG_DATABASE_URL: postgres://twenty:2RiOrLSihNAOCHKLDuKOt96O5l4BfzH8@twenty-postgres:5432/twenty
+      PG_DATABASE_URL: postgres://twenty:YN7Jt00F2YXhW14s0r2fqv8ZgjCIF2kE@twenty-postgres:5432/twenty
       ENABLE_DB_MIGRATIONS: 'true'
       REDIS_URL: redis://twenty-redis:6379
       IS_SIGN_UP_DISABLED: 'false'
       SIGN_IN_PREFILLED: 'false'
       IS_CONFIG_VARIABLES_IN_DB_ENABLED: 'true'
       STORAGE_TYPE: local
-      APP_SECRET: JLIgvIOQtQb4hkG6ZReWr1ISk/0Jjd6o3yVWX+faDxU=
+      APP_SECRET: 9Qwo1zUzgG1vpc6UkJon2Yz7stx6MiZsh9+/DtwyDOA=
     depends_on:
       twenty-change-vol-ownership:
         condition: service_completed_successfully
@@ -53,13 +53,13 @@ services:
     - yarn
     - worker:prod
     environment:
-      PG_DATABASE_URL: postgres://twenty:2RiOrLSihNAOCHKLDuKOt96O5l4BfzH8@twenty-postgres:5432/twenty
+      PG_DATABASE_URL: postgres://twenty:YN7Jt00F2YXhW14s0r2fqv8ZgjCIF2kE@twenty-postgres:5432/twenty
       SERVER_URL: http://localhost
       FRONT_BASE_URL: http://localhost
       REDIS_URL: redis://twenty-redis:6379
       ENABLE_DB_MIGRATIONS: 'false'
       STORAGE_TYPE: local
-      APP_SECRET: JLIgvIOQtQb4hkG6ZReWr1ISk/0Jjd6o3yVWX+faDxU=
+      APP_SECRET: 9Qwo1zUzgG1vpc6UkJon2Yz7stx6MiZsh9+/DtwyDOA=
     depends_on:
       twenty-postgres:
         condition: service_healthy
@@ -72,7 +72,7 @@ services:
     - twenty-postgres-data:/var/lib/postgresql/data
     environment:
       POSTGRES_USER: twenty
-      POSTGRES_PASSWORD: 2RiOrLSihNAOCHKLDuKOt96O5l4BfzH8
+      POSTGRES_PASSWORD: YN7Jt00F2YXhW14s0r2fqv8ZgjCIF2kE
       POSTGRES_DB: twenty
     healthcheck:
       test:
@@ -121,7 +121,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-06"
+  update_at: "2026-12-07"
   website: https://twenty.com
   repo: https://github.com/twentyhq/twenty
   docs: https://docs.twenty.com
