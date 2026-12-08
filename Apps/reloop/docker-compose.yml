@@ -30,7 +30,7 @@ services:
     environment:
       POSTGRES_DB: reloop
       POSTGRES_USER: reloop
-      POSTGRES_PASSWORD: fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4
+      POSTGRES_PASSWORD: btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis
     volumes:
     - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -53,7 +53,7 @@ services:
     - --dir
     - /data
     environment:
-      REDIS_PASSWORD: Eacm29pBU5FSpSo801NcOyEJoXit8HbJ
+      REDIS_PASSWORD: uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg
     volumes:
     - redis-data:/data
     healthcheck:
@@ -96,7 +96,7 @@ services:
     - push
     - --force
     environment:
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
     depends_on:
       postgres:
         condition: service_healthy
@@ -113,16 +113,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -149,7 +149,7 @@ services:
       KUMOMTA_MIN_FREE_INODES: ${KUMOMTA_MIN_FREE_INODES:-0}
       PORT: '8000'
       SETUP_MODE: 'true'
-      ADMIN_SETUP_KEY: SrRO2Pg09YWbkS9OEtoho5fnAZKtKiIfyaavmWePqq7HecYWA8ivImclXpjcxI8d
+      ADMIN_SETUP_KEY: 2AmGHpztteVFdKT9y6zdNb3EUDbpkr9vhqgxtWRXLUy829dBwiiISnrcj9x70jN4
     volumes:
     - reloop-setup:/run/reloop
     depends_on: &id001
@@ -174,16 +174,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -223,16 +223,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -272,16 +272,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -321,16 +321,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -370,16 +370,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -419,16 +419,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -468,16 +468,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -517,16 +517,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -566,16 +566,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -615,16 +615,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -664,16 +664,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -713,16 +713,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -754,7 +754,7 @@ services:
     restart: unless-stopped
     environment:
       RSPAMD_REDIS_SERVERS: redis:6379
-      RSPAMD_REDIS_PASSWORD: Eacm29pBU5FSpSo801NcOyEJoXit8HbJ
+      RSPAMD_REDIS_PASSWORD: uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg
     volumes:
     - rspamd-data:/var/lib/rspamd
     depends_on:
@@ -773,16 +773,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -836,16 +836,16 @@ services:
       INBOUND_HOSTNAME: inbound.localhost
       SMTP_HOSTNAME: localhost
       AUTH_INTERNAL_BASE_URL: http://auth:8000
-      PG_URL: postgresql://reloop:fAmIekwdjiX1Y415DDSaOFxVm0hxFxj4@postgres:5432/reloop
-      REDIS_URL: redis://:Eacm29pBU5FSpSo801NcOyEJoXit8HbJ@redis:6379
+      PG_URL: postgresql://reloop:btGkKD8hX0yZmQ7PsGE5ZCFonOAeNRis@postgres:5432/reloop
+      REDIS_URL: redis://:uEk9dLhoQq1DcNPi1qoXf1bVEgN6C6Fg@redis:6379
       NATS_URL: nats://nats:4222
-      BETTER_AUTH_SECRET: zKnPZYjKRklYx1rrLbxs1b9lirmd8eH0wjqZKAJMC2jkhw3qMHWqIiRmMjdrtPMQ
-      RELOOP_INTERNAL_SECRET: z8MkECczsHfgHpfBr85YZEIFVpDdn39F4t8NsoDrQvw1lKc0hz5N6DGcPtLS1gO0
-      TRACKING_SECRET: o8NPZrdZ1aCtp6ePWiRw8mV1a0rKgAazunVBE5WSuO9ZtxyGBQ9LTtRGudXBYBPe
-      PREFERENCES_SECRET: mZx1QdeKNLukfDu9eyeXYmjDbqYfrm4WwvIMfMSFZks2nwNuc2U95QkQLRjDf4dr
-      WEBHOOK_ENCRYPTION_KEY: ac0c32694acf2a778b6009385e39894c504c2ddfa3137f2722aee093ea4f516da0d948891846f1bea7bd06bf3bc679b8c3f5852b74157429860c266db86bda1e
+      BETTER_AUTH_SECRET: JKpwqYjvZP5vimdFJ4HSPoHMzHcRkMhR4OhhRNyjuPjOag3qMoJmjbApfmwgS6Ld
+      RELOOP_INTERNAL_SECRET: X63n3rD18nvJnIacFyCbETaNmd98GgBOKJnPLv2oaXZaK27b0miiifOwAm4y9fzh
+      TRACKING_SECRET: 1TidUj5ay6SUjuOTGEPFJfYEjafeaMNxrLaqgm6BqxcXPlhzLBI1KixrU3JhRnjj
+      PREFERENCES_SECRET: UFwW1fDjAaClDK2Wv2uSchyd0zWA1eKUiWaGAKq7vTHeLvkMwYjw0H4n4ajZK3zH
+      WEBHOOK_ENCRYPTION_KEY: 583d8100554eb094570c9120b3ce0c121a9ae1182b1ee86061c8d072fa3f3310e6f0379719282086887d95dc6e392393b108216d73000d27f8b61ae1c7189a96
       WORKBENCH_USER: admin
-      WORKBENCH_PASS: YciwCWcNSviwMG0sYw9r6VCzefP8idWv
+      WORKBENCH_PASS: 7xafxxJdsA7GFQfAA0fNLkCiTCWDxpc5
       APP_NAME: Reloop
       DISABLE_SIGNUP: 'true'
       DISABLE_ORG_CREATION: 'false'
@@ -956,7 +956,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2026.10.06"
-  update_at: "2026-12-07"
+  update_at: "2026-12-08"
   website: https://reloop.sh
   repo: https://github.com/reloop-labs/reloop
   docs: https://reloop.sh/docs/self-host/dokploy

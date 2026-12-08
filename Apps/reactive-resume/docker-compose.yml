@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: iSbetiUsp9dxTLCntbPTkjV8oOgKpsiN
+      POSTGRES_PASSWORD: 5wDvAAnn6cASK81uj0nZmIrvsEjyLibc
     healthcheck:
       test:
       - CMD-SHELL
@@ -23,7 +23,7 @@ services:
     - minio_data:/data
     environment:
       MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: O3CuSpcNg4aN5okXoCtG3NWTvLQOdNWq
+      MINIO_ROOT_PASSWORD: 2jj7iSLDzrnssyAAHOphufQSSk1u7vip
     restart: unless-stopped
   chrome:
     image: ghcr.io/browserless/chromium:v2.18.0
@@ -32,7 +32,7 @@ services:
     environment:
       TIMEOUT: '10000'
       CONCURRENT: '10'
-      TOKEN: TX5WpgcRIYQbvirjKOJIqKwQqP4GO7AB
+      TOKEN: zMR9OKYrSu68MV4yby3ji9WvAn1ygniX
       EXIT_ON_HEALTH_FAILURE: 'true'
       PRE_REQUEST_HEALTH_CHECK: 'true'
     restart: unless-stopped
@@ -47,18 +47,18 @@ services:
       NODE_ENV: production
       PUBLIC_URL: https://localhost
       STORAGE_URL: https://localhost/default
-      CHROME_TOKEN: TX5WpgcRIYQbvirjKOJIqKwQqP4GO7AB
+      CHROME_TOKEN: zMR9OKYrSu68MV4yby3ji9WvAn1ygniX
       CHROME_URL: ws://chrome:3000
-      DATABASE_URL: postgresql://postgres:iSbetiUsp9dxTLCntbPTkjV8oOgKpsiN@postgres:5432/postgres
-      ACCESS_TOKEN_SECRET: NhMApp19WNtq1DqPXADgqw9ULqSQ0G7ddDIgqxsirurKxz1SygQL56H5yQcoJOOK
-      REFRESH_TOKEN_SECRET: KxOs22frZzGr4qU9M7qUESweKJZDOkFrx3k2mP4UIcVvZAUw4DQJ1ZAUJJuYsguN
+      DATABASE_URL: postgresql://postgres:5wDvAAnn6cASK81uj0nZmIrvsEjyLibc@postgres:5432/postgres
+      ACCESS_TOKEN_SECRET: qYaTl9vyKlObhFJtteFicdJqGHPDSyGZAr7sUIoOplqHPhzZdohsPWZnIm2zfheU
+      REFRESH_TOKEN_SECRET: oBU5a8YpUmuhb9dXoLTDiBBV957m554t6p5p8Ib7szJtmICH56ciCFPyLzGeV3SG
       MAIL_FROM: noreply@localhost
       STORAGE_ENDPOINT: minio
       STORAGE_PORT: '9000'
       STORAGE_REGION: us-east-1
       STORAGE_BUCKET: default
       STORAGE_ACCESS_KEY: minioadmin
-      STORAGE_SECRET_KEY: O3CuSpcNg4aN5okXoCtG3NWTvLQOdNWq
+      STORAGE_SECRET_KEY: 2jj7iSLDzrnssyAAHOphufQSSk1u7vip
       STORAGE_USE_SSL: 'false'
       STORAGE_SKIP_BUCKET_CHECK: 'false'
     restart: unless-stopped
@@ -89,7 +89,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-07"
+  update_at: "2026-12-08"
   website: https://rxresu.me/
   repo: https://github.com/AmruthPillai/Reactive-Resume
   docs: https://docs.rxresu.me/

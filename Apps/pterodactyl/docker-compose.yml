@@ -9,8 +9,8 @@ services:
     environment:
       MYSQL_DATABASE: panel
       MYSQL_USER: pterodactyl
-      MYSQL_PASSWORD: r65xcpJKC2jByEyTb9KEWR1ixhRzgYo9
-      MYSQL_ROOT_PASSWORD: VdXPx4fOnElBLTmPCw0OTWWy7bZpvPB1
+      MYSQL_PASSWORD: AF7xFjpChVm3Ek4wd07h3n8fflUos0lO
+      MYSQL_ROOT_PASSWORD: bSXou4QqZOHYz3kC9sn1CceNLLtJ7e82
   cache:
     image: redis:alpine
     restart: always
@@ -33,10 +33,10 @@ services:
       QUEUE_DRIVER: redis
       REDIS_HOST: cache
       DB_HOST: database
-      DB_PASSWORD: r65xcpJKC2jByEyTb9KEWR1ixhRzgYo9
+      DB_PASSWORD: AF7xFjpChVm3Ek4wd07h3n8fflUos0lO
       DB_PORT: '3306'
-      MYSQL_PASSWORD: r65xcpJKC2jByEyTb9KEWR1ixhRzgYo9
-      MYSQL_ROOT_PASSWORD: VdXPx4fOnElBLTmPCw0OTWWy7bZpvPB1
+      MYSQL_PASSWORD: AF7xFjpChVm3Ek4wd07h3n8fflUos0lO
+      MYSQL_ROOT_PASSWORD: bSXou4QqZOHYz3kC9sn1CceNLLtJ7e82
       DB_CONNECTION: mysql
     ports:
     - target: 80
@@ -68,7 +68,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-07"
+  update_at: "2026-12-08"
   website: https://pterodactyl.io
   repo: https://github.com/pterodactyl/panel
   docs: https://pterodactyl.io/project/introduction.html

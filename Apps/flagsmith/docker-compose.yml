@@ -3,7 +3,7 @@ services:
   postgres:
     image: postgres:15.5-alpine
     environment:
-      POSTGRES_PASSWORD: lJx2QJh17BlSmUtK
+      POSTGRES_PASSWORD: aBMfXPu2ZXenn5Kp
       POSTGRES_DB: flagsmith
     volumes:
     - pgdata:/var/lib/postgresql/data
@@ -19,12 +19,12 @@ services:
   flagsmith:
     image: docker.flagsmith.com/flagsmith/flagsmith:2.177.1
     environment:
-      DATABASE_URL: postgresql://postgres:lJx2QJh17BlSmUtK@postgres:5432/flagsmith
+      DATABASE_URL: postgresql://postgres:aBMfXPu2ZXenn5Kp@postgres:5432/flagsmith
       USE_POSTGRES_FOR_ANALYTICS: 'true'
       ENVIRONMENT: production
       DJANGO_ALLOWED_HOSTS: '*'
       FLAGSMITH_DOMAIN: localhost
-      DJANGO_SECRET_KEY: 1eNn6bRX
+      DJANGO_SECRET_KEY: Kp2j4Tdc
       TASK_RUN_METHOD: TASK_PROCESSOR
       PROMETHEUS_ENABLED: 'true'
     expose:
@@ -40,7 +40,7 @@ services:
   flagsmith-task-processor:
     image: docker.flagsmith.com/flagsmith/flagsmith:2.177.1
     environment:
-      DATABASE_URL: postgresql://postgres:lJx2QJh17BlSmUtK@postgres:5432/flagsmith
+      DATABASE_URL: postgresql://postgres:aBMfXPu2ZXenn5Kp@postgres:5432/flagsmith
       USE_POSTGRES_FOR_ANALYTICS: 'true'
       DJANGO_ALLOWED_HOSTS: '*'
       PROMETHEUS_ENABLED: 'true'
@@ -72,7 +72,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.177.1"
-  update_at: "2026-12-07"
+  update_at: "2026-12-08"
   website: https://www.flagsmith.com/
   repo: https://github.com/Flagsmith/flagsmith
   docs: https://docs.flagsmith.com/

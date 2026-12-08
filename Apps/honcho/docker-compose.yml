@@ -14,7 +14,7 @@ services:
     volumes:
     - lancedb-data:/app/lancedb_data
     environment:
-    - DB_CONNECTION_URI=postgresql+psycopg://postgres:KJ0i6L3xdsUDdoiIT1jbTbaQh1ua49y0@database:5432/postgres
+    - DB_CONNECTION_URI=postgresql+psycopg://postgres:lKPOjOGMpxoEUns1QJMdtupZmIUPPEMV@database:5432/postgres
     - CACHE_URL=redis://redis:6379/0?suppress=true
     - CACHE_ENABLED=true
     - LLM_OPENAI_API_KEY=
@@ -42,7 +42,7 @@ services:
     volumes:
     - lancedb-data:/app/lancedb_data
     environment:
-    - DB_CONNECTION_URI=postgresql+psycopg://postgres:KJ0i6L3xdsUDdoiIT1jbTbaQh1ua49y0@database:5432/postgres
+    - DB_CONNECTION_URI=postgresql+psycopg://postgres:lKPOjOGMpxoEUns1QJMdtupZmIUPPEMV@database:5432/postgres
     - CACHE_URL=redis://redis:6379/0?suppress=true
     - CACHE_ENABLED=true
     - LLM_OPENAI_API_KEY=
@@ -56,7 +56,7 @@ services:
     - max_connections=200
     environment:
     - POSTGRES_DB=postgres
-    - POSTGRES_PASSWORD=KJ0i6L3xdsUDdoiIT1jbTbaQh1ua49y0
+    - POSTGRES_PASSWORD=lKPOjOGMpxoEUns1QJMdtupZmIUPPEMV
     volumes:
     - honcho-db:/var/lib/postgresql/data
     healthcheck:
@@ -105,7 +105,7 @@ x-casaos:
   - amd64
   - arm64
   version: "3.0.12"
-  update_at: "2026-12-07"
+  update_at: "2026-12-08"
   website: https://honcho.dev
   repo: https://github.com/plastic-labs/honcho
   docs: https://honcho.dev/docs
