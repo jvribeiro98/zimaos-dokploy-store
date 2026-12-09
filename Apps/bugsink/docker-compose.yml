@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: bugsinkuser
-      POSTGRES_PASSWORD: NelM82Kf21j9Am4bXsmhgJlNUYa1fKkt
+      POSTGRES_PASSWORD: 38JGUFII7qDE4zqMay1snlZU6Fo19Cgu
       POSTGRES_DB: bugsink
     volumes:
     - db-data:/var/lib/postgresql/data
@@ -26,10 +26,10 @@ services:
     expose:
     - 8000
     environment:
-      SECRET_KEY: D1CkW9L2xjQGEuPPawur95HHTkcucgoPrAWj5l9gHFSuezx3ZQs4uiFQ0Pu4I8l7
+      SECRET_KEY: REeAYdp004FTcRSqahyqhTzC1WrC6qR4RPdfy6l2qC2u1wSwMKx9s1K7j1WUYv7d
       CREATE_SUPERUSER: admin:admin
       PORT: '8000'
-      DATABASE_URL: postgresql://bugsinkuser:NelM82Kf21j9Am4bXsmhgJlNUYa1fKkt@db:5432/bugsink
+      DATABASE_URL: postgresql://bugsinkuser:38JGUFII7qDE4zqMay1snlZU6Fo19Cgu@db:5432/bugsink
       BEHIND_HTTPS_PROXY: 'false'
       BASE_URL: https://localhost
     healthcheck:
@@ -65,7 +65,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-08"
+  update_at: "2026-12-09"
   website: https://www.bugsink.com/
   repo: https://github.com/bugsink/bugsink/
   docs: https://www.bugsink.com/docs/

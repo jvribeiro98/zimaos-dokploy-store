@@ -7,7 +7,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://lifeconsole:EXaRwA0sSQK6D3QTo5OxOzWurJXjnEKF@db:5432/lifeconsole
+      DATABASE_URL: postgres://lifeconsole:xjGe4AV76VKjFj0j03QsRigfL1VzepdI@db:5432/lifeconsole
       APP_URL: http://localhost
       TRUST_PROXY: '1'
       SIGNUPS: open
@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: lifeconsole
-      POSTGRES_PASSWORD: EXaRwA0sSQK6D3QTo5OxOzWurJXjnEKF
+      POSTGRES_PASSWORD: xjGe4AV76VKjFj0j03QsRigfL1VzepdI
       POSTGRES_DB: lifeconsole
     healthcheck:
       test:
@@ -62,7 +62,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.2.0"
-  update_at: "2026-12-08"
+  update_at: "2026-12-09"
   website: https://life-console.dev
   repo: https://github.com/TJ-coding/life-console
   docs: https://life-console.dev/docs/self-hosting
