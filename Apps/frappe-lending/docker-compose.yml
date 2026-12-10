@@ -338,10 +338,10 @@ services:
     environment:
       SITE_NAME: frappe.lending
       MAIN_DOMAIN: ${main_domain}
-      ADMIN_PASSWORD: 2V5sKoHOB0ZVtfFlcjJyUCPQVrIES7UX
+      ADMIN_PASSWORD: b6mBIxWoFzpiP42QyaQBGBYUW2fLeKam
       DB_HOST: db
       DB_PORT: ${DB_PORT:-3306}
-      DB_ROOT_PASSWORD: kEXy1DJQI6c5MTX6Uqc1oXjjmXKTCfAv
+      DB_ROOT_PASSWORD: sD1fYXST0W8nLbDKGpPbteG1cc0HRLVw
       INSTALL_APP_ARGS: --install-app erpnext --install-app lending
     restart: unless-stopped
   migration:
@@ -382,8 +382,8 @@ services:
     - --skip-character-set-client-handshake
     - --skip-innodb-read-only-compressed
     environment:
-    - MYSQL_ROOT_PASSWORD=kEXy1DJQI6c5MTX6Uqc1oXjjmXKTCfAv
-    - MARIADB_ROOT_PASSWORD=kEXy1DJQI6c5MTX6Uqc1oXjjmXKTCfAv
+    - MYSQL_ROOT_PASSWORD=sD1fYXST0W8nLbDKGpPbteG1cc0HRLVw
+    - MARIADB_ROOT_PASSWORD=sD1fYXST0W8nLbDKGpPbteG1cc0HRLVw
     volumes:
     - db-data:/var/lib/mysql
     restart: unless-stopped
@@ -471,7 +471,7 @@ x-casaos:
   - amd64
   - arm64
   version: "-v15}"
-  update_at: "2026-12-09"
+  update_at: "2026-12-10"
   website: https://frappe.io
   repo: https://github.com/frappe/lending
   docs: https://docs.frappe.io/lending

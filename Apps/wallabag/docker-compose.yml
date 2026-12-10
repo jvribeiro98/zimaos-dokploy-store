@@ -11,20 +11,20 @@ services:
       wallabag-redis:
         condition: service_healthy
     environment:
-    - MYSQL_ROOT_PASSWORD=0rofcgidHSLprBrf9ub6Jn0O3PJZJWia
+    - MYSQL_ROOT_PASSWORD=gakMl1mF47pEkodkAWSvQhbNextATSjj
     - SYMFONY__ENV__DATABASE_DRIVER=pdo_mysql
     - SYMFONY__ENV__DATABASE_HOST=wallabag-db
     - SYMFONY__ENV__DATABASE_PORT=3306
     - SYMFONY__ENV__DATABASE_NAME=wallabag
     - SYMFONY__ENV__DATABASE_USER=wallabag
-    - SYMFONY__ENV__DATABASE_PASSWORD=9SJXNv1BSOq2KiyXq9pHJSIOtWYtDBzc
+    - SYMFONY__ENV__DATABASE_PASSWORD=HCLvpalaTPW7yHE3OyMayENZPrFrhnes
     - SYMFONY__ENV__DATABASE_CHARSET=utf8mb4
     - SYMFONY__ENV__DATABASE_TABLE_PREFIX=wallabag_
     - SYMFONY__ENV__MAILER_DSN=smtp://127.0.0.1
     - SYMFONY__ENV__FROM_EMAIL=wallabag@example.com
     - SYMFONY__ENV__DOMAIN_NAME=http://localhost
     - SYMFONY__ENV__SERVER_NAME=wallabag
-    - SYMFONY__ENV__SECRET=WQ9gRJ8JiUOTHC8dGyFrxQPdzo1tqiMd
+    - SYMFONY__ENV__SECRET=ZhtyuOrJt612N8Z63tlGdn5qlWosVN1W
     - SYMFONY__ENV__REDIS_HOST=wallabag-redis
     volumes:
     - wallabag-images:/var/www/wallabag/web/assets/images
@@ -36,7 +36,7 @@ services:
     image: mariadb:11.4
     restart: unless-stopped
     environment:
-    - MARIADB_ROOT_PASSWORD=0rofcgidHSLprBrf9ub6Jn0O3PJZJWia
+    - MARIADB_ROOT_PASSWORD=gakMl1mF47pEkodkAWSvQhbNextATSjj
     volumes:
     - wallabag-db-data:/var/lib/mysql
     healthcheck:
@@ -85,7 +85,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.6.14"
-  update_at: "2026-12-09"
+  update_at: "2026-12-10"
   website: https://wallabag.org/
   repo: https://github.com/wallabag/wallabag
   docs: https://doc.wallabag.org/

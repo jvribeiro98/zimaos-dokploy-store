@@ -4,7 +4,7 @@ services:
     image: mysql:8.4.11
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: iPR2th1kICH67tbYo1SgNyE1h1CORlOl
+      MYSQL_ROOT_PASSWORD: YLbt2XTJoTsmejc2DNK1O6KtHOnDT8NM
     volumes:
     - azerothcore-database:/var/lib/mysql
     healthcheck:
@@ -25,9 +25,9 @@ services:
     environment:
       AC_DATA_DIR: /azerothcore/env/dist/data
       AC_LOGS_DIR: /azerothcore/env/dist/logs
-      AC_LOGIN_DATABASE_INFO: azerothcore-database;3306;root;iPR2th1kICH67tbYo1SgNyE1h1CORlOl;acore_auth
-      AC_WORLD_DATABASE_INFO: azerothcore-database;3306;root;iPR2th1kICH67tbYo1SgNyE1h1CORlOl;acore_world
-      AC_CHARACTER_DATABASE_INFO: azerothcore-database;3306;root;iPR2th1kICH67tbYo1SgNyE1h1CORlOl;acore_characters
+      AC_LOGIN_DATABASE_INFO: azerothcore-database;3306;root;YLbt2XTJoTsmejc2DNK1O6KtHOnDT8NM;acore_auth
+      AC_WORLD_DATABASE_INFO: azerothcore-database;3306;root;YLbt2XTJoTsmejc2DNK1O6KtHOnDT8NM;acore_world
+      AC_CHARACTER_DATABASE_INFO: azerothcore-database;3306;root;YLbt2XTJoTsmejc2DNK1O6KtHOnDT8NM;acore_characters
     volumes:
     - azerothcore-config:/azerothcore/env/dist/etc
     - azerothcore-logs:/azerothcore/env/dist/logs
@@ -43,7 +43,7 @@ services:
     image: mysql:8.4.11
     restart: 'no'
     environment:
-      MYSQL_PWD: iPR2th1kICH67tbYo1SgNyE1h1CORlOl
+      MYSQL_PWD: YLbt2XTJoTsmejc2DNK1O6KtHOnDT8NM
       REALM_ADDRESS: localhost
     entrypoint:
     - /bin/sh
@@ -63,7 +63,7 @@ services:
     environment:
       AC_LOGS_DIR: /azerothcore/env/dist/logs
       AC_TEMP_DIR: /azerothcore/env/dist/temp
-      AC_LOGIN_DATABASE_INFO: azerothcore-database;3306;root;iPR2th1kICH67tbYo1SgNyE1h1CORlOl;acore_auth
+      AC_LOGIN_DATABASE_INFO: azerothcore-database;3306;root;YLbt2XTJoTsmejc2DNK1O6KtHOnDT8NM;acore_auth
     ports:
     - 3724:3724/tcp
     volumes:
@@ -81,9 +81,9 @@ services:
     environment:
       AC_DATA_DIR: /azerothcore/env/dist/data
       AC_LOGS_DIR: /azerothcore/env/dist/logs
-      AC_LOGIN_DATABASE_INFO: azerothcore-database;3306;root;iPR2th1kICH67tbYo1SgNyE1h1CORlOl;acore_auth
-      AC_WORLD_DATABASE_INFO: azerothcore-database;3306;root;iPR2th1kICH67tbYo1SgNyE1h1CORlOl;acore_world
-      AC_CHARACTER_DATABASE_INFO: azerothcore-database;3306;root;iPR2th1kICH67tbYo1SgNyE1h1CORlOl;acore_characters
+      AC_LOGIN_DATABASE_INFO: azerothcore-database;3306;root;YLbt2XTJoTsmejc2DNK1O6KtHOnDT8NM;acore_auth
+      AC_WORLD_DATABASE_INFO: azerothcore-database;3306;root;YLbt2XTJoTsmejc2DNK1O6KtHOnDT8NM;acore_world
+      AC_CHARACTER_DATABASE_INFO: azerothcore-database;3306;root;YLbt2XTJoTsmejc2DNK1O6KtHOnDT8NM;acore_characters
     ports:
     - 8085:8085/tcp
     volumes:
@@ -120,7 +120,7 @@ x-casaos:
   - amd64
   - arm64
   version: "17.0.0-dev"
-  update_at: "2026-12-09"
+  update_at: "2026-12-10"
   website: https://www.azerothcore.org/
   repo: https://github.com/azerothcore/azerothcore-wotlk
   docs: https://www.azerothcore.org/wiki/install-with-docker

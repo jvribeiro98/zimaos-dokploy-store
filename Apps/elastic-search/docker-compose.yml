@@ -4,7 +4,7 @@ services:
     image: docker.elastic.co/elasticsearch/elasticsearch:9.5.3
     restart: unless-stopped
     environment:
-    - ELASTIC_PASSWORD=UhmrBu7G2mvoapBCs74MoYr3wEMj9Gmh
+    - ELASTIC_PASSWORD=OKcG5P2E3XBY47aR30rEdJWtRShMlh3s
     - discovery.type=single-node
     - xpack.security.enabled=true
     - xpack.security.http.ssl.enabled=false
@@ -30,13 +30,13 @@ services:
     environment:
     - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
     - ELASTICSEARCH_USERNAME=kibana_system
-    - ELASTICSEARCH_PASSWORD=42n2hPewbeiI1IgYwDZcQkCbyIlXZoCI
+    - ELASTICSEARCH_PASSWORD=Gh7SdcmgPFBTY0vOX8TmgAadwUIsyFEf
     - ELASTICSEARCH_PUBLICBASEURL=https://localhost
     - SERVER_PUBLICBASEURL=https://localhost
     - XPACK_SECURITY_SECURECOOKIES=true
-    - XPACK_SECURITY_ENCRYPTIONKEY=esmGVSbkONUxF1bhmpCcc1SQOBz4SmUKTRFF6WBrWYnnktbvD4dBP0kZWMbRCTax
-    - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=RDHutpuLERelrlgKlWKPaOwWxC9HJyalgXNHalnxkKFg0s0GfIif5jfldYO7s7kn
-    - XPACK_REPORTING_ENCRYPTIONKEY=F5iAmXSc629vcQfK4wEIvPJmEGa5ITknvA6rD3TDiw46QQRywSnRMitIX1O2xzaX
+    - XPACK_SECURITY_ENCRYPTIONKEY=yblWgYL9UvLrLb6i1aArvpnTiHr1290GtoHWO3svJRBOct8bkytAednxIZbW6PMI
+    - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=igDaUWVzotiT0tmM6RDpuEhEnuFvmZAXfLQ1I7nQQzdydU5uV9ewKmSdFnBe4YYU
+    - XPACK_REPORTING_ENCRYPTIONKEY=nU86mykSTgf9XVRRBXYPoDSLSj7kmkqfZtXZnWN8JKV665HkscQibIfh2bqgCywX
     mem_limit: 2g
     expose:
     - '5601'
@@ -60,8 +60,8 @@ services:
   setup:
     image: docker.elastic.co/elasticsearch/elasticsearch:9.5.3
     environment:
-    - ELASTIC_PASSWORD=UhmrBu7G2mvoapBCs74MoYr3wEMj9Gmh
-    - KIBANA_PASSWORD=42n2hPewbeiI1IgYwDZcQkCbyIlXZoCI
+    - ELASTIC_PASSWORD=OKcG5P2E3XBY47aR30rEdJWtRShMlh3s
+    - KIBANA_PASSWORD=Gh7SdcmgPFBTY0vOX8TmgAadwUIsyFEf
     depends_on:
       elasticsearch:
         condition: service_healthy
@@ -98,7 +98,7 @@ x-casaos:
   - amd64
   - arm64
   version: "9.5.3"
-  update_at: "2026-12-09"
+  update_at: "2026-12-10"
   website: https://www.elastic.co/elasticsearch/
   repo: https://github.com/elastic/elasticsearch
   docs: https://www.elastic.co/docs/solutions/search

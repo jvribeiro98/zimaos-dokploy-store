@@ -10,8 +10,8 @@ services:
     - affine-config:/root/.affine/config
     environment:
     - REDIS_SERVER_HOST=redis
-    - REDIS_SERVER_PASSWORD=5FOAKGb2d71bZ0Ya
-    - DATABASE_URL=postgresql://postgres:0ZeHnWJyYY0H0u5J@db:5432/affinepro
+    - REDIS_SERVER_PASSWORD=V4zdTYjbPgZifGfS
+    - DATABASE_URL=postgresql://postgres:s89Kn7OAjrBUSrU4@db:5432/affinepro
     - AFFINE_INDEXER_ENABLED=false
     - AFFINE_SERVER_HOST=localhost
     - MAILER_HOST=
@@ -38,8 +38,8 @@ services:
     - node ./scripts/self-host-predeploy.js
     environment:
     - REDIS_SERVER_HOST=redis
-    - REDIS_SERVER_PASSWORD=5FOAKGb2d71bZ0Ya
-    - DATABASE_URL=postgresql://postgres:0ZeHnWJyYY0H0u5J@db:5432/affinepro
+    - REDIS_SERVER_PASSWORD=V4zdTYjbPgZifGfS
+    - DATABASE_URL=postgresql://postgres:s89Kn7OAjrBUSrU4@db:5432/affinepro
     - AFFINE_INDEXER_ENABLED=false
     - AFFINE_SERVER_HOST=localhost
     - MAILER_HOST=
@@ -60,7 +60,7 @@ services:
     image: pgvector/pgvector:pg16
     restart: unless-stopped
     environment:
-    - POSTGRES_PASSWORD=0ZeHnWJyYY0H0u5J
+    - POSTGRES_PASSWORD=s89Kn7OAjrBUSrU4
     - POSTGRES_DB=affinepro
     - POSTGRES_INITDB_ARGS=--data-checksums
     volumes:
@@ -115,7 +115,7 @@ x-casaos:
   - amd64
   - arm64
   version: "stable"
-  update_at: "2026-12-09"
+  update_at: "2026-12-10"
   website: https://affine.pro/
   repo: https://github.com/toeverything/Affine
   docs: https://docs.affine.pro/
