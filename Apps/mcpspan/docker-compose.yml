@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: mcpspan
-      POSTGRES_PASSWORD: yc6Di0gY2gqRhy1jso8kz3Jq0U0NfUkA
+      POSTGRES_PASSWORD: Ngb1PgQrHFgIQ2jNS6wnp6wWt2TBBuJf
       POSTGRES_DB: mcpspan
     volumes:
     - db-data:/var/lib/postgresql/data
@@ -23,7 +23,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://mcpspan:yc6Di0gY2gqRhy1jso8kz3Jq0U0NfUkA@db:5432/mcpspan
+      DATABASE_URL: postgres://mcpspan:Ngb1PgQrHFgIQ2jNS6wnp6wWt2TBBuJf@db:5432/mcpspan
     command:
     - ./node_modules/.bin/node-pg-migrate
     - up
@@ -34,9 +34,9 @@ services:
       migrate:
         condition: service_completed_successfully
     environment:
-      DATABASE_URL: postgres://mcpspan:yc6Di0gY2gqRhy1jso8kz3Jq0U0NfUkA@db:5432/mcpspan
+      DATABASE_URL: postgres://mcpspan:Ngb1PgQrHFgIQ2jNS6wnp6wWt2TBBuJf@db:5432/mcpspan
       PORT: '6271'
-      API_KEY_SECRET: 2EXIt7KMl9n0CTBmWro0LJ5QFoPezOe7quhwxt3xAXQN8UP/eJAfr4G99rq5bdPw
+      API_KEY_SECRET: vfEZG3fqCxenRvpyDNdIZuwNxKsmAcN/qRl7gBe8BpcxQE1A0OFdsClcuo1XQCGI
       MCPSPAN_DASHBOARD_URL: http://localhost
     expose:
     - 6271
@@ -89,7 +89,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.17.0"
-  update_at: "2026-12-10"
+  update_at: "2026-12-11"
   website: https://mcpspan.com
   repo: https://github.com/mcpspan/mcpspan
   docs: https://mcpspan.com/docs/self-hosting/

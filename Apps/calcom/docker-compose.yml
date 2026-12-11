@@ -7,7 +7,7 @@ services:
     - calcom-data:/var/lib/postgresql/data
     environment:
     - POSTGRES_USER=calcom
-    - POSTGRES_PASSWORD=4vNuGrDVbY4jPPg9pGvr1jUTOKgWcWbs
+    - POSTGRES_PASSWORD=admTLFaJw11GDmGIppFtnX6trHTABp0N
     - POSTGRES_DB=calendso
     healthcheck:
       test:
@@ -26,8 +26,8 @@ services:
     expose:
     - 3000
     environment:
-    - DATABASE_URL=postgresql://calcom:4vNuGrDVbY4jPPg9pGvr1jUTOKgWcWbs@postgres:5432/calendso
-    - DATABASE_DIRECT_URL=postgresql://calcom:4vNuGrDVbY4jPPg9pGvr1jUTOKgWcWbs@postgres:5432/calendso
+    - DATABASE_URL=postgresql://calcom:admTLFaJw11GDmGIppFtnX6trHTABp0N@postgres:5432/calendso
+    - DATABASE_DIRECT_URL=postgresql://calcom:admTLFaJw11GDmGIppFtnX6trHTABp0N@postgres:5432/calendso
     - INSIGHTS_DATABASE_URL=
     - NEXT_PUBLIC_WEBAPP_URL=http://localhost
     - NEXT_PUBLIC_WEBSITE_URL=http://localhost
@@ -39,12 +39,12 @@ services:
     - NEXT_PUBLIC_HOSTED_CAL_FEATURES=
     - PGSSLMODE=
     - NEXTAUTH_URL=http://localhost
-    - NEXTAUTH_SECRET=ZY1eNFumE+W7Y9mFv7ayPolDRCV9aLWnzTZZJauSq84=
+    - NEXTAUTH_SECRET=WfTaKBZBrTcajclUy/6zUiJRKts7BbHFZzYlA8CtsDw=
     - NEXTAUTH_COOKIE_DOMAIN=
     - CALCOM_TELEMETRY_DISABLED=1
-    - CRON_API_KEY=558f3c624aabbed3e3e1f55ff96049b5f3b6df4c1c154b93ddaa86c9cb88b35a
+    - CRON_API_KEY=25fd73dec2cf2ad0922c036d64203dc74b92a7c664071778d19e857009b2b29d
     - CRON_ENABLE_APP_SYNC=false
-    - CALENDSO_ENCRYPTION_KEY=2M8nWJsikkODyxpMsbJ7YZmGfGKvaH5g
+    - CALENDSO_ENCRYPTION_KEY=TEfGAgjdbUTa3zY0hLczr+6YTIsp82y9
     - NEXT_PUBLIC_INTERCOM_APP_ID=
     - INTERCOM_SECRET=
     - INTERCOM_API_TOKEN=
@@ -157,11 +157,11 @@ services:
     - AUTH_BEARER_TOKEN_CLOUDFLARE=
     - CLOUDFLARE_ZONE_ID=
     - CLOUDFLARE_VERCEL_CNAME=
-    - CALCOM_CREDENTIAL_SYNC_SECRET=+tQ2QbVXiUSCk9e3JDXuBImUrXlUvXZ8cwdLvs3rr/E=
+    - CALCOM_CREDENTIAL_SYNC_SECRET=Vf3pDG6yLSkTpKO8FZKNPRDPPo6Jqqmc9sdjAoaEyH4=
     - CALCOM_CREDENTIAL_SYNC_HEADER_NAME=calcom-credential-sync-secret
     - CALCOM_CREDENTIAL_SYNC_ENDPOINT=
-    - CALCOM_APP_CREDENTIAL_ENCRYPTION_KEY=LITzKqikfb6gRfwihtj3L3vrXbJKNgtf
-    - CALCOM_SERVICE_ACCOUNT_ENCRYPTION_KEY=HhRZ+eQj2abEiG3+oNB8ayPnAgXp/Kma
+    - CALCOM_APP_CREDENTIAL_ENCRYPTION_KEY=wAi2PCTAxWvNi97Wd0V3Bo4OFdTU+vKn
+    - CALCOM_SERVICE_ACCOUNT_ENCRYPTION_KEY=6/kyFKNm6VaOAnjYGv+WmgutJy/C8KgO
     - NEXT_PUBLIC_API_V2_URL=
     - TASKER_ENABLE_WEBHOOKS=0
     - TASKER_ENABLE_EMAILS=0
@@ -182,7 +182,7 @@ services:
     - CAL_VIDEO_BUCKET_REGION=
     - CAL_VIDEO_ASSUME_ROLE_ARN=
     - CAL_VIDEO_MEETING_LINK_FOR_TESTING=
-    - CAL_VIDEO_RECORDING_TOKEN_SECRET=Wo1Lc/ExPiw1NI3akUiOc6qS5CuQjZPrNmnrAjw+BmE=
+    - CAL_VIDEO_RECORDING_TOKEN_SECRET=+RBCBDbznoil2pZRIoLBMdOoycIW0UdkbncByoQGEPQ=
     - NEXT_PUBLIC_VAPID_PUBLIC_KEY=
     - VAPID_PRIVATE_KEY=
     - LINGO_DOT_DEV_API_KEY=
@@ -235,7 +235,7 @@ x-casaos:
   - amd64
   - arm64
   version: "6.2.0"
-  update_at: "2026-12-10"
+  update_at: "2026-12-11"
   website: https://cal.com/
   repo: https://github.com/calcom/cal.com
   docs: https://cal.com/docs

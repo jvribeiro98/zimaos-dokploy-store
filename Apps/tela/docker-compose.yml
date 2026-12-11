@@ -22,9 +22,9 @@ services:
     restart: unless-stopped
     environment:
     - TELA_PUBLIC_BASE_URL=https://localhost
-    - TELA_DATABASE_URL=postgres://tela:dmk8f6zK1w54TxCwRYwz6PehfcyGMDR7@postgres:5432/tela?sslmode=disable
-    - TELA_SHARE_SECRET=EL8qq38kPsshUzrLd69HsbkhzmzX3wq1GHNMgjlZajVG9svynXB2Vv4V4JpOKd99
-    - TELA_API_KEY_SECRET=ltS9ynppr2GMdkZolF8dxlxzNJLEp8IJC4gInhi1rxgqyNLl6ZklVArjBm4HNaMl
+    - TELA_DATABASE_URL=postgres://tela:fMnUVE7tVjVr0OHgjphwE523zKm1BVyT@postgres:5432/tela?sslmode=disable
+    - TELA_SHARE_SECRET=u7v0CeDCHTKCVe087cuDfvspzEjb5BnyQPUMIqBs4691p3VZ2JDzviILZF9Haunp
+    - TELA_API_KEY_SECRET=L107EkQlBigPZ58gF0JfnP6AxxDp2Cs3QgDfZix3K4YLyPbxDJAUmpokWTOGr6nD
     - TELA_DECK_URL=http://deck:3344
     - TELA_GOTENBERG_URL=http://gotenberg:3000
     - TELA_PDF_RENDER_BASE_URL=http://proxy
@@ -39,7 +39,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=tela
-    - POSTGRES_PASSWORD=dmk8f6zK1w54TxCwRYwz6PehfcyGMDR7
+    - POSTGRES_PASSWORD=fMnUVE7tVjVr0OHgjphwE523zKm1BVyT
     - POSTGRES_DB=tela
     healthcheck:
       test:
@@ -85,7 +85,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.7.0"
-  update_at: "2026-12-10"
+  update_at: "2026-12-11"
   website: https://telawiki.com
   repo: https://github.com/zcag/tela
   docs: https://telawiki.com/public/spaces/16
