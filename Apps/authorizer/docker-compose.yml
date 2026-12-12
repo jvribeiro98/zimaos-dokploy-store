@@ -7,10 +7,10 @@ services:
     - 8080
     environment:
     - DATABASE_TYPE=postgres
-    - DATABASE_URL=postgres://postgres:ARiA5KSYXnXkR91k@authorizer-db:5432/authorizer?sslmode=disable
+    - DATABASE_URL=postgres://postgres:qBnHal8dzXOgnxgL@authorizer-db:5432/authorizer?sslmode=disable
     - REDIS_URL=redis://authorizer-redis:6379
-    - ADMIN_SECRET=MUIolGsEpZQXgg3GSk1Epyaw1GGXZvJD
-    - JWT_SECRET=HKfZDywAw0gOCaalrRQ5alzt0rMbRGXV
+    - ADMIN_SECRET=12hRg4dDEluShXLlzgRsrXBqh7raProx
+    - JWT_SECRET=QhWjJC2wBEvZ5DwEm8ME0tAq4poxdIJh
     - COOKIE_NAME=authorizer
     - ACCESS_TOKEN_EXPIRY_TIME=86400
     - REFRESH_TOKEN_EXPIRY_TIME=86400
@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=ARiA5KSYXnXkR91k
+    - POSTGRES_PASSWORD=qBnHal8dzXOgnxgL
     - POSTGRES_DB=authorizer
     volumes:
     - db_data:/var/lib/postgresql/data
@@ -60,7 +60,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.4.4"
-  update_at: "2026-12-11"
+  update_at: "2026-12-12"
   website: https://authorizer.dev
   repo: https://github.com/authorizerdev/authorizer
   docs: https://docs.authorizer.dev/
