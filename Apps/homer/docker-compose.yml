@@ -1,0 +1,42 @@
+name: homer
+services:
+  homer:
+    image: b4bz/homer:v26.12.1
+    restart: unless-stopped
+    environment:
+    - INIT_ASSETS=1
+    expose:
+    - '8080'
+    volumes:
+    - homer-assets:/www/assets
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  homer-assets: null
+x-casaos:
+  id: com.dokploy.homer
+  main: homer
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/homer/icon.png
+  title:
+    en_US: Homer
+  tagline:
+    en_US: Homer is a very simple static homepage for your server - a dead-simple, fast dashboard...
+  description:
+    en_US: Homer is a very simple static homepage for your server - a dead-simple, fast dashboard for all your services, configured
+      with a single YAML file and searchable from the keyboard.
+  author: Dokploy Community
+  developer: Homer
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  version: "26.12.1"
+  update_at: "2026-12-13"
+  website: https://homer-demo.netlify.app/
+  repo: https://github.com/bastienwirtz/homer
+  docs: https://github.com/bastienwirtz/homer

@@ -1,0 +1,59 @@
+name: zurg
+services:
+  zurg:
+    image: ghcr.io/debridmediamanager/zurg-public:v1.0.2
+    restart: unless-stopped
+    expose:
+    - 9999
+    working_dir: /config
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "if [ ! -f config.yml ]; then\n  printf 'zurg: v1\\ntoken: %s\\ndirectories:\\n  shows:\\n    group: media\\n    group_order:\
+      \ 10\\n    filters:\\n      - has_episodes: true\\n  movies:\\n    group: media\\n    group_order: 20\\n    only_show_the_biggest_file:\
+      \ true\\n' \"$${TOKEN:-YOUR_RD_API_TOKEN_HERE}\" > config.yml\nfi\nif [ -n \"$$(tail -c 1 config.yml)\" ]; then echo\
+      \ >> config.yml; fi\nif [ -n \"$$TOKEN\" ]; then\n  sed -i -E \"/^[\\\"']?token[\\\"']?[[:space:]]*:/d\" config.yml\n\
+      \  printf \"token: '%s'\\n\" \"$$TOKEN\" >> config.yml\nfi\nsed -i -E \"/^[\\\"']?(username|password)[\\\"']?[[:space:]]*:/d\"\
+      \ config.yml\nif [ -n \"$$ZURG_USERNAME\" ]; then\n  u=$$(printf %s \"$$ZURG_USERNAME\" | sed \"s/'/''/g\")\n  p=$$(printf\
+      \ %s \"$$ZURG_PASSWORD\" | sed \"s/'/''/g\")\n  printf \"username: '%s'\\npassword: '%s'\\n\" \"$$u\" \"$$p\" >> config.yml\n\
+      fi\nexec /app/zurg\n"
+    environment:
+    - TOKEN=
+    - ZURG_USERNAME=admin
+    - ZURG_PASSWORD=797XuThoSz8SfwW7Jn9r0Vyu87NQyOEB
+    - LOG_LEVEL=INFO
+    volumes:
+    - zurg-config:/config
+    ports:
+    - target: 9999
+      published: "9999"
+      protocol: tcp
+volumes:
+  zurg-config: null
+x-casaos:
+  id: com.dokploy.zurg
+  main: zurg
+  index: /
+  port_map: "9999"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/zurg/icon.png
+  title:
+    en_US: zurg
+  tagline:
+    en_US: zurg serves your Real-Debrid library as a WebDAV folder that Plex, Jellyfin, Emby and I...
+  description:
+    en_US: zurg serves your Real-Debrid library as a WebDAV folder that Plex, Jellyfin, Emby and Infuse read like a normal
+      drive, with a dashboard to manage it. Set TOKEN to your Real-Debrid API token from real-debrid.com/apitoken; the WebDAV
+      and dashboard login is generated. Free, closed-source software.
+  author: Dokploy Community
+  developer: zurg
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "1.0.2"
+  update_at: "2026-12-13"
+  website: https://zurg.debridmediamanager.com/
+  repo: https://github.com/debridmediamanager/zurg-public
+  docs: https://notes.debridmediamanager.com/zurg/

@@ -1,27 +1,43 @@
 name: hermes
 services:
   hermes:
-    image: nousresearch/hermes-agent:v2026.6.19
+    image: nousresearch/hermes-agent:stable
     restart: unless-stopped
     command: gateway run
     expose:
     - 9119
-    - 8642
     environment:
     - HERMES_DASHBOARD=1
     - HERMES_DASHBOARD_BASIC_AUTH_USERNAME=admin
-    - HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=z+jksB2bf0v5CNv9ztYFJch7a5dck53CB87dAxE8ZbPtIWJ0J6eHHT7YYieX+jOqn2yF46ijcog0mYrC9lr0FAa7vn/qaR5pIC0UmUFVe2y3TfiJGjxDw0uVSGz63Cfx
-    - HERMES_DASHBOARD_BASIC_AUTH_SECRET=zssC7FKy0md7Q+y6PAU7eZT2gV7OiZ9i/PizLn+rhrw=
+    - HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=PbxBc0tCIXnwzobkadgimMEguUG68R2j5EPSqHpXmwYCL8DjOfU7AVWPUXiWP/Qt2ZCERmaU2UPlDoYdvDyx3n1qnGeNUENZxgzasa23ap1KuZ2JnWgz+4zSiANf7SbI
+    - HERMES_DASHBOARD_BASIC_AUTH_SECRET=RTqUvRVLvl4YPUMHW/E0HSgvXKbast23IkgNwcJxAPA=
     - API_SERVER_ENABLED=true
-    - API_SERVER_HOST=0.0.0.0
-    - API_SERVER_KEY=lZeO2A14sGWLFEAEmO6wXDDohutMEz18
+    - API_SERVER_HOST=127.0.0.1
+    - API_SERVER_KEY=ojsHA5ZxYLCdBVgWVx6KHkDzqEVEGe9gBQOsAvse9IUbdWuqdqnjmfSfBm07vaBl
     volumes:
     - hermes_data:/opt/data
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    cap_add:
+    - CHOWN
+    - DAC_OVERRIDE
+    - FOWNER
+    - KILL
+    - SETGID
+    - SETUID
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
     deploy:
       resources:
         limits:
           memory: 4G
           cpus: '2.0'
+          pids: 1024
     ports:
     - target: 9119
       published: "9119"
@@ -48,8 +64,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "2026.6.19"
-  update_at: "2026-12-12"
+  version: "stable"
+  update_at: "2026-12-13"
   website: https://hermes-agent.nousresearch.com/
   repo: https://github.com/NousResearch/hermes-agent
   docs: https://hermes-agent.nousresearch.com/docs/user-guide/docker

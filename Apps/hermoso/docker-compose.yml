@@ -1,0 +1,47 @@
+name: hermoso
+services:
+  hermoso:
+    image: ghcr.io/hermoso-ai/hermoso:0.1.0
+    restart: unless-stopped
+    expose:
+    - 3000
+    environment:
+    - HERMOSO_PUBLIC_URL=https://localhost
+    - HERMOSO_SERVER_TOKEN=AoaakZLGoVhCpLEow9SYfw4Ea22nn1YFmlIWhORwpV1mUqtS
+    - HERMOSO_SECRET_KEY=012d010d7f07f54f00dd083942c874d922d2539297761ab5df69fb17ba74b6b36838fbcc081592fd7d2311b954426744a88a1cd58b2b322d95fcafce135bf9cf
+    - HERMOSO_API_KEY=
+    - LAUNCH_BUILDER=off
+    - TRUST_PROXY=1
+    volumes:
+    - hermoso-data:/data
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+volumes:
+  hermoso-data: {}
+x-casaos:
+  id: com.dokploy.hermoso
+  main: hermoso
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/hermoso/icon.svg
+  title:
+    en_US: Hermoso
+  tagline:
+    en_US: Open-source AI marketing platform
+  description:
+    en_US: Open-source AI marketing platform. Make image and video ads, post to social channels, run ad campaigns, send email
+      and automate DMs from any AI agent over MCP.
+  author: Dokploy Community
+  developer: Hermoso
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "0.1.0"
+  update_at: "2026-12-13"
+  website: https://hermoso.ai/
+  repo: https://github.com/hermoso-ai/hermoso
+  docs: https://github.com/hermoso-ai/hermoso/tree/main/apps/server

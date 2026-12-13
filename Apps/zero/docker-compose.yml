@@ -1,0 +1,59 @@
+name: zero
+services:
+  zero-cache:
+    image: rocicorp/zero:1.12.0
+    restart: unless-stopped
+    environment:
+      ZERO_UPSTREAM_DB: postgres://postgres:XQeYuFs3BqJbb8rd@upstream-db:5432/zero
+      ZERO_CVR_DB: postgres://postgres:XQeYuFs3BqJbb8rd@upstream-db:5432/zero
+      ZERO_CHANGE_DB: postgres://postgres:XQeYuFs3BqJbb8rd@upstream-db:5432/zero
+      ZERO_REPLICA_FILE: /data/replica.db
+      ZERO_ADMIN_PASSWORD: ${ZERO_ADMIN_PASSWORD:?required}
+    volumes:
+    - zero-data:/data
+    depends_on:
+    - upstream-db
+    expose:
+    - '4848'
+    ports:
+    - target: 4848
+      published: "4848"
+      protocol: tcp
+  upstream-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    command: postgres -c wal_level=logical
+    environment:
+      POSTGRES_DB: zero
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?required}
+    volumes:
+    - zero-pgdata:/var/lib/postgresql/data
+volumes:
+  zero-data: null
+  zero-pgdata: null
+x-casaos:
+  id: com.dokploy.zero
+  main: zero-cache
+  index: /
+  port_map: "4848"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/zero/icon.png
+  title:
+    en_US: Zero
+  tagline:
+    en_US: Zero is a general-purpose sync engine for the web by Rocicorp
+  description:
+    en_US: Zero is a general-purpose sync engine for the web by Rocicorp. This template runs zero-cache with its own Postgres
+      upstream database (logical replication enabled) — zero-cache keeps a replica of your data and serves instant, reactive
+      queries to Zero clients.
+  author: Dokploy Community
+  developer: Zero
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "1.12.0"
+  update_at: "2026-12-13"
+  website: https://zero.rocicorp.dev/
+  repo: https://github.com/rocicorp/mono
+  docs: https://zero.rocicorp.dev/docs/introduction

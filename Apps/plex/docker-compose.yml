@@ -1,0 +1,48 @@
+name: plex
+services:
+  plex:
+    image: plexinc/pms-docker:1.43.6.11212-fa660d0cd
+    restart: unless-stopped
+    environment:
+    - TZ=Africa/Cairo
+    - PLEX_UID=1000
+    - PLEX_GID=1000
+    expose:
+    - '32400'
+    volumes:
+    - config:/config
+    - transcode:/transcode
+    - data:/data
+    ports:
+    - target: 32400
+      published: "32400"
+      protocol: tcp
+volumes:
+  config: null
+  transcode: null
+  data: null
+x-casaos:
+  id: com.dokploy.plex
+  main: plex
+  index: /
+  port_map: "32400"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/plex/icon.svg
+  title:
+    en_US: Plex
+  tagline:
+    en_US: Plex Media Server organizes your movies, TV shows, music and photos and streams them to...
+  description:
+    en_US: Plex Media Server organizes your movies, TV shows, music and photos and streams them to all your devices. Self-host
+      it on your own server with Dokploy using the official Plex Docker image.
+  author: Dokploy Community
+  developer: Plex
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "1.43.6.11212"
+  update_at: "2026-12-13"
+  website: https://www.plex.tv/
+  repo: https://github.com/plexinc/pms-docker
+  docs: https://support.plex.tv/articles/categories/plex-media-server/

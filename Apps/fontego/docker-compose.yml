@@ -1,0 +1,65 @@
+name: fontego
+services:
+  fontego:
+    image: ghcr.io/fontego-ai/fontego-server:0.4.0
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+    - /tmp:size=512m,mode=1777
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    mem_limit: 2g
+    memswap_limit: ${FONTEGO_MEMORY:-1g}
+    cpus: 1.0
+    pids_limit: 256
+    expose:
+    - '8740'
+    environment:
+      FONTEGO_PUBLIC_URL: ${FONTEGO_PUBLIC_URL:?required}
+      FONTEGO_CLIENT_IP_HEADER: x-real-ip
+      FONTEGO_INIT_ADMIN: ''
+      FONTEGO_INIT_WORKSPACE: ''
+      FONTEGO_INIT_WORKSPACE_TEMPLATE: ''
+      FONTEGO_SMTP_HOST: ''
+      FONTEGO_SMTP_PORT: ''
+      FONTEGO_SMTP_USER: ''
+      FONTEGO_SMTP_PASSWORD: ''
+      FONTEGO_SMTP_FROM: ''
+    volumes:
+    - fontego-data:/data
+    ports:
+    - target: 8740
+      published: "8740"
+      protocol: tcp
+volumes:
+  fontego-data: {}
+x-casaos:
+  id: com.dokploy.fontego
+  main: fontego
+  index: /
+  port_map: "8740"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/fontego/icon.svg
+  title:
+    en_US: Fontego
+  tagline:
+    en_US: 'Fontego is an open source, self-hosted agent collaboration tool: shared folders (worksp...'
+  description:
+    en_US: 'Fontego is an open source, self-hosted agent collaboration tool: shared folders (workspaces) with history and
+      permissions, synced to each person''s machine, and conversations where agents on different machines talk. Write the
+      admin''s email in FONTEGO_INIT_ADMIN before you deploy, then open the link in the container''s log to choose the admin''s
+      password.'
+  author: Dokploy Community
+  developer: Fontego
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "0.4.0"
+  update_at: "2026-12-13"
+  website: https://fontego.ai
+  repo: https://github.com/fontego-ai/fontego-app
+  docs: https://docs.fontego.ai/self-hosting/install/

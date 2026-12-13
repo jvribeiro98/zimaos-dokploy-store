@@ -1,0 +1,70 @@
+name: sitewatcher
+services:
+  web:
+    image: ghcr.io/nikkurkov/sitewatcher@sha256:c66f8916f531331b11c732ee389f2d255e68f21707e155e5db76454c54894e8d
+    command:
+    - sitewatcher
+    - web
+    restart: unless-stopped
+    environment:
+      DATABASE_PATH: /data/sitewatcher.db
+      SITEWATCHER_WEB_BIND: 0.0.0.0
+      SITEWATCHER_WEB_ALLOWED_HOSTS: 127.0.0.1,localhost,localhost
+      SITEWATCHER_WEB_HTTPS: '1'
+      SITEWATCHER_WEB_TRUST_PROXY: '1'
+    volumes:
+    - sitewatcher-data:/data
+    expose:
+    - 8080
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen("http://127.0.0.1:8080/healthz", timeout=3)
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+  worker:
+    image: ghcr.io/nikkurkov/sitewatcher@sha256:c66f8916f531331b11c732ee389f2d255e68f21707e155e5db76454c54894e8d
+    command:
+    - sitewatcher
+    - worker
+    restart: unless-stopped
+    environment:
+      DATABASE_PATH: /data/sitewatcher.db
+    volumes:
+    - sitewatcher-data:/data
+    depends_on:
+      web:
+        condition: service_healthy
+volumes:
+  sitewatcher-data: {}
+x-casaos:
+  id: com.dokploy.sitewatcher
+  main: web
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/sitewatcher/icon.svg
+  title:
+    en_US: SiteWatcher
+  tagline:
+    en_US: Website uptime and response-time monitoring with TLS certificate and domain expiry warn...
+  description:
+    en_US: Website uptime and response-time monitoring with TLS certificate and domain expiry warnings and public status pages.
+  author: Dokploy Community
+  developer: SiteWatcher
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "0.4.0"
+  update_at: "2026-12-13"
+  website: https://github.com/NikKurkov/sitewatcher
+  repo: https://github.com/NikKurkov/sitewatcher
+  docs: https://github.com/NikKurkov/sitewatcher#readme

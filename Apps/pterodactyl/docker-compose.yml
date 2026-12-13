@@ -1,7 +1,7 @@
 name: pterodactyl
 services:
   database:
-    image: mariadb:10.5
+    image: mariadb:11.4
     restart: always
     command: --default-authentication-plugin=mysql_native_password
     volumes:
@@ -9,13 +9,13 @@ services:
     environment:
       MYSQL_DATABASE: panel
       MYSQL_USER: pterodactyl
-      MYSQL_PASSWORD: WGZ0Ice4b530agI5cNvlYkFY9TKSxUhJ
-      MYSQL_ROOT_PASSWORD: ObLmx8un4wSifU1uZfd9BcJjL6LQgBnb
+      MYSQL_PASSWORD: Msh0afwRA2kIyOshroQYBall9DbIhLsz
+      MYSQL_ROOT_PASSWORD: 5fpqkZYj8ZoOBEwHLVQSJTHQTonodl93
   cache:
-    image: redis:alpine
+    image: redis:7-alpine
     restart: always
   panel:
-    image: ghcr.io/pterodactyl/panel:latest
+    image: ghcr.io/pterodactyl/panel:v2.0.0
     restart: always
     links:
     - database
@@ -33,10 +33,10 @@ services:
       QUEUE_DRIVER: redis
       REDIS_HOST: cache
       DB_HOST: database
-      DB_PASSWORD: WGZ0Ice4b530agI5cNvlYkFY9TKSxUhJ
+      DB_PASSWORD: Msh0afwRA2kIyOshroQYBall9DbIhLsz
       DB_PORT: '3306'
-      MYSQL_PASSWORD: WGZ0Ice4b530agI5cNvlYkFY9TKSxUhJ
-      MYSQL_ROOT_PASSWORD: ObLmx8un4wSifU1uZfd9BcJjL6LQgBnb
+      MYSQL_PASSWORD: Msh0afwRA2kIyOshroQYBall9DbIhLsz
+      MYSQL_ROOT_PASSWORD: 5fpqkZYj8ZoOBEwHLVQSJTHQTonodl93
       DB_CONNECTION: mysql
     ports:
     - target: 80
@@ -67,8 +67,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "1.0.0"
-  update_at: "2026-12-12"
+  version: "2.0.0"
+  update_at: "2026-12-13"
   website: https://pterodactyl.io
   repo: https://github.com/pterodactyl/panel
   docs: https://pterodactyl.io/project/introduction.html

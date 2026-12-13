@@ -1,0 +1,45 @@
+name: lldap
+services:
+  lldap:
+    image: lldap/lldap:v0.6.4-debian
+    restart: unless-stopped
+    environment:
+    - LLDAP_JWT_SECRET=<redacted>      - LLDAP_KEY_SEED=z22FpYg4UwAIBziktRQC3q7TqKc8PRio
+    - LLDAP_LDAP_BASE_DN=dc=example,dc=com
+    - LLDAP_LDAP_USER_DN=admin
+    - LLDAP_LDAP_USER_PASS=hu4gN2LebgQ6bZeVRweuebT2
+    - LLDAP_LDAP_USER_EMAIL=admin@example.com
+    - LLDAP_DATABASE_URL=sqlite:///data/lldap.db?mode=rwc
+    expose:
+    - '17170'
+    volumes:
+    - lldap-data:/data
+    ports:
+    - target: 17170
+      published: "17170"
+      protocol: tcp
+volumes:
+  lldap-data: null
+x-casaos:
+  id: com.dokploy.lldap
+  main: lldap
+  index: /
+  port_map: "17170"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/lldap/icon.svg
+  title:
+    en_US: LLDAP
+  tagline:
+    en_US: LLDAP is a lightweight LDAP server for authentication - a simpler alternative to OpenLD...
+  description:
+    en_US: LLDAP is a lightweight LDAP server for authentication - a simpler alternative to OpenLDAP and Active Directory
+      with a clean web UI for managing users and groups.
+  author: Dokploy Community
+  developer: LLDAP
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "0.6.4"
+  update_at: "2026-12-13"
+  repo: https://github.com/lldap/lldap

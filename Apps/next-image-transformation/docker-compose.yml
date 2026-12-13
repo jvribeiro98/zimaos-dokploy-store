@@ -1,0 +1,50 @@
+name: next-image-transformation
+services:
+  next-image-transformation:
+    image: ghcr.io/coollabsio/next-image-transformation:0.0.3
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      ALLOWED_REMOTE_DOMAINS: '*'
+      IMGPROXY_URL: http://imgproxy:8080
+    depends_on:
+    - imgproxy
+    expose:
+    - '3000'
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  imgproxy:
+    image: darthsim/imgproxy:v3.31.4
+    restart: unless-stopped
+    environment:
+      IMGPROXY_AUTO_WEBP: 'true'
+      IMGPROXY_JPEG_PROGRESSIVE: 'true'
+      IMGPROXY_USE_ETAG: 'true'
+x-casaos:
+  id: com.dokploy.next-image-transformation
+  main: next-image-transformation
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/next-image-transformation/icon.png
+  title:
+    en_US: Next Image Transformation
+  tagline:
+    en_US: Next Image Transformation is an open-source, self-hostable image optimization service —...
+  description:
+    en_US: Next Image Transformation is an open-source, self-hostable image optimization service — a drop-in replacement for
+      Vercel's Next.js Image Optimization. A Bun API translates requests for the bundled imgproxy service, resizing, cropping
+      and converting images on the fly.
+  author: Dokploy Community
+  developer: Next Image Transformation
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "0.0.3"
+  update_at: "2026-12-13"
+  website: https://images.coollabs.io/
+  repo: https://github.com/coollabsio/next-image-transformation
+  docs: https://github.com/coollabsio/next-image-transformation#readme

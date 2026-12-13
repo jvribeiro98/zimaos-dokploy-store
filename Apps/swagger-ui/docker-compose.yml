@@ -1,0 +1,38 @@
+name: swagger-ui
+services:
+  swagger-ui:
+    image: swaggerapi/swagger-ui:v5.36.0
+    restart: unless-stopped
+    environment:
+    - SWAGGER_JSON_URL=https://petstore3.swagger.io/api/v3/openapi.json
+    expose:
+    - '8080'
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.swagger-ui
+  main: swagger-ui
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/swagger-ui/icon.png
+  title:
+    en_US: Swagger UI
+  tagline:
+    en_US: Swagger UI renders interactive API documentation from an OpenAPI specification
+  description:
+    en_US: Swagger UI renders interactive API documentation from an OpenAPI specification. This template serves it from a
+      single tiny nginx container; point SWAGGER_JSON_URL at your spec (defaults to the public Petstore demo).
+  author: Dokploy Community
+  developer: Swagger UI
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "5.36.0"
+  update_at: "2026-12-13"
+  website: https://swagger.io/tools/swagger-ui/
+  repo: https://github.com/swagger-api/swagger-ui
+  docs: https://swagger.io/docs/open-source-tools/swagger-ui/

@@ -1,0 +1,38 @@
+name: psitransfer
+services:
+  psitransfer:
+    image: ghcr.io/psi-4ward/psitransfer:v2.4.6
+    restart: unless-stopped
+    expose:
+    - '3000'
+    volumes:
+    - psitransfer-data:/data
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+volumes:
+  psitransfer-data: null
+x-casaos:
+  id: com.dokploy.psitransfer
+  main: psitransfer
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/psitransfer/icon.png
+  title:
+    en_US: PsiTransfer
+  tagline:
+    en_US: PsiTransfer is a simple open-source self-hosted file sharing solution - upload files an...
+  description:
+    en_US: PsiTransfer is a simple open-source self-hosted file sharing solution - upload files and share them through links
+      with expiry, download limits and optional password protection.
+  author: Dokploy Community
+  developer: PsiTransfer
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "2.4.6"
+  update_at: "2026-12-13"
+  repo: https://github.com/psi-4ward/psitransfer

@@ -1,0 +1,63 @@
+name: martin
+services:
+  martin:
+    image: ghcr.io/maplibre/martin:1.16.1
+    command:
+    - --webui
+    - enable-for-all
+    environment:
+    - DATABASE_URL=postgres://martin:JFIzRECsv35YTpX2iEcYTyi3EtsEp6te@postgis:5432/martin
+    - RUST_LOG=info
+    expose:
+    - '3000'
+    depends_on:
+      postgis:
+        condition: service_healthy
+    restart: unless-stopped
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  postgis:
+    image: postgis/postgis:16-3.4-alpine
+    environment:
+    - POSTGRES_DB=martin
+    - POSTGRES_USER=martin
+    - POSTGRES_PASSWORD=JFIzRECsv35YTpX2iEcYTyi3EtsEp6te
+    volumes:
+    - martin-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U martin -d martin
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+volumes:
+  martin-pgdata: null
+x-casaos:
+  id: com.dokploy.martin
+  main: martin
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/martin/icon.png
+  title:
+    en_US: Martin
+  tagline:
+    en_US: Martin is a fast, lightweight tile server from the MapLibre project that generates and...
+  description:
+    en_US: Martin is a fast, lightweight tile server from the MapLibre project that generates and serves vector tiles (MVT)
+      from PostGIS databases in real time, with a built-in web UI and catalog of tile sources, styles, fonts and sprites.
+  author: Dokploy Community
+  developer: Martin
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "1.16.1"
+  update_at: "2026-12-13"
+  website: https://maplibre.org/martin/
+  repo: https://github.com/maplibre/martin
+  docs: https://maplibre.org/martin/

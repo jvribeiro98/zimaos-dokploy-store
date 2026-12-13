@@ -6,8 +6,8 @@ services:
     environment:
       MYSQL_DATABASE: shopware
       MYSQL_USER: shopware
-      MYSQL_PASSWORD: 8fefaf7d3bb9d53036ef4523c4fa39548b03ea75ba14d620167052cfc495ef81
-      MYSQL_ROOT_PASSWORD: 5e424efa553bae340fde8fac59ba842f12535d97ee832936022b0120e3f1479d
+      MYSQL_PASSWORD: 3a55d6ef65b0f06a8e98979eb85e5b79e6fc47edcc4c092e3ccd6840df8c3e0f
+      MYSQL_ROOT_PASSWORD: 29cae8315d7d995e1879d8ff3c78aabfe920d00acdf78aa9f7e6a0dde85a1f57
     command:
     - --character-set-server=utf8mb4
     - --collation-server=utf8mb4_unicode_ci
@@ -25,7 +25,7 @@ services:
     image: redis:7.4-alpine
     restart: unless-stopped
     environment:
-      REDIS_PASSWORD: e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951
+      REDIS_PASSWORD: 3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a
     command:
     - redis-server
     - --appendonly
@@ -46,8 +46,8 @@ services:
     restart: 'no'
     environment:
       APP_ENV: prod
-      APP_SECRET: 301bac95f0c3cccbe26be91c0266a6c8dbb598b52058d9d4849d11032f6ad73a43cf6373b9a0b34a73287b0ceb809eece3cbb71f85f5220a41e3141bd67189d4
-      INSTANCE_ID: c06b633897fa6d4dded1c1eb2b66791bf3c1dec83e2d35f502e07a33d1d12198
+      APP_SECRET: c9680d808df8721b41c8954e5d83c52728170e2b68a40a38c844624b3a5de1cffc7ebcb5b9d114bbd9ca2c4209e3fdc546c40461a75cfb0129f73f925ffd0ba2
+      INSTANCE_ID: c74bdb240403dd91272b255fc68458bedcec271cd51c87c93ef69158faccbe24
       APP_URL: http://localhost
       ENABLE_DEMO_DATA: '1'
       TRUSTED_PROXIES: private_ranges
@@ -57,13 +57,13 @@ services:
       DATABASE_PORT: '3306'
       DATABASE_NAME: shopware
       DATABASE_USER: shopware
-      DATABASE_PASSWORD: 8fefaf7d3bb9d53036ef4523c4fa39548b03ea75ba14d620167052cfc495ef81
-      DATABASE_URL: mysql://shopware:8fefaf7d3bb9d53036ef4523c4fa39548b03ea75ba14d620167052cfc495ef81@database:3306/shopware?charset=utf8mb4
+      DATABASE_PASSWORD: 3a55d6ef65b0f06a8e98979eb85e5b79e6fc47edcc4c092e3ccd6840df8c3e0f
+      DATABASE_URL: mysql://shopware:3a55d6ef65b0f06a8e98979eb85e5b79e6fc47edcc4c092e3ccd6840df8c3e0f@database:3306/shopware?charset=utf8mb4
       REDIS_HOST: redis
       REDIS_PORT: '6379'
-      REDIS_PASSWORD: e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951
+      REDIS_PASSWORD: 3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a
       MAILER_DSN: null://localhost
-      LOCK_DSN: redis://:e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951@redis:6379/1
+      LOCK_DSN: redis://:3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a@redis:6379/1
       MESSENGER_TRANSPORT_DSN: doctrine://default?queue_name=async
       MESSENGER_TRANSPORT_LOW_PRIORITY_DSN: doctrine://default?queue_name=low_priority
       MESSENGER_TRANSPORT_FAILURE_DSN: doctrine://default?queue_name=failed
@@ -73,9 +73,9 @@ services:
       INSTALL_LOCALE: en-GB
       INSTALL_CURRENCY: EUR
       INSTALL_ADMIN_USERNAME: admin
-      INSTALL_ADMIN_PASSWORD: b23CR8s528DiMNTaS2rb
+      INSTALL_ADMIN_PASSWORD: 1OqewdJOM8i1TwmeFK5z
       PHP_SESSION_HANDLER: redis
-      PHP_SESSION_SAVE_PATH: tcp://redis:6379?auth=e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951
+      PHP_SESSION_SAVE_PATH: tcp://redis:6379?auth=3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a
       PHP_SESSION_COOKIE_LIFETIME: '0'
       PHP_SESSION_GC_MAXLIFETIME: '1440'
       PHP_MAX_UPLOAD_SIZE: 128M
@@ -161,8 +161,8 @@ services:
       \ $${plugin_state}\"\n    echo \"Continuing without demo data activation.\"\n    exit 0\n    ;;\nesac\n"
     environment:
       APP_ENV: prod
-      APP_SECRET: 301bac95f0c3cccbe26be91c0266a6c8dbb598b52058d9d4849d11032f6ad73a43cf6373b9a0b34a73287b0ceb809eece3cbb71f85f5220a41e3141bd67189d4
-      INSTANCE_ID: c06b633897fa6d4dded1c1eb2b66791bf3c1dec83e2d35f502e07a33d1d12198
+      APP_SECRET: c9680d808df8721b41c8954e5d83c52728170e2b68a40a38c844624b3a5de1cffc7ebcb5b9d114bbd9ca2c4209e3fdc546c40461a75cfb0129f73f925ffd0ba2
+      INSTANCE_ID: c74bdb240403dd91272b255fc68458bedcec271cd51c87c93ef69158faccbe24
       APP_URL: http://localhost
       ENABLE_DEMO_DATA: '1'
       TRUSTED_PROXIES: private_ranges
@@ -172,13 +172,13 @@ services:
       DATABASE_PORT: '3306'
       DATABASE_NAME: shopware
       DATABASE_USER: shopware
-      DATABASE_PASSWORD: 8fefaf7d3bb9d53036ef4523c4fa39548b03ea75ba14d620167052cfc495ef81
-      DATABASE_URL: mysql://shopware:8fefaf7d3bb9d53036ef4523c4fa39548b03ea75ba14d620167052cfc495ef81@database:3306/shopware?charset=utf8mb4
+      DATABASE_PASSWORD: 3a55d6ef65b0f06a8e98979eb85e5b79e6fc47edcc4c092e3ccd6840df8c3e0f
+      DATABASE_URL: mysql://shopware:3a55d6ef65b0f06a8e98979eb85e5b79e6fc47edcc4c092e3ccd6840df8c3e0f@database:3306/shopware?charset=utf8mb4
       REDIS_HOST: redis
       REDIS_PORT: '6379'
-      REDIS_PASSWORD: e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951
+      REDIS_PASSWORD: 3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a
       MAILER_DSN: null://localhost
-      LOCK_DSN: redis://:e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951@redis:6379/1
+      LOCK_DSN: redis://:3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a@redis:6379/1
       MESSENGER_TRANSPORT_DSN: doctrine://default?queue_name=async
       MESSENGER_TRANSPORT_LOW_PRIORITY_DSN: doctrine://default?queue_name=low_priority
       MESSENGER_TRANSPORT_FAILURE_DSN: doctrine://default?queue_name=failed
@@ -188,9 +188,9 @@ services:
       INSTALL_LOCALE: en-GB
       INSTALL_CURRENCY: EUR
       INSTALL_ADMIN_USERNAME: admin
-      INSTALL_ADMIN_PASSWORD: b23CR8s528DiMNTaS2rb
+      INSTALL_ADMIN_PASSWORD: 1OqewdJOM8i1TwmeFK5z
       PHP_SESSION_HANDLER: redis
-      PHP_SESSION_SAVE_PATH: tcp://redis:6379?auth=e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951
+      PHP_SESSION_SAVE_PATH: tcp://redis:6379?auth=3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a
       PHP_SESSION_COOKIE_LIFETIME: '0'
       PHP_SESSION_GC_MAXLIFETIME: '1440'
       PHP_MAX_UPLOAD_SIZE: 128M
@@ -234,8 +234,8 @@ services:
       '
     environment:
       APP_ENV: prod
-      APP_SECRET: 301bac95f0c3cccbe26be91c0266a6c8dbb598b52058d9d4849d11032f6ad73a43cf6373b9a0b34a73287b0ceb809eece3cbb71f85f5220a41e3141bd67189d4
-      INSTANCE_ID: c06b633897fa6d4dded1c1eb2b66791bf3c1dec83e2d35f502e07a33d1d12198
+      APP_SECRET: c9680d808df8721b41c8954e5d83c52728170e2b68a40a38c844624b3a5de1cffc7ebcb5b9d114bbd9ca2c4209e3fdc546c40461a75cfb0129f73f925ffd0ba2
+      INSTANCE_ID: c74bdb240403dd91272b255fc68458bedcec271cd51c87c93ef69158faccbe24
       APP_URL: http://localhost
       ENABLE_DEMO_DATA: '1'
       TRUSTED_PROXIES: private_ranges
@@ -245,13 +245,13 @@ services:
       DATABASE_PORT: '3306'
       DATABASE_NAME: shopware
       DATABASE_USER: shopware
-      DATABASE_PASSWORD: 8fefaf7d3bb9d53036ef4523c4fa39548b03ea75ba14d620167052cfc495ef81
-      DATABASE_URL: mysql://shopware:8fefaf7d3bb9d53036ef4523c4fa39548b03ea75ba14d620167052cfc495ef81@database:3306/shopware?charset=utf8mb4
+      DATABASE_PASSWORD: 3a55d6ef65b0f06a8e98979eb85e5b79e6fc47edcc4c092e3ccd6840df8c3e0f
+      DATABASE_URL: mysql://shopware:3a55d6ef65b0f06a8e98979eb85e5b79e6fc47edcc4c092e3ccd6840df8c3e0f@database:3306/shopware?charset=utf8mb4
       REDIS_HOST: redis
       REDIS_PORT: '6379'
-      REDIS_PASSWORD: e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951
+      REDIS_PASSWORD: 3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a
       MAILER_DSN: null://localhost
-      LOCK_DSN: redis://:e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951@redis:6379/1
+      LOCK_DSN: redis://:3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a@redis:6379/1
       MESSENGER_TRANSPORT_DSN: doctrine://default?queue_name=async
       MESSENGER_TRANSPORT_LOW_PRIORITY_DSN: doctrine://default?queue_name=low_priority
       MESSENGER_TRANSPORT_FAILURE_DSN: doctrine://default?queue_name=failed
@@ -261,9 +261,9 @@ services:
       INSTALL_LOCALE: en-GB
       INSTALL_CURRENCY: EUR
       INSTALL_ADMIN_USERNAME: admin
-      INSTALL_ADMIN_PASSWORD: b23CR8s528DiMNTaS2rb
+      INSTALL_ADMIN_PASSWORD: 1OqewdJOM8i1TwmeFK5z
       PHP_SESSION_HANDLER: redis
-      PHP_SESSION_SAVE_PATH: tcp://redis:6379?auth=e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951
+      PHP_SESSION_SAVE_PATH: tcp://redis:6379?auth=3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a
       PHP_SESSION_COOKIE_LIFETIME: '0'
       PHP_SESSION_GC_MAXLIFETIME: '1440'
       PHP_MAX_UPLOAD_SIZE: 128M
@@ -305,8 +305,8 @@ services:
       '
     environment:
       APP_ENV: prod
-      APP_SECRET: 301bac95f0c3cccbe26be91c0266a6c8dbb598b52058d9d4849d11032f6ad73a43cf6373b9a0b34a73287b0ceb809eece3cbb71f85f5220a41e3141bd67189d4
-      INSTANCE_ID: c06b633897fa6d4dded1c1eb2b66791bf3c1dec83e2d35f502e07a33d1d12198
+      APP_SECRET: c9680d808df8721b41c8954e5d83c52728170e2b68a40a38c844624b3a5de1cffc7ebcb5b9d114bbd9ca2c4209e3fdc546c40461a75cfb0129f73f925ffd0ba2
+      INSTANCE_ID: c74bdb240403dd91272b255fc68458bedcec271cd51c87c93ef69158faccbe24
       APP_URL: http://localhost
       ENABLE_DEMO_DATA: '1'
       TRUSTED_PROXIES: private_ranges
@@ -316,13 +316,13 @@ services:
       DATABASE_PORT: '3306'
       DATABASE_NAME: shopware
       DATABASE_USER: shopware
-      DATABASE_PASSWORD: 8fefaf7d3bb9d53036ef4523c4fa39548b03ea75ba14d620167052cfc495ef81
-      DATABASE_URL: mysql://shopware:8fefaf7d3bb9d53036ef4523c4fa39548b03ea75ba14d620167052cfc495ef81@database:3306/shopware?charset=utf8mb4
+      DATABASE_PASSWORD: 3a55d6ef65b0f06a8e98979eb85e5b79e6fc47edcc4c092e3ccd6840df8c3e0f
+      DATABASE_URL: mysql://shopware:3a55d6ef65b0f06a8e98979eb85e5b79e6fc47edcc4c092e3ccd6840df8c3e0f@database:3306/shopware?charset=utf8mb4
       REDIS_HOST: redis
       REDIS_PORT: '6379'
-      REDIS_PASSWORD: e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951
+      REDIS_PASSWORD: 3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a
       MAILER_DSN: null://localhost
-      LOCK_DSN: redis://:e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951@redis:6379/1
+      LOCK_DSN: redis://:3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a@redis:6379/1
       MESSENGER_TRANSPORT_DSN: doctrine://default?queue_name=async
       MESSENGER_TRANSPORT_LOW_PRIORITY_DSN: doctrine://default?queue_name=low_priority
       MESSENGER_TRANSPORT_FAILURE_DSN: doctrine://default?queue_name=failed
@@ -332,9 +332,9 @@ services:
       INSTALL_LOCALE: en-GB
       INSTALL_CURRENCY: EUR
       INSTALL_ADMIN_USERNAME: admin
-      INSTALL_ADMIN_PASSWORD: b23CR8s528DiMNTaS2rb
+      INSTALL_ADMIN_PASSWORD: 1OqewdJOM8i1TwmeFK5z
       PHP_SESSION_HANDLER: redis
-      PHP_SESSION_SAVE_PATH: tcp://redis:6379?auth=e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951
+      PHP_SESSION_SAVE_PATH: tcp://redis:6379?auth=3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a
       PHP_SESSION_COOKIE_LIFETIME: '0'
       PHP_SESSION_GC_MAXLIFETIME: '1440'
       PHP_MAX_UPLOAD_SIZE: 128M
@@ -372,8 +372,8 @@ services:
       '
     environment:
       APP_ENV: prod
-      APP_SECRET: 301bac95f0c3cccbe26be91c0266a6c8dbb598b52058d9d4849d11032f6ad73a43cf6373b9a0b34a73287b0ceb809eece3cbb71f85f5220a41e3141bd67189d4
-      INSTANCE_ID: c06b633897fa6d4dded1c1eb2b66791bf3c1dec83e2d35f502e07a33d1d12198
+      APP_SECRET: c9680d808df8721b41c8954e5d83c52728170e2b68a40a38c844624b3a5de1cffc7ebcb5b9d114bbd9ca2c4209e3fdc546c40461a75cfb0129f73f925ffd0ba2
+      INSTANCE_ID: c74bdb240403dd91272b255fc68458bedcec271cd51c87c93ef69158faccbe24
       APP_URL: http://localhost
       ENABLE_DEMO_DATA: '1'
       TRUSTED_PROXIES: private_ranges
@@ -383,13 +383,13 @@ services:
       DATABASE_PORT: '3306'
       DATABASE_NAME: shopware
       DATABASE_USER: shopware
-      DATABASE_PASSWORD: 8fefaf7d3bb9d53036ef4523c4fa39548b03ea75ba14d620167052cfc495ef81
-      DATABASE_URL: mysql://shopware:8fefaf7d3bb9d53036ef4523c4fa39548b03ea75ba14d620167052cfc495ef81@database:3306/shopware?charset=utf8mb4
+      DATABASE_PASSWORD: 3a55d6ef65b0f06a8e98979eb85e5b79e6fc47edcc4c092e3ccd6840df8c3e0f
+      DATABASE_URL: mysql://shopware:3a55d6ef65b0f06a8e98979eb85e5b79e6fc47edcc4c092e3ccd6840df8c3e0f@database:3306/shopware?charset=utf8mb4
       REDIS_HOST: redis
       REDIS_PORT: '6379'
-      REDIS_PASSWORD: e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951
+      REDIS_PASSWORD: 3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a
       MAILER_DSN: null://localhost
-      LOCK_DSN: redis://:e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951@redis:6379/1
+      LOCK_DSN: redis://:3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a@redis:6379/1
       MESSENGER_TRANSPORT_DSN: doctrine://default?queue_name=async
       MESSENGER_TRANSPORT_LOW_PRIORITY_DSN: doctrine://default?queue_name=low_priority
       MESSENGER_TRANSPORT_FAILURE_DSN: doctrine://default?queue_name=failed
@@ -399,9 +399,9 @@ services:
       INSTALL_LOCALE: en-GB
       INSTALL_CURRENCY: EUR
       INSTALL_ADMIN_USERNAME: admin
-      INSTALL_ADMIN_PASSWORD: b23CR8s528DiMNTaS2rb
+      INSTALL_ADMIN_PASSWORD: 1OqewdJOM8i1TwmeFK5z
       PHP_SESSION_HANDLER: redis
-      PHP_SESSION_SAVE_PATH: tcp://redis:6379?auth=e4fea1cd2d2f699303caa49c7d9bd87b8fbefb55caa413a26a904a076a048951
+      PHP_SESSION_SAVE_PATH: tcp://redis:6379?auth=3b94aeafa70c15ca95be6f972570e9074a74028bcc319540e2eb7b47037cc46a
       PHP_SESSION_COOKIE_LIFETIME: '0'
       PHP_SESSION_GC_MAXLIFETIME: '1440'
       PHP_MAX_UPLOAD_SIZE: 128M
@@ -505,7 +505,7 @@ x-casaos:
   - amd64
   - arm64
   version: "6.7.8.2"
-  update_at: "2026-12-12"
+  update_at: "2026-12-13"
   website: https://www.shopware.com/
   repo: https://github.com/shopware/shopware
   docs: https://developer.shopware.com/

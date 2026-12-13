@@ -1,0 +1,78 @@
+name: feasible
+services:
+  feasible:
+    image: ghcr.io/feasible-analytics/feasible:0.0.79
+    restart: unless-stopped
+    expose:
+    - 19301
+    environment:
+      FEASIBLE_APP_BASE_URL: http://localhost
+      FEASIBLE_INGEST_SALT: eFB2zTjnShBsRUo8WHKUHx3FzdxCTnp9AAoOVpTQRNCin8Z7r4vyeAhtdessYBSD
+      FEASIBLE_INGEST_TRUSTED_PROXIES: 10.0.0.0/8,172.16.0.0/12
+      FEASIBLE_OPERATOR_EMAIL: admin@localhost
+    volumes:
+    - feasible-data:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+    - target: 19301
+      published: "19301"
+      protocol: tcp
+  migrate:
+    image: ghcr.io/feasible-analytics/feasible:0.0.79
+    restart: 'no'
+    command:
+    - db
+    - migrate
+    environment:
+      FEASIBLE_APP_BASE_URL: http://localhost
+      FEASIBLE_INGEST_SALT: eFB2zTjnShBsRUo8WHKUHx3FzdxCTnp9AAoOVpTQRNCin8Z7r4vyeAhtdessYBSD
+      FEASIBLE_OPERATOR_EMAIL: admin@localhost
+    volumes:
+    - feasible-data:/data
+  account:
+    image: ghcr.io/feasible-analytics/feasible:0.0.79
+    restart: 'no'
+    command:
+    - account
+    - create
+    - --email
+    - ${FEASIBLE_OPERATOR_EMAIL}
+    - --name
+    - Owner
+    environment:
+      FEASIBLE_APP_BASE_URL: http://localhost
+      FEASIBLE_INGEST_SALT: eFB2zTjnShBsRUo8WHKUHx3FzdxCTnp9AAoOVpTQRNCin8Z7r4vyeAhtdessYBSD
+      FEASIBLE_OPERATOR_EMAIL: admin@localhost
+    volumes:
+    - feasible-data:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+volumes:
+  feasible-data: {}
+x-casaos:
+  id: com.dokploy.feasible
+  main: feasible
+  index: /
+  port_map: "19301"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/feasible/icon.svg
+  title:
+    en_US: Feasible
+  tagline:
+    en_US: 'Feasible is self-hosted web analytics with no cookies: one Go binary with a SQLite data...'
+  description:
+    en_US: 'Feasible is self-hosted web analytics with no cookies: one Go binary with a SQLite database per account.'
+  author: Dokploy Community
+  developer: Feasible
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "0.0.79"
+  update_at: "2026-12-13"
+  website: https://feasible.lol/
+  repo: https://github.com/Feasible-Analytics/app.feasible.lol
+  docs: https://feasible.lol/docs/self-hosting/

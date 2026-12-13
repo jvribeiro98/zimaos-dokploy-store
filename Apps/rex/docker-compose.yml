@@ -1,0 +1,52 @@
+name: rex
+services:
+  rex:
+    image: ghcr.io/debridmediamanager/rex:0.7.0
+    restart: unless-stopped
+    network_mode: host
+    environment:
+    - REX_CLAIM=
+    volumes:
+    - rex-config:/config
+    stop_grace_period: 30s
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+  rex-addons:
+    image: ghcr.io/debridmediamanager/rex-addons:0.12.2
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+    - rex-addons-data:/data
+    depends_on:
+    - rex
+volumes:
+  rex-config: null
+  rex-addons-data: null
+x-casaos:
+  id: com.dokploy.rex
+  main: rex
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/rex/icon.svg
+  title:
+    en_US: rex
+  tagline:
+    en_US: rex is a server for the Plex apps that streams its library from addons and other source...
+  description:
+    en_US: rex is a server for the Plex apps that streams its library from addons and other sources over the web instead of
+      from a disk. Open TCP port 32400. After the first deploy, set REX_CLAIM to a fresh code from plex.tv/claim (from a Plex
+      account made for rex) and redeploy within five minutes.
+  author: Dokploy Community
+  developer: rex
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "0.7.0"
+  update_at: "2026-12-13"
+  website: https://rex.debridmediamanager.com/
+  repo: https://github.com/debridmediamanager/rex
+  docs: https://notes.debridmediamanager.com/rex/

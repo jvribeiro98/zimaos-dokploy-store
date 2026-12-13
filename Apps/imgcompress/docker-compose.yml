@@ -1,0 +1,38 @@
+name: imgcompress
+services:
+  imgcompress:
+    image: karimz1/imgcompress:1.0.0
+    restart: unless-stopped
+    environment:
+      MAX_UPLOAD_SIZE_MB: '1024'
+    expose:
+    - '5000'
+    ports:
+    - target: 5000
+      published: "5000"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.imgcompress
+  main: imgcompress
+  index: /
+  port_map: "5000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/imgcompress/icon.png
+  title:
+    en_US: ImgCompress
+  tagline:
+    en_US: ImgCompress is a self-hosted image processing toolbox — compression, conversion between...
+  description:
+    en_US: ImgCompress is a self-hosted image processing toolbox — compression, conversion between 70+ formats, an image editor,
+      AI upscaling and AI background removal — in a single web interface, running fully offline in one container.
+  author: Dokploy Community
+  developer: ImgCompress
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "1.0.0"
+  update_at: "2026-12-13"
+  website: https://imgcompress.karimzouine.com/
+  repo: https://github.com/karimz1/imgcompress
+  docs: https://imgcompress.karimzouine.com/

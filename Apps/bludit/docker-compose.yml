@@ -1,0 +1,40 @@
+name: bludit
+services:
+  bludit:
+    image: bludit/docker:3.20.0
+    restart: unless-stopped
+    expose:
+    - '80'
+    volumes:
+    - bludit-content:/var/www/html/bl-content
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  bludit-content: null
+x-casaos:
+  id: com.dokploy.bludit
+  main: bludit
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/bludit/icon.png
+  title:
+    en_US: Bludit
+  tagline:
+    en_US: Bludit is a flat-file CMS - a fast, simple and extensible content management system and...
+  description:
+    en_US: Bludit is a flat-file CMS - a fast, simple and extensible content management system and blog engine that stores
+      everything in JSON files, with no database to manage.
+  author: Dokploy Community
+  developer: Bludit
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "3.20.0"
+  update_at: "2026-12-13"
+  website: https://www.bludit.com/
+  repo: https://github.com/bludit/bludit
+  docs: https://docs.bludit.com/

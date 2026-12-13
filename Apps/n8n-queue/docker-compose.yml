@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=admin
-    - POSTGRES_PASSWORD=CIQJ8qZxNrbvML6SDuRMEV4M
+    - POSTGRES_PASSWORD=WaE8LIe3u2JxA4w9lbJvl1rt
     - POSTGRES_DB=n8n
     volumes:
     - postgres_data:/var/lib/postgresql/data
@@ -22,7 +22,7 @@ services:
     restart: unless-stopped
     command: redis-server --requirepass ${REDIS_PASSWORD}
     environment:
-    - REDIS_PASSWORD=ifRUi2NN9h4NGguyOcLDLmwH
+    - REDIS_PASSWORD=xwcSx8PdWIu4GX6sZYwUYMqv
     volumes:
     - redis_data:/data
     healthcheck:
@@ -42,14 +42,14 @@ services:
     - DB_POSTGRESDB_PORT=5432
     - DB_POSTGRESDB_DATABASE=n8n
     - DB_POSTGRESDB_USER=admin
-    - DB_POSTGRESDB_PASSWORD=CIQJ8qZxNrbvML6SDuRMEV4M
+    - DB_POSTGRESDB_PASSWORD=WaE8LIe3u2JxA4w9lbJvl1rt
     - EXECUTIONS_MODE=queue
     - QUEUE_BULL_REDIS_HOST=redis
     - QUEUE_BULL_REDIS_PORT=6379
-    - QUEUE_BULL_REDIS_PASSWORD=ifRUi2NN9h4NGguyOcLDLmwH
+    - QUEUE_BULL_REDIS_PASSWORD=xwcSx8PdWIu4GX6sZYwUYMqv
     - QUEUE_HEALTH_CHECK_ACTIVE=true
     - OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS=true
-    - N8N_ENCRYPTION_KEY=x7zo59cqcJjjUVxCma+x+yX+pFriWGdi/rb1mFzotDQ=
+    - N8N_ENCRYPTION_KEY=Gvc+yaDDfF4JEqD9nC4/ACTXYFdUElOswRR/rfRrNfs=
     - N8N_HOST=localhost
     - N8N_PORT=5678
     - N8N_PROTOCOL=http
@@ -90,13 +90,13 @@ services:
     - DB_POSTGRESDB_PORT=5432
     - DB_POSTGRESDB_DATABASE=n8n
     - DB_POSTGRESDB_USER=admin
-    - DB_POSTGRESDB_PASSWORD=CIQJ8qZxNrbvML6SDuRMEV4M
+    - DB_POSTGRESDB_PASSWORD=WaE8LIe3u2JxA4w9lbJvl1rt
     - EXECUTIONS_MODE=queue
     - QUEUE_BULL_REDIS_HOST=redis
     - QUEUE_BULL_REDIS_PORT=6379
-    - QUEUE_BULL_REDIS_PASSWORD=ifRUi2NN9h4NGguyOcLDLmwH
+    - QUEUE_BULL_REDIS_PASSWORD=xwcSx8PdWIu4GX6sZYwUYMqv
     - QUEUE_HEALTH_CHECK_ACTIVE=true
-    - N8N_ENCRYPTION_KEY=x7zo59cqcJjjUVxCma+x+yX+pFriWGdi/rb1mFzotDQ=
+    - N8N_ENCRYPTION_KEY=Gvc+yaDDfF4JEqD9nC4/ACTXYFdUElOswRR/rfRrNfs=
     - NODE_ENV=production
     - GENERIC_TIMEZONE=Europe/Berlin
     depends_on:
@@ -135,7 +135,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.30.4"
-  update_at: "2026-12-12"
+  update_at: "2026-12-13"
   website: https://n8n.io/
   repo: https://github.com/n8n-io/n8n
   docs: https://docs.n8n.io/hosting/scaling/queue-mode/

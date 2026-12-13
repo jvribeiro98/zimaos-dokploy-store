@@ -1,0 +1,40 @@
+name: redis-insight
+services:
+  redis-insight:
+    image: redis/redisinsight:3.10.2
+    restart: unless-stopped
+    expose:
+    - '5540'
+    volumes:
+    - redisinsight-data:/data
+    ports:
+    - target: 5540
+      published: "5540"
+      protocol: tcp
+volumes:
+  redisinsight-data: null
+x-casaos:
+  id: com.dokploy.redis-insight
+  main: redis-insight
+  index: /
+  port_map: "5540"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/redis-insight/icon.svg
+  title:
+    en_US: Redis Insight
+  tagline:
+    en_US: Redis Insight is the official visual GUI for Redis by Redis - browse and edit keys, run...
+  description:
+    en_US: Redis Insight is the official visual GUI for Redis by Redis - browse and edit keys, run commands in the built-in
+      CLI, profile queries and monitor your Redis databases.
+  author: Dokploy Community
+  developer: Redis Insight
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "3.10.2"
+  update_at: "2026-12-13"
+  website: https://redis.io/insight/
+  repo: https://github.com/RedisInsight/RedisInsight
+  docs: https://redis.io/insight/

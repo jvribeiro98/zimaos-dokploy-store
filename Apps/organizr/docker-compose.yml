@@ -1,0 +1,40 @@
+name: organizr
+services:
+  organizr:
+    image: organizr/organizr:latest@sha256:52183b1eeb25632e68b677adafbcbaa5436d62cbbbe049edd4fcfa527baa0b1d
+    restart: unless-stopped
+    environment:
+      TZ: Etc/UTC
+    volumes:
+    - organizr-config:/config
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  organizr-config: null
+x-casaos:
+  id: com.dokploy.organizr
+  main: organizr
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/organizr/icon.png
+  title:
+    en_US: Organizr
+  tagline:
+    en_US: Organizr is a self-hosted HTPC and homelab services organizer that puts all of your ser...
+  description:
+    en_US: Organizr is a self-hosted HTPC and homelab services organizer that puts all of your server's web services behind
+      one unified dashboard, with custom tabs, user accounts and access control. Deploy it with Dokploy in a few clicks.
+  author: Dokploy Community
+  developer: Organizr
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  version: "52183b1eeb25632e68b677adafbcbaa5436d62cbbbe049edd4fcfa527baa0b1d"
+  update_at: "2026-12-13"
+  website: https://organizr.app/
+  repo: https://github.com/causefx/Organizr
+  docs: https://docs.organizr.app/

@@ -1,0 +1,51 @@
+name: rivet
+services:
+  rivet:
+    image: rivetdev/engine:2.3.31
+    restart: unless-stopped
+    environment:
+    - RIVET__FILE_SYSTEM__PATH=/data
+    - RIVET__AUTH__ADMIN_TOKEN=g5sLX2c8XUC5mD4dJeGRSaeWt0WfbWYJ
+    expose:
+    - '6420'
+    volumes:
+    - rivet_data:/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -qO- http://127.0.0.1:6420/health || curl -f http://127.0.0.1:6420/health || exit 1
+      interval: 5s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    ports:
+    - target: 6420
+      published: "6420"
+      protocol: tcp
+volumes:
+  rivet_data: null
+x-casaos:
+  id: com.dokploy.rivet
+  main: rivet
+  index: /
+  port_map: "6420"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/rivet/icon.svg
+  title:
+    en_US: Rivet
+  tagline:
+    en_US: Rivet is an open-source orchestrator for stateful, long-lived Actors - the self-hosted...
+  description:
+    en_US: Rivet is an open-source orchestrator for stateful, long-lived Actors - the self-hosted Rivet Engine that schedules,
+      routes and persists actor workloads and serves its API and dashboard on port 6420.
+  author: Dokploy Community
+  developer: Rivet
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "2.3.31"
+  update_at: "2026-12-13"
+  website: https://rivet.dev
+  repo: https://github.com/rivet-dev/rivet
+  docs: https://rivet.dev/docs

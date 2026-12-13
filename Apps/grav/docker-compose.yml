@@ -1,0 +1,40 @@
+name: grav
+services:
+  grav:
+    image: getgrav/grav:php8.4
+    restart: unless-stopped
+    volumes:
+    - grav_site:/var/www/html
+    expose:
+    - '80'
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  grav_site: null
+x-casaos:
+  id: com.dokploy.grav
+  main: grav
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/grav/icon.png
+  title:
+    en_US: Grav
+  tagline:
+    en_US: 'Grav is a modern, fast, flat-file CMS: content lives in Markdown files, no database needed'
+  description:
+    en_US: 'Grav is a modern, fast, flat-file CMS: content lives in Markdown files, no database needed. This template runs
+      the official Grav image with the Admin panel; Grav auto-installs into a persistent volume on first start.'
+  author: Dokploy Community
+  developer: Grav
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "2.2.32"
+  update_at: "2026-12-13"
+  website: https://getgrav.org
+  repo: https://github.com/getgrav/grav
+  docs: https://learn.getgrav.org

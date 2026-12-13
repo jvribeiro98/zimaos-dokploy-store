@@ -1,0 +1,64 @@
+name: electricsql
+services:
+  electricsql:
+    image: electricsql/electric:1.8.1
+    environment:
+    - DATABASE_URL=postgresql://postgres:LVtHn8ndJnjx8ZpMwvlX9pNnqdG6LqTA@postgres:5432/electric?sslmode=disable
+    - ELECTRIC_SECRET=lO7Va7M3WF6XoCOFmBfIVTuC6jopjHir
+    expose:
+    - '3000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  postgres:
+    image: postgres:16-alpine
+    environment:
+    - POSTGRES_DB=electric
+    - POSTGRES_USER=postgres
+    - POSTGRES_PASSWORD=LVtHn8ndJnjx8ZpMwvlX9pNnqdG6LqTA
+    command:
+    - postgres
+    - -c
+    - wal_level=logical
+    volumes:
+    - electric-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U postgres -d electric
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+volumes:
+  electric-pgdata: null
+x-casaos:
+  id: com.dokploy.electricsql
+  main: electricsql
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/electricsql/icon.png
+  title:
+    en_US: ElectricSQL
+  tagline:
+    en_US: 'Electric is the real-time sync engine behind ElectricSQL: it streams changes out of Pos...'
+  description:
+    en_US: 'Electric is the real-time sync engine behind ElectricSQL: it streams changes out of Postgres (via logical replication)
+      to clients over HTTP, so apps can sync data to the edge, browsers and devices with the Shape API.'
+  author: Dokploy Community
+  developer: ElectricSQL
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "1.8.1"
+  update_at: "2026-12-13"
+  website: https://electric-sql.com
+  repo: https://github.com/neondatabase/electric
+  docs: https://electric-sql.com/docs

@@ -1,0 +1,42 @@
+name: embystat
+services:
+  embystat:
+    image: uping/embystat:beta-linux-x64
+    restart: unless-stopped
+    expose:
+    - 6555
+    environment:
+    - TZ=Africa/Cairo
+    volumes:
+    - config:/app/config
+    ports:
+    - target: 6555
+      published: "6555"
+      protocol: tcp
+volumes:
+  config: {}
+x-casaos:
+  id: com.dokploy.embystat
+  main: embystat
+  index: /
+  port_map: "6555"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/embystat/icon.png
+  title:
+    en_US: EmbyStat
+  tagline:
+    en_US: EmbyStat is a personal web server that calculates all kinds of statistics from your loc...
+  description:
+    en_US: EmbyStat is a personal web server that calculates all kinds of statistics from your local Emby server — library,
+      user and playback statistics presented in a web dashboard.
+  author: Dokploy Community
+  developer: EmbyStat
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "0.2.0-beta"
+  update_at: "2026-12-13"
+  website: https://github.com/mregni/EmbyStat
+  repo: https://github.com/mregni/EmbyStat
+  docs: https://github.com/mregni/EmbyStat/wiki

@@ -220,10 +220,10 @@ services:
     - sites:/home/frappe/frappe-bench/sites
     environment:
       SITE_NAME: localhost
-      ADMIN_PASSWORD: yZRGNLr1J5Pgurq0II4p1qss5d0wQPDo
+      ADMIN_PASSWORD: Wii0NHf8ksBcZ7rTx3xm2qsgqUlMLlOm
       DB_HOST: db
       DB_PORT: ${DB_PORT:-3306}
-      DB_ROOT_PASSWORD: DRrlqmoQJbO03CEGQyNREWnKI7ixDTgb
+      DB_ROOT_PASSWORD: EaILtBUokZFuqMaFtb1evvZrlONN4SL8
       INSTALL_APP_ARGS: --install-app hrms
     restart: unless-stopped
   migration:
@@ -263,8 +263,8 @@ services:
     - --skip-character-set-client-handshake
     - --skip-innodb-read-only-compressed
     environment:
-    - MYSQL_ROOT_PASSWORD=DRrlqmoQJbO03CEGQyNREWnKI7ixDTgb
-    - MARIADB_ROOT_PASSWORD=DRrlqmoQJbO03CEGQyNREWnKI7ixDTgb
+    - MYSQL_ROOT_PASSWORD=EaILtBUokZFuqMaFtb1evvZrlONN4SL8
+    - MARIADB_ROOT_PASSWORD=EaILtBUokZFuqMaFtb1evvZrlONN4SL8
     volumes:
     - db-data:/var/lib/mysql
     restart: unless-stopped
@@ -350,7 +350,7 @@ x-casaos:
   - amd64
   - arm64
   version: "ersion-15"
-  update_at: "2026-12-12"
+  update_at: "2026-12-13"
   website: https://frappe.io/hr
   repo: https://github.com/frappe/hrms
   docs: https://docs.frappe.io/hr

@@ -1,0 +1,51 @@
+name: nightingale
+services:
+  nightingale:
+    image: flashcatcloud/nightingale:9.4.0
+    restart: unless-stopped
+    command:
+    - python
+    - /app/start.py
+    environment:
+      N9E_INITIAL_PASSWORD: trShu8lqINx7jTG4tjwMdTVtxxHo8cKR
+    expose:
+    - '17000'
+    volumes:
+    - nightingale-data:/app/data
+    - /DATA/AppData/$AppID/start.py:/app/start.py:ro
+    ports:
+    - target: 17000
+      published: "17000"
+      protocol: tcp
+volumes:
+  nightingale-data: null
+x-casaos:
+  id: com.dokploy.nightingale
+  main: nightingale
+  index: /
+  port_map: "17000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/nightingale/icon.png
+  title:
+    en_US: Nightingale (n9e)
+  tagline:
+    en_US: Open-Source Alerting for Your Existing Stack
+  description:
+    en_US: Open-Source Alerting for Your Existing Stack. Nightingale (n9e) is an open-source alerting engine. Manage rules
+      across Prometheus, VictoriaMetrics, Elasticsearch and ClickHouse, and send alerts to Slack or PagerDuty. The built-in
+      AI agent helps write and troubleshoot rules.
+  author: Dokploy Community
+  developer: Nightingale (n9e)
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "9.4.0"
+  update_at: "2026-12-13"
+  website: https://n9e.io/
+  repo: https://github.com/ccfos/nightingale
+  docs: https://n9e.io/docs/
+  tips:
+    before_install:
+      en_US: Imported from Dokploy. Default config files were extracted to the app's files/ folder (start.py). Review environment
+        variables before starting.

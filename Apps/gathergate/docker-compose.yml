@@ -1,7 +1,7 @@
 name: gathergate
 services:
   gathergate:
-    image: ghcr.io/faas19/gathergate:1.1.1
+    image: ghcr.io/faas19/gathergate:1.4.0
     user: 1000:1000
     restart: unless-stopped
     expose:
@@ -13,7 +13,7 @@ services:
     - DATA_DIR=/data
     - TRUST_PROXY=true
     - BASE_URL=https://localhost
-    - MASTER_KEY=c252cedfd587807eab6aad4a66b0b77a3fc8082a0410a880cb1f07c5554c8561aee147f1c79724dfcd84ecc629211c4ee6dd0631db1f49037c276438218ad8d0
+    - MASTER_KEY=7ff238a4788d6c299497b3898fc93c4428885115d4d8bec8eb2d95b8f9d67d1b8fe785cabf10a58102f305654204b78724bc1137b7d2a5d4e98f30381c9c4173
     - TZ=UTC
     volumes:
     - gathergate_data:/data
@@ -61,8 +61,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "1.1.1"
-  update_at: "2026-12-12"
+  version: "1.4.0"
+  update_at: "2026-12-13"
   website: https://gathergate.app
   repo: https://github.com/FAAS19/gathergate
   docs: https://gathergate.app/docs/

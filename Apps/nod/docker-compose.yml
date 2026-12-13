@@ -1,0 +1,217 @@
+name: nod
+services:
+  nod:
+    build:
+      context: https://github.com/n8n-io/nod.git#9c58eeb998ca4c5d4ee9f645d739303ed82c3c30
+      dockerfile: deployment/self-host/Dockerfile
+    image: nod-server:local
+    restart: unless-stopped
+    init: true
+    environment:
+      NODE_ENV: production
+      NOD_ENVIRONMENT: production
+      NOD_HOST: 0.0.0.0
+      PORT: '4310'
+      NOD_DATA_ROOT: /var/lib/nod
+      NOD_PUBLIC_URL: https://localhost}
+      NOD_AUTH_TOKEN: 9KVSs2tsfo28saEp1zJsfBzV6HRUvSeqV0Ae8WXiGeKqD9tKJAFyY6vUMqyhaixy
+      NOD_VAULT_KEY: ${NOD_VAULT_KEY:?Set NOD_VAULT_KEY in the template variables}
+      DATABASE_URL: postgres://nod:HIGwA2dP1WhmjgmadtGc9FCW3qdIiBtR@postgres:5432/nod
+      DOCKER_HOST: tcp://runtime:2375
+      WORKSPACE_CONTAINER: nod-workspace-${COMPOSE_PROJECT_NAME:-nod-server}
+      BROWSER_CONTAINER: nod-browser-${COMPOSE_PROJECT_NAME:-nod-server}
+    expose:
+    - 4310
+    volumes:
+    - server-data:/var/lib/nod
+    - workspace-data:/var/lib/nod/workspaces
+    tmpfs:
+    - /tmp:uid=1000,gid=1000,mode=1777,size=256m
+    read_only: true
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    pids_limit: 512
+    mem_limit: 2g
+    depends_on:
+      postgres:
+        condition: service_healthy
+      runtime:
+        condition: service_started
+      browser:
+        condition: service_healthy
+      workspace:
+        condition: service_started
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - /app/healthcheck.mjs
+      interval: 15s
+      timeout: 6s
+      retries: 10
+      start_period: 60s
+    ports:
+    - target: 4310
+      published: "4310"
+      protocol: tcp
+  postgres:
+    image: postgres:17-alpine@sha256:eee6c6e1b0894fa4fe0075eb054af9fd1cf39a35321c2d4110626cfe506411fb
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nod
+      POSTGRES_PASSWORD: HIGwA2dP1WhmjgmadtGc9FCW3qdIiBtR
+      POSTGRES_DB: nod
+    volumes:
+    - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U nod -d nod
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  runtime:
+    build:
+      context: https://github.com/n8n-io/nod.git#9c58eeb998ca4c5d4ee9f645d739303ed82c3c30:deployment/self-host
+      dockerfile_inline: 'FROM node:24.21.0-bookworm-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20
+
+        WORKDIR /app
+
+        COPY docker-proxy.mjs /app/docker-proxy.mjs
+
+        '
+    image: nod-runtime:local
+    restart: unless-stopped
+    init: true
+    command:
+    - node
+    - /app/docker-proxy.mjs
+    environment:
+      WORKSPACE_CONTAINER: nod-workspace-${COMPOSE_PROJECT_NAME:-nod-server}
+      BROWSER_CONTAINER: nod-browser-${COMPOSE_PROJECT_NAME:-nod-server}
+    volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+    read_only: true
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 128m
+  browser:
+    build:
+      context: https://github.com/n8n-io/nod.git#9c58eeb998ca4c5d4ee9f645d739303ed82c3c30
+      dockerfile: Dockerfile.browser
+    image: nod-browser:local
+    container_name: nod-browser-${COMPOSE_PROJECT_NAME:-nod-server}
+    hostname: nod-browser
+    restart: unless-stopped
+    init: true
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    read_only: true
+    pids_limit: 1024
+    mem_limit: 3g
+    shm_size: 512m
+    volumes:
+    - browser-data:/data
+    tmpfs:
+    - /tmp:size=512m
+    - /home/node:uid=1000,gid=1000,mode=700,size=256m
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - const s=require("node:net").connect("/data/control.sock");s.on("connect",()=>{s.end();process.exit(0)});s.on("error",()=>process.exit(1))
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  workspace:
+    build:
+      context: https://github.com/n8n-io/nod.git#9c58eeb998ca4c5d4ee9f645d739303ed82c3c30
+      dockerfile: Dockerfile.workspace
+    image: nod-workspace:local
+    container_name: nod-workspace-${COMPOSE_PROJECT_NAME:-nod-server}
+    restart: unless-stopped
+    init: true
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    pids_limit: 512
+    mem_limit: 2g
+    volumes:
+    - workspace-data:/workspace
+    - workspace-tools:/home/node
+    network_mode: service:workspace-network
+    depends_on:
+      workspace-network:
+        condition: service_healthy
+        restart: true
+    command:
+    - sleep
+    - infinity
+  workspace-network:
+    image: nod-workspace:local
+    pull_policy: never
+    user: root
+    restart: unless-stopped
+    init: true
+    entrypoint: /usr/local/bin/nod-workspace-network
+    cap_drop:
+    - ALL
+    cap_add:
+    - NET_ADMIN
+    security_opt:
+    - no-new-privileges:true
+    read_only: true
+    tmpfs:
+    - /tmp:size=1m
+    pids_limit: 32
+    mem_limit: 64m
+    healthcheck:
+      test:
+      - CMD
+      - test
+      - -f
+      - /tmp/network-ready
+      interval: 2s
+      timeout: 3s
+      retries: 10
+volumes:
+  server-data: {}
+  postgres-data: {}
+  workspace-data: {}
+  workspace-tools: {}
+  browser-data: {}
+x-casaos:
+  id: com.dokploy.nod
+  main: nod
+  index: /
+  port_map: "4310"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/nod/icon.svg
+  title:
+    en_US: Nod
+  tagline:
+    en_US: 'Nod is n8n''s open-source personal agent with its own computer: it works in its own brow...'
+  description:
+    en_US: 'Nod is n8n''s open-source personal agent with its own computer: it works in its own browser and workspace to chase
+      invoices, prep your calls and cancel trials on real websites, and it asks before it acts. It runs entirely on your server,
+      with the AI provider you choose.'
+  author: Dokploy Community
+  developer: Nod
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "0.1.0-9c58eeb"
+  update_at: "2026-12-13"
+  website: https://nod.n8n.io
+  repo: https://github.com/n8n-io/nod
+  docs: https://nod.n8n.io

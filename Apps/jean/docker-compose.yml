@@ -1,0 +1,49 @@
+name: jean
+services:
+  jean:
+    image: ghcr.io/coollabsio/jean-server:v1.0.20
+    environment:
+    - JEAN_TOKEN=YfEPcinmwpq8nTvDrY7rx31WAkiLvZdDXiHT4I1Wjm8TuEBu
+    - JEAN_HEADLESS=1
+    - JEAN_HOST=0.0.0.0
+    - JEAN_PORT=3456
+    - JEAN_DATA_DIR=/home/jean/.local/share/com.jean.desktop
+    - JEAN_ALLOW_NATIVE_OPEN=0
+    - JEAN_ALLOWED_ORIGINS=http://localhost
+    expose:
+    - '3456'
+    volumes:
+    - jean-data:/home/jean/.local/share/com.jean.desktop
+    restart: unless-stopped
+    ports:
+    - target: 3456
+      published: "3456"
+      protocol: tcp
+volumes:
+  jean-data: null
+x-casaos:
+  id: com.dokploy.jean
+  main: jean
+  index: /
+  port_map: "3456"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/jean/icon.png
+  title:
+    en_US: Jean
+  tagline:
+    en_US: 'Jean is an open-source AI coding-agent manager by CoolLabs: a desktop and server app to...'
+  description:
+    en_US: 'Jean is an open-source AI coding-agent manager by CoolLabs: a desktop and server app to run, orchestrate and chat
+      with multiple AI coding backends (Claude Code, Codex and others) across your projects, with a built-in terminal and
+      git tooling.'
+  author: Dokploy Community
+  developer: Jean
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "1.0.20"
+  update_at: "2026-12-13"
+  website: https://jean.build
+  repo: https://github.com/coollabsio/jean
+  docs: https://jean.build

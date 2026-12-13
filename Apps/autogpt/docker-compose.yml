@@ -1,0 +1,50 @@
+name: autogpt
+services:
+  autogpt:
+    image: significantgravitas/autogpt:v0.12.2
+    restart: unless-stopped
+    expose:
+    - 3000
+    shm_size: 2g
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    environment:
+      AUTOGPT_PUBLIC_URL: http://localhost
+      AUTH_SIGNUP_ALLOWLIST: ${AUTH_SIGNUP_ALLOWLIST:?Set AUTH_SIGNUP_ALLOWLIST to the email you will sign up with}
+      AUTH_ALLOW_NEW_ACCOUNTS: 'true'
+      OPEN_ROUTER_API_KEY: ''
+      OPENAI_API_KEY: ''
+    volumes:
+    - autogpt-data:/data
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+volumes:
+  autogpt-data: {}
+x-casaos:
+  id: com.dokploy.autogpt
+  main: autogpt
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/autogpt/icon.png
+  title:
+    en_US: AutoGPT
+  tagline:
+    en_US: AutoGPT gives you a team of AI experts for research, content, sales, and operations
+  description:
+    en_US: AutoGPT gives you a team of AI experts for research, content, sales, and operations.
+  author: Dokploy Community
+  developer: AutoGPT
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "0.12.2"
+  update_at: "2026-12-13"
+  website: https://agpt.co
+  repo: https://github.com/Significant-Gravitas/AutoGPT
+  docs: https://agpt.co/docs/platform/self-hosting/single-container

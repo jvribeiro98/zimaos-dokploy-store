@@ -1,0 +1,82 @@
+name: almyty
+services:
+  almyty:
+    image: almyty/almyty:0.2.59
+    restart: unless-stopped
+    expose:
+    - 3000
+    environment:
+    - PORT=3000
+    - DATABASE_HOST=postgres
+    - DATABASE_PORT=5432
+    - DATABASE_USERNAME=almyty
+    - DATABASE_PASSWORD=6fkIHy50ctWctBhJC6ittiwho6K6Ezzw
+    - DATABASE_NAME=almyty
+    - DB_SSL=false
+    - REDIS_HOST=redis
+    - REDIS_PORT=6379
+    - JWT_SECRET=gwM2HaU3OiF6MK2YQaIQagVxYxmB8ZxBXMDrcWt9YMvpKfDUmSv5l8N4lUp3IYX6
+    - ENCRYPTION_KEY=YWQBDCsFDVZfxxaUvEo1DSj10y9l5wq4GKSNFaWfVOjmGEcnFSJf4SsOefZA5Ky3
+    - ALLOW_INSECURE_HTTP=true
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg16
+    restart: unless-stopped
+    environment:
+    - POSTGRES_DB=almyty
+    - POSTGRES_USER=almyty
+    - POSTGRES_PASSWORD=6fkIHy50ctWctBhJC6ittiwho6K6Ezzw
+    volumes:
+    - almyty-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U almyty -d almyty
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+    - redis-server
+    - --appendonly
+    - 'yes'
+    volumes:
+    - almyty-redis:/data
+volumes:
+  almyty-postgres: null
+  almyty-redis: null
+x-casaos:
+  id: com.dokploy.almyty
+  main: almyty
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/almyty/icon.svg
+  title:
+    en_US: almyty
+  tagline:
+    en_US: Open platform for building, deploying, and running AI agents
+  description:
+    en_US: Open platform for building, deploying, and running AI agents. Build your team's AI assistant with the models and
+      tools you choose, then use it in Slack, web chat or your application.
+  author: Dokploy Community
+  developer: almyty
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "0.2.59"
+  update_at: "2026-12-13"
+  website: https://almyty.com
+  repo: https://github.com/almyty-inc/almyty
+  docs: https://docs.almyty.com/self-hosting

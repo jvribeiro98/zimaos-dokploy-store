@@ -1,0 +1,40 @@
+name: nezha
+services:
+  nezha:
+    image: ghcr.io/nezhahq/nezha:v1.9.10
+    restart: unless-stopped
+    expose:
+    - '8008'
+    volumes:
+    - nezha-data:/dashboard/data
+    ports:
+    - target: 8008
+      published: "8008"
+      protocol: tcp
+volumes:
+  nezha-data: null
+x-casaos:
+  id: com.dokploy.nezha
+  main: nezha
+  index: /
+  port_map: "8008"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/nezha/icon.png
+  title:
+    en_US: Nezha
+  tagline:
+    en_US: Nezha is a lightweight server monitoring and operations tool - a self-hosted dashboard...
+  description:
+    en_US: Nezha is a lightweight server monitoring and operations tool - a self-hosted dashboard for real-time status, alerts
+      and remote management of all your servers from one place.
+  author: Dokploy Community
+  developer: Nezha
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "1.9.10"
+  update_at: "2026-12-13"
+  website: https://nezha.wiki/
+  repo: https://github.com/nezhahq/nezha
+  docs: https://nezha.wiki/

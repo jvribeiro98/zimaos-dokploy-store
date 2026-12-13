@@ -1,0 +1,42 @@
+name: shaarli
+services:
+  shaarli:
+    image: shaarli/shaarli:v0.16.11
+    restart: unless-stopped
+    expose:
+    - '80'
+    volumes:
+    - shaarli-data:/var/www/shaarli/data
+    - shaarli-cache:/var/www/shaarli/cache
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  shaarli-data: null
+  shaarli-cache: null
+x-casaos:
+  id: com.dokploy.shaarli
+  main: shaarli
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/shaarli/icon.png
+  title:
+    en_US: Shaarli
+  tagline:
+    en_US: Shaarli is a minimalist, database-free bookmarking service and link sharing application...
+  description:
+    en_US: Shaarli is a minimalist, database-free bookmarking service and link sharing application - save, organize and share
+      your bookmarks with tags, notes, an RSS feed and a picture wall.
+  author: Dokploy Community
+  developer: Shaarli
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.16.11"
+  update_at: "2026-12-13"
+  website: https://shaarli.github.io/
+  repo: https://github.com/shaarli/Shaarli
+  docs: https://shaarli.readthedocs.io/en/master/

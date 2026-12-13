@@ -1,0 +1,46 @@
+name: tessera
+services:
+  tessera:
+    image: ghcr.io/limatura/tessera:1.0.1
+    init: true
+    restart: unless-stopped
+    expose:
+    - 12923
+    volumes:
+    - tessera-data:/data
+    environment:
+      TESSERA_SERVER__HOST: 0.0.0.0
+      TESSERA_SERVER__PORT: 12923
+      TESSERA_DATABASE__URL: sqlite:///data/tessera.db?mode=rwc
+      TESSERA_SERVER__DATA_DIR: /data
+    ports:
+    - target: 12923
+      published: "12923"
+      protocol: tcp
+volumes:
+  tessera-data: {}
+x-casaos:
+  id: com.dokploy.tessera
+  main: tessera
+  index: /
+  port_map: "12923"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/tessera/icon.svg
+  title:
+    en_US: Tessera
+  tagline:
+    en_US: Self-hosted file and note sharing that cleans up after itself
+  description:
+    en_US: Self-hosted file and note sharing that cleans up after itself. Expiring links, optional passwords and download
+      limits, with an admin panel built in.
+  author: Dokploy Community
+  developer: Tessera
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "1.0.1"
+  update_at: "2026-12-13"
+  website: https://github.com/Limatura/tessera
+  repo: https://github.com/Limatura/tessera
+  docs: https://tessera-docs-three.vercel.app

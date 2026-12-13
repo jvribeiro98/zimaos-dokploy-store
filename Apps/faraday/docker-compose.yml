@@ -1,0 +1,104 @@
+name: faraday
+services:
+  faraday:
+    image: faradaysec/faraday:5.26.0
+    restart: unless-stopped
+    entrypoint: /entrypoint.sh
+    depends_on:
+    - db
+    - redis
+    environment:
+    - PGSQL_USER=postgres
+    - PGSQL_PASSWD=zuXRFdll88WqOuHMVv4mKJn1Ck1w0jkf
+    - PGSQL_HOST=db
+    - PGSQL_DBNAME=faraday
+    - REDIS_SERVER=redis
+    volumes:
+    - faraday:/home/faraday/.faraday
+    expose:
+    - '5985'
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:5985/_api/config
+      interval: 20s
+      timeout: 5s
+      retries: 10
+    ports:
+    - target: 5985
+      published: "5985"
+      protocol: tcp
+  faraday-worker:
+    image: faradaysec/faraday:5.26.0
+    restart: unless-stopped
+    command:
+    - faraday-worker
+    depends_on:
+      faraday:
+        condition: service_healthy
+    environment:
+    - PGSQL_USER=postgres
+    - PGSQL_PASSWD=zuXRFdll88WqOuHMVv4mKJn1Ck1w0jkf
+    - PGSQL_HOST=db
+    - PGSQL_DBNAME=faraday
+    - REDIS_SERVER=redis
+    volumes:
+    - faraday:/home/faraday/.faraday
+  faraday-beat:
+    image: faradaysec/faraday:5.26.0
+    restart: unless-stopped
+    command:
+    - faraday-beat
+    depends_on:
+      faraday:
+        condition: service_healthy
+    environment:
+    - PGSQL_USER=postgres
+    - PGSQL_PASSWD=zuXRFdll88WqOuHMVv4mKJn1Ck1w0jkf
+    - PGSQL_HOST=db
+    - PGSQL_DBNAME=faraday
+    - REDIS_SERVER=redis
+    volumes:
+    - faraday:/home/faraday/.faraday
+  db:
+    image: postgres:12.7-alpine
+    restart: unless-stopped
+    environment:
+    - POSTGRES_USER=postgres
+    - POSTGRES_PASSWORD=zuXRFdll88WqOuHMVv4mKJn1Ck1w0jkf
+    - POSTGRES_DB=faraday
+    volumes:
+    - db:/var/lib/postgresql/data
+  redis:
+    image: redis:8.4-alpine
+    restart: unless-stopped
+volumes:
+  db: null
+  faraday: null
+x-casaos:
+  id: com.dokploy.faraday
+  main: faraday
+  index: /
+  port_map: "5985"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/faraday/icon.svg
+  title:
+    en_US: Faraday
+  tagline:
+    en_US: Faraday is an open-source, web-based vulnerability management platform that centralizes...
+  description:
+    en_US: Faraday is an open-source, web-based vulnerability management platform that centralizes findings from 120+ security
+      tools into collaborative workspaces, with agents to run scans and normalize, deduplicate and triage results.
+  author: Dokploy Community
+  developer: Faraday
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "5.26.0"
+  update_at: "2026-12-13"
+  website: https://faradaysec.com
+  repo: https://github.com/infobyte/faraday
+  docs: https://docs.faradaysec.com

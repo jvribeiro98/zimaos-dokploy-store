@@ -1,0 +1,57 @@
+name: ai-relay
+services:
+  ai-relay:
+    image: ghcr.io/moyufamily/ai-relay:3.3.2
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      HOSTNAME: 0.0.0.0
+      RELAY_DATA_DIR: /app/data
+      RELAY_API_KEY: XRowMPz1lx8Bhg5JxrtfLdNOIuSIjfby
+      RELAY_ADMIN_KEY: uxwth2CG8gC4xN0YAwqIMVaq7PTb96LF
+      DEPLOY_URL: https://localhost
+      ENABLE_SELF_HOSTED_CRON: 'true'
+    volumes:
+    - ai-relay-data:/app/data
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - 'fetch(''http://127.0.0.1:3000/health?liveness=1'').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))'
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+volumes:
+  ai-relay-data: null
+x-casaos:
+  id: com.dokploy.ai-relay
+  main: ai-relay
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/ai-relay/icon.svg
+  title:
+    en_US: AI Relay
+  tagline:
+    en_US: Lightweight personal multi-relay AI API gateway uniting OpenAI (/v1, /v1/responses), Cl...
+  description:
+    en_US: Lightweight personal multi-relay AI API gateway uniting OpenAI (/v1, /v1/responses), Claude (/v1/messages), and
+      Gemini Native (/v1beta) for Claude Code, Codex, and Antigravity with Tier failover, 429 cooldown, and balance probing.
+  author: Dokploy Community
+  developer: AI Relay
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "3.3.2"
+  update_at: "2026-12-13"
+  website: https://airelay.moyuday.com/demo
+  repo: https://github.com/MoyuFamily/ai-relay
+  docs: https://github.com/MoyuFamily/ai-relay/blob/main/docs/AGENT-OPS.md

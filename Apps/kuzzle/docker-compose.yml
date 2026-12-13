@@ -1,0 +1,61 @@
+name: kuzzle
+services:
+  kuzzle:
+    image: kuzzleio/kuzzle:2.63.1
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      kuzzle_services__storageEngine__client__node: http://elasticsearch:9200
+      kuzzle_services__internalCache__node__host: redis
+      kuzzle_services__memoryStorage__node__host: redis
+    depends_on:
+    - elasticsearch
+    - redis
+    expose:
+    - '7512'
+    ports:
+    - target: 7512
+      published: "7512"
+      protocol: tcp
+  elasticsearch:
+    image: kuzzleio/elasticsearch:7.17.29
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      cluster.name: kuzzle
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    volumes:
+    - kuzzle-esdata:/usr/share/elasticsearch/data
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+    - kuzzle-redis:/data
+volumes:
+  kuzzle-esdata: null
+  kuzzle-redis: null
+x-casaos:
+  id: com.dokploy.kuzzle
+  main: kuzzle
+  index: /
+  port_map: "7512"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/kuzzle/icon.png
+  title:
+    en_US: Kuzzle
+  tagline:
+    en_US: Kuzzle is an open-source backend for web, mobile and IoT apps with a document database,...
+  description:
+    en_US: Kuzzle is an open-source backend for web, mobile and IoT apps with a document database, powerful search, user management
+      and a real-time engine over HTTP and WebSocket, backed by Elasticsearch and Redis. Deploy it with Dokploy in a few clicks.
+  author: Dokploy Community
+  developer: Kuzzle
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "2.63.1"
+  update_at: "2026-12-13"
+  website: https://kuzzle.io/
+  repo: https://github.com/kuzzleio/kuzzle
+  docs: https://docs.kuzzle.io/

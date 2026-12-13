@@ -1,0 +1,72 @@
+name: leafdesk
+services:
+  leafdesk:
+    image: ghcr.io/esmworks/leafdesk:0.10.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_URL: http://localhost
+      DATABASE_URL: postgres://leafdesk:THWzwoVIokwQ8j5ZbKK7LeE9ynyoGREw@db:5432/leafdesk
+      BETTER_AUTH_SECRET: vTGsS6NAYUmhpD6NT9MG4gPkcmftgdhSZ7t5yO0i8vWhk2cDnSW7pq2Ya6rA1OxE
+      DISABLE_SIGNUP: 'false'
+      SMTP_URL: ''
+      MAIL_FROM: ''
+      AI_PROVIDER: ''
+      AI_MODEL: ''
+      AI_API_KEY: ''
+      UPLOAD_DIR: /app/data/uploads
+    expose:
+    - 3000
+    volumes:
+    - leafdesk-uploads:/app/data/uploads
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: leafdesk
+      POSTGRES_PASSWORD: THWzwoVIokwQ8j5ZbKK7LeE9ynyoGREw
+      POSTGRES_DB: leafdesk
+    volumes:
+    - leafdesk-db:/var/lib/postgresql
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U leafdesk -h 127.0.0.1
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+volumes:
+  leafdesk-uploads: {}
+  leafdesk-db: {}
+x-casaos:
+  id: com.dokploy.leafdesk
+  main: leafdesk
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/leafdesk/icon.svg
+  title:
+    en_US: Leafdesk
+  tagline:
+    en_US: Leafdesk is an open source workspace of pages and databases with real-time collaborativ...
+  description:
+    en_US: Leafdesk is an open source workspace of pages and databases with real-time collaborative editing, AI chat and agents,
+      an MCP server and a REST API.
+  author: Dokploy Community
+  developer: Leafdesk
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.10.0"
+  update_at: "2026-12-13"
+  website: https://esmworks.github.io/leafdesk/
+  repo: https://github.com/esmworks/leafdesk
+  docs: https://github.com/esmworks/leafdesk/tree/main/docs

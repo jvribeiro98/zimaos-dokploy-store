@@ -1,12 +1,12 @@
 # 🏪 Dokploy Templates para ZimaOS & CasaOS
 
-Catálogo com **701 aplicações auto-hospedadas (self-hosted)** convertidas automaticamente do [Dokploy/templates](https://github.com/Dokploy/templates) para o formato nativo da Loja de Aplicativos do **ZimaOS** e **CasaOS** (suporte aos protocolos v2 e v1 ZIP).
+Catálogo com **782 aplicações auto-hospedadas (self-hosted)** convertidas automaticamente do [Dokploy/templates](https://github.com/Dokploy/templates) para o formato nativo da Loja de Aplicativos do **ZimaOS** e **CasaOS** (suporte aos protocolos v2 e v1 ZIP).
 
 ---
 
 ## 📊 Estatísticas
-- **Total de Apps:** `701`
-- **Categorias:** `Productivity: 176` `Networking: 111` `Developer: 109` `Others: 103` `AI: 69` `Media: 61` `Finance: 31` `Social: 23` `Home: 18`
+- **Total de Apps:** `782`
+- **Categorias:** `Productivity: 198` `Networking: 126` `Developer: 120` `Others: 114` `AI: 82` `Media: 67` `Finance: 31` `Social: 24` `Home: 20`
 - **Sincronização:** Atualizado diariamente via GitHub Actions direto do Dokploy Canary.
 
 ---
@@ -25,7 +25,7 @@ Catálogo com **701 aplicações auto-hospedadas (self-hosted)** convertidas aut
    https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/store.json
    ```
 4. Clique em **Adicionar** / **Confirmar**.
-5. Aguarde alguns segundos até o ZimaOS sincronizar todos os 701 aplicativos no seu catálogo!
+5. Aguarde alguns segundos até o ZimaOS sincronizar todos os 782 aplicativos no seu catálogo!
 
 ---
 
@@ -34,9 +34,9 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 
 ---
 
-## 📦 Lista Completa de Aplicativos (701)
+## 📦 Lista Completa de Aplicativos (782)
 
-### 📁 Media (61 apps)
+### 📁 Media (67 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
@@ -54,10 +54,12 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Deluge** | `deluge` | Deluge is a lightweight, full-featured BitTorrent client with a web UI — daemon-based,... | [Compose](Apps/deluge/docker-compose.yml) |
 | **Embroidery File Converter** | `embroidery-converter` | A browser-only viewer and converter for PES, DST, JEF, EXP and VP3 embroidery files | [Compose](Apps/embroidery-converter/docker-compose.yml) |
 | **Emby** | `emby` | Emby Server is a personal media server with apps on just about every device | [Compose](Apps/emby/docker-compose.yml) |
+| **EmbyStat** | `embystat` | EmbyStat is a personal web server that calculates all kinds of statistics from your loc... | [Compose](Apps/embystat/docker-compose.yml) |
 | **Ente Photos** | `ente` | Ente Photos is an end-to-end encrypted, open-source alternative to Google Photos and iC... | [Compose](Apps/ente/docker-compose.yml) |
 | **Frameleaf** | `frameleaf` | Frameleaf is a self-hosted photo and video library with native apps, private face and s... | [Compose](Apps/frameleaf/docker-compose.yml) |
 | **FreeFrame** | `freeframe` | FreeFrame is an open-source, self-hostable alternative to Frame | [Compose](Apps/freeframe/docker-compose.yml) |
 | **go2rtc** | `go2rtc` | Ultimate camera streaming application with support for dozens formats and protocols | [Compose](Apps/go2rtc/docker-compose.yml) |
+| **Grimmory** | `grimmory` | Grimmory is a self-hosted digital library for your ebooks, comics, and audiobooks, with... | [Compose](Apps/grimmory/docker-compose.yml) |
 | **imgproxy** | `imgproxy` | imgproxy is a fast and secure image processing server, fronted by nginx with built-in r... | [Compose](Apps/imgproxy/docker-compose.yml) |
 | **Immich** | `immich` | Immich is a photo and video backup app and an alternative to Google Photos | [Compose](Apps/immich/docker-compose.yml) |
 | **jellyfin** | `jellyfin` | Jellyfin is a Free Software Media System that puts you in control of managing and strea... | [Compose](Apps/jellyfin/docker-compose.yml) |
@@ -66,6 +68,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Kavita** | `kavita` | Kavita is a digital library server for comics, manga, and ebooks | [Compose](Apps/kavita/docker-compose.yml) |
 | **Komga** | `komga` | Komga is a media server for comics and mangas — it serves CBZ, CBR, EPUB and PDF librar... | [Compose](Apps/komga/docker-compose.yml) |
 | **Legejo** | `legejo` | Legejo is a self-hosted library for your EPUB books, with a web reader, Kobo sync, OPDS... | [Compose](Apps/legejo/docker-compose.yml) |
+| **Lidarr** | `lidarr` | Lidarr is a music collection manager for Usenet and BitTorrent users — it monitors RSS... | [Compose](Apps/lidarr/docker-compose.yml) |
 | **Livekit** | `livekit` | LiveKit is an open source platform for developers building realtime media applications | [Compose](Apps/livekit/docker-compose.yml) |
 | **MAZANOKE** | `mazanoke` | MAZANOKE is a modern, self-hosted image hosting and sharing platform | [Compose](Apps/mazanoke/docker-compose.yml) |
 | **MediaCMS** | `mediacms` | MediaCMS is an open-source video and media CMS | [Compose](Apps/mediacms/docker-compose.yml) |
@@ -84,12 +87,14 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Photoprism** | `photoprism` | PhotoPrism is an AI-powered app for browsing, organizing, and sharing your photo library | [Compose](Apps/photoprism/docker-compose.yml) |
 | **Picsur** | `picsur` | Picsur is a simple, self-hosted image hosting service with an admin interface and Postg... | [Compose](Apps/picsur/docker-compose.yml) |
 | **Pinchflat** | `pinchflat` | Pinchflat is a self-hosted YouTube downloader that allows you to download videos and pl... | [Compose](Apps/pinchflat/docker-compose.yml) |
+| **Plex** | `plex` | Plex Media Server organizes your movies, TV shows, music and photos and streams them to... | [Compose](Apps/plex/docker-compose.yml) |
 | **PodFetch** | `podfetch` | PodFetch is a sleek, self-hosted podcast manager that automatically downloads new episo... | [Compose](Apps/podfetch/docker-compose.yml) |
 | **Poke** | `poke` | Poke is an open-source, self-hosted alternative to YouTube | [Compose](Apps/poke/docker-compose.yml) |
 | **qBittorrent Web UI** | `qbitwebui` | A modern web interface for managing multiple qBittorrent instances | [Compose](Apps/qbitwebui/docker-compose.yml) |
 | **qui** | `qui` | A fast, modern web interface for qBittorrent | [Compose](Apps/qui/docker-compose.yml) |
 | **Radarr** | `radarr` | Radarr is a movie collection manager for Usenet and BitTorrent users — it monitors RSS... | [Compose](Apps/radarr/docker-compose.yml) |
 | **Reelsaw** | `reelsaw` | Reelsaw is a self-hosted, AI-powered video clipper: paste a YouTube link or upload a vi... | [Compose](Apps/reelsaw/docker-compose.yml) |
+| **rex** | `rex` | rex is a server for the Plex apps that streams its library from addons and other source... | [Compose](Apps/rex/docker-compose.yml) |
 | **Ryot** | `ryot` | A self-hosted platform for tracking various media types including movies, TV shows, vid... | [Compose](Apps/ryot/docker-compose.yml) |
 | **Seanime** | `seanime` | A self-hosted anime streaming platform | [Compose](Apps/seanime/docker-compose.yml) |
 | **Shoutrrr** | `shoutrrr` | Shoutrrr is an open source social media scheduler for drafting, scheduling, and publish... | [Compose](Apps/shoutrrr/docker-compose.yml) |
@@ -101,13 +106,15 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Yamtrack** | `yamtrack` | Yamtrack is a self-hosted anime and manga tracker with Redis backend support | [Compose](Apps/yamtrack/docker-compose.yml) |
 | **yt-dlp-webui** | `yt-dlp-webui` | yt-dlp-webui is a web interface for yt-dlp, allowing you to download videos and audio f... | [Compose](Apps/yt-dlp-webui/docker-compose.yml) |
 | **Zipline** | `zipline` | A ShareX/file upload server that is easy to use, packed with features, and with an easy... | [Compose](Apps/zipline/docker-compose.yml) |
-### 📁 Productivity (176 apps)
+| **zurg** | `zurg` | zurg serves your Real-Debrid library as a WebDAV folder that Plex, Jellyfin, Emby and I... | [Compose](Apps/zurg/docker-compose.yml) |
+### 📁 Productivity (198 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
 | **Activepieces** | `activepieces` | Open-source no-code business automation tool | [Compose](Apps/activepieces/docker-compose.yml) |
 | **Affine Pro** | `affinepro` | AFFiNE is a workspace for notes, docs, and whiteboards, and an alternative to Notion | [Compose](Apps/affinepro/docker-compose.yml) |
 | **Alarik** | `alarik` | Alarik is a high-performance, S3-compatible object storage | [Compose](Apps/alarik/docker-compose.yml) |
+| **Alexandrie** | `alexandrie` | Alexandrie is a self-hosted, open-source knowledge base with an extended Markdown edito... | [Compose](Apps/alexandrie/docker-compose.yml) |
 | **AList** | `alist` | ðŸ—‚ï¸A file list/WebDAV program that supports multiple storages, powered by Gin and S... | [Compose](Apps/alist/docker-compose.yml) |
 | **App Flowy** | `appflowy` | AppFlowy is a workspace app for notes, docs, and projects, and an open-source alternati... | [Compose](Apps/appflowy/docker-compose.yml) |
 | **Appsmith** | `appsmith` | Appsmith is a free and open source platform for building internal tools and applications | [Compose](Apps/appsmith/docker-compose.yml) |
@@ -117,6 +124,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **BDR Self-Hosted** | `bdr` | BDR Self-Hosted is an open source backup and disaster recovery platform: a single contr... | [Compose](Apps/bdr/docker-compose.yml) |
 | **BentoPDF** | `bentopdf` | BentoPDF is a lightweight PDF conversion microservice that exposes a simple HTTP API fo... | [Compose](Apps/bentopdf/docker-compose.yml) |
 | **Blinko** | `blinko` | Blinko is a modern web application for managing and organizing your digital content and... | [Compose](Apps/blinko/docker-compose.yml) |
+| **Bludit** | `bludit` | Bludit is a flat-file CMS - a fast, simple and extensible content management system and... | [Compose](Apps/bludit/docker-compose.yml) |
 | **BookStack** | `bookstack` | BookStack is a wiki platform for organizing documentation | [Compose](Apps/bookstack/docker-compose.yml) |
 | **Browserless** | `browserless` | Browserless allows remote clients to connect and execute headless work, all inside of d... | [Compose](Apps/browserless/docker-compose.yml) |
 | **Bulwark Webmail** | `bulwarkmail` | Bulwark is a self-hosted webmail client for JMAP mail servers such as Stalwart: mail, c... | [Compose](Apps/bulwarkmail/docker-compose.yml) |
@@ -132,6 +140,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Collabora Office** | `collabora-office` | Collabora Online is a powerful, flexible, and secure online office suite designed to br... | [Compose](Apps/collabora-office/docker-compose.yml) |
 | **CommaFeed** | `commafeed` | CommaFeed is an open-source feed reader and news aggregator, designed to be lightweight... | [Compose](Apps/commafeed/docker-compose.yml) |
 | **Confluence** | `confluence` | Confluence is a powerful team collaboration and knowledge-sharing tool | [Compose](Apps/confluence/docker-compose.yml) |
+| **Copyparty** | `copyparty` | Copyparty is a portable file server that turns almost any device into a file server wit... | [Compose](Apps/copyparty/docker-compose.yml) |
 | **Customermates** | `customermates` | Customermates is a CRM for contacts, organizations, deals, services and tasks, with a R... | [Compose](Apps/customermates/docker-compose.yml) |
 | **Cypht** | `cypht` | Lightweight open source webmail aggregator | [Compose](Apps/cypht/docker-compose.yml) |
 | **Dagu** | `dagu` | Dagu is a self-contained workflow engine with a Web UI | [Compose](Apps/dagu/docker-compose.yml) |
@@ -141,6 +150,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Dolibarr** | `dolibarr` | Dolibarr ERP & CRM is a modern software package that helps manage your organization's a... | [Compose](Apps/dolibarr/docker-compose.yml) |
 | **Dossier** | `dossier` | Dossier is a personal job search app with a career profile, resume and cover letter dra... | [Compose](Apps/dossier/docker-compose.yml) |
 | **Double Zero** | `doublezero` | 00 is a self hostable SES dashboard for sending and monitoring emails with AWS | [Compose](Apps/doublezero/docker-compose.yml) |
+| **Dufs** | `dufs` | Dufs is a single-binary file server written in Rust - serve and browse files over HTTP... | [Compose](Apps/dufs/docker-compose.yml) |
 | **EmDash** | `emdash` | EmDash is an Astro-native CMS with a visual editor, structured content, media library,... | [Compose](Apps/emdash/docker-compose.yml) |
 | **ERPNext** | `erpnext` | ERPNext is an ERP system for managing accounting, inventory, sales, and more | [Compose](Apps/erpnext/docker-compose.yml) |
 | **ERPNext** | `erpnext-v16` | 100% Open Source and highly customizable ERP software | [Compose](Apps/erpnext-v16/docker-compose.yml) |
@@ -162,6 +172,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Ghost** | `ghost` | Ghost is an open-source publishing platform for blogs, newsletters, and paid memberships | [Compose](Apps/ghost/docker-compose.yml) |
 | **GitHub Actions Runner** | `dokploy-actions-runner` | Self-hosted GitHub Actions runner for repositories or organizations, with independent n... | [Compose](Apps/dokploy-actions-runner/docker-compose.yml) |
 | **GLPI Project** | `glpi` | The most complete open source service management software | [Compose](Apps/glpi/docker-compose.yml) |
+| **Grav** | `grav` | Grav is a modern, fast, flat-file CMS: content lives in Markdown files, no database needed | [Compose](Apps/grav/docker-compose.yml) |
 | **Grimoire** | `grimoire` | Grimoire is a self-hosted bookmarking app designed for speed and simplicity | [Compose](Apps/grimoire/docker-compose.yml) |
 | **Habitica** | `habitica` | Habitica is a habit and productivity tracker that works like a role-playing game | [Compose](Apps/habitica/docker-compose.yml) |
 | **Hatchet** | `hatchet` | Hatchet is an open-source orchestration engine for background tasks, AI agents and dura... | [Compose](Apps/hatchet/docker-compose.yml) |
@@ -184,9 +195,11 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **KaraKeep** | `karakeep` | A self-hostable bookmark-everything app (links, notes and images) with AI-based automat... | [Compose](Apps/karakeep/docker-compose.yml) |
 | **Kestra** | `kestra` | Unified Orchestration Platform to Simplify Business-Critical Workflows and Govern them... | [Compose](Apps/kestra/docker-compose.yml) |
 | **Kotonoba** | `kotonoba` | A high-performance, self-hosted, multi-tenant blog CMS built with Next | [Compose](Apps/kotonoba/docker-compose.yml) |
+| **Leafdesk** | `leafdesk` | Leafdesk is an open source workspace of pages and databases with real-time collaborativ... | [Compose](Apps/leafdesk/docker-compose.yml) |
 | **Leantime** | `leantime` | Leantime is an open-source project management system for small teams and startups, buil... | [Compose](Apps/leantime/docker-compose.yml) |
 | **Letterfeed** | `letterfeed` | Convert email newsletters into RSS feeds | [Compose](Apps/letterfeed/docker-compose.yml) |
 | **Libredesk** | `libredesk` | Open source, self-hosted customer support desk | [Compose](Apps/libredesk/docker-compose.yml) |
+| **LibreOffice** | `libreoffice` | LibreOffice is the free and open-source office suite — Writer, Calc, Impress, Draw, Bas... | [Compose](Apps/libreoffice/docker-compose.yml) |
 | **Life Console** | `life-console` | Life Console is a keyboard-first planner that shows what to do right now: time-block yo... | [Compose](Apps/life-console/docker-compose.yml) |
 | **LimeSurvey** | `limesurvey` | LimeSurvey is an open-source research platform for building and running online surveys | [Compose](Apps/limesurvey/docker-compose.yml) |
 | **LinkStack** | `linkstack` | LinkStack is an open-source link-in-bio platform for sharing multiple links using a cus... | [Compose](Apps/linkstack/docker-compose.yml) |
@@ -201,6 +214,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Mautic** | `mautic` | Mautic is the world's largest open-source marketing automation project | [Compose](Apps/mautic/docker-compose.yml) |
 | **MaxIO** | `maxio` | MaxIO is a lightweight, single-binary S3-compatible object storage server written in Rust | [Compose](Apps/maxio/docker-compose.yml) |
 | **Memos** | `memos` | Memos is a self-hosted, open-source note-taking application that allows you to create,... | [Compose](Apps/memos/docker-compose.yml) |
+| **MicroBin** | `microbin` | MicroBin is a super tiny, feature rich, configurable, self-hosted pastebin web applicat... | [Compose](Apps/microbin/docker-compose.yml) |
 | **Miniflux** | `miniflux` | Miniflux is a minimalist and opinionated feed reader for self-hosted RSS and Atom subsc... | [Compose](Apps/miniflux/docker-compose.yml) |
 | **Minio** | `minio` | MinIO is an open-source, S3-compatible object storage server | [Compose](Apps/minio/docker-compose.yml) |
 | **Monica** | `monica` | Monica is an open-source personal CRM to organize your interactions with the people you... | [Compose](Apps/monica/docker-compose.yml) |
@@ -209,13 +223,18 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **n8n** | `n8n` | n8n is an open-source, low-code platform for automating workflows and integrations | [Compose](Apps/n8n/docker-compose.yml) |
 | **n8n Queue Mode** | `n8n-queue` | n8n running in queue mode for high-throughput production workloads: the main instance h... | [Compose](Apps/n8n-queue/docker-compose.yml) |
 | **n8n with Postgres** | `n8n-with-postgres` | n8n is an open source low-code platform for automating workflows and integrations with... | [Compose](Apps/n8n-with-postgres/docker-compose.yml) |
+| **Nitropage with PostgreSQL** | `nitropage-postgres` | Nitropage is a free and open-source, extensible visual page builder based on SolidStart... | [Compose](Apps/nitropage-postgres/docker-compose.yml) |
 | **Node-RED** | `node-red` | Node-RED is a flow-based programming tool for wiring together hardware devices, APIs an... | [Compose](Apps/node-red/docker-compose.yml) |
+| **Nolvi** | `nolvi` | Self-hosted workspace for agencies and freelancers: CRM, proposals with e-signature, pr... | [Compose](Apps/nolvi/docker-compose.yml) |
 | **Notifuse** | `notifuse` | Open-source newsletter and notification platform that empowers teams to create, send, a... | [Compose](Apps/notifuse/docker-compose.yml) |
 | **Novu** | `novu` | Open-source notification infrastructure for multi-channel workflows — in-app Inbox, ema... | [Compose](Apps/novu/docker-compose.yml) |
 | **Nyxiontech PDF Tools** | `nyxiontech-pdf-tools` | 25 PDF and image tools that run entirely in the browser | [Compose](Apps/nyxiontech-pdf-tools/docker-compose.yml) |
+| **Obsidian** | `obsidian` | The Obsidian note-taking app running in your browser via a remote desktop (LinuxServer... | [Compose](Apps/obsidian/docker-compose.yml) |
 | **Odoo** | `odoo_17` | Odoo is a free and open source business management software that helps you manage your... | [Compose](Apps/odoo_17/docker-compose.yml) |
 | **Odoo** | `odoo_18` | Odoo is a free and open source business management software that helps you manage your... | [Compose](Apps/odoo_18/docker-compose.yml) |
 | **Odoo** | `odoo_19` | Odoo is a suite of business management apps, including ERP, CRM, and accounting | [Compose](Apps/odoo_19/docker-compose.yml) |
+| **OliveTin** | `olivetin` | OliveTin gives safe and simple access to predefined shell commands from a web interface... | [Compose](Apps/olivetin/docker-compose.yml) |
+| **Open Archiver** | `openarchiver` | Open Archiver is an open-source email archiving platform with full-text search, complia... | [Compose](Apps/openarchiver/docker-compose.yml) |
 | **OpenCloud** | `opencloud` | Open source cloud platform for secure file sync, sharing, and content collaboration | [Compose](Apps/opencloud/docker-compose.yml) |
 | **OpenFamily** | `openfamily` | Self-hosted family organizer with shared calendars, chores, shopping lists, recipes, me... | [Compose](Apps/openfamily/docker-compose.yml) |
 | **OpenHabitTracker** | `openhabittracker` | Take notes, plan tasks and track habits - free, ad-free, open source, with all data on... | [Compose](Apps/openhabittracker/docker-compose.yml) |
@@ -223,15 +242,18 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **OpenTodo** | `opentodo` | Open-source, local-first task manager | [Compose](Apps/opentodo/docker-compose.yml) |
 | **Orbit by Coolify** | `orbit-coollabs` | Self-hosted workspace for teams: tasks, docs and chat in one app on your own server, wi... | [Compose](Apps/orbit-coollabs/docker-compose.yml) |
 | **Orbit by Noveum** | `orbit` | Open-source task management with issues, projects, sprints, docs, files, realtime colla... | [Compose](Apps/orbit/docker-compose.yml) |
+| **Osync** | `osync` | Osync is a self-hosted, end-to-end encrypted vault sync server for Obsidian | [Compose](Apps/osync/docker-compose.yml) |
 | **Otter Wiki** | `otterwiki` | An Otter Wiki is a simple, lightweight, and fast wiki engine built with Python and Flask | [Compose](Apps/otterwiki/docker-compose.yml) |
 | **Outline** | `outline` | Outline is a self-hosted knowledge base for team documentation | [Compose](Apps/outline/docker-compose.yml) |
 | **ownCloud Infinite Scale** | `owncloud-infinite-scale` | ownCloud Infinite Scale is a modern file sync and share platform with WebDAV and ownClo... | [Compose](Apps/owncloud-infinite-scale/docker-compose.yml) |
 | **Paperless-ngx** | `paperless-ngx` | Paperless-ngx is a document management system that turns scanned paperwork into a searc... | [Compose](Apps/paperless-ngx/docker-compose.yml) |
+| **Papra** | `papra` | Papra is a self-hosted document archiving and sharing platform - store, organize, tag a... | [Compose](Apps/papra/docker-compose.yml) |
 | **Pingvin Share** | `pingvin-share` | Pingvin Share is a self-hosted file sharing platform — a private WeTransfer alternative... | [Compose](Apps/pingvin-share/docker-compose.yml) |
 | **Plane** | `plane` | Plane is a project management tool and an open-source alternative to Jira and Asana | [Compose](Apps/plane/docker-compose.yml) |
 | **PLANKA** | `planka` | PLANKA is an elegant, Trello-like kanban board for team project tracking: projects, boa... | [Compose](Apps/planka/docker-compose.yml) |
 | **Plark** | `plark` | Self-hosted Website Builder | [Compose](Apps/plark/docker-compose.yml) |
 | **Plunk** | `plunk` | Plunk is the open-source, affordable email platform that brings together marketing, tra... | [Compose](Apps/plunk/docker-compose.yml) |
+| **PocketPress** | `pocketpress` | Self-hosted blog infrastructure with an editor for posts and pages, scheduled publishin... | [Compose](Apps/pocketpress/docker-compose.yml) |
 | **Portainer** | `portainer` | Portainer is a container management tool for deploying, troubleshooting, and securing a... | [Compose](Apps/portainer/docker-compose.yml) |
 | **Poste.io** | `poste.io` | Complete mail server solution with SMTP, IMAP, POP3, antispam, antivirus, web administr... | [Compose](Apps/poste.io/docker-compose.yml) |
 | **Postiz** | `postiz` | Postiz is a modern, open-source platform for managing and publishing content across mul... | [Compose](Apps/postiz/docker-compose.yml) |
@@ -253,7 +275,9 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Seafile** | `seafile` | Seafile is an open-source file sync and sharing platform | [Compose](Apps/seafile/docker-compose.yml) |
 | **SeaweedFS** | `seaweedfs` | SeaweedFS is a fast distributed storage system for blobs, objects, and files | [Compose](Apps/seaweedfs/docker-compose.yml) |
 | **SendDock** | `senddock` | Open-source, self-hosted email marketing platform with BYO SMTP | [Compose](Apps/senddock/docker-compose.yml) |
+| **Sessy** | `sessy` | Sessy is open-source email observability for Amazon SES | [Compose](Apps/sessy/docker-compose.yml) |
 | **SFTPGo** | `sftpgo` | SFTPGo is a full-featured and highly configurable SFTP, HTTP/S, FTP/S, and WebDAV server | [Compose](Apps/sftpgo/docker-compose.yml) |
+| **Shaarli** | `shaarli` | Shaarli is a minimalist, database-free bookmarking service and link sharing application... | [Compose](Apps/shaarli/docker-compose.yml) |
 | **Shiori** | `shiori` | Shiori is a simple self-hosted bookmark manager with offline archive support and a web... | [Compose](Apps/shiori/docker-compose.yml) |
 | **SilentSuite** | `silentsuite` | SilentSuite is an end-to-end encrypted calendar, contacts, tasks and notes suite: your... | [Compose](Apps/silentsuite/docker-compose.yml) |
 | **Silo** | `silo` | S3-Compatible Object Storage | [Compose](Apps/silo/docker-compose.yml) |
@@ -264,8 +288,11 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Stalwart** | `stalwart` | Stalwart Mail Server is an open-source mail server solution with JMAP, IMAP4, POP3, and... | [Compose](Apps/stalwart/docker-compose.yml) |
 | **Steedos** | `steedos` | Steedos is an open-source low-code platform and alternative to Salesforce, designed to... | [Compose](Apps/steedos/docker-compose.yml) |
 | **Stirling PDF** | `stirling` | A locally hosted one-stop shop for all your PDF needs | [Compose](Apps/stirling/docker-compose.yml) |
+| **Super Productivity** | `super-productivity` | Super Productivity is a free, open-source to-do list, time tracker and daily planner fo... | [Compose](Apps/super-productivity/docker-compose.yml) |
 | **Taiga** | `taiga` | Taiga is a free and open-source project management platform for agile developers, desig... | [Compose](Apps/taiga/docker-compose.yml) |
 | **tela** | `tela` | Self-hostable, markdown-native team wiki with live collaboration, full-text and semanti... | [Compose](Apps/tela/docker-compose.yml) |
+| **Tessera** | `tessera` | Self-hosted file and note sharing that cleans up after itself | [Compose](Apps/tessera/docker-compose.yml) |
+| **Traggo** | `traggo` | Traggo is a self-hosted, tag-based time tracking application - log your time with flexi... | [Compose](Apps/traggo/docker-compose.yml) |
 | **TREK** | `trek` | A minimalist, self-hosted trip planner with Kanban-style task boards, budgets, packing... | [Compose](Apps/trek/docker-compose.yml) |
 | **Trilium** | `trilium` | Trilium Notes is a hierarchical note taking application with focus on building large pe... | [Compose](Apps/trilium/docker-compose.yml) |
 | **TriliumNext** | `trilium-next` | Is a free and open-source, cross-platform hierarchical note taking application with foc... | [Compose](Apps/trilium-next/docker-compose.yml) |
@@ -279,9 +306,10 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Windmill** | `windmill` | A developer platform to build production-grade workflows and internal apps | [Compose](Apps/windmill/docker-compose.yml) |
 | **Windshift** | `windshift` | Self-hosted work management platform with projects, tasks, sprints, and team collaboration | [Compose](Apps/windshift/docker-compose.yml) |
 | **Wordpress** | `wordpress` | Wordpress is a free and open source content management system (CMS) for publishing and... | [Compose](Apps/wordpress/docker-compose.yml) |
+| **WrenLore** | `wrenlore` | A self-hosted team wiki for people and AI agents with real-time editing, SAML and a bui... | [Compose](Apps/wrenlore/docker-compose.yml) |
 | **WupNext** | `wupnext` | WupNext is a self-hosted to-do and task queue app: groups, subtasks, deadlines, a built... | [Compose](Apps/wupnext/docker-compose.yml) |
 | **Yuvomi** | `yuvomi` | Privacy-first, self-hosted family planner: tasks, calendar sync, shopping, meals, budge... | [Compose](Apps/yuvomi/docker-compose.yml) |
-### 📁 Home (18 apps)
+### 📁 Home (20 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
@@ -297,13 +325,15 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Homebox** | `homebox` | Homebox is a self-hosted home inventory and organization app for tracking belongings, l... | [Compose](Apps/homebox/docker-compose.yml) |
 | **Homebridge** | `homebridge` | Homebridge is a tool that brings Apple HomeKit support to smart home devices that don't... | [Compose](Apps/homebridge/docker-compose.yml) |
 | **Homelable** | `homelable` | Self-hosted homelab infrastructure visualisation, documentation, network scanning and l... | [Compose](Apps/homelable/docker-compose.yml) |
+| **Homer** | `homer` | Homer is a very simple static homepage for your server - a dead-simple, fast dashboard... | [Compose](Apps/homer/docker-compose.yml) |
 | **KitchenOwl** | `kitchenowl` | KitchenOwl is a self-hosted grocery list and recipe manager | [Compose](Apps/kitchenowl/docker-compose.yml) |
 | **Mealie (sqlite version)** | `mealie` | Mealie is an intuitive and easy to use recipe management app | [Compose](Apps/mealie/docker-compose.yml) |
+| **Organizr** | `organizr` | Organizr is a self-hosted HTPC and homelab services organizer that puts all of your ser... | [Compose](Apps/organizr/docker-compose.yml) |
 | **Scrypted** | `scrypted` | Scrypted is a home automation platform that integrates with various smart home devices... | [Compose](Apps/scrypted/docker-compose.yml) |
 | **SparkyFitness** | `sparkyfitness` | SparkyFitness is a self-hosted fitness and nutrition tracker: log food, exercise, body... | [Compose](Apps/sparkyfitness/docker-compose.yml) |
 | **Tandoor Recipes** | `tandoor-recipes` | Tandoor Recipes is a self-hosted recipe manager, meal planner, and shopping list applic... | [Compose](Apps/tandoor-recipes/docker-compose.yml) |
 | **ThingsBoard** | `thingsboard` | ThingsBoard is an open-source IoT platform for device management, data collection, proc... | [Compose](Apps/thingsboard/docker-compose.yml) |
-### 📁 Networking (111 apps)
+### 📁 Networking (126 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
@@ -314,6 +344,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Agent DVR** | `agentdvr` | Agent DVR is a comprehensive video surveillance software with motion detection, alerts,... | [Compose](Apps/agentdvr/docker-compose.yml) |
 | **Airbyte** | `airbyte` | Open-source data movement for ELT pipelines and AI agents | [Compose](Apps/airbyte/docker-compose.yml) |
 | **Aptabase** | `aptabase` | Aptabase is a self-hosted web analytics platform that lets you track website traffic an... | [Compose](Apps/aptabase/docker-compose.yml) |
+| **ARTEX** | `artex` | ARTEX is a self-hosted, AI-driven autonomous penetration testing platform - a planner a... | [Compose](Apps/artex/docker-compose.yml) |
 | **Authelia** | `authelia` | Authelia is an open-source authentication portal for single sign-on (SSO) and two-facto... | [Compose](Apps/authelia/docker-compose.yml) |
 | **Authentik** | `authentik` | Authentik is an identity provider for single sign-on (SSO) authorization and authentica... | [Compose](Apps/authentik/docker-compose.yml) |
 | **Authorizer** | `authorizer` | Authorizer is a powerful tool designed to simplify the process of user authentication a... | [Compose](Apps/authorizer/docker-compose.yml) |
@@ -333,12 +364,15 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **CyberChef** | `cyberchef` | CyberChef is a web application for encryption, encoding, compression, and data analysis... | [Compose](Apps/cyberchef/docker-compose.yml) |
 | **Dashy** | `dashy` | Dashy is a customizable dashboard for organizing your apps and services | [Compose](Apps/dashy/docker-compose.yml) |
 | **DataLens** | `datalens` | A modern, scalable business intelligence and data visualization system | [Compose](Apps/datalens/docker-compose.yml) |
+| **DefectDojo** | `defectdojo` | DefectDojo is a DevSecOps platform for vulnerability management - it ingests scan resul... | [Compose](Apps/defectdojo/docker-compose.yml) |
 | **DockRoute** | `dockroute` | External-DNS for plain Docker hosts: watches container labels and reconciles DNS record... | [Compose](Apps/dockroute/docker-compose.yml) |
 | **DockTail** | `docktail` | DockTail exposes Docker containers as native Tailscale Services using labels, with no p... | [Compose](Apps/docktail/docker-compose.yml) |
 | **Dokploy Prometheus Monitoring Extension** | `dokploy-prom-monitoring-extension` | Dokploy monitoring extension with Prometheus metrics export for external monitoring sys... | [Compose](Apps/dokploy-prom-monitoring-extension/docker-compose.yml) |
 | **Dozzle** | `dozzle` | Dozzle is a real-time log viewer for Docker containers | [Compose](Apps/dozzle/docker-compose.yml) |
 | **Falco** | `falco` | Monitor Linux host and container activity with Falco's modern eBPF engine | [Compose](Apps/falco/docker-compose.yml) |
-| **FlarePanel** | `flarepanel` | Open-source web and product analytics: realtime, funnels, retention, session replay, AI... | [Compose](Apps/flarepanel/docker-compose.yml) |
+| **Faraday** | `faraday` | Faraday is an open-source, web-based vulnerability management platform that centralizes... | [Compose](Apps/faraday/docker-compose.yml) |
+| **Feasible** | `feasible` | Feasible is self-hosted web analytics with no cookies: one Go binary with a SQLite data... | [Compose](Apps/feasible/docker-compose.yml) |
+| **FlarePanel** | `flarepanel` | Open-source web and product analytics, a privacy-friendly Google Analytics and Mixpanel... | [Compose](Apps/flarepanel/docker-compose.yml) |
 | **FlareSolverr** | `flaresolverr` | FlareSolverr is a proxy server to bypass Cloudflare and DDoS-GUARD protection | [Compose](Apps/flaresolverr/docker-compose.yml) |
 | **FMD Server** | `fmd-server` | A server to communicate with the FMD Android app, to locate and control your devices | [Compose](Apps/fmd-server/docker-compose.yml) |
 | **Gatus** | `gatus` | Gatus is an automated service health dashboard for monitoring HTTP, DNS, TCP, ICMP, and... | [Compose](Apps/gatus/docker-compose.yml) |
@@ -358,6 +392,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Komari Monitor** | `komari-monitor` | A lightweight, self-hosted server monitoring tool for tracking server performance | [Compose](Apps/komari-monitor/docker-compose.yml) |
 | **kuukura** | `kuukura` | kuukura is a self-hosted secrets vault for small teams: values are decrypted only on yo... | [Compose](Apps/kuukura/docker-compose.yml) |
 | **LibreSpeed** | `librespeed` | LibreSpeed is a lightweight, self-hosted HTML5 speed test for measuring download, uploa... | [Compose](Apps/librespeed/docker-compose.yml) |
+| **LLDAP** | `lldap` | LLDAP is a lightweight LDAP server for authentication - a simpler alternative to OpenLD... | [Compose](Apps/lldap/docker-compose.yml) |
 | **maintenant** | `maintenant` | Self-hosted monitoring for Docker, Swarm and Kubernetes in a single Go binary that uses... | [Compose](Apps/maintenant/docker-compose.yml) |
 | **Marketing Dashboard** | `marketing-dashboard` | Self-hosted marketing operations dashboard for product-led growth, checkout analytics,... | [Compose](Apps/marketing-dashboard/docker-compose.yml) |
 | **Matomo** | `matomo` | Matomo is an open-source web analytics platform that gives you full ownership of your data | [Compose](Apps/matomo/docker-compose.yml) |
@@ -368,6 +403,9 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **NetBird Client** | `netbird-client` | Companion template to NetBird: runs the NetBird agent as a hardened routing peer (for e... | [Compose](Apps/netbird-client/docker-compose.yml) |
 | **Netdata** | `netdata` | Netdata is a real-time monitoring tool for system and application performance | [Compose](Apps/netdata/docker-compose.yml) |
 | **Networking Toolbox** | `networking-toolbox` | A collection of handy networking utilities by Lissy93, packaged as a self-hostable web app | [Compose](Apps/networking-toolbox/docker-compose.yml) |
+| **Next Image Transformation** | `next-image-transformation` | Next Image Transformation is an open-source, self-hostable image optimization service —... | [Compose](Apps/next-image-transformation/docker-compose.yml) |
+| **Nezha** | `nezha` | Nezha is a lightweight server monitoring and operations tool - a self-hosted dashboard... | [Compose](Apps/nezha/docker-compose.yml) |
+| **Nightingale (n9e)** | `nightingale` | Open-Source Alerting for Your Existing Stack | [Compose](Apps/nightingale/docker-compose.yml) |
 | **OctoPrint** | `octoprint` | OctoPrint is the web interface for your 3D printer — control and monitor prints remotel... | [Compose](Apps/octoprint/docker-compose.yml) |
 | **One Time Secret** | `onetimesecret` | Share sensitive information securely with self-destructing links that are only viewable... | [Compose](Apps/onetimesecret/docker-compose.yml) |
 | **OneUptime** | `oneuptime` | OneUptime is an open-source observability platform: uptime monitoring, status pages, in... | [Compose](Apps/oneuptime/docker-compose.yml) |
@@ -380,6 +418,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **OpenSpeedTest** | `openspeedtest` | OpenSpeedTest is a 100% browser-based HTML5 network performance estimation tool for acc... | [Compose](Apps/openspeedtest/docker-compose.yml) |
 | **OpenStatus** | `openstatus` | OpenStatus is an open-source synthetic monitoring platform with beautiful status pages,... | [Compose](Apps/openstatus/docker-compose.yml) |
 | **Passbolt** | `passbolt` | Passbolt is an open-source password manager built for teams | [Compose](Apps/passbolt/docker-compose.yml) |
+| **Password Pusher** | `pwpush` | Password Pusher is an application for securely sharing passwords and other sensitive da... | [Compose](Apps/pwpush/docker-compose.yml) |
 | **Pastefy** | `pastefy` | Pastefy is an open-source pastebin with support for syntax highlighting and OAuth2 auth... | [Compose](Apps/pastefy/docker-compose.yml) |
 | **Plausible** | `plausible` | Plausible is an open-source, lightweight, and privacy-friendly web analytics tool | [Compose](Apps/plausible/docker-compose.yml) |
 | **Pocket ID** | `pocket-id` | Pocket ID is a simple OpenID Connect and OAuth 2 | [Compose](Apps/pocket-id/docker-compose.yml) |
@@ -393,15 +432,19 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Sable** | `sable` | Sable is a modern, high-performance DNS platform with recursive and authoritative DNS,... | [Compose](Apps/sable/docker-compose.yml) |
 | **Scrutiny** | `scrutiny` | Hard Drive S | [Compose](Apps/scrutiny/docker-compose.yml) |
 | **SigNoz** | `signoz` | SigNoz is an open-source Datadog or New Relic alternative | [Compose](Apps/signoz/docker-compose.yml) |
+| **SiteWatcher** | `sitewatcher` | Website uptime and response-time monitoring with TLS certificate and domain expiry warn... | [Compose](Apps/sitewatcher/docker-compose.yml) |
 | **Snapp** | `snapp` | Snapp is a self-hosted screenshot sharing service with user management and authentication | [Compose](Apps/snapp/docker-compose.yml) |
 | **SolidPing** | `solidping` | Distributed, self-hostable uptime monitoring: 40+ check types, multi-region workers, pr... | [Compose](Apps/solidping/docker-compose.yml) |
 | **Speedtest Tracker** | `speedtest-tracker` | Speedtest Tracker runs scheduled internet speed tests and stores the results in a self-... | [Compose](Apps/speedtest-tracker/docker-compose.yml) |
 | **Stack Auth** | `stack-auth` | Open-source Auth0/Clerk alternative | [Compose](Apps/stack-auth/docker-compose.yml) |
 | **Statping-NG** | `statping-ng` | Statping-NG is an easy-to-use status page for monitoring websites and applications with... | [Compose](Apps/statping-ng/docker-compose.yml) |
+| **Statusnook** | `statusnook` | Statusnook is an open-source status page and monitoring tool - deploy a status page for... | [Compose](Apps/statusnook/docker-compose.yml) |
 | **Superset (Unofficial)** | `superset` | Data visualization and data exploration platform | [Compose](Apps/superset/docker-compose.yml) |
 | **SuperTokens** | `supertokens` | SuperTokens is an open-source authentication core — sign-up, sign-in, sessions, passwor... | [Compose](Apps/supertokens/docker-compose.yml) |
+| **SuperTokens with MySQL** | `supertokens-mysql` | SuperTokens is an open-source authentication core - sign-up, sign-in, sessions, passwor... | [Compose](Apps/supertokens-mysql/docker-compose.yml) |
 | **Swetrix** | `swetrix` | Swetrix is an open-source, privacy-friendly and cookieless web analytics platform — a s... | [Compose](Apps/swetrix/docker-compose.yml) |
 | **Tailscale Exit nodes** | `tailscale-exitnode` | Tailscale ExitNode is a feature that lets you route your internet traffic through a spe... | [Compose](Apps/tailscale-exitnode/docker-compose.yml) |
+| **Technitium DNS Server** | `technitium` | Technitium DNS Server is a self-hosted, privacy-focused DNS server for your network - a... | [Compose](Apps/technitium/docker-compose.yml) |
 | **Tianji** | `tianji` | Tianji is a lightweight web analytic service and uptime monitoring tool | [Compose](Apps/tianji/docker-compose.yml) |
 | **Tor Browser** | `tor-browser` | A Dockerized Tor Browser accessible via web VNC (noVNC) and VNC client | [Compose](Apps/tor-browser/docker-compose.yml) |
 | **Umami** | `umami` | Umami is a simple website analytics tool and an alternative to Google Analytics | [Compose](Apps/umami/docker-compose.yml) |
@@ -418,16 +461,21 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **WG-Easy** | `wg-easy` | WG-Easy is a simple and user-friendly WireGuard VPN server with a web interface for eas... | [Compose](Apps/wg-easy/docker-compose.yml) |
 | **WUD (What's Up Docker?)** | `wud` | WUD monitors Docker containers for image updates and shows available versions in a web... | [Compose](Apps/wud/docker-compose.yml) |
 | **Zabbix** | `zabbix` | Zabbix is an open-source enterprise-grade monitoring platform for networks, servers, vi... | [Compose](Apps/zabbix/docker-compose.yml) |
-### 📁 AI (69 apps)
+| **Zabbix MCP Server** | `zabbix-mcp-server` | MCP server that gives AI assistants (Claude, ChatGPT, VS Code, Cursor and others) the c... | [Compose](Apps/zabbix-mcp-server/docker-compose.yml) |
+| **Zoraxy** | `zoraxy` | Zoraxy is a general purpose HTTP reverse proxy and forwarding tool - manage proxy hosts... | [Compose](Apps/zoraxy/docker-compose.yml) |
+### 📁 AI (82 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
 | **9Router** | `9router` | Self-hosted AI model router that rotates requests across 40+ providers with automatic f... | [Compose](Apps/9router/docker-compose.yml) |
 | **Agent Zero** | `agent-zero` | Agent Zero is an open-source autonomous AI agent framework with memory and tool use cap... | [Compose](Apps/agent-zero/docker-compose.yml) |
+| **AI Relay** | `ai-relay` | Lightweight personal multi-relay AI API gateway uniting OpenAI (/v1, /v1/responses), Cl... | [Compose](Apps/ai-relay/docker-compose.yml) |
+| **almyty** | `almyty` | Open platform for building, deploying, and running AI agents | [Compose](Apps/almyty/docker-compose.yml) |
 | **Anse** | `anse` | Anse is an open-source alternative to ChatGPT web UI, supporting OpenAI-compatible APIs | [Compose](Apps/anse/docker-compose.yml) |
 | **AnythingLLM** | `anythingllm` | AnythingLLM is a private AI chat app for working with your own documents | [Compose](Apps/anythingllm/docker-compose.yml) |
 | **Arche** | `arche` | Arche is a self-hosted AI workspace platform that spawns per-user OpenCode coding conta... | [Compose](Apps/arche/docker-compose.yml) |
 | **Argilla** | `argilla` | Argilla is a robust platform designed to help engineers and data scientists streamline... | [Compose](Apps/argilla/docker-compose.yml) |
+| **AutoGPT** | `autogpt` | AutoGPT gives you a team of AI experts for research, content, sales, and operations | [Compose](Apps/autogpt/docker-compose.yml) |
 | **BlogFactory** | `blogfactory` | Self-hosted control plane for AI-assisted content operations and human-approved CMS dra... | [Compose](Apps/blogfactory/docker-compose.yml) |
 | **bolt.diy** | `bolt.diy` | Prompt, run, edit, and deploy full-stack web applications using any LLM you want! | [Compose](Apps/bolt.diy/docker-compose.yml) |
 | **Botpress** | `botpress` | Botpress is a platform for building conversational AI agents | [Compose](Apps/botpress/docker-compose.yml) |
@@ -440,11 +488,15 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Enterplace** | `enterplace` | Enterplace is your organization's AI gateway: an OpenAI and Anthropic compatible endpoi... | [Compose](Apps/enterplace/docker-compose.yml) |
 | **Flowise** | `flowise` | Flowise is an open-source UI visual tool to build and run LLM-powered applications | [Compose](Apps/flowise/docker-compose.yml) |
 | **Folio Wiki** | `foliowiki` | Folio (foliowiki) is a git-native collaborative wiki with a built-in AI assistant and a... | [Compose](Apps/foliowiki/docker-compose.yml) |
+| **Fontego** | `fontego` | Fontego is an open source, self-hosted agent collaboration tool: shared folders (worksp... | [Compose](Apps/fontego/docker-compose.yml) |
 | **Free Image to Video Generator** | `fitv-video-starter` | Free image to video AI with no daily cap: start with no sign-up, keep going on a free a... | [Compose](Apps/fitv-video-starter/docker-compose.yml) |
 | **FreeLLMAPI** | `freellmapi` | FreeLLMAPI aggregates free tiers from 29 LLM providers into a single OpenAI-compatible... | [Compose](Apps/freellmapi/docker-compose.yml) |
 | **Hermes** | `hermes` | Hermes is an open agent runtime from Nous Research, exposing an OpenAI-compatible gatew... | [Compose](Apps/hermes/docker-compose.yml) |
+| **Hermoso** | `hermoso` | Open-source AI marketing platform | [Compose](Apps/hermoso/docker-compose.yml) |
 | **HeyForm** | `heyform` | Allows anyone to create engaging conversational forms for surveys, questionnaires, quiz... | [Compose](Apps/heyform/docker-compose.yml) |
 | **Honcho** | `honcho` | Honcho is an open-source memory infrastructure for building stateful AI agents that und... | [Compose](Apps/honcho/docker-compose.yml) |
+| **ImgCompress** | `imgcompress` | ImgCompress is a self-hosted image processing toolbox — compression, conversion between... | [Compose](Apps/imgcompress/docker-compose.yml) |
+| **Jean** | `jean` | Jean is an open-source AI coding-agent manager by CoolLabs: a desktop and server app to... | [Compose](Apps/jean/docker-compose.yml) |
 | **Junctio** | `junctio` | Self-hosted MCP gateway that puts stdio, Docker and remote MCP servers behind one endpo... | [Compose](Apps/junctio/docker-compose.yml) |
 | **Kavel Image Starter** | `kavel-image-starter` | One-page text-to-image web app: type a prompt, pick an aspect ratio, get the image back... | [Compose](Apps/kavel-image-starter/docker-compose.yml) |
 | **Kokoro TTS** | `kokoro-tts` | Dockerized FastAPI wrapper for the Kokoro-82M text-to-speech model with multi-language... | [Compose](Apps/kokoro-tts/docker-compose.yml) |
@@ -453,8 +505,11 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Label Studio** | `labelstudio` | Label Studio is an open-source data labeling and annotation platform for text, images,... | [Compose](Apps/labelstudio/docker-compose.yml) |
 | **Langflow** | `langflow` | Langflow is a low-code app builder for RAG and multi-agent AI applications | [Compose](Apps/langflow/docker-compose.yml) |
 | **Langfuse** | `langfuse` | Langfuse is an open-source LLM engineering platform for tracing, prompt management, eva... | [Compose](Apps/langfuse/docker-compose.yml) |
+| **Lazu** | `lazu` | Lazu is an open-source AI gateway in Go with a double-entry billing ledger, per-key har... | [Compose](Apps/lazu/docker-compose.yml) |
 | **LibreChat** | `librechat` | LibreChat is the ultimate open-source app for all your AI conversations, fully customiz... | [Compose](Apps/librechat/docker-compose.yml) |
+| **Linedesk** | `linedesk` | Linedesk is the open-source AI phone receptionist for small businesses | [Compose](Apps/linedesk/docker-compose.yml) |
 | **LiteLLM** | `litellm` | LiteLLM is a lightweight OpenAI API-compatible proxy for managing multiple LLM provider... | [Compose](Apps/litellm/docker-compose.yml) |
+| **LoopForge** | `loopforge` | Self-hosted workspace where teams ship software with coding agents (Claude Code, Codex,... | [Compose](Apps/loopforge/docker-compose.yml) |
 | **LubeLogger** | `lubelogger` | LubeLogger is a self-hosted vehicle maintenance and fuel mileage tracker for managing s... | [Compose](Apps/lubelogger/docker-compose.yml) |
 | **MindsDB** | `mindsdb` | MindsDB turns databases and apps into AI knowledge bases — connect your data sources, t... | [Compose](Apps/mindsdb/docker-compose.yml) |
 | **Moltbot** | `moltbot` | WhatsApp gateway CLI with Pi RPC agent - self-hosted AI-powered messaging platform | [Compose](Apps/moltbot/docker-compose.yml) |
@@ -462,11 +517,13 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **n8n + Worker + Runner with Redis/Postgres and Ollama** | `n8n-runner-postgres-ollama` | n8n is an open source low-code platform for automating workflows and integrations with... | [Compose](Apps/n8n-runner-postgres-ollama/docker-compose.yml) |
 | **Nakama** | `nakama` | AI agent platform for teams: a shared workspace where agents get their own tools, skill... | [Compose](Apps/nakama/docker-compose.yml) |
 | **New API** | `newapi` | New API is an open-source AI gateway that unifies 40+ AI providers (OpenAI, Claude, Gem... | [Compose](Apps/newapi/docker-compose.yml) |
+| **Nod** | `nod` | Nod is n8n's open-source personal agent with its own computer: it works in its own brow... | [Compose](Apps/nod/docker-compose.yml) |
 | **Obscura Browser** | `obscura` | Headless browser for AI agents with authenticated remote MCP and Chrome DevTools Protoc... | [Compose](Apps/obscura/docker-compose.yml) |
 | **Ollama Chat Tone** | `ollama-chat-tone` | Self-contained Ollama chat client with local auth, streaming responses, and per-user co... | [Compose](Apps/ollama-chat-tone/docker-compose.yml) |
 | **OmniRoute** | `omniroute` | The Free AI Gateway - Never stop coding | [Compose](Apps/omniroute/docker-compose.yml) |
 | **Open Fiesta** | `open-fiesta` | Open Fiesta is an open-source AI chat and inference UI, supporting multiple backends su... | [Compose](Apps/open-fiesta/docker-compose.yml) |
 | **Open Notebook** | `open_notebook` | Open Notebook with SurrealDB for data storage and AI-powered features | [Compose](Apps/open_notebook/docker-compose.yml) |
+| **OpenBot** | `openbot` | OpenBot is a self-hosted server for your AI agents: run Codex, Claude, Gemini, Grok and... | [Compose](Apps/openbot/docker-compose.yml) |
 | **Openclaw** | `openclaw` | WhatsApp gateway CLI with Pi RPC agent - self-hosted AI-powered messaging platform | [Compose](Apps/openclaw/docker-compose.yml) |
 | **OpenCode** | `opencode` | OpenCode is an open source AI coding agent | [Compose](Apps/opencode/docker-compose.yml) |
 | **OpenDots** | `opendots` | OpenDots is an open-source template from CopilotKit for always-on AI coworkers: special... | [Compose](Apps/opendots/docker-compose.yml) |
@@ -482,6 +539,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Reef Chain - Keys Generator** | `reef-keygen` | Generates 3 Validators keys for a custom Reef Chain cluster | [Compose](Apps/reef-keygen/docker-compose.yml) |
 | **Satgas** | `satgas` | Your own AI team, self-hosted | [Compose](Apps/satgas/docker-compose.yml) |
 | **Seedance 2.5 Video Generator** | `emaki-video-starter` | One-page text-to-video and image-to-video web app on the Seedance 2 | [Compose](Apps/emaki-video-starter/docker-compose.yml) |
+| **Serangkai** | `serangkai` | Serangkai is a self-hosted workspace where you and your AI agents publish reports, dash... | [Compose](Apps/serangkai/docker-compose.yml) |
 | **Sim** | `sim` | Open-source visual workflow builder for building and deploying AI agent workflows | [Compose](Apps/sim/docker-compose.yml) |
 | **systemprompt** | `systemprompt` | Self-owned AI control plane: governance gateway for Claude, OpenAI, and Gemini with pol... | [Compose](Apps/systemprompt/docker-compose.yml) |
 | **Tera Router** | `terarouter` | Self-hosted AI router: a single OpenAI/Anthropic-compatible gateway in front of all you... | [Compose](Apps/terarouter/docker-compose.yml) |
@@ -526,7 +584,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Spliit** | `spliit` | Spliit is a lightweight, self-hosted alternative to Auth0 and Clerk | [Compose](Apps/spliit/docker-compose.yml) |
 | **Sure** | `sure` | Sure is an open-source personal finance application for tracking accounts, transactions... | [Compose](Apps/sure/docker-compose.yml) |
 | **Wallos** | `wallos` | Wallos is a self-hosted subscription tracking application that helps you manage and mon... | [Compose](Apps/wallos/docker-compose.yml) |
-### 📁 Social (23 apps)
+### 📁 Social (24 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
@@ -546,6 +604,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Mumble** | `mumble` | Mumble is an open-source, low-latency, high-quality voice chat software primarily inten... | [Compose](Apps/mumble/docker-compose.yml) |
 | **Nebulynk** | `nebulynk` | Nebulynk is a self-hosted collaboration platform for teams with real-time messaging, fi... | [Compose](Apps/nebulynk/docker-compose.yml) |
 | **NodeBB** | `nodebb` | NodeBB is a modern forum platform built on Node | [Compose](Apps/nodebb/docker-compose.yml) |
+| **Once Campfire** | `once-campfire` | Campfire is a simple, self-hosted group chat application by 37signals (ONCE) - chat roo... | [Compose](Apps/once-campfire/docker-compose.yml) |
 | **Open WebUI** | `open-webui` | Open WebUI is an OpenSource ChatGPT-style chat interface for running AI models | [Compose](Apps/open-webui/docker-compose.yml) |
 | **Rocketchat** | `rocketchat` | Rocket | [Compose](Apps/rocketchat/docker-compose.yml) |
 | **Soketi** | `soketi` | Soketi is your simple, fast, and resilient open-source WebSockets server | [Compose](Apps/soketi/docker-compose.yml) |
@@ -553,7 +612,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Synapse** | `synapse` | Synapse is the reference homeserver implementation for Matrix, an open standard for sec... | [Compose](Apps/synapse/docker-compose.yml) |
 | **Tuwunel** | `tuwunel` | High performance Matrix homeserver written in Rust | [Compose](Apps/tuwunel/docker-compose.yml) |
 | **Zulip** | `zulip` | Open-source threaded team chat designed to keep team communication organized and produc... | [Compose](Apps/zulip/docker-compose.yml) |
-### 📁 Developer (109 apps)
+### 📁 Developer (120 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
@@ -578,12 +637,14 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Cup** | `cup` | Cup is a self-hosted Docker container management UI | [Compose](Apps/cup/docker-compose.yml) |
 | **Databasement** | `databasement` | Self-hosted database backup manager with a web UI | [Compose](Apps/databasement/docker-compose.yml) |
 | **DbGate** | `dbgate` | DbGate is a modern web-based database manager for MySQL, PostgreSQL, SQL Server, MongoD... | [Compose](Apps/dbgate/docker-compose.yml) |
+| **Deno KV** | `denokv` | Deno KV is a self-hosted backend for Deno's built-in key-value database — ACID transact... | [Compose](Apps/denokv/docker-compose.yml) |
 | **Docker Registry** | `registry` | Distribution implementation for storing and distributing of Docker container images and... | [Compose](Apps/registry/docker-compose.yml) |
 | **Dockge** | `dockge` | Dockge is a web interface for managing Docker Compose stacks | [Compose](Apps/dockge/docker-compose.yml) |
 | **Docling Serve** | `docling-serve` | Running Docling as an API service for document processing and conversion with AI-powere... | [Compose](Apps/docling-serve/docker-compose.yml) |
 | **Dragonfly** | `dragonfly-db` | Dragonfly is a drop-in Redis replacement that is designed for heavy data workloads runn... | [Compose](Apps/dragonfly-db/docker-compose.yml) |
 | **drizzle gateway** | `drizzle-gateway` | Drizzle Gateway is a self-hosted database gateway that allows you to connect to your da... | [Compose](Apps/drizzle-gateway/docker-compose.yml) |
 | **Elasticsearch** | `elastic-search` | Elasticsearch is an open-source search and analytics engine, used for full-text search... | [Compose](Apps/elastic-search/docker-compose.yml) |
+| **ElectricSQL** | `electricsql` | Electric is the real-time sync engine behind ElectricSQL: it streams changes out of Pos... | [Compose](Apps/electricsql/docker-compose.yml) |
 | **ERD Builder Pro** | `erd-builder-pro` | Design database schemas in an ERD canvas or DBML editor, export SQL DDL, and keep flowc... | [Compose](Apps/erd-builder-pro/docker-compose.yml) |
 | **Evolution API** | `evolutionapi` | Evolution API is a robust platform dedicated to empowering small businesses with limite... | [Compose](Apps/evolutionapi/docker-compose.yml) |
 | **Evolution API (Almog Cohen fork)** | `almog-evolution-api` | Unofficial Evolution API 2 | [Compose](Apps/almog-evolution-api/docker-compose.yml) |
@@ -607,7 +668,9 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Itemized** | `itemized` | Self-hosted household inventory management, expiration tracking, barcode scanning, push... | [Compose](Apps/itemized/docker-compose.yml) |
 | **jenkins** | `jenkins` | Jenkins is an open-source automation server for building CI/CD pipelines | [Compose](Apps/jenkins/docker-compose.yml) |
 | **KeyDB** | `keydb` | KeyDB is a high-performance fork of Redis with multithreading, active replication, and... | [Compose](Apps/keydb/docker-compose.yml) |
+| **Keygen Community Edition** | `keygen-ce` | Self-host Keygen's software licensing API and Portal with PostgreSQL and Redis | [Compose](Apps/keygen-ce/docker-compose.yml) |
 | **KiviDB** | `kividb` | KiviDB is a Redis-compatible in-memory database written in Rust, with full-text and vec... | [Compose](Apps/kividb/docker-compose.yml) |
+| **Kuzzle** | `kuzzle` | Kuzzle is an open-source backend for web, mobile and IoT apps with a document database,... | [Compose](Apps/kuzzle/docker-compose.yml) |
 | **LanguageTool** | `languagetool` | LanguageTool is an open-source grammar, spelling, and style checker | [Compose](Apps/languagetool/docker-compose.yml) |
 | **LFSX** | `lfsx` | Self-hosted Git LFS server that keeps large binaries off your forge's metered storage | [Compose](Apps/lfsx/docker-compose.yml) |
 | **LibreDB Studio** | `libredb-studio` | The open-source SQL IDE you host yourself | [Compose](Apps/libredb-studio/docker-compose.yml) |
@@ -644,15 +707,21 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Qdrant** | `qdrant` | An open-source vector database designed for high-performance similarity search and stor... | [Compose](Apps/qdrant/docker-compose.yml) |
 | **Quant-UX** | `quant-ux` | Quant-UX is an open-source UX design and prototyping tool that allows you to create int... | [Compose](Apps/quant-ux/docker-compose.yml) |
 | **RabbitMQ** | `rabbitmq` | RabbitMQ is an open source multi-protocol messaging broker | [Compose](Apps/rabbitmq/docker-compose.yml) |
+| **Redis Insight** | `redis-insight` | Redis Insight is the official visual GUI for Redis by Redis - browse and edit keys, run... | [Compose](Apps/redis-insight/docker-compose.yml) |
+| **Rivet** | `rivet` | Rivet is an open-source orchestrator for stateful, long-lived Actors - the self-hosted... | [Compose](Apps/rivet/docker-compose.yml) |
 | **SearXNG** | `searxng` | SearXNG is a privacy-respecting metasearch engine that combines results from many searc... | [Compose](Apps/searxng/docker-compose.yml) |
+| **Semantius** | `semantius` | Semantius brings the configurable data model of platforms like Salesforce, Dataverse or... | [Compose](Apps/semantius/docker-compose.yml) |
 | **Seq** | `seq` | Seq is a self-hosted search, analysis, and alerting server for structured application l... | [Compose](Apps/seq/docker-compose.yml) |
+| **Sequin** | `sequin` | Sequin is a change data capture (CDC) platform for PostgreSQL: it captures row changes... | [Compose](Apps/sequin/docker-compose.yml) |
 | **Silex** | `silex` | Silex is a free and open-source website builder for professional designers | [Compose](Apps/silex/docker-compose.yml) |
 | **Soft Serve** | `soft-serve` | Soft Serve is a self-hosted Git server with an SSH TUI, HTTP Git access, Git LFS suppor... | [Compose](Apps/soft-serve/docker-compose.yml) |
+| **SonarQube** | `sonarqube` | SonarQube is a self-hosted platform for continuous inspection of code quality and secur... | [Compose](Apps/sonarqube/docker-compose.yml) |
 | **SpacetimeDB** | `spacetimedb` | SpacetimeDB is a relational database with a built-in server runtime | [Compose](Apps/spacetimedb/docker-compose.yml) |
 | **Strapi** | `strapi` | Strapi is an open-source headless CMS for building APIs and managing content | [Compose](Apps/strapi/docker-compose.yml) |
 | **SupaBase** | `pre0.22.5-supabase` | The open source Firebase alternative | [Compose](Apps/pre0.22.5-supabase/docker-compose.yml) |
 | **SupaBase** | `supabase` | Supabase is a Postgres-based backend platform and an open-source alternative to Firebase | [Compose](Apps/supabase/docker-compose.yml) |
 | **SurrealDB** | `surrealdb` | SurrealDB is a native, open-source, multi-model database that lets you store and manage... | [Compose](Apps/surrealdb/docker-compose.yml) |
+| **Swagger UI** | `swagger-ui` | Swagger UI renders interactive API documentation from an OpenAPI specification | [Compose](Apps/swagger-ui/docker-compose.yml) |
 | **teable** | `teable` | Teable is a Super fast, Real-time, Professional, Developer friendly, No-code database b... | [Compose](Apps/teable/docker-compose.yml) |
 | **Termix** | `termix` | Termix is a self-hosted, plugin-based server management platform — SSH terminal, tunnel... | [Compose](Apps/termix/docker-compose.yml) |
 | **TimescaleDB** | `timescaledb` | TimescaleDB is an open-source time-series database packaged as a PostgreSQL extension,... | [Compose](Apps/timescaledb/docker-compose.yml) |
@@ -665,8 +734,9 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Waxum** | `waxum` | Waxum is a WhatsApp REST API gateway written in Rust, shipped as a single native binary | [Compose](Apps/waxum/docker-compose.yml) |
 | **WhatsApp API Multi Device Version** | `go-whatsapp-web-multidevice` | WhatsApp API Multi Device Version the open-source, self-hosted whatsapp api | [Compose](Apps/go-whatsapp-web-multidevice/docker-compose.yml) |
 | **WuzAPI** | `wuzapi` | A RESTful API service for WhatsApp with multiple device support and concurrent sessions | [Compose](Apps/wuzapi/docker-compose.yml) |
+| **Zero** | `zero` | Zero is a general-purpose sync engine for the web by Rocicorp | [Compose](Apps/zero/docker-compose.yml) |
 | **Zitadel** | `zitadel` | Open-source identity and access management platform with multi-tenancy, OpenID Connect,... | [Compose](Apps/zitadel/docker-compose.yml) |
-### 📁 Others (103 apps)
+### 📁 Others (114 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
@@ -684,6 +754,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Bluesky PDS** | `bluesky-pds` | Bluesky PDS is a personal data server for Bluesky | [Compose](Apps/bluesky-pds/docker-compose.yml) |
 | **Borgitory** | `borgitory` | A web interface for managing BorgBackup archives | [Compose](Apps/borgitory/docker-compose.yml) |
 | **Bugsink** | `bugsink` | Bugsink is a self-hosted Error Tracker | [Compose](Apps/bugsink/docker-compose.yml) |
+| **Buzz** | `buzz` | Buzz is Block's open-source, self-hostable team communication platform built on the Nos... | [Compose](Apps/buzz/docker-compose.yml) |
 | **CakePHP 5** | `cakephp` | CakePHP 5 starter app running on the themusicdev/php-apache 8 | [Compose](Apps/cakephp/docker-compose.yml) |
 | **Calcom** | `calcom` | Cal | [Compose](Apps/calcom/docker-compose.yml) |
 | **Chevereto** | `chevereto` | Chevereto is a powerful, self-hosted image and video hosting platform designed for indi... | [Compose](Apps/chevereto/docker-compose.yml) |
@@ -711,9 +782,10 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Enshrouded** | `enshrouded` | Enshrouded steam dedicated server | [Compose](Apps/enshrouded/docker-compose.yml) |
 | **Etherpad** | `etherpad` | Etherpad is a real-time collaborative text editor that allows multiple users to edit do... | [Compose](Apps/etherpad/docker-compose.yml) |
 | **Excalidraw** | `excalidraw` | Excalidraw is an open-source whiteboard tool for sketching hand-drawn-style diagrams | [Compose](Apps/excalidraw/docker-compose.yml) |
-| **Excaliself** | `excaliself` | Self-hosted, open-source alternative to Excalidraw+ for teams | [Compose](Apps/excaliself/docker-compose.yml) |
+| **Excaliself** | `excaliself` | Self-hosted Excalidraw for you and your team: an open-source alternative to Excalidraw+ | [Compose](Apps/excaliself/docker-compose.yml) |
 | **Fider** | `fider` | Fider is an open-source feedback portal for collecting, discussing, and prioritizing fe... | [Compose](Apps/fider/docker-compose.yml) |
 | **Filestash** | `filestash` | Filestash is the enterprise-grade file manager connecting your storage with your identi... | [Compose](Apps/filestash/docker-compose.yml) |
+| **Firefox** | `firefox` | Firefox running in a Docker container, accessible from any web browser through a noVNC... | [Compose](Apps/firefox/docker-compose.yml) |
 | **FiveM Server** | `fivem` | A modded GTA V multiplayer server with optional txAdmin web interface for easy server m... | [Compose](Apps/fivem/docker-compose.yml) |
 | **Flagsmith** | `flagsmith` | Flagsmith is an open-source feature flagging and remote config service | [Compose](Apps/flagsmith/docker-compose.yml) |
 | **Flipt** | `flipt` | Flipt is an open-source feature flag platform: manage flags, segments and rollouts from... | [Compose](Apps/flipt/docker-compose.yml) |
@@ -723,10 +795,12 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **GeoServer & PostGIS** | `geoserver` | An open-source server for sharing geospatial data, paired with a PostGIS database | [Compose](Apps/geoserver/docker-compose.yml) |
 | **Glitchtip** | `glitchtip` | Glitchtip is simple, open source error tracking | [Compose](Apps/glitchtip/docker-compose.yml) |
 | **Gotify** | `gotify` | Gotify is a simple server for sending and receiving self-hosted push notifications | [Compose](Apps/gotify/docker-compose.yml) |
+| **Gramps Web** | `gramps-web` | Gramps Web is a self-hosted web interface for the Gramps genealogy system - build, brow... | [Compose](Apps/gramps-web/docker-compose.yml) |
 | **Hi.events** | `hi-events` | Hi | [Compose](Apps/hi-events/docker-compose.yml) |
 | **Hydrodactyl** | `hydrodactyl` | Hydrodactyl is a modern, performance-focused game server management panel forked from P... | [Compose](Apps/hydrodactyl/docker-compose.yml) |
 | **Infisical** | `infisical` | All-in-one platform to securely manage application configuration and secrets across you... | [Compose](Apps/infisical/docker-compose.yml) |
 | **Java Runtime (Multi-Version)** | `java` | Configurable Java runtime environment supporting versions 8, 11, 16, 17, and 21 | [Compose](Apps/java/docker-compose.yml) |
+| **Jupyter Notebook** | `jupyter-notebook` | Jupyter Notebook (with JupyterLab) from the official Jupyter Docker Stacks base-noteboo... | [Compose](Apps/jupyter-notebook/docker-compose.yml) |
 | **Kaneo** | `kaneo` | Kaneo - an open source project management platform focused on simplicity and efficiency | [Compose](Apps/kaneo/docker-compose.yml) |
 | **Kutt** | `kutt` | Kutt is a modern URL shortener with support for custom domains | [Compose](Apps/kutt/docker-compose.yml) |
 | **Lavalink** | `lavalink` | Lavalink is an open source standalone audio sending node based on Lavaplayer | [Compose](Apps/lavalink/docker-compose.yml) |
@@ -735,6 +809,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **MacOS (dockerized)** | `macos` | MacOS inside a Docker container | [Compose](Apps/macos/docker-compose.yml) |
 | **Mage AI** | `mage-ai` | Build, run, and manage data pipelines for integrating and transforming data | [Compose](Apps/mage-ai/docker-compose.yml) |
 | **marimo** | `marimo` | marimo is an open-source reactive Python notebook: notebooks are stored as pure Python... | [Compose](Apps/marimo/docker-compose.yml) |
+| **Martin** | `martin` | Martin is a fast, lightweight tile server from the MapLibre project that generates and... | [Compose](Apps/martin/docker-compose.yml) |
 | **MC Controller** | `mc-controller` | A self-hosted Minecraft control panel for creating and managing multiple Vanilla, Fabri... | [Compose](Apps/mc-controller/docker-compose.yml) |
 | **MCSManager** | `mcsmanager` | A modern dashboard for managing Minecraft servers | [Compose](Apps/mcsmanager/docker-compose.yml) |
 | **Moodle** | `moodle` | Moodle is the world's most popular open-source learning management system: build course... | [Compose](Apps/moodle/docker-compose.yml) |
@@ -747,11 +822,15 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **OneDev** | `onedev` | Git server with CI/CD, kanban, and packages | [Compose](Apps/onedev/docker-compose.yml) |
 | **Ontime** | `ontime` | Ontime is browser-based application that manages event rundowns, scheduliing and cuing | [Compose](Apps/ontime/docker-compose.yml) |
 | **Open Design** | `open-design` | Open Design is a local-first, open-source design tool with native desktop apps, a large... | [Compose](Apps/open-design/docker-compose.yml) |
+| **OrderRestro** | `orderrestro` | OrderRestro is a free, open-source, offline-first restaurant management platform: point... | [Compose](Apps/orderrestro/docker-compose.yml) |
 | **PairDrop** | `pairdrop` | PairDrop is a self-hosted local file sharing web app for sending files and text between... | [Compose](Apps/pairdrop/docker-compose.yml) |
 | **Palmr** | `palmr` | Palmr the open-source, self-hosted alternative to WeTransfer | [Compose](Apps/palmr/docker-compose.yml) |
+| **Palworld** | `palworld` | A Palworld dedicated server in Docker: host a persistent multiplayer world for up to 32... | [Compose](Apps/palworld/docker-compose.yml) |
 | **Penpot** | `penpot` | Penpot is the web-based open-source design tool that bridges the gap between designers... | [Compose](Apps/penpot/docker-compose.yml) |
+| **Playmat** | `playmat` | Self-hosted web client and server for XMage, the open-source Magic: The Gathering rules... | [Compose](Apps/playmat/docker-compose.yml) |
 | **Postgresus** | `postgresus` | Deprecated: the project was renamed to Databasus, use the Databasus template instead | [Compose](Apps/postgresus/docker-compose.yml) |
 | **PrivateBin** | `privatebin` | PrivateBin is a minimalist, open-source online pastebin where the server has zero knowl... | [Compose](Apps/privatebin/docker-compose.yml) |
+| **PsiTransfer** | `psitransfer` | PsiTransfer is a simple open-source self-hosted file sharing solution - upload files an... | [Compose](Apps/psitransfer/docker-compose.yml) |
 | **Pterodactyl** | `pterodactyl` | A free, open-source game server management panel | [Compose](Apps/pterodactyl/docker-compose.yml) |
 | **Pyrodactyl** | `pyrodactyl` | Pyrodactyl is the Pterodactyl-based game server panel that's faster, smaller, safer, an... | [Compose](Apps/pyrodactyl/docker-compose.yml) |
 | **qBittorrent** | `qbittorrent` | qBittorrent is an open-source BitTorrent client you can control from a web interface | [Compose](Apps/qbittorrent/docker-compose.yml) |
@@ -764,12 +843,14 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Tolgee** | `tolgee` | Developer & translator friendly web-based localization platform | [Compose](Apps/tolgee/docker-compose.yml) |
 | **Tooljet** | `tooljet` | Tooljet is an open-source low-code platform that allows you to build internal tools qui... | [Compose](Apps/tooljet/docker-compose.yml) |
 | **Traccar** | `traccar` | Traccar is an open-source GPS tracking platform that supports 2,000+ tracker models — l... | [Compose](Apps/traccar/docker-compose.yml) |
+| **Transmission** | `transmission` | Transmission is a fast, easy and free BitTorrent client with a clean web interface - do... | [Compose](Apps/transmission/docker-compose.yml) |
 | **Trigger.dev** | `triggerdotdev` | Trigger is a platform for building event-driven applications | [Compose](Apps/triggerdotdev/docker-compose.yml) |
 | **TRMNL LaraPaper** | `trmnl-larapaper` | LaraPaper is a self-hosted application (BYOS) to manage TRMNL e-ink devices | [Compose](Apps/trmnl-larapaper/docker-compose.yml) |
 | **Unleash** | `unleash` | Open-source feature management platform | [Compose](Apps/unleash/docker-compose.yml) |
 | **Vaultwarden** | `vaultwarden` | Vaultwarden is a lightweight password manager that works with Bitwarden apps | [Compose](Apps/vaultwarden/docker-compose.yml) |
 | **Verdaccio** | `verdaccio` | A lightweight Node | [Compose](Apps/verdaccio/docker-compose.yml) |
 | **Weblate** | `weblate` | Weblate is a libre web-based continuous localization platform with tight version contro... | [Compose](Apps/weblate/docker-compose.yml) |
+| **Webtop** | `webtop` | Webtop is a LinuxServer | [Compose](Apps/webtop/docker-compose.yml) |
 | **Windows (dockerized)** | `windows` | Windows inside a Docker container | [Compose](Apps/windows/docker-compose.yml) |
 | **XSSHunter** | `xsshunter` | XSSHunter is an open-source platform designed to identify and exploit blind Cross-Site... | [Compose](Apps/xsshunter/docker-compose.yml) |
 | **YOURLS** | `yourls` | YOURLS (Your Own URL Shortener) is a set of PHP scripts that will allow you to run your... | [Compose](Apps/yourls/docker-compose.yml) |

@@ -1,0 +1,46 @@
+name: denokv
+services:
+  denokv:
+    image: ghcr.io/denoland/denokv:0.14.0
+    restart: unless-stopped
+    command:
+    - --sqlite-path
+    - /data/denokv.sqlite
+    - serve
+    - --access-token
+    - ${ACCESS_TOKEN:?required}
+    volumes:
+    - denokv-data:/data
+    expose:
+    - '4512'
+    ports:
+    - target: 4512
+      published: "4512"
+      protocol: tcp
+volumes:
+  denokv-data: null
+x-casaos:
+  id: com.dokploy.denokv
+  main: denokv
+  index: /
+  port_map: "4512"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/denokv/icon.png
+  title:
+    en_US: Deno KV
+  tagline:
+    en_US: Deno KV is a self-hosted backend for Deno's built-in key-value database — ACID transact...
+  description:
+    en_US: Deno KV is a self-hosted backend for Deno's built-in key-value database — ACID transactions and multiple consistency
+      levels on a robust SQLite backend, ready for Deno processes to connect over the network with KV Connect.
+  author: Dokploy Community
+  developer: Deno KV
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "0.14.0"
+  update_at: "2026-12-13"
+  website: https://deno.com/kv
+  repo: https://github.com/denoland/denokv
+  docs: https://docs.deno.com/kv/manual/

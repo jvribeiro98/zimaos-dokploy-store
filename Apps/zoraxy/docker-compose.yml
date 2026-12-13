@@ -1,0 +1,38 @@
+name: zoraxy
+services:
+  zoraxy:
+    image: zoraxydocker/zoraxy:v3.3.5
+    restart: unless-stopped
+    expose:
+    - '8000'
+    volumes:
+    - zoraxy-config:/opt/zoraxy/config
+    ports:
+    - target: 8000
+      published: "8000"
+      protocol: tcp
+volumes:
+  zoraxy-config: null
+x-casaos:
+  id: com.dokploy.zoraxy
+  main: zoraxy
+  index: /
+  port_map: "8000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/zoraxy/icon.png
+  title:
+    en_US: Zoraxy
+  tagline:
+    en_US: Zoraxy is a general purpose HTTP reverse proxy and forwarding tool - manage proxy hosts...
+  description:
+    en_US: Zoraxy is a general purpose HTTP reverse proxy and forwarding tool - manage proxy hosts, TLS certificates, load
+      balancing, redirection and access control from a simple web interface.
+  author: Dokploy Community
+  developer: Zoraxy
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "3.3.5"
+  update_at: "2026-12-13"
+  repo: https://github.com/tobychui/zoraxy

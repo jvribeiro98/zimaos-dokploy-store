@@ -1,0 +1,50 @@
+name: nitropage-postgres
+services:
+  nitropage:
+    image: codeberg.org/nitropage/nitropage:0.70.3
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://nitropage:ZhWtDb7XxG6RnQc5NInrflJOOgRyA2Ae@postgres:5432/nitropage
+    depends_on:
+    - postgres
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nitropage
+      POSTGRES_USER: nitropage
+      POSTGRES_PASSWORD: ZhWtDb7XxG6RnQc5NInrflJOOgRyA2Ae
+    volumes:
+    - nitropage-pgdata:/var/lib/postgresql/data
+volumes:
+  nitropage-pgdata: null
+x-casaos:
+  id: com.dokploy.nitropage-postgres
+  main: nitropage
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/nitropage-postgres/icon.png
+  title:
+    en_US: Nitropage with PostgreSQL
+  tagline:
+    en_US: Nitropage is a free and open-source, extensible visual page builder based on SolidStart...
+  description:
+    en_US: Nitropage is a free and open-source, extensible visual page builder based on SolidStart, with reusable presets
+      and layouts, a publishing workflow with revisions and a starter kit of ready-made blocks. This template runs Nitropage
+      with a bundled PostgreSQL database.
+  author: Dokploy Community
+  developer: Nitropage with PostgreSQL
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.70.3"
+  update_at: "2026-12-13"
+  website: https://nitropage.org
+  repo: https://github.com/nitropage/nitropage
+  docs: https://nitropage.org

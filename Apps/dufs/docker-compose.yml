@@ -1,0 +1,39 @@
+name: dufs
+services:
+  dufs:
+    image: sigoden/dufs:v0.47.0
+    restart: unless-stopped
+    command: /data --auth admin:${DUFS_ADMIN_PASSWORD}@/:rw --allow-all
+    expose:
+    - '5000'
+    volumes:
+    - dufs-data:/data
+    ports:
+    - target: 5000
+      published: "5000"
+      protocol: tcp
+volumes:
+  dufs-data: null
+x-casaos:
+  id: com.dokploy.dufs
+  main: dufs
+  index: /
+  port_map: "5000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/dufs/icon.svg
+  title:
+    en_US: Dufs
+  tagline:
+    en_US: Dufs is a single-binary file server written in Rust - serve and browse files over HTTP...
+  description:
+    en_US: Dufs is a single-binary file server written in Rust - serve and browse files over HTTP with uploads, downloads,
+      searching, WebDAV, access control and a clean web UI.
+  author: Dokploy Community
+  developer: Dufs
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.47.0"
+  update_at: "2026-12-13"
+  repo: https://github.com/sigoden/dufs

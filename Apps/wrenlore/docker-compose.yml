@@ -1,0 +1,103 @@
+name: wrenlore
+services:
+  wrenlore:
+    image: ghcr.io/wrenlore/wrenlore:0.2.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      APP_URL: http://localhost
+      APP_SECRET: 1c790ba735bb496a53aa32d37a03390103ea25dd6c38ff84303d52073b894707125ead0756d4e8a6caa73516b776a8f599274e1b38b847eda7b76c407eff3d24
+      DATABASE_URL: postgresql://wrenlore:653b58fbca40de32a77a7301ff5ec3cdceb0c808e5ea1a4fe8ee9eae686d0518d2a998b81c1a65804ffce5746da7e634@db:5432/wrenlore
+      REDIS_URL: redis://redis:6379
+      MAIL_DRIVER: log
+    volumes:
+    - wrenlore-storage:/app/data/storage
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -fsS
+      - http://localhost:3000/api/health
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  db:
+    image: pgvector/pgvector:pg18@sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wrenlore
+      POSTGRES_USER: wrenlore
+      POSTGRES_PASSWORD: 653b58fbca40de32a77a7301ff5ec3cdceb0c808e5ea1a4fe8ee9eae686d0518d2a998b81c1a65804ffce5746da7e634
+    volumes:
+    - wrenlore-postgres:/var/lib/postgresql
+    healthcheck:
+      test:
+      - CMD
+      - pg_isready
+      - -h
+      - 127.0.0.1
+      - -U
+      - wrenlore
+      - -d
+      - wrenlore
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  redis:
+    image: redis:8-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
+    restart: unless-stopped
+    command:
+    - redis-server
+    - --appendonly
+    - 'yes'
+    - --maxmemory-policy
+    - noeviction
+    volumes:
+    - wrenlore-redis:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  wrenlore-storage: {}
+  wrenlore-postgres: {}
+  wrenlore-redis: {}
+x-casaos:
+  id: com.dokploy.wrenlore
+  main: wrenlore
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/wrenlore/icon.svg
+  title:
+    en_US: WrenLore
+  tagline:
+    en_US: A self-hosted team wiki for people and AI agents with real-time editing, SAML and a bui...
+  description:
+    en_US: A self-hosted team wiki for people and AI agents with real-time editing, SAML and a built-in MCP server. For public
+      use, enable HTTPS and match APP_URL to your domain before signing in.
+  author: Dokploy Community
+  developer: WrenLore
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.2.0"
+  update_at: "2026-12-13"
+  website: https://wrenlore.com/
+  repo: https://github.com/wrenlore/wrenlore
+  docs: https://wrenlore.com/docs/

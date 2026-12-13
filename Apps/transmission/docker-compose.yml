@@ -1,0 +1,51 @@
+name: transmission
+services:
+  transmission:
+    image: linuxserver/transmission:4.0.6
+    restart: unless-stopped
+    expose:
+    - '9091'
+    - '51413'
+    environment:
+    - PUID=1000
+    - PGID=1000
+    - TZ=Africa/Cairo
+    - USER=
+    - PASS=lOztgSBEDSlvlGxk
+    volumes:
+    - config:/config
+    - downloads:/downloads
+    - watch:/watch
+    ports:
+    - target: 9091
+      published: "9091"
+      protocol: tcp
+volumes:
+  config: null
+  downloads: null
+  watch: null
+x-casaos:
+  id: com.dokploy.transmission
+  main: transmission
+  index: /
+  port_map: "9091"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/transmission/icon.png
+  title:
+    en_US: Transmission
+  tagline:
+    en_US: Transmission is a fast, easy and free BitTorrent client with a clean web interface - do...
+  description:
+    en_US: Transmission is a fast, easy and free BitTorrent client with a clean web interface - download and seed torrents
+      from any browser, with a daemon that runs quietly in the background.
+  author: Dokploy Community
+  developer: Transmission
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "4.0.6"
+  update_at: "2026-12-13"
+  website: https://transmissionbt.com/
+  repo: https://github.com/transmission/transmission
+  docs: https://github.com/linuxserver/docker-transmission

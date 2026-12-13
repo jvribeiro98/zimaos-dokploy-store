@@ -1,0 +1,175 @@
+name: defectdojo
+services:
+  nginx:
+    image: defectdojo/defectdojo-nginx:3.6.0
+    restart: unless-stopped
+    depends_on:
+    - uwsgi
+    environment:
+    - NGINX_METRICS_ENABLED=false
+    - DD_UWSGI_HOST=uwsgi
+    - DD_UWSGI_PORT=3031
+    expose:
+    - '8080'
+    volumes:
+    - type: volume
+      source: defectdojo_media
+      target: /usr/share/nginx/html/media
+      volume:
+        nocopy: true
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+  uwsgi:
+    image: defectdojo/defectdojo-django:3.6.0
+    restart: unless-stopped
+    depends_on:
+      initializer:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_started
+      valkey:
+        condition: service_started
+    entrypoint:
+    - /wait-for-it.sh
+    - postgres:5432
+    - -t
+    - '30'
+    - --
+    - /entrypoint-uwsgi.sh
+    environment:
+    - DD_DATABASE_URL=postgres://defectdojo:8VaSDgkc0GoGOuRPr01WnEXsP2EdFqsP@postgres:5432/defectdojo
+    - DD_CELERY_BROKER_URL=redis://valkey:6379/0
+    - DD_CACHE_URL=redis://valkey:6379/1
+    - DD_SECRET_KEY=8h7gyF4XOnmHiab0iGODM2aPjj5FE4n3ed7RLxoZx9um4JUvJG
+    - DD_CREDENTIAL_AES_256_KEY=suJuAd8FNBshECMTiLMUlUPoP6j1yrmq
+    - DD_DEBUG=False
+    - DD_ALLOWED_HOSTS=localhost
+    - DD_CSRF_TRUSTED_ORIGINS=https://localhost
+    volumes:
+    - defectdojo_media:/app/media
+  celerybeat:
+    image: defectdojo/defectdojo-django:3.6.0
+    restart: unless-stopped
+    depends_on:
+      initializer:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_started
+      valkey:
+        condition: service_started
+    entrypoint:
+    - /wait-for-it.sh
+    - postgres:5432
+    - -t
+    - '30'
+    - --
+    - /entrypoint-celery-beat.sh
+    environment:
+    - DD_DATABASE_URL=postgres://defectdojo:8VaSDgkc0GoGOuRPr01WnEXsP2EdFqsP@postgres:5432/defectdojo
+    - DD_CELERY_BROKER_URL=redis://valkey:6379/0
+    - DD_CACHE_URL=redis://valkey:6379/1
+    - DD_SECRET_KEY=8h7gyF4XOnmHiab0iGODM2aPjj5FE4n3ed7RLxoZx9um4JUvJG
+    - DD_CREDENTIAL_AES_256_KEY=suJuAd8FNBshECMTiLMUlUPoP6j1yrmq
+    - DD_CSRF_TRUSTED_ORIGINS=https://localhost
+  celeryworker:
+    image: defectdojo/defectdojo-django:3.6.0
+    restart: unless-stopped
+    depends_on:
+      initializer:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_started
+      valkey:
+        condition: service_started
+    entrypoint:
+    - /wait-for-it.sh
+    - postgres:5432
+    - -t
+    - '30'
+    - --
+    - /entrypoint-celery-worker.sh
+    environment:
+    - DD_DATABASE_URL=postgres://defectdojo:8VaSDgkc0GoGOuRPr01WnEXsP2EdFqsP@postgres:5432/defectdojo
+    - DD_CELERY_BROKER_URL=redis://valkey:6379/0
+    - DD_CACHE_URL=redis://valkey:6379/1
+    - DD_SECRET_KEY=8h7gyF4XOnmHiab0iGODM2aPjj5FE4n3ed7RLxoZx9um4JUvJG
+    - DD_CREDENTIAL_AES_256_KEY=suJuAd8FNBshECMTiLMUlUPoP6j1yrmq
+    - DD_CSRF_TRUSTED_ORIGINS=https://localhost
+    volumes:
+    - type: volume
+      source: defectdojo_media
+      target: /app/media
+      volume:
+        nocopy: true
+  initializer:
+    image: defectdojo/defectdojo-django:3.6.0
+    depends_on:
+      postgres:
+        condition: service_started
+    entrypoint:
+    - /wait-for-it.sh
+    - postgres:5432
+    - -t
+    - '30'
+    - --
+    - /entrypoint-initializer.sh
+    environment:
+    - DD_DATABASE_URL=postgres://defectdojo:8VaSDgkc0GoGOuRPr01WnEXsP2EdFqsP@postgres:5432/defectdojo
+    - DD_CELERY_BROKER_URL=redis://valkey:6379/0
+    - DD_CACHE_URL=redis://valkey:6379/1
+    - DD_SECRET_KEY=8h7gyF4XOnmHiab0iGODM2aPjj5FE4n3ed7RLxoZx9um4JUvJG
+    - DD_CREDENTIAL_AES_256_KEY=suJuAd8FNBshECMTiLMUlUPoP6j1yrmq
+    - DD_ADMIN_USER=admin
+    - DD_ADMIN_MAIL=admin@defectdojo.local
+    - DD_ADMIN_FIRST_NAME=Admin
+    - DD_ADMIN_LAST_NAME=User
+    - DD_ADMIN_PASSWORD=zr5lIes83OuzJpcP
+    - DD_INITIALIZE=true
+    - DD_CSRF_TRUSTED_ORIGINS=https://localhost
+    restart: unless-stopped
+  postgres:
+    image: postgres:18.6-alpine
+    restart: unless-stopped
+    environment:
+    - PGDATA=/var/lib/postgresql/data
+    - POSTGRES_DB=defectdojo
+    - POSTGRES_USER=defectdojo
+    - POSTGRES_PASSWORD=8VaSDgkc0GoGOuRPr01WnEXsP2EdFqsP
+    volumes:
+    - defectdojo_postgres:/var/lib/postgresql
+  valkey:
+    image: valkey/valkey:9.1.2-alpine
+    restart: unless-stopped
+    volumes:
+    - defectdojo_redis:/data
+volumes:
+  defectdojo_postgres: null
+  defectdojo_media: null
+  defectdojo_redis: null
+x-casaos:
+  id: com.dokploy.defectdojo
+  main: nginx
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/defectdojo/icon.png
+  title:
+    en_US: DefectDojo
+  tagline:
+    en_US: DefectDojo is a DevSecOps platform for vulnerability management - it ingests scan resul...
+  description:
+    en_US: DefectDojo is a DevSecOps platform for vulnerability management - it ingests scan results from hundreds of security
+      tools, deduplicates and triages findings, and tracks remediation across products and engagements.
+  author: Dokploy Community
+  developer: DefectDojo
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "3.6.0"
+  update_at: "2026-12-13"
+  website: https://defectdojo.com/
+  repo: https://github.com/DefectDojo/django-DefectDojo
+  docs: https://documentation.defectdojo.com/

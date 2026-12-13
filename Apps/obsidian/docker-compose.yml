@@ -1,0 +1,46 @@
+name: obsidian
+services:
+  obsidian:
+    image: lscr.io/linuxserver/obsidian:1.15.1
+    restart: unless-stopped
+    environment:
+    - PUID=1000
+    - PGID=1000
+    - TZ=Etc/UTC
+    - CUSTOM_USER=admin
+    - PASSWORD=hAic5tYVXI7ibwDiItOtzppe
+    volumes:
+    - obsidian-config:/config
+    expose:
+    - '3000'
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+volumes:
+  obsidian-config: null
+x-casaos:
+  id: com.dokploy.obsidian
+  main: obsidian
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/obsidian/icon.svg
+  title:
+    en_US: Obsidian
+  tagline:
+    en_US: The Obsidian note-taking app running in your browser via a remote desktop (LinuxServer...
+  description:
+    en_US: The Obsidian note-taking app running in your browser via a remote desktop (LinuxServer image) - a private knowledge
+      base of Markdown notes with backlinks and a graph view, with vaults stored on a persistent volume.
+  author: Dokploy Community
+  developer: Obsidian
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "1.15.1"
+  update_at: "2026-12-13"
+  website: https://obsidian.md
+  repo: https://github.com/linuxserver/docker-obsidian
+  docs: https://help.obsidian.md

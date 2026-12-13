@@ -1,0 +1,42 @@
+name: statusnook
+services:
+  statusnook:
+    image: goksan/statusnook:latest@sha256:9b2c87213312b1856d52d576d7512aeae71190437b502739f352feba0bcc12e0
+    restart: unless-stopped
+    environment:
+    - PORT=8000
+    expose:
+    - '8000'
+    volumes:
+    - statusnook-data:/app/statusnook-data
+    ports:
+    - target: 8000
+      published: "8000"
+      protocol: tcp
+volumes:
+  statusnook-data: null
+x-casaos:
+  id: com.dokploy.statusnook
+  main: statusnook
+  index: /
+  port_map: "8000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/statusnook/icon.svg
+  title:
+    en_US: Statusnook
+  tagline:
+    en_US: Statusnook is an open-source status page and monitoring tool - deploy a status page for...
+  description:
+    en_US: Statusnook is an open-source status page and monitoring tool - deploy a status page for your services and start
+      monitoring endpoints in minutes, with alerts and a public history page.
+  author: Dokploy Community
+  developer: Statusnook
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "0.3.0"
+  update_at: "2026-12-13"
+  website: https://statusnook.com
+  repo: https://github.com/goksan/statusnook
+  docs: https://get.statusnook.com

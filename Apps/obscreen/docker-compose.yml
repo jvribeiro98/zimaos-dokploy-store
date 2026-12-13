@@ -1,7 +1,7 @@
 name: obscreen
 services:
   obscreen:
-    image: obscreen/obscreen:v2026.11.4
+    image: obscreen/obscreen:v2026.12.13
     restart: unless-stopped
     expose:
     - 5000
@@ -12,7 +12,7 @@ services:
       PORT: '5000'
       NO_ZEROCONF: 'true'
       BEHIND_REVERSE_PROXY: 'true'
-      SECRET_KEY: 911c1a08d25108d3a34eb353f79d701e7e81f2e5ed31b73bb849848ad64221fb
+      SECRET_KEY: 6cfac8f727f954063015a6c292bb8f27e2a79425d16ae90c821acdd09e308075
       FROZEN_VAR_EXTERNAL_URL: http://localhost
       MALLOC_MMAP_THRESHOLD_: '1048576'
       MALLOC_TRIM_THRESHOLD_: '1048576'
@@ -55,8 +55,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "2026.11.4"
-  update_at: "2026-12-12"
-  website: https://obscreen.io/
+  version: "2026.12.13"
+  update_at: "2026-12-13"
+  website: https://obscreen.com/
   repo: https://github.com/obscreen/obscreen
-  docs: https://docs.obscreen.io/
+  docs: https://docs.obscreen.com/

@@ -1,0 +1,47 @@
+name: webtop
+services:
+  webtop:
+    image: lscr.io/linuxserver/webtop:ubuntu-xfce
+    restart: unless-stopped
+    environment:
+    - PUID=1000
+    - PGID=1000
+    - TZ=Africa/Cairo
+    expose:
+    - '3000'
+    volumes:
+    - webtop_config:/config
+    shm_size: 1gb
+    security_opt:
+    - seccomp:unconfined
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+volumes:
+  webtop_config: null
+x-casaos:
+  id: com.dokploy.webtop
+  main: webtop
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/webtop/icon.svg
+  title:
+    en_US: Webtop
+  tagline:
+    en_US: Webtop is a LinuxServer
+  description:
+    en_US: Webtop is a LinuxServer.io container with a full Ubuntu XFCE desktop environment accessible from any modern web
+      browser - a complete desktop that runs in a tab.
+  author: Dokploy Community
+  developer: Webtop
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "ubuntu-xfce"
+  update_at: "2026-12-13"
+  website: https://www.linuxserver.io
+  repo: https://github.com/linuxserver/docker-webtop
+  docs: https://docs.linuxserver.io/images/docker-webtop

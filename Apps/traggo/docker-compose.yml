@@ -1,0 +1,44 @@
+name: traggo
+services:
+  traggo:
+    image: traggo/server:0.8.3
+    restart: unless-stopped
+    environment:
+    - TRAGGO_DATABASE_DIALECT=sqlite3
+    - TRAGGO_DATABASE_CONNECTION=/data/traggo.db
+    - TRAGGO_DEFAULT_USER_NAME=admin
+    - TRAGGO_DEFAULT_USER_PASS=DpBXsMOHlMzgfzu6SXWmV9KP
+    expose:
+    - '3030'
+    volumes:
+    - traggo-data:/data
+    ports:
+    - target: 3030
+      published: "3030"
+      protocol: tcp
+volumes:
+  traggo-data: null
+x-casaos:
+  id: com.dokploy.traggo
+  main: traggo
+  index: /
+  port_map: "3030"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/traggo/icon.png
+  title:
+    en_US: Traggo
+  tagline:
+    en_US: Traggo is a self-hosted, tag-based time tracking application - log your time with flexi...
+  description:
+    en_US: Traggo is a self-hosted, tag-based time tracking application - log your time with flexible tags instead of rigid
+      projects, and analyze it with dashboards, lists and calendar views.
+  author: Dokploy Community
+  developer: Traggo
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.8.3"
+  update_at: "2026-12-13"
+  website: https://traggo.net/
+  repo: https://github.com/traggo/server

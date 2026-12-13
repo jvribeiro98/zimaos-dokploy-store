@@ -1,0 +1,43 @@
+name: sessy
+services:
+  sessy:
+    image: ghcr.io/marckohlbrugge/sessy:sha-10e2f64
+    restart: unless-stopped
+    environment:
+      HTTP_AUTH_USERNAME: admin
+      HTTP_AUTH_PASSWORD: HEkFiwxzLJcOUU1HUyvmSR66mXZxblPz
+      SECRET_KEY_BASE: 5CrSXQ4cq5Cp0txwhwUHyirFQIVX3FS7iLBVTt5XHIwg6zSIZNvbVltV65xx9cSvgC5VIr7EyqShSZpT3hBHOOssaQ4g9wuJ2PMPlI6Ihm7XX93FsLZJmN5MIzU8MEAW
+      DISABLE_SSL: 'true'
+    volumes:
+    - sessy-storage:/rails/storage
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  sessy-storage: null
+x-casaos:
+  id: com.dokploy.sessy
+  main: sessy
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/sessy/icon.png
+  title:
+    en_US: Sessy
+  tagline:
+    en_US: Sessy is open-source email observability for Amazon SES
+  description:
+    en_US: 'Sessy is open-source email observability for Amazon SES. Send through raw SES and still get a beautiful dashboard
+      for what happens after you hit send: deliveries, bounces, complaints, opens and clicks, per recipient.'
+  author: Dokploy Community
+  developer: Sessy
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "sha-10e2f64"
+  update_at: "2026-12-13"
+  website: https://sessy.do
+  repo: https://github.com/marckohlbrugge/sessy
+  docs: https://sessy.do

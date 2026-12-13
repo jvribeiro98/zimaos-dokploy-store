@@ -1,0 +1,40 @@
+name: technitium
+services:
+  technitium:
+    image: technitium/dns-server:15.6.2
+    restart: unless-stopped
+    expose:
+    - '5380'
+    volumes:
+    - technitium-config:/etc/dns-server
+    ports:
+    - target: 5380
+      published: "5380"
+      protocol: tcp
+volumes:
+  technitium-config: null
+x-casaos:
+  id: com.dokploy.technitium
+  main: technitium
+  index: /
+  port_map: "5380"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/technitium/icon.svg
+  title:
+    en_US: Technitium DNS Server
+  tagline:
+    en_US: Technitium DNS Server is a self-hosted, privacy-focused DNS server for your network - a...
+  description:
+    en_US: Technitium DNS Server is a self-hosted, privacy-focused DNS server for your network - an authoritative and recursive
+      resolver with a web console, DNS-over-HTTPS/TLS, blocking and detailed logging.
+  author: Dokploy Community
+  developer: Technitium DNS Server
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "15.6.2"
+  update_at: "2026-12-13"
+  website: https://technitium.com/
+  repo: https://github.com/TechnitiumSoftware/DnsServer
+  docs: https://technitium.com/dns/

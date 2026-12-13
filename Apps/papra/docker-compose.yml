@@ -1,0 +1,42 @@
+name: papra
+services:
+  papra:
+    image: ghcr.io/papra-hq/papra:26.7.1-rootless
+    restart: unless-stopped
+    environment:
+    - AUTH_SECRET=<redacted>      - SERVER_BASE_URL=https://localhost
+    expose:
+    - '1221'
+    volumes:
+    - papra-data:/app/data
+    ports:
+    - target: 1221
+      published: "1221"
+      protocol: tcp
+volumes:
+  papra-data: null
+x-casaos:
+  id: com.dokploy.papra
+  main: papra
+  index: /
+  port_map: "1221"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/papra/icon.png
+  title:
+    en_US: Papra
+  tagline:
+    en_US: Papra is a self-hosted document archiving and sharing platform - store, organize, tag a...
+  description:
+    en_US: Papra is a self-hosted document archiving and sharing platform - store, organize, tag and search your documents
+      and share them through secure links.
+  author: Dokploy Community
+  developer: Papra
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "26.7.1"
+  update_at: "2026-12-13"
+  website: https://papra.app/
+  repo: https://github.com/papra-hq/papra
+  docs: https://docs.papra.app/

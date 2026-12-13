@@ -1,0 +1,47 @@
+name: zabbix-mcp-server
+services:
+  zabbix-mcp-server:
+    image: ghcr.io/initmax/zabbix-mcp-server:1.48
+    restart: unless-stopped
+    environment:
+      ZABBIX_URL: https://zabbix.example.com
+      ZABBIX_API_TOKEN: change-me
+      ZABBIX_READ_ONLY: 'true'
+      MCP_AUTH_TOKEN: reEnN6MnrNaC4fzNsaa8HDBtbEP1zlcppl72sGp8yDvJgEBQ
+      MCP_PUBLIC_URL: http://localhost
+    expose:
+    - 8080
+    - 9090
+    volumes:
+    - zabbix-mcp-config:/etc/zabbix-mcp
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  zabbix-mcp-config: {}
+x-casaos:
+  id: com.dokploy.zabbix-mcp-server
+  main: zabbix-mcp-server
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/zabbix-mcp-server/icon.svg
+  title:
+    en_US: Zabbix MCP Server
+  tagline:
+    en_US: MCP server that gives AI assistants (Claude, ChatGPT, VS Code, Cursor and others) the c...
+  description:
+    en_US: 'MCP server that gives AI assistants (Claude, ChatGPT, VS Code, Cursor and others) the complete Zabbix API: hosts,
+      triggers, problems, graphs, capacity forecasts and PDF reports. Self-hosted, read-only by default, with an admin portal.'
+  author: Dokploy Community
+  developer: Zabbix MCP Server
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "1.48"
+  update_at: "2026-12-13"
+  website: https://github.com/initMAX/zabbix-mcp-server
+  repo: https://github.com/initMAX/zabbix-mcp-server
+  docs: https://github.com/initMAX/zabbix-mcp-server/blob/main/INSTALL.md

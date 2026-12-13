@@ -1,0 +1,95 @@
+name: osync
+services:
+  osync:
+    image: thomasjeong/osync:2.6.0
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://osync:T0Dcw5O8HBe0xuyzNI4vYpxaCEAJsQzY@osync-postgres:5432/osync
+      S3_ENDPOINT: http://osync-minio:9000
+      COORDINATOR_DATA_DIR: /data/coordinators
+    volumes:
+    - osync-coordinator-data:/data/coordinators
+    expose:
+    - '3000'
+    depends_on:
+      osync-postgres:
+        condition: service_healthy
+      osync-minio:
+        condition: service_healthy
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  osync-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: osync
+      POSTGRES_PASSWORD: T0Dcw5O8HBe0xuyzNI4vYpxaCEAJsQzY
+      POSTGRES_DB: osync
+    volumes:
+    - osync-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U $${POSTGRES_USER}
+      interval: 5s
+      timeout: 5s
+      retries: 5
+  osync-minio:
+    image: pgsty/silo:RELEASE.2026-10-26T00-00-00Z
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: osync
+      MINIO_ROOT_PASSWORD: 6CQrDpNLAyXEEqOquBqruUP8W6BlAOUy
+      MINIO_KMS_SECRET_KEY: osync-key:PYDLImshajqCoV2ZzTIlJ719Zlqw2ty4p4cwrq2OlL0=
+      MINIO_KMS_AUTO_ENCRYPTION: 'on'
+      MINIO_SERVER_URL: http://localhost
+      MINIO_UPDATE: 'off'
+    volumes:
+    - osync-minio-data:/data
+    expose:
+    - '9000'
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:9000/minio/health/live
+      interval: 5s
+      timeout: 5s
+      retries: 5
+volumes:
+  osync-postgres-data: null
+  osync-minio-data: null
+  osync-coordinator-data: null
+x-casaos:
+  id: com.dokploy.osync
+  main: osync
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/osync/icon.svg
+  title:
+    en_US: Osync
+  tagline:
+    en_US: Osync is a self-hosted, end-to-end encrypted vault sync server for Obsidian
+  description:
+    en_US: 'Osync is a self-hosted, end-to-end encrypted vault sync server for Obsidian. Notes are encrypted on-device (AES-256-GCM)
+      before upload, so the server only stores encrypted blobs. This template runs the API with PostgreSQL and S3 storage
+      (Silo, a MinIO fork) on a second domain for presigned blob transfers. After deploy, sign in at /admin/ with the generated
+      admin credentials, create an invite code, then sign up at /signup/ and point the Obsidian plugin at your domain. The
+      Obsidian mobile apps need HTTPS: enable it on both domains and switch the four URL variables (PUBLIC_URL, CORS_ORIGIN,
+      S3_PUBLIC_ENDPOINT, MINIO_PUBLIC_URL) to https://.'
+  author: Dokploy Community
+  developer: Osync
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "2.6.0"
+  update_at: "2026-12-13"
+  website: https://github.com/KORThomasJeong/Osync-p
+  repo: https://github.com/KORThomasJeong/Osync-p
+  docs: https://github.com/KORThomasJeong/Osync-p#self-hosting

@@ -1,7 +1,7 @@
 name: immich
 services:
   immich-server:
-    image: ghcr.io/immich-app/immich-server:v3.0.2
+    image: ghcr.io/immich-app/immich-server:v3.4.2
     volumes:
     - immich-library:/data
     - /etc/localtime:/etc/localtime:ro
@@ -14,7 +14,7 @@ services:
       DB_HOSTNAME: immich-database
       DB_PORT: '5432'
       DB_USERNAME: immich
-      DB_PASSWORD: ilYWjcTjfAo7F4aQzsMH2C2UChksLQ8z
+      DB_PASSWORD: fcTG0V4S7u9quGjHW7Dpl2nOBeF0FowR
       DB_DATABASE_NAME: immich
       REDIS_HOSTNAME: immich-redis
       REDIS_PORT: '6379'
@@ -28,7 +28,7 @@ services:
       published: "2283"
       protocol: tcp
   immich-machine-learning:
-    image: ghcr.io/immich-app/immich-machine-learning:v3.0.2
+    image: ghcr.io/immich-app/immich-machine-learning:v3.4.2
     volumes:
     - immich-model-cache:/cache
     restart: unless-stopped
@@ -49,7 +49,7 @@ services:
     volumes:
     - immich-postgres:/var/lib/postgresql/data
     environment:
-      POSTGRES_PASSWORD: ilYWjcTjfAo7F4aQzsMH2C2UChksLQ8z
+      POSTGRES_PASSWORD: fcTG0V4S7u9quGjHW7Dpl2nOBeF0FowR
       POSTGRES_USER: immich
       POSTGRES_DB: immich
       POSTGRES_INITDB_ARGS: --data-checksums
@@ -85,8 +85,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "3.0.2"
-  update_at: "2026-12-12"
+  version: "3.4.2"
+  update_at: "2026-12-13"
   website: https://immich.app/
   repo: https://github.com/immich-app/immich
   docs: https://immich.app/docs/overview/introduction

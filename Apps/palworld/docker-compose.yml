@@ -1,0 +1,60 @@
+name: palworld
+services:
+  palworld:
+    image: thijsvanloef/palworld-server-docker:v2.8.1-linux
+    restart: unless-stopped
+    stop_grace_period: 30s
+    ports:
+    - 8211:8211/udp
+    - 27015:27015/udp
+    - target: 8212
+      published: "8212"
+      protocol: tcp
+    expose:
+    - '8212'
+    environment:
+    - PUID=1000
+    - PGID=1000
+    - PORT=8211
+    - PLAYERS=16
+    - SERVER_NAME=Palworld Dokploy
+    - SERVER_DESCRIPTION=Palworld Dokploy
+    - ADMIN_PASSWORD=qsLY26GzefsGWRqS
+    - SERVER_PASSWORD=R8wzi0TWNHbix0ix
+    - REST_API_ENABLED=true
+    - REST_API_PORT=8212
+    - RCON_ENABLED=true
+    - RCON_PORT=25575
+    - COMMUNITY=false
+    - UPDATE_ON_BOOT=true
+    - TZ=Africa/Cairo
+    volumes:
+    - data:/palworld
+volumes:
+  data: null
+x-casaos:
+  id: com.dokploy.palworld
+  main: palworld
+  index: /
+  port_map: "8212"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/palworld/icon.png
+  title:
+    en_US: Palworld
+  tagline:
+    en_US: 'A Palworld dedicated server in Docker: host a persistent multiplayer world for up to 32...'
+  description:
+    en_US: 'A Palworld dedicated server in Docker: host a persistent multiplayer world for up to 32 players, with automatic
+      game updates on boot, scheduled backups, RCON and a REST API for administration. Self-host it with Dokploy using the
+      thijsvanloef palworld-server-docker image.'
+  author: Dokploy Community
+  developer: Palworld
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "2.8.1"
+  update_at: "2026-12-13"
+  website: https://www.pocketpair.jp/palworld
+  repo: https://github.com/thijsvanloef/palworld-server-docker
+  docs: https://palworld-server-docker.loef.dev/

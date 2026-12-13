@@ -1,0 +1,64 @@
+name: sonarqube
+services:
+  sonarqube:
+    image: sonarqube:26.12.0.136340-community
+    restart: unless-stopped
+    depends_on:
+    - db
+    environment:
+    - SONAR_JDBC_URL=jdbc:postgresql://db:5432/sonar
+    - SONAR_JDBC_USERNAME=sonar
+    - SONAR_JDBC_PASSWORD=fgp3so1gy2zcxLAB6kcl2oY5
+    expose:
+    - '9000'
+    volumes:
+    - sonarqube_data:/opt/sonarqube/data
+    - sonarqube_extensions:/opt/sonarqube/extensions
+    - sonarqube_logs:/opt/sonarqube/logs
+    ulimits:
+      nofile:
+        soft: 131072
+        hard: 131072
+    ports:
+    - target: 9000
+      published: "9000"
+      protocol: tcp
+  db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+    - POSTGRES_USER=sonar
+    - POSTGRES_PASSWORD=fgp3so1gy2zcxLAB6kcl2oY5
+    - POSTGRES_DB=sonar
+    volumes:
+    - postgresql:/var/lib/postgresql/data
+volumes:
+  sonarqube_data: null
+  sonarqube_extensions: null
+  sonarqube_logs: null
+  postgresql: null
+x-casaos:
+  id: com.dokploy.sonarqube
+  main: sonarqube
+  index: /
+  port_map: "9000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/sonarqube/icon.svg
+  title:
+    en_US: SonarQube
+  tagline:
+    en_US: SonarQube is a self-hosted platform for continuous inspection of code quality and secur...
+  description:
+    en_US: SonarQube is a self-hosted platform for continuous inspection of code quality and security - static analysis that
+      finds bugs, vulnerabilities and code smells across many languages, with quality gates for pull requests.
+  author: Dokploy Community
+  developer: SonarQube
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "26.12.0"
+  update_at: "2026-12-13"
+  website: https://www.sonarsource.com/products/sonarqube/
+  repo: https://github.com/SonarSource/sonarqube
+  docs: https://docs.sonarsource.com/sonarqube-server/

@@ -1,0 +1,43 @@
+name: pwpush
+services:
+  pwpush:
+    image: pglombardo/pwpush:2.20.0
+    restart: unless-stopped
+    environment:
+    - DATABASE_URL=sqlite3:/opt/PasswordPusher/db/db.sqlite3
+    - SECRET_KEY_BASE=RINUFnXwxJLSDzeFN2w4T5LXalJl9tgSsvKWajtuDDTBsjUcYBfy1DceRvuwWpOb
+    expose:
+    - '5100'
+    volumes:
+    - pwpush-db:/opt/PasswordPusher/db
+    ports:
+    - target: 5100
+      published: "5100"
+      protocol: tcp
+volumes:
+  pwpush-db: null
+x-casaos:
+  id: com.dokploy.pwpush
+  main: pwpush
+  index: /
+  port_map: "5100"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/pwpush/icon.png
+  title:
+    en_US: Password Pusher
+  tagline:
+    en_US: Password Pusher is an application for securely sharing passwords and other sensitive da...
+  description:
+    en_US: Password Pusher is an application for securely sharing passwords and other sensitive data - push a secret, share
+      its one-time URL, and it expires after a set number of views or days.
+  author: Dokploy Community
+  developer: Password Pusher
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "2.20.0"
+  update_at: "2026-12-13"
+  website: https://pwpush.com/
+  repo: https://github.com/pglombardo/PasswordPusher
+  docs: https://docs.pwpush.com/

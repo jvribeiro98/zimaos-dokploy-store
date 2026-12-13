@@ -1,0 +1,37 @@
+name: super-productivity
+services:
+  super-productivity:
+    image: johannesjo/super-productivity:v20.3.2
+    restart: unless-stopped
+    expose:
+    - '80'
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.super-productivity
+  main: super-productivity
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/super-productivity/icon.png
+  title:
+    en_US: Super Productivity
+  tagline:
+    en_US: Super Productivity is a free, open-source to-do list, time tracker and daily planner fo...
+  description:
+    en_US: Super Productivity is a free, open-source to-do list, time tracker and daily planner for focused personal work.
+      This template serves the web app from a single lightweight container; data stays in your browser (local-first), with
+      optional sync via WebDAV/Dropbox configured in the app.
+  author: Dokploy Community
+  developer: Super Productivity
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "20.3.2"
+  update_at: "2026-12-13"
+  website: https://super-productivity.com
+  repo: https://github.com/super-productivity/super-productivity
+  docs: https://super-productivity.com/docs/

@@ -1,0 +1,49 @@
+name: serangkai
+services:
+  serangkai:
+    image: ghcr.io/sewadahapp/serangkai:0.9.0
+    restart: always
+    environment:
+    - ADMIN_USERNAME=admin
+    - ADMIN_PASSWORD=b2K546zLvWXDCKoFU1k5W1vucbUq0Gjf
+    - JWT_SECRET=eae0e3665213890ac99fde0eac52abb9dbd5393b48d5223284e9fa8e1b1d05f2
+    - SHARE_SECRET=2794b5c8b574ca7e16464e46f090f1cb599f7fbe870723bb1a4f7bfea756bf60
+    - PUBLIC_BASE_URL=https://localhost
+    - STORAGE_PATH=/data/storage
+    - DATABASE_PATH=/data/serangkai.db
+    volumes:
+    - serangkai_data:/data
+    expose:
+    - 3000
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+volumes:
+  serangkai_data: null
+x-casaos:
+  id: com.dokploy.serangkai
+  main: serangkai
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/serangkai/icon.svg
+  title:
+    en_US: Serangkai
+  tagline:
+    en_US: Serangkai is a self-hosted workspace where you and your AI agents publish reports, dash...
+  description:
+    en_US: Serangkai is a self-hosted workspace where you and your AI agents publish reports, dashboards, diagrams, charts,
+      and small HTML apps. Agents write through MCP with scoped, revocable permissions while you organize, version, and share
+      the results.
+  author: Dokploy Community
+  developer: Serangkai
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "0.9.0"
+  update_at: "2026-12-13"
+  website: https://sewadahapp.github.io/serangkai/
+  repo: https://github.com/sewadahapp/serangkai
+  docs: https://github.com/sewadahapp/serangkai#readme

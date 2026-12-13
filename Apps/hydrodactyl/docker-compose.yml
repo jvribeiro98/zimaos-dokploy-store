@@ -8,8 +8,8 @@ services:
     environment:
       MYSQL_DATABASE: panel
       MYSQL_USER: pterodactyl
-      MYSQL_PASSWORD: bBdPle4U5jGgbs8ETyeYhaEr
-      MYSQL_ROOT_PASSWORD: XAKl1EHZccMu5vnwCOHrGy5T
+      MYSQL_PASSWORD: dn7EhD6inwYqFpBUNELVlTad
+      MYSQL_ROOT_PASSWORD: 4wPrPNg8c7AIchAjf2xL6Vfj
     healthcheck:
       test:
       - CMD
@@ -23,7 +23,7 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
   panel:
-    image: ghcr.io/blueprintframework/hydrodactyl:v6.4.1
+    image: ghcr.io/blueprintframework/hydrodactyl:v6.4.2
     restart: unless-stopped
     depends_on:
       database:
@@ -42,13 +42,13 @@ services:
       APP_ENV: production
       APP_ENVIRONMENT_ONLY: 'false'
       APP_SERVICE_AUTHOR: admin@localhost
-      APP_SECRET: fMjdl1BrozQCjNz1G1bpFoJHacoygHnuN7TiQmjK0jA=
+      APP_SECRET: kgynh2gcVyz8Q+riHg5lWyr/ZusQW4HkXoxLy8H7iiQ=
       DB_CONNECTION: mysql
       DB_HOST: database
       DB_PORT: '3306'
       DB_DATABASE: panel
       DB_USERNAME: pterodactyl
-      DB_PASSWORD: bBdPle4U5jGgbs8ETyeYhaEr
+      DB_PASSWORD: dn7EhD6inwYqFpBUNELVlTad
       CACHE_DRIVER: redis
       SESSION_DRIVER: redis
       QUEUE_DRIVER: redis
@@ -84,8 +84,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "6.4.1"
-  update_at: "2026-12-12"
+  version: "6.4.2"
+  update_at: "2026-12-13"
   website: https://hydrodactyl.dev
   repo: https://github.com/blueprintframework/hydrodactyl
   docs: https://hydrodactyl.dev/docs/hydrodactyl

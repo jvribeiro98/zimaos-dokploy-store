@@ -1,0 +1,47 @@
+name: copyparty
+services:
+  copyparty:
+    image: copyparty/ac:1.20.29
+    restart: unless-stopped
+    expose:
+    - '3923'
+    volumes:
+    - copyparty-data:/w
+    configs:
+    - source: cpconf
+      target: /cfg/trial.conf
+    ports:
+    - target: 3923
+      published: "3923"
+      protocol: tcp
+volumes:
+  copyparty-data: null
+configs:
+  cpconf:
+    content: "[global]\n  rproxy: -1\n  xff-src: lan\n[accounts]\n  admin: ${COPYPARTY_ADMIN_PASSWORD}\n[/]\n  /w\n  accs:\n\
+      \    r: *\n    rwmda: admin\n"
+x-casaos:
+  id: com.dokploy.copyparty
+  main: copyparty
+  index: /
+  port_map: "3923"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/copyparty/icon.svg
+  title:
+    en_US: Copyparty
+  tagline:
+    en_US: Copyparty is a portable file server that turns almost any device into a file server wit...
+  description:
+    en_US: Copyparty is a portable file server that turns almost any device into a file server with resumable uploads and
+      downloads, deduplication, a media player, thumbnails and a web UI - all in one file.
+  author: Dokploy Community
+  developer: Copyparty
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "1.20.29"
+  update_at: "2026-12-13"
+  website: https://copyparty.eu/
+  repo: https://github.com/9001/copyparty
+  docs: https://github.com/9001/copyparty

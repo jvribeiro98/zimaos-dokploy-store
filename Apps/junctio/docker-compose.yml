@@ -1,12 +1,12 @@
 name: junctio
 services:
   junctio:
-    image: ghcr.io/k2so-dev/junctio:0.3.0
+    image: ghcr.io/k2so-dev/junctio:0.3.3
     restart: unless-stopped
     expose:
     - 3000
     environment:
-      JUNCTIO_SECRET: 3dcedbd5fc361dd1c81b6cd2be3576afc9b07d5951693f1f7ed4ef3d60d41891d3246cf6dca4d52e824f2f7655a1cc1d57d87c3be5497e31add1375c727ebf74
+      JUNCTIO_SECRET: 8e668d786924fda23db4e47cd6c9e075ebc0a1759b331a635f69349fb793a58e854df8a1cd11dae31b11dd0b5039a449883cb21a4be580ae9cac56b4852b78c5
       JUNCTIO_BASE_URL: https://localhost
       JUNCTIO_TRUST_PROXY: 'true'
     volumes:
@@ -42,8 +42,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "0.3.0"
-  update_at: "2026-12-12"
+  version: "0.3.3"
+  update_at: "2026-12-13"
   website: https://junctio.org
   repo: https://github.com/k2so-dev/junctio
   docs: https://junctio.org/docs/

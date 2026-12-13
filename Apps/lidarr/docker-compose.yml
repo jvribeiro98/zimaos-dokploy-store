@@ -1,0 +1,46 @@
+name: lidarr
+services:
+  lidarr:
+    image: linuxserver/lidarr:3.1.6
+    restart: unless-stopped
+    expose:
+    - 8686
+    environment:
+    - PUID=1000
+    - PGID=1000
+    - TZ=Africa/Cairo
+    volumes:
+    - config:/config
+    - /DATA/AppData/lidarr/data:/music
+    - /DATA/AppData/lidarr/data:/downloads
+    ports:
+    - target: 8686
+      published: "8686"
+      protocol: tcp
+volumes:
+  config: {}
+x-casaos:
+  id: com.dokploy.lidarr
+  main: lidarr
+  index: /
+  port_map: "8686"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/lidarr/icon.png
+  title:
+    en_US: Lidarr
+  tagline:
+    en_US: Lidarr is a music collection manager for Usenet and BitTorrent users — it monitors RSS...
+  description:
+    en_US: Lidarr is a music collection manager for Usenet and BitTorrent users — it monitors RSS feeds for new releases from
+      your favourite artists and grabs, sorts and renames them for your media server.
+  author: Dokploy Community
+  developer: Lidarr
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "3.1.6"
+  update_at: "2026-12-13"
+  website: https://lidarr.audio
+  repo: https://github.com/Lidarr/Lidarr
+  docs: https://wiki.servarr.com/lidarr

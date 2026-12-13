@@ -1,0 +1,76 @@
+name: orderrestro
+services:
+  orderrestro:
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-web:1.49.0
+    restart: unless-stopped
+    depends_on:
+    - backend
+    environment:
+    - HOSTNAME=0.0.0.0
+    expose:
+    - 3000
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  backend:
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.49.0
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://nodedr:OtUkEUrZ2YoBXGMUIVMRQdmn6H4GLOX4@db:5432/nodedr_restaurant
+      JWT_EXPIRES_IN: 12h
+      PORT: '4000'
+      CORS_ORIGIN: https://localhost
+      COOKIE_SECURE: 'true'
+      UPLOADS_DIR: /data/uploads
+    volumes:
+    - orderrestro-uploads:/data/uploads
+    - orderrestro-state:/data/state
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nodedr
+      POSTGRES_PASSWORD: OtUkEUrZ2YoBXGMUIVMRQdmn6H4GLOX4
+      POSTGRES_DB: nodedr_restaurant
+    volumes:
+    - orderrestro-pg:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U nodedr -d nodedr_restaurant
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  orderrestro-pg: {}
+  orderrestro-uploads: {}
+  orderrestro-state: {}
+x-casaos:
+  id: com.dokploy.orderrestro
+  main: orderrestro
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/orderrestro/icon.png
+  title:
+    en_US: OrderRestro
+  tagline:
+    en_US: 'OrderRestro is a free, open-source, offline-first restaurant management platform: point...'
+  description:
+    en_US: 'OrderRestro is a free, open-source, offline-first restaurant management platform: point of sale, live kitchen
+      display, table and QR ordering, reservations, inventory and customer loyalty.'
+  author: Dokploy Community
+  developer: OrderRestro
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "1.49.0"
+  update_at: "2026-12-13"
+  website: https://orderrestro.nodedr.com
+  repo: https://github.com/Raktim94/nodedr-restaurant-pos
+  docs: https://github.com/Raktim94/nodedr-restaurant-pos#readme

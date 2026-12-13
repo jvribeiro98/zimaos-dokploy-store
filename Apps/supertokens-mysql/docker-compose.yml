@@ -1,0 +1,58 @@
+name: supertokens-mysql
+services:
+  supertokens-mysql:
+    image: supertokens/supertokens-mysql:10.1.4
+    restart: unless-stopped
+    expose:
+    - '3567'
+    environment:
+    - MYSQL_CONNECTION_URI=mysql://root:EftWuK3DjcGisZ5WvFd91dQmVdaugGys@mysql:3306/supertokens
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+    - target: 3567
+      published: "3567"
+      protocol: tcp
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+    - MYSQL_ROOT_PASSWORD=EftWuK3DjcGisZ5WvFd91dQmVdaugGys
+    - MYSQL_DATABASE=supertokens
+    volumes:
+    - supertokens-mysql-data:/var/lib/mysql
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - mysqladmin ping -h localhost -uroot -p"$${MYSQL_ROOT_PASSWORD}"
+      interval: 5s
+      timeout: 5s
+      retries: 24
+volumes:
+  supertokens-mysql-data: null
+x-casaos:
+  id: com.dokploy.supertokens-mysql
+  main: supertokens-mysql
+  index: /
+  port_map: "3567"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/supertokens-mysql/icon.svg
+  title:
+    en_US: SuperTokens with MySQL
+  tagline:
+    en_US: SuperTokens is an open-source authentication core - sign-up, sign-in, sessions, passwor...
+  description:
+    en_US: SuperTokens is an open-source authentication core - sign-up, sign-in, sessions, password reset and MFA - that your
+      own backend talks to over HTTP. This variant runs the core against MySQL instead of PostgreSQL.
+  author: Dokploy Community
+  developer: SuperTokens with MySQL
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "10.1.4"
+  update_at: "2026-12-13"
+  website: https://supertokens.com
+  repo: https://github.com/supertokens/supertokens-core
+  docs: https://supertokens.com/docs
