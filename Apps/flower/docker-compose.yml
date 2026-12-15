@@ -1,0 +1,45 @@
+name: flower
+services:
+  flower:
+    image: mher/flower:2.2.0
+    restart: unless-stopped
+    command: celery --broker=redis://redis:6379/0 flower --port=5555 --basic_auth=${FLOWER_BASIC_AUTH}
+    expose:
+    - '5555'
+    depends_on:
+    - redis
+    ports:
+    - target: 5555
+      published: "5555"
+      protocol: tcp
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+    - flower-redis:/data
+volumes:
+  flower-redis: null
+x-casaos:
+  id: com.dokploy.flower
+  main: flower
+  index: /
+  port_map: "5555"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/flower/icon.svg
+  title:
+    en_US: Flower
+  tagline:
+    en_US: Real-time monitor and web admin for Celery task queues
+  description:
+    en_US: Real-time monitor and web admin for Celery task queues.
+  author: Dokploy Community
+  developer: Flower
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "2.2.0"
+  update_at: "2026-12-15"
+  repo: https://github.com/mher/flower
+  docs: https://flower.readthedocs.io

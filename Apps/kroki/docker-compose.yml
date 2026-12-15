@@ -1,0 +1,36 @@
+name: kroki
+services:
+  kroki:
+    image: yuzutech/kroki:0.38.0
+    restart: unless-stopped
+    expose:
+    - '8000'
+    ports:
+    - target: 8000
+      published: "8000"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.kroki
+  main: kroki
+  index: /
+  port_map: "8000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/kroki/icon.svg
+  title:
+    en_US: Kroki
+  tagline:
+    en_US: Kroki renders diagrams from text for many diagram languages (PlantUML, Graphviz, BlockD...
+  description:
+    en_US: Kroki renders diagrams from text for many diagram languages (PlantUML, Graphviz, BlockDiag and more) through a
+      web UI and an HTTP API. This template runs the core Kroki image.
+  author: Dokploy Community
+  developer: Kroki
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "0.38.0"
+  update_at: "2026-12-15"
+  website: https://kroki.io
+  repo: https://github.com/yuzutech/kroki
+  docs: https://docs.kroki.io

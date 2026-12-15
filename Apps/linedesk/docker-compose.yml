@@ -11,7 +11,7 @@ services:
     - shared_buffers=64MB
     environment:
       POSTGRES_USER: linedesk
-      POSTGRES_PASSWORD: Ud8IDRqotoEWjUs0OCJWaOXoaGYHB5O1
+      POSTGRES_PASSWORD: ryd3n3rFgwswuT5KboaERwHkjseHDI8C
       POSTGRES_DB: linedesk
     volumes:
     - linedesk-pgdata:/var/lib/postgresql/data
@@ -26,8 +26,8 @@ services:
     image: electricsql/electric:1.8.1
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgres://linedesk:Ud8IDRqotoEWjUs0OCJWaOXoaGYHB5O1@postgres:5432/linedesk?sslmode=disable
-      ELECTRIC_SECRET: 401cfe5f5814a3184cfb83a83553812323fac81a054a20d52069d17ec11f2c0bd30ec9ffb634893f4c330068526e6c55
+      DATABASE_URL: postgres://linedesk:ryd3n3rFgwswuT5KboaERwHkjseHDI8C@postgres:5432/linedesk?sslmode=disable
+      ELECTRIC_SECRET: c48e16ef5a9c8f4f83f5fbb626e9e82d38e54845d0db1e5bbff0820ebcd378bcc5d391fe638a22a8669c7683b9860399
       ELECTRIC_USAGE_REPORTING: 'false'
       ELECTRIC_DB_POOL_SIZE: '10'
     depends_on:
@@ -44,18 +44,18 @@ services:
     image: ghcr.io/linedesk/linedesk/api:v0.2.15
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgres://linedesk:Ud8IDRqotoEWjUs0OCJWaOXoaGYHB5O1@postgres:5432/linedesk
+      DATABASE_URL: postgres://linedesk:ryd3n3rFgwswuT5KboaERwHkjseHDI8C@postgres:5432/linedesk
       ELECTRIC_URL: http://electric:3000
-      ELECTRIC_SECRET: 401cfe5f5814a3184cfb83a83553812323fac81a054a20d52069d17ec11f2c0bd30ec9ffb634893f4c330068526e6c55
+      ELECTRIC_SECRET: c48e16ef5a9c8f4f83f5fbb626e9e82d38e54845d0db1e5bbff0820ebcd378bcc5d391fe638a22a8669c7683b9860399
       PORT: '3100'
       PUBLIC_URL: https://localhost
       WEB_ORIGIN: https://localhost
       BETTER_AUTH_URL: https://localhost
-      BETTER_AUTH_SECRET: ZKk81mmmw9tz76Q4TWL0tzm7bJ81pJaIRJdhcM/zV8U=
-      SECRETS_KEY: ZgmDv505/FIaQ7c1qSQmm6q+FqozKWVX2pPrfnosjns=
-      AGENT_API_TOKEN: b4f5417c93418efb281260691bceffa0b9a8a55e10d45801de5cf43d0d1a3a9010cd5d746b997a947cbc24661b6f6bfd
-      LIVEKIT_API_KEY: API8d60cb71b634e44db223ce3f
-      LIVEKIT_API_SECRET: e9b338cbabdb058266c047741e8ab65deae3c55cc6470bfe69e8937d70c7d919f4d53ed0840c108584c8dc63360b44fc
+      BETTER_AUTH_SECRET: dr8Gi+vojKCX2JEsXueipd+3HeywmG/VW4Uc5Qr+RA8=
+      SECRETS_KEY: KguN+TqbUGLSlP5/axh+/HKM2WUD8L2WbaDXcFhgZeU=
+      AGENT_API_TOKEN: 1e09a5200f0c71aa3035b1c70d3edef3f438a01b062d14515b4845fe5dda6b8dc5fd65d5b430e2c950f310c5ba09b2da
+      LIVEKIT_API_KEY: API66a1e6202f40cc1ed19e067b
+      LIVEKIT_API_SECRET: 94daf8153be631584f0ada61dc439d361b4c55781bd73a1fcadd4d58036fdbc6390295666845e708321697212aa9d74f
       LIVEKIT_URL: ws://livekit:7880
       LIVEKIT_SIP_ENDPOINT: 127.0.0.1
       TRUSTED_PROXIES: 172.16.0.0/12,10.0.0.0/8,192.168.0.0/16
@@ -109,7 +109,7 @@ services:
     user: 1000:1000
     environment:
       LIVEKIT_CONFIG: "port: 7880\nrtc:\n  tcp_port: 7881\n  udp_port: 7882\n  use_external_ip: true\nredis:\n  address: redis:6379\n\
-        agents:\n  target_load: 1.01\nkeys:\n  API8d60cb71b634e44db223ce3f: e9b338cbabdb058266c047741e8ab65deae3c55cc6470bfe69e8937d70c7d919f4d53ed0840c108584c8dc63360b44fc\n"
+        agents:\n  target_load: 1.01\nkeys:\n  API66a1e6202f40cc1ed19e067b: 94daf8153be631584f0ada61dc439d361b4c55781bd73a1fcadd4d58036fdbc6390295666845e708321697212aa9d74f\n"
     ports:
     - 7881:7881
     - 7882:7882/udp
@@ -123,7 +123,7 @@ services:
     network_mode: service:livekit
     user: 1000:1000
     environment:
-      SIP_CONFIG_BODY: "api_key: API8d60cb71b634e44db223ce3f\napi_secret: e9b338cbabdb058266c047741e8ab65deae3c55cc6470bfe69e8937d70c7d919f4d53ed0840c108584c8dc63360b44fc\n\
+      SIP_CONFIG_BODY: "api_key: API66a1e6202f40cc1ed19e067b\napi_secret: 94daf8153be631584f0ada61dc439d361b4c55781bd73a1fcadd4d58036fdbc6390295666845e708321697212aa9d74f\n\
         ws_url: ws://localhost:7880\nredis:\n  address: redis:6379\nsip_port: 5060\nrtp_port: 10000-10100\nuse_external_ip:\
         \ true\n"
     depends_on:
@@ -133,9 +133,9 @@ services:
     image: ghcr.io/linedesk/linedesk/agent:v0.2.15
     restart: unless-stopped
     environment:
-      AGENT_API_TOKEN: b4f5417c93418efb281260691bceffa0b9a8a55e10d45801de5cf43d0d1a3a9010cd5d746b997a947cbc24661b6f6bfd
-      LIVEKIT_API_KEY: API8d60cb71b634e44db223ce3f
-      LIVEKIT_API_SECRET: e9b338cbabdb058266c047741e8ab65deae3c55cc6470bfe69e8937d70c7d919f4d53ed0840c108584c8dc63360b44fc
+      AGENT_API_TOKEN: 1e09a5200f0c71aa3035b1c70d3edef3f438a01b062d14515b4845fe5dda6b8dc5fd65d5b430e2c950f310c5ba09b2da
+      LIVEKIT_API_KEY: API66a1e6202f40cc1ed19e067b
+      LIVEKIT_API_SECRET: 94daf8153be631584f0ada61dc439d361b4c55781bd73a1fcadd4d58036fdbc6390295666845e708321697212aa9d74f
       LINEDESK_API_URL: http://proxy:3100
       LIVEKIT_URL: ws://livekit:7880
       AGENT_IDLE_PROCESSES: '1'
@@ -173,7 +173,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.2.15"
-  update_at: "2026-12-13"
+  update_at: "2026-12-15"
   website: https://linedesk.ai/
   repo: https://github.com/linedesk/linedesk
   docs: https://github.com/linedesk/linedesk/blob/main/docs/self-hosting.md

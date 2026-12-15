@@ -16,10 +16,10 @@ services:
     expose:
     - 6379
   kener:
-    image: rajnandan1/kener:4.1.1
+    image: rajnandan1/kener:4.2.3
     environment:
     - TZ=Etc/UTC
-    - KENER_SECRET_KEY=hv3Kz7laLIONF9q0JDYXoO55LaUw9n5lvc0F9iZBMIig2NN943LbrQNEOV5rbvPQ
+    - KENER_SECRET_KEY=CyF54RPZXFFb1mZArBtbKxiQ4ZxZoKxX2NNPVXn5EPY4n1xhgf8HYcSbjZdloIQ1
     - ORIGIN=http://localhost:3000
     - REDIS_URL=redis://redis:6379
     - DATABASE_URL=sqlite://./database/kener.sqlite.db
@@ -61,8 +61,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "4.1.1"
-  update_at: "2026-12-13"
+  version: "4.2.3"
+  update_at: "2026-12-15"
   website: https://kener.ing/
   repo: https://github.com/rajnandan1/kener
   docs: https://kener.ing/docs/

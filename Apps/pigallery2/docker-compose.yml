@@ -1,0 +1,45 @@
+name: pigallery2
+services:
+  pigallery2:
+    image: bpatrik/pigallery2:3.8.0
+    restart: unless-stopped
+    expose:
+    - '80'
+    environment:
+    - NODE_ENV=production
+    volumes:
+    - pigallery2-config:/app/data/config
+    - pigallery2-db:/app/data/db
+    - pigallery2-images:/app/data/images:ro
+    - pigallery2-tmp:/app/data/tmp
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  pigallery2-config: null
+  pigallery2-db: null
+  pigallery2-images: null
+  pigallery2-tmp: null
+x-casaos:
+  id: com.dokploy.pigallery2
+  main: pigallery2
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/pigallery2/icon.svg
+  title:
+    en_US: PiGallery2
+  tagline:
+    en_US: A fast self-hosted photo gallery that serves images and videos from a folder
+  description:
+    en_US: A fast self-hosted photo gallery that serves images and videos from a folder.
+  author: Dokploy Community
+  developer: PiGallery2
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "3.8.0"
+  update_at: "2026-12-15"
+  repo: https://github.com/bpatrik/pigallery2

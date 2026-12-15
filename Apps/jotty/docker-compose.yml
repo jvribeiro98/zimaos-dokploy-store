@@ -1,0 +1,60 @@
+name: jotty
+services:
+  jotty-init:
+    image: busybox:1.37
+    command:
+    - sh
+    - -c
+    - mkdir -p /data/users /data/checklists /data/notes /data/sharing /data/encryption /config /cache && chown -R 1000:1000
+      /data /config /cache
+    volumes:
+    - jotty-data:/data
+    - jotty-config:/config
+    - jotty-cache:/cache
+    restart: unless-stopped
+  jotty:
+    image: ghcr.io/fccview/jotty:1.31.0
+    restart: unless-stopped
+    user: 1000:1000
+    expose:
+    - '3000'
+    environment:
+    - NODE_ENV=production
+    volumes:
+    - jotty-data:/app/data
+    - jotty-config:/app/config
+    - jotty-cache:/app/.next/cache
+    depends_on:
+      jotty-init:
+        condition: service_completed_successfully
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+volumes:
+  jotty-data: null
+  jotty-config: null
+  jotty-cache: null
+x-casaos:
+  id: com.dokploy.jotty
+  main: jotty
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/jotty/icon.svg
+  title:
+    en_US: Jotty
+  tagline:
+    en_US: A minimalist self-hosted notes and checklists app with a clean web editor
+  description:
+    en_US: A minimalist self-hosted notes and checklists app with a clean web editor.
+  author: Dokploy Community
+  developer: Jotty
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "1.31.0"
+  update_at: "2026-12-15"
+  website: https://jotty.page
+  repo: https://github.com/fccview/jotty

@@ -1,0 +1,41 @@
+name: wbo
+services:
+  wbo:
+    image: lovasoa/wbo:v2.18.61
+    restart: unless-stopped
+    expose:
+    - '80'
+    environment:
+    - WBO_IP_SOURCE=x-forwarded-for
+    volumes:
+    - wbo-data:/opt/app/server-data
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  wbo-data: null
+x-casaos:
+  id: com.dokploy.wbo
+  main: wbo
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/wbo/icon.svg
+  title:
+    en_US: WBO
+  tagline:
+    en_US: WBO (Whitebophir) is a collaborative online whiteboard where many users draw together i...
+  description:
+    en_US: WBO (Whitebophir) is a collaborative online whiteboard where many users draw together in real time. Boards are
+      persisted in a volume.
+  author: Dokploy Community
+  developer: WBO
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "2.18.61"
+  update_at: "2026-12-15"
+  website: https://wbo.ophir.dev
+  repo: https://github.com/lovasoa/whitebophir

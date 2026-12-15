@@ -1,0 +1,37 @@
+name: plantuml
+services:
+  plantuml:
+    image: plantuml/plantuml-server:jetty-v1.2026.10
+    restart: unless-stopped
+    expose:
+    - '8080'
+    environment:
+    - PLANTUML_LIMIT_SIZE=8192
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.plantuml
+  main: plantuml
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/plantuml/icon.svg
+  title:
+    en_US: PlantUML Server
+  tagline:
+    en_US: Renders UML and other diagrams from text through a web UI and HTTP API
+  description:
+    en_US: Renders UML and other diagrams from text through a web UI and HTTP API.
+  author: Dokploy Community
+  developer: PlantUML Server
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "1.2026.10"
+  update_at: "2026-12-15"
+  website: https://plantuml.com
+  repo: https://github.com/plantuml/plantuml-server
+  docs: https://plantuml.com

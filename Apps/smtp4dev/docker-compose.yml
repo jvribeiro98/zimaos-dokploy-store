@@ -1,0 +1,43 @@
+name: smtp4dev
+services:
+  smtp4dev:
+    image: rnwood/smtp4dev:v3.16
+    restart: unless-stopped
+    expose:
+    - '80'
+    - '25'
+    environment:
+    - ServerOptions__HostName=smtp4dev
+    - ServerOptions__WebAuthenticationRequired=true
+    - ServerOptions__Users__0__Username=admin
+    - ServerOptions__Users__0__Password=ZPZArYgNRXFQycT5wESMr6z0
+    volumes:
+    - smtp4dev-data:/smtp4dev
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  smtp4dev-data: null
+x-casaos:
+  id: com.dokploy.smtp4dev
+  main: smtp4dev
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/smtp4dev/icon.svg
+  title:
+    en_US: smtp4dev
+  tagline:
+    en_US: Fake SMTP email server for development and testing, with a web UI to inspect received mail
+  description:
+    en_US: Fake SMTP email server for development and testing, with a web UI to inspect received mail.
+  author: Dokploy Community
+  developer: smtp4dev
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "3.16"
+  update_at: "2026-12-15"
+  repo: https://github.com/rnwood/smtp4dev

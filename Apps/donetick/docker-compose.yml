@@ -1,0 +1,46 @@
+name: donetick
+services:
+  donetick:
+    image: donetick/donetick:v0.1.79
+    restart: unless-stopped
+    expose:
+    - '2021'
+    environment:
+    - DT_ENV=selfhosted
+    - DT_SQLITE_PATH=/donetick-data/donetick.db
+    - DT_JWT_SECRET=5MNaykpAVNxXeWtPrS+kKdBNfmInDMLYnwbZsrp43udBXvn8NB6+QvTeUPVq2nDdlJDt+9qPTqPCtBY8MFHDtg==
+    - DT_SERVER_PUBLIC_HOST=http://localhost
+    - TZ=Africa/Cairo
+    volumes:
+    - donetick-data:/donetick-data
+    - donetick-config:/config
+    ports:
+    - target: 2021
+      published: "2021"
+      protocol: tcp
+volumes:
+  donetick-data: null
+  donetick-config: null
+x-casaos:
+  id: com.dokploy.donetick
+  main: donetick
+  index: /
+  port_map: "2021"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/donetick/icon.svg
+  title:
+    en_US: Donetick
+  tagline:
+    en_US: A chore and task manager for households with recurring tasks and points
+  description:
+    en_US: A chore and task manager for households with recurring tasks and points.
+  author: Dokploy Community
+  developer: Donetick
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.1.79"
+  update_at: "2026-12-15"
+  website: https://donetick.com
+  repo: https://github.com/donetick/donetick

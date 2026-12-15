@@ -1,0 +1,44 @@
+name: datasette
+services:
+  datasette:
+    image: datasetteproject/datasette:0.65.7
+    restart: unless-stopped
+    command:
+    - datasette
+    - serve
+    - --host
+    - 0.0.0.0
+    - --port
+    - '8001'
+    - --memory
+    expose:
+    - '8001'
+    ports:
+    - target: 8001
+      published: "8001"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.datasette
+  main: datasette
+  index: /
+  port_map: "8001"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/datasette/icon.svg
+  title:
+    en_US: Datasette
+  tagline:
+    en_US: Datasette publishes SQLite databases as an explorable web app with a JSON API
+  description:
+    en_US: Datasette publishes SQLite databases as an explorable web app with a JSON API. This template starts it with an
+      in-memory demo database so the interface works immediately; add your own SQLite files for real use.
+  author: Dokploy Community
+  developer: Datasette
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "0.65.7"
+  update_at: "2026-12-15"
+  website: https://datasette.io
+  repo: https://github.com/simonw/datasette
+  docs: https://docs.datasette.io/en/stable/

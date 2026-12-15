@@ -5,9 +5,9 @@ services:
     expose:
     - '3000'
     environment:
-    - MONGODB_URI=mongodb://mongo:jkgHMeoIsazpLmGy@mongo:27017
-    - REDIS_URI=redis://default:BPxe6Yn5boHMOaQh@redis:6379
-    - SIGNING_SECRET=DTJSibmn0V9N56aXtsLBlIObiAQArh20AeEm3x8JGqnbp
+    - MONGODB_URI=mongodb://mongo:BFKFgvq6uleAsS37@mongo:27017
+    - REDIS_URI=redis://default:y8hvzYJ51DNw6aSN@redis:6379
+    - SIGNING_SECRET=Lks6o3h6ojzO4z7qHbSWBhejOsaCooxhuRbOFQknnAzGj
     - NODE_ENV=production
     depends_on:
     - mongo
@@ -20,7 +20,7 @@ services:
   mongo:
     image: mongo:4
     environment:
-    - MONGO_INITDB_ROOT_PASSWORD=jkgHMeoIsazpLmGy
+    - MONGO_INITDB_ROOT_PASSWORD=BFKFgvq6uleAsS37
     - MONGO_INITDB_ROOT_USERNAME=mongo
     volumes:
     - mongo-data:/data/db
@@ -56,7 +56,7 @@ x-casaos:
   - amd64
   - arm64
   version: "9.7.0"
-  update_at: "2026-12-13"
+  update_at: "2026-12-15"
   website: https://coralproject.net/
   repo: https://github.com/coralproject/talk
   docs: https://docs.coralproject.net/

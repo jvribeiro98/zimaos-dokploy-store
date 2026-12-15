@@ -1,0 +1,71 @@
+name: tududi
+services:
+  tududi-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+    - POSTGRES_DB=tududi
+    - POSTGRES_USER=tududi
+    - POSTGRES_PASSWORD=0jz7ku1uDqjGCVhS
+    volumes:
+    - tududi-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U tududi
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  tududi:
+    image: chrisvel/tududi:2.1.7
+    restart: unless-stopped
+    expose:
+    - '3002'
+    environment:
+    - TUDUDI_USER_EMAIL=admin@example.com
+    - TUDUDI_USER_PASSWORD=Od8MRrXlhyxN4Neg
+    - TUDUDI_SESSION_SECRET=6qgnC1C4CgFPGQ0u251EBXUVMVs4/GKyW1RnCAH04+WI+OvRyRx68FXV9mqNOq8W/7k5nWtKwAUuzJhVfxzTwg==
+    - TUDUDI_ALLOWED_ORIGINS=http://localhost
+    - TUDUDI_TRUST_PROXY=true
+    - BASE_URL=http://localhost
+    - DB_HOST=tududi-db
+    - DB_NAME=tududi
+    - DB_USER=tududi
+    - DB_PASSWORD=0jz7ku1uDqjGCVhS
+    volumes:
+    - tududi-uploads:/app/uploads
+    - tududi-backups:/app/backups
+    depends_on:
+      tududi-db:
+        condition: service_healthy
+    ports:
+    - target: 3002
+      published: "3002"
+      protocol: tcp
+volumes:
+  tududi-postgres: null
+  tududi-uploads: null
+  tududi-backups: null
+x-casaos:
+  id: com.dokploy.tududi
+  main: tududi
+  index: /
+  port_map: "3002"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/tududi/icon.svg
+  title:
+    en_US: Tududi
+  tagline:
+    en_US: A self-hosted task manager with boards, lists and team collaboration
+  description:
+    en_US: A self-hosted task manager with boards, lists and team collaboration.
+  author: Dokploy Community
+  developer: Tududi
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "2.1.7"
+  update_at: "2026-12-15"
+  website: https://tududi.com
+  repo: https://github.com/chrisvel/tududi

@@ -9,12 +9,12 @@ services:
     environment:
       APP_MODE: self-hosted
       NODE_ENV: production
-      DATABASE_URL: postgresql://customermates:7804cc64986f400ee84bf493c0549401@customermates-postgres:5432/customermates
+      DATABASE_URL: postgresql://customermates:0ea379449c272e6a766fbba69400b93b@customermates-postgres:5432/customermates
       WORKFLOW_TARGET_WORLD: '@workflow/world-postgres'
-      WORKFLOW_POSTGRES_URL: postgresql://customermates:7804cc64986f400ee84bf493c0549401@customermates-postgres:5432/customermates
+      WORKFLOW_POSTGRES_URL: postgresql://customermates:0ea379449c272e6a766fbba69400b93b@customermates-postgres:5432/customermates
       BASE_URL: http://localhost
-      BETTER_AUTH_SECRET: 125c45fa4b87bddec8f6492c7a80b7b8071174ee8a372f5dc0fd070ba419d7df
-      CRON_SECRET: 6dc977549ac5902f580d98d55ad3bdae70ee9e44e666140be357cc198c603703
+      BETTER_AUTH_SECRET: 5797d5b11494cccd6b89809acffc1cb7a9011654ddf5be1c7d0b191d6de9e733
+      CRON_SECRET: 6c994c7365a198b221b40b0048f6c54d2c0fde716015f8c193e6477759d3b2c0
       RESEND_API_KEY: ''
       RESEND_OPERATOR_EMAIL: mail@your-company.com
     expose:
@@ -28,7 +28,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: customermates
-      POSTGRES_PASSWORD: 7804cc64986f400ee84bf493c0549401
+      POSTGRES_PASSWORD: 0ea379449c272e6a766fbba69400b93b
       POSTGRES_DB: customermates
     volumes:
     - customermates-postgres-data:/var/lib/postgresql/data
@@ -62,7 +62,7 @@ x-casaos:
   - amd64
   - arm64
   version: "sha-4f4d61c"
-  update_at: "2026-12-13"
+  update_at: "2026-12-15"
   website: https://customermates.com
   repo: https://github.com/customermates/customermates
   docs: https://customermates.com/docs/self-hosting

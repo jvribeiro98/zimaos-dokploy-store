@@ -1,0 +1,68 @@
+name: invoiceplane
+services:
+  invoiceplane-db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+    - MARIADB_DATABASE=invoiceplane
+    - MARIADB_USER=invoiceplane
+    - MARIADB_PASSWORD=b2OfaBalhSIM55n2
+    - MARIADB_RANDOM_ROOT_PASSWORD=yes
+    volumes:
+    - invoiceplane-db:/var/lib/mysql
+    healthcheck:
+      test:
+      - CMD
+      - healthcheck.sh
+      - --connect
+      - --innodb_initialized
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  invoiceplane:
+    image: mhzawadi/invoiceplane:1.7.2.6
+    restart: unless-stopped
+    expose:
+    - '80'
+    environment:
+    - IP_URL=http://localhost
+    - MYSQL_HOST=invoiceplane-db
+    - MYSQL_USER=invoiceplane
+    - MYSQL_PASSWORD=b2OfaBalhSIM55n2
+    - MYSQL_DB=invoiceplane
+    volumes:
+    - invoiceplane-uploads:/var/www/html/uploads
+    depends_on:
+      invoiceplane-db:
+        condition: service_healthy
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  invoiceplane-db: null
+  invoiceplane-uploads: null
+x-casaos:
+  id: com.dokploy.invoiceplane
+  main: invoiceplane
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/invoiceplane/icon.svg
+  title:
+    en_US: InvoicePlane
+  tagline:
+    en_US: Self-hosted invoicing app for quotes, invoices, clients and payments
+  description:
+    en_US: Self-hosted invoicing app for quotes, invoices, clients and payments.
+  author: Dokploy Community
+  developer: InvoicePlane
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  version: "1.7.2.6"
+  update_at: "2026-12-15"
+  website: https://www.invoiceplane.com
+  repo: https://github.com/InvoicePlane/InvoicePlane
+  docs: https://wiki.invoiceplane.com

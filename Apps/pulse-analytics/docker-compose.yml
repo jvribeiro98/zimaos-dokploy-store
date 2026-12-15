@@ -1,0 +1,192 @@
+name: pulse-analytics
+services:
+  pulse-analytics:
+    image: ghcr.io/ciphera-net/pulse-ce:1.0.0
+    restart: unless-stopped
+    environment:
+    - PUBLIC_URL=https://localhost
+    - SECRET_KEY=n4K3td7AKi7lSvREMOKAb5nvoyJiVMJQELQsxmM56RJfRKuGFwA30ds6pQlLUqVr
+    - SETUP_CODE=BTrz4u4qwUdEl2MWyf5AOo6OWMKEruy4
+    - DATABASE_URL=postgres://pulse:nSsEczGu8yoqtSw39e5zwIkQf9BcOaFl@postgres:5432/pulse?sslmode=disable
+    - REDIS_URL=redis://:AAWolhbjGSx9N7GmZtWFUQG37ANkzPi6@redis:6379/0
+    - CLICKHOUSE_ADDR=clickhouse:9000
+    - CLICKHOUSE_USERNAME=pulse
+    - CLICKHOUSE_PASSWORD=HY4SZmY3wQMJ0NNCn87AHlWApJUb5ZXD
+    - LIGHTHOUSE_RUNNER_URL=http://pulse-runner:8086
+    - LIGHTHOUSE_RUNNER_TOKEN=FDM6NhwR30UECvi2YYZbE72ScFowPm4HNIOJUVErYoF0RrCnD2cEq4O89GLJIZUo
+    - PICTURE_RUNNER_URL=http://pulse-runner-picture:8086
+    - PICTURE_RUNNER_TOKEN=pj6MbcjPnjLwR5QTOpC21bzb02vzp3cCxra5Pv2DHluybnBI81njDVIBMVk0msO0
+    - PULSE_TELEMETRY=on
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -qO /dev/null http://127.0.0.1:8000/health || exit 1
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '5'
+    ports:
+    - target: 8000
+      published: "8000"
+      protocol: tcp
+  postgres:
+    image: postgres:16-alpine@sha256:a0aa83bb6b608d6d3471e79745b6be0fd25f09d1ae6a2ad87bb4b0074816ffbf
+    restart: unless-stopped
+    environment:
+    - POSTGRES_USER=pulse
+    - POSTGRES_PASSWORD=nSsEczGu8yoqtSw39e5zwIkQf9BcOaFl
+    - POSTGRES_DB=pulse
+    volumes:
+    - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U pulse -d pulse
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '5'
+  clickhouse:
+    image: ghcr.io/ciphera-net/pulse-ce-clickhouse:1.0.0
+    restart: unless-stopped
+    environment:
+    - CLICKHOUSE_USER=pulse
+    - CLICKHOUSE_PASSWORD=HY4SZmY3wQMJ0NNCn87AHlWApJUb5ZXD
+    volumes:
+    - clickhouse-data:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -qO- http://127.0.0.1:8123/ping | grep -q Ok
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '5'
+  redis:
+    image: valkey/valkey:8-alpine@sha256:bed06242130285d540e3ab29a3a4128b72a05aeef0753d89320d5c1bd9a3998f
+    restart: unless-stopped
+    command:
+    - valkey-server
+    - --save
+    - ''
+    - --appendonly
+    - 'no'
+    - --hide-user-data-from-log
+    - 'yes'
+    - --maxmemory
+    - 256mb
+    - --maxmemory-policy
+    - allkeys-lru
+    - --requirepass
+    - ${VALKEY_PASSWORD}
+    healthcheck:
+      test:
+      - CMD
+      - valkey-cli
+      - -a
+      - ${VALKEY_PASSWORD}
+      - --no-auth-warning
+      - ping
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '5'
+  pulse-runner:
+    image: ghcr.io/ciphera-net/pulse-ce-runner:1.0.0
+    restart: unless-stopped
+    environment:
+    - RUNNER_MODE=lighthouse
+    - LIGHTHOUSE_RUNNER_TOKEN=FDM6NhwR30UECvi2YYZbE72ScFowPm4HNIOJUVErYoF0RrCnD2cEq4O89GLJIZUo
+    - RUNNER_EGRESS_PROXY=on
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - 'fetch(''http://127.0.0.1:8086/healthz'').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))'
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '5'
+  pulse-runner-picture:
+    image: ghcr.io/ciphera-net/pulse-ce-runner:1.0.0
+    restart: unless-stopped
+    environment:
+    - RUNNER_MODE=picture
+    - PICTURE_RUNNER_TOKEN=pj6MbcjPnjLwR5QTOpC21bzb02vzp3cCxra5Pv2DHluybnBI81njDVIBMVk0msO0
+    - RUNNER_EGRESS_PROXY=on
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - 'fetch(''http://127.0.0.1:8086/healthz'').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))'
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '5'
+volumes:
+  postgres-data: null
+  clickhouse-data: null
+x-casaos:
+  id: com.dokploy.pulse-analytics
+  main: pulse-analytics
+  index: /
+  port_map: "8000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/pulse-analytics/icon.svg
+  title:
+    en_US: Pulse Analytics
+  tagline:
+    en_US: Web analytics without cookies, from Ciphera
+  description:
+    en_US: Web analytics without cookies, from Ciphera. Self-host it to keep your visitors' data on your own server.
+  author: Dokploy Community
+  developer: Pulse Analytics
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "1.0.0"
+  update_at: "2026-12-15"
+  website: https://pulse.ciphera.net/self-hosted
+  repo: https://github.com/ciphera-net/pulse-ce
+  docs: https://docs.ciphera.net/pulse/self-hosting/install

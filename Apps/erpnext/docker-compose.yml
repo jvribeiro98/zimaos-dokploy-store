@@ -220,10 +220,10 @@ services:
     - sites:/home/frappe/frappe-bench/sites
     environment:
       SITE_NAME: localhost
-      ADMIN_PASSWORD: hWm3HyBFuX3PJyVfyyFxT828CMFknSo9
+      ADMIN_PASSWORD: ChttpPO7vFPAUwnpRgf1KrIKHV2aSuDv
       DB_HOST: db
       DB_PORT: ${DB_PORT:-3306}
-      DB_ROOT_PASSWORD: iKeh4mXydggSY8dEBDRTIlIo1CxkNxkR
+      DB_ROOT_PASSWORD: wUnQQJZNtbgfMIHmD1qAlGBH3hTrtSpD
       INSTALL_APP_ARGS: --install-app erpnext
     restart: unless-stopped
   migration:
@@ -263,8 +263,8 @@ services:
     - --skip-character-set-client-handshake
     - --skip-innodb-read-only-compressed
     environment:
-    - MYSQL_ROOT_PASSWORD=iKeh4mXydggSY8dEBDRTIlIo1CxkNxkR
-    - MARIADB_ROOT_PASSWORD=iKeh4mXydggSY8dEBDRTIlIo1CxkNxkR
+    - MYSQL_ROOT_PASSWORD=wUnQQJZNtbgfMIHmD1qAlGBH3hTrtSpD
+    - MARIADB_ROOT_PASSWORD=wUnQQJZNtbgfMIHmD1qAlGBH3hTrtSpD
     volumes:
     - db-data:/var/lib/mysql
     restart: unless-stopped
@@ -351,7 +351,7 @@ x-casaos:
   - amd64
   - arm64
   version: "ersion-15"
-  update_at: "2026-12-13"
+  update_at: "2026-12-15"
   website: https://erpnext.com
   repo: https://github.com/frappe/erpnext
   docs: https://docs.frappe.io/erpnext

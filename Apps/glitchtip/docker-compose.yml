@@ -6,12 +6,12 @@ services:
       POSTGRES_HOST_AUTH_METHOD: trust
     restart: unless-stopped
     volumes:
-    - pg-data:/var/lib/postgresql/data
+    - pg-data:/var/lib/postgresql
   valkey:
     image: valkey/valkey:9
     restart: unless-stopped
   web:
-    image: glitchtip/glitchtip:6.1.0
+    image: glitchtip/glitchtip:7.0
     depends_on: &id001
     - postgres
     - valkey
@@ -20,11 +20,15 @@ services:
     environment:
       DATABASE_URL: postgres://postgres:postgres@postgres:5432/postgres
       VALKEY_URL: redis://valkey:6379
-      SECRET_KEY: 8RaQpaB1g5Acct8L9cYzc0m0ONFkVzp8cfGWi8hZX2c=
+      SECRET_KEY: VU64HWv921Nx6PL2aojBGiocuEKfuzAcQ4DhzWq2AtY=
       PORT: '8000'
       EMAIL_URL: consolemail://
       GLITCHTIP_DOMAIN: https://localhost
       DEFAULT_FROM_EMAIL: admin@example.com
+      ENABLE_ADMIN: 'False'
+      ENABLE_OPENAPI: 'False'
+      GLITCHTIP_ENABLE_MCP: 'False'
+      GLITCHTIP_ENABLE_DUCKDB: 'False'
     restart: unless-stopped
     volumes:
     - uploads:/code/uploads
@@ -32,42 +36,35 @@ services:
     - target: 8000
       published: "8000"
       protocol: tcp
-  worker:
-    image: glitchtip/glitchtip:6.1.0
-    command: ./bin/run-worker.sh
-    depends_on: *id001
-    environment:
-      DATABASE_URL: postgres://postgres:postgres@postgres:5432/postgres
-      VALKEY_URL: redis://valkey:6379
-      SECRET_KEY: 8RaQpaB1g5Acct8L9cYzc0m0ONFkVzp8cfGWi8hZX2c=
-      PORT: '8000'
-      EMAIL_URL: consolemail://
-      GLITCHTIP_DOMAIN: https://localhost
-      DEFAULT_FROM_EMAIL: admin@example.com
-    restart: unless-stopped
-    volumes:
-    - uploads:/code/uploads
   migrate:
-    image: glitchtip/glitchtip:6.1.0
+    image: glitchtip/glitchtip:7.0
     depends_on: *id001
     command: ./bin/run-migrate.sh
     environment:
       DATABASE_URL: postgres://postgres:postgres@postgres:5432/postgres
       VALKEY_URL: redis://valkey:6379
-      SECRET_KEY: 8RaQpaB1g5Acct8L9cYzc0m0ONFkVzp8cfGWi8hZX2c=
+      SECRET_KEY: VU64HWv921Nx6PL2aojBGiocuEKfuzAcQ4DhzWq2AtY=
       PORT: '8000'
       EMAIL_URL: consolemail://
       GLITCHTIP_DOMAIN: https://localhost
       DEFAULT_FROM_EMAIL: admin@example.com
+      ENABLE_ADMIN: 'False'
+      ENABLE_OPENAPI: 'False'
+      GLITCHTIP_ENABLE_MCP: 'False'
+      GLITCHTIP_ENABLE_DUCKDB: 'False'
     restart: unless-stopped
 x-environment:
   DATABASE_URL: postgres://postgres:postgres@postgres:5432/postgres
   VALKEY_URL: redis://valkey:6379
   SECRET_KEY: ${SECRET_KEY}
-  PORT: ${GLITCHTIP_PORT}
+  PORT: ${GLITCHTIP_PORT:-8000}
   EMAIL_URL: consolemail://
   GLITCHTIP_DOMAIN: ${GLITCHTIP_DOMAIN}
   DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL}
+  ENABLE_ADMIN: ${ENABLE_ADMIN:-False}
+  ENABLE_OPENAPI: ${ENABLE_OPENAPI:-False}
+  GLITCHTIP_ENABLE_MCP: ${ENABLE_MCP:-False}
+  GLITCHTIP_ENABLE_DUCKDB: ${ENABLE_DUCKDB:-False}
 x-depends_on: *id001
 volumes:
   pg-data: null
@@ -91,8 +88,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "6.1.0"
-  update_at: "2026-12-13"
+  version: "7.0"
+  update_at: "2026-12-15"
   website: https://glitchtip.com/
   repo: https://gitlab.com/glitchtip/
   docs: https://glitchtip.com/documentation

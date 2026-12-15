@@ -7,7 +7,7 @@ services:
     - markup-postgres-data:/var/lib/postgresql/data
     environment:
       POSTGRES_USER: markup
-      POSTGRES_PASSWORD: Bk3CbdH9tLhaZGLalILPd5olFWTgSBRY
+      POSTGRES_PASSWORD: jv6eL7t2Wdu5OiqJzOQ9xgRZ3pXdpcz5
       POSTGRES_DB: markup
     healthcheck:
       test:
@@ -23,12 +23,12 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://markup:Bk3CbdH9tLhaZGLalILPd5olFWTgSBRY@db:5432/markup
+      DATABASE_URL: postgresql://markup:jv6eL7t2Wdu5OiqJzOQ9xgRZ3pXdpcz5@db:5432/markup
       NEXT_PUBLIC_DB_PROVIDER: postgres
       NEXT_PUBLIC_SITE_URL: https://localhost
       WORKOS_CLIENT_ID: client_id_change_me
       WORKOS_API_KEY: sk_change_me
-      WORKOS_COOKIE_PASSWORD: IMAouDBEiTqQ7PhYxcwuKDLizv46dtCH
+      WORKOS_COOKIE_PASSWORD: Z0CgiIV6BdtKN6OEQv0kY7qX7eM0vzA8
       NEXT_PUBLIC_WORKOS_REDIRECT_URI: https://localhost/callback
       NODE_ENV: production
     ports:
@@ -58,7 +58,7 @@ x-casaos:
   - amd64
   - arm64
   version: "main"
-  update_at: "2026-12-13"
+  update_at: "2026-12-15"
   website: https://home.markup.freddiephilpot.dev/
   repo: https://github.com/pphilfre/markup
   docs: https://docs.markup.freddiephilpot.dev/

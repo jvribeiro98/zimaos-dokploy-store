@@ -1,0 +1,49 @@
+name: transfer-sh
+services:
+  transfer-sh:
+    image: dutchcoders/transfer.sh:v1.7.0
+    restart: unless-stopped
+    command:
+    - --provider
+    - local
+    - --basedir
+    - /data
+    - --listener
+    - :8080
+    environment:
+    - HTTP_AUTH_USER=admin
+    - HTTP_AUTH_PASS=Jvbl1lfBpEjlPEnhCZ4jkOlJ
+    expose:
+    - '8080'
+    volumes:
+    - transfer-data:/data
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  transfer-data: null
+x-casaos:
+  id: com.dokploy.transfer-sh
+  main: transfer-sh
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/transfer-sh/icon.svg
+  title:
+    en_US: Transfer.sh
+  tagline:
+    en_US: Transfer
+  description:
+    en_US: 'Transfer.sh is easy file sharing from the command line and the web: upload a file and get a shareable download
+      link. Uploaded files are stored in a persistent volume.'
+  author: Dokploy Community
+  developer: Transfer.sh
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "1.7.0"
+  update_at: "2026-12-15"
+  website: https://transfer.sh
+  repo: https://github.com/dutchcoders/transfer.sh

@@ -1,0 +1,37 @@
+name: mikrodash
+services:
+  mikrodash:
+    image: ghcr.io/secops-7/mikrodash:0.9.4
+    restart: unless-stopped
+    expose:
+    - '3081'
+    volumes:
+    - mikrodash-data:/data
+    ports:
+    - target: 3081
+      published: "3081"
+      protocol: tcp
+volumes:
+  mikrodash-data: null
+x-casaos:
+  id: com.dokploy.mikrodash
+  main: mikrodash
+  index: /
+  port_map: "3081"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/mikrodash/icon.svg
+  title:
+    en_US: MikroDash
+  tagline:
+    en_US: 'Real-time command center for MikroTik RouterOS v7: live CPU, traffic, wireless and clie...'
+  description:
+    en_US: 'Real-time command center for MikroTik RouterOS v7: live CPU, traffic, wireless and client monitoring.'
+  author: Dokploy Community
+  developer: MikroDash
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "0.9.4"
+  update_at: "2026-12-15"
+  repo: https://github.com/SecOps-7/MikroDash
