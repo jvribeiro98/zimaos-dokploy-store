@@ -8,8 +8,8 @@ services:
         condition: service_healthy
     environment:
       APP_URL: http://localhost
-      DATABASE_URL: postgres://leafdesk:MKaZeN69ngIo5nhoKwjHlD5HWgP0vw53@db:5432/leafdesk
-      BETTER_AUTH_SECRET: D7GePDxNCnQmZzz3FHDGMY3lFTkGpFZPIUQYChH3bZegZfHawDc5nnN0c5geKybH
+      DATABASE_URL: postgres://leafdesk:64kLaLaHb7MSxCXaTNM2EDHoneuK84cb@db:5432/leafdesk
+      BETTER_AUTH_SECRET: 5jHNx39P03jsM7x9QX8w4E3kWPT04bDsyetCLz6aRkQqn5rEFLQCIcZRSRhqxtRm
       DISABLE_SIGNUP: 'false'
       SMTP_URL: ''
       MAIL_FROM: ''
@@ -30,7 +30,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: leafdesk
-      POSTGRES_PASSWORD: MKaZeN69ngIo5nhoKwjHlD5HWgP0vw53
+      POSTGRES_PASSWORD: 64kLaLaHb7MSxCXaTNM2EDHoneuK84cb
       POSTGRES_DB: leafdesk
     volumes:
     - leafdesk-db:/var/lib/postgresql
@@ -66,7 +66,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.10.0"
-  update_at: "2026-12-15"
+  update_at: "2026-12-16"
   website: https://esmworks.github.io/leafdesk/
   repo: https://github.com/esmworks/leafdesk
   docs: https://github.com/esmworks/leafdesk/tree/main/docs

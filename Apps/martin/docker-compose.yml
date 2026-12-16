@@ -6,7 +6,7 @@ services:
     - --webui
     - enable-for-all
     environment:
-    - DATABASE_URL=postgres://martin:O2eQUWuX0eMZfTN9w0SoJ7uSiT4MrdYT@postgis:5432/martin
+    - DATABASE_URL=postgres://martin:puAGioNIMtbwWKPA15jHfaQW9oFyqZev@postgis:5432/martin
     - RUST_LOG=info
     expose:
     - '3000'
@@ -23,7 +23,7 @@ services:
     environment:
     - POSTGRES_DB=martin
     - POSTGRES_USER=martin
-    - POSTGRES_PASSWORD=O2eQUWuX0eMZfTN9w0SoJ7uSiT4MrdYT
+    - POSTGRES_PASSWORD=puAGioNIMtbwWKPA15jHfaQW9oFyqZev
     volumes:
     - martin-pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -57,7 +57,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.16.1"
-  update_at: "2026-12-15"
+  update_at: "2026-12-16"
   website: https://maplibre.org/martin/
   repo: https://github.com/maplibre/martin
   docs: https://maplibre.org/martin/

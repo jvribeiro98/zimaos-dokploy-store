@@ -9,18 +9,18 @@ services:
       PORT_FRONTEND: '3000'
       APP_URL: http://localhost
       ORIGIN: http://localhost
-      DATABASE_URL: postgres://admin:gs2FqlJzyucSGFbAHTUYV7gnQ6zfMAvj@postgres:5432/open_archive
+      DATABASE_URL: postgres://admin:IrBLs4o8zWbj7Yefh5nYpkgYEzZDwj1Y@postgres:5432/open_archive
       MEILI_HOST: http://meilisearch:7700
-      MEILI_MASTER_KEY: a5w5cyXKG5qGSKmqhjmz3WE2YB3hcHAx
+      MEILI_MASTER_KEY: zM8fdxeiiSqGsazmrh18xp7PfKMAjogH
       REDIS_HOST: valkey
       REDIS_PORT: '6379'
-      REDIS_PASSWORD: MdsJ9e2MnlOZP13TT1KC09mXx1zU3c86
+      REDIS_PASSWORD: UxTQY4JlctIIGxUB94QZCuJN5Xgnab8u
       STORAGE_TYPE: local
       STORAGE_LOCAL_ROOT_PATH: /var/data/open-archiver
       BODY_SIZE_LIMIT: 100M
-      JWT_SECRET: pWX5FxP2o935CVBs902Ru2TETREXZihFP2iVwG91lpdCZT9OKh0n45AbDoneYrIv
+      JWT_SECRET: mtlVzmL4RXFQNKh5GCkD7GHRoSqtUfoRkhM3OYJQGtc7zRn5oVDoH6bUiCQN8Hrj
       JWT_EXPIRES_IN: 7d
-      ENCRYPTION_KEY: ASxZv2EY4BamrbqF3V7vTSID6TW4lS1GFGvXq9vXVj1iUsuttaeTuraxCBoQHBS7
+      ENCRYPTION_KEY: H6qXh8MhtdoIGG0rlk70TdOZdsFmhx3G5I4aB9A7WbRbCSHV2OhJADFTzfJn33bR
       TIKA_URL: http://tika:9998
     volumes:
     - oa-data:/var/data/open-archiver
@@ -39,7 +39,7 @@ services:
     environment:
       POSTGRES_DB: open_archive
       POSTGRES_USER: admin
-      POSTGRES_PASSWORD: gs2FqlJzyucSGFbAHTUYV7gnQ6zfMAvj
+      POSTGRES_PASSWORD: IrBLs4o8zWbj7Yefh5nYpkgYEzZDwj1Y
     volumes:
     - oa-pgdata:/var/lib/postgresql/data
   valkey:
@@ -52,7 +52,7 @@ services:
     image: getmeili/meilisearch:v1.59.0
     restart: unless-stopped
     environment:
-      MEILI_MASTER_KEY: a5w5cyXKG5qGSKmqhjmz3WE2YB3hcHAx
+      MEILI_MASTER_KEY: zM8fdxeiiSqGsazmrh18xp7PfKMAjogH
     volumes:
     - oa-meili:/meili_data
   tika:
@@ -84,7 +84,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.6.2"
-  update_at: "2026-12-15"
+  update_at: "2026-12-16"
   website: https://openarchiver.com
   repo: https://github.com/LogicLabs-OU/OpenArchiver
   docs: https://docs.openarchiver.com

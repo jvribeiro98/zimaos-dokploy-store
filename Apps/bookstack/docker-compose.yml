@@ -11,9 +11,9 @@ services:
     - APP_URL=http://localhost
     - DB_HOST=bookstack-db
     - DB_USERNAME=mariadb
-    - DB_PASSWORD=4D2jvSCdx5MiQM5c
+    - DB_PASSWORD=nqusTXvK1YR3JBbF
     - DB_DATABASE=bookstack
-    - APP_KEY=93VC29VAVdGzFjEaqt8QUAnhImOK6Xb2
+    - APP_KEY=2q3rOgcUPh444KW15yGNAcVpLLxfQuyU
     volumes:
     - config:/config
     depends_on:
@@ -26,10 +26,10 @@ services:
     image: mariadb:10.11
     restart: unless-stopped
     environment:
-    - MYSQL_ROOT_PASSWORD=4D2jvSCdx5MiQM5c
+    - MYSQL_ROOT_PASSWORD=nqusTXvK1YR3JBbF
     - MYSQL_DATABASE=bookstack
     - MYSQL_USER=mariadb
-    - MYSQL_PASSWORD=4D2jvSCdx5MiQM5c
+    - MYSQL_PASSWORD=nqusTXvK1YR3JBbF
     volumes:
     - db_data:/var/lib/mysql
 volumes:
@@ -56,7 +56,7 @@ x-casaos:
   - amd64
   - arm64
   version: "24.12.1"
-  update_at: "2026-12-15"
+  update_at: "2026-12-16"
   website: https://www.bookstackapp.com
   repo: https://github.com/BookStackApp/BookStack
   docs: https://www.bookstackapp.com/docs

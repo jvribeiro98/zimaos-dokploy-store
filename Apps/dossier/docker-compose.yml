@@ -1,12 +1,12 @@
 name: dossier
 services:
   dossier:
-    image: ghcr.io/aientech/dossier:v1.9.0
+    image: ghcr.io/aientech/dossier:v1.16.0
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://dossier:${POSTGRES_PASSWORD:?Keep the generated database password}@dossier-postgres:5432/dossier
       DOSSIER_PASSWORD: ${DOSSIER_PASSWORD:-}
-      DOSSIER_ADMIN_PASSWORD: hlmC9GPzxvYoLd3TbC5EKBaw
+      DOSSIER_ADMIN_PASSWORD: tFT0Z0Jul0h4kwc4LGo8mJUi
       DOSSIER_SECRET: ${DOSSIER_SECRET:?Keep the generated DOSSIER_SECRET}
       DOSSIER_DATA_DIR: /data
       DOSSIER_TELEMETRY: 'off'
@@ -91,8 +91,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "1.9.0"
-  update_at: "2026-12-15"
+  version: "1.16.0"
+  update_at: "2026-12-16"
   website: https://github.com/AienTech/dossier
   repo: https://github.com/AienTech/dossier
   docs: https://github.com/AienTech/dossier#self-hosting

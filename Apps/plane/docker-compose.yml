@@ -30,11 +30,11 @@ services:
     image: makeplane/plane-live:${APP_RELEASE:-v1.3.1}
     restart: unless-stopped
     environment:
-      API_BASE_URL: http://plane-api:8000
-      LIVE_SERVER_SECRET_KEY: WIMsBk2XBjm+l2x057cVTmxXYfyetEhGsrrVLNcjWke1/HsiWrdzXE+1iX32/Rh1
       REDIS_HOST: plane-redis
       REDIS_PORT: '6379'
       REDIS_URL: redis://plane-redis:6379/
+      API_BASE_URL: http://plane-api:8000
+      LIVE_SERVER_SECRET_KEY: f9xSNrKfWRcJUacnPFmtd7Sfr8kMwQtlE8rYCiW9UzJKSlEyeE0hn8RvH1UZDnYs
     depends_on:
       plane-api:
         condition: service_started
@@ -47,41 +47,41 @@ services:
     volumes:
     - logs_api:/code/plane/logs
     environment:
-      WEB_URL: https://localhost
-      DEBUG: '0'
-      CORS_ALLOWED_ORIGINS: https://localhost
-      GUNICORN_WORKERS: '1'
-      USE_MINIO: '1'
-      DATABASE_URL: postgresql://plane:uiRuMIuMFM2YTafVGdH03ZoLwxtK3zcB@plane-db:5432/plane
-      SECRET_KEY: N0Xum6mcOLQuwiIzBWY16sauC5NWW+hf1C40Rot/rSmeZTNhFYo1cgDSWBtfiLfO
-      AMQP_URL: amqp://plane:vZ2vQFxqUaVL5yRgC5WrkKAbq4iBHzs1@plane-mq:5672/plane
-      API_KEY_RATE_LIMIT: 60/minute
-      MINIO_ENDPOINT_SSL: '0'
-      LIVE_SERVER_SECRET_KEY: WIMsBk2XBjm+l2x057cVTmxXYfyetEhGsrrVLNcjWke1/HsiWrdzXE+1iX32/Rh1
-      WEBHOOK_ALLOWED_IPS: ''
-      WEBHOOK_ALLOWED_HOSTS: ''
-      PGHOST: plane-db
-      PGDATABASE: plane
-      POSTGRES_USER: plane
-      POSTGRES_PASSWORD: uiRuMIuMFM2YTafVGdH03ZoLwxtK3zcB
-      POSTGRES_DB: plane
-      POSTGRES_PORT: '5432'
-      PGDATA: /var/lib/postgresql/data
-      REDIS_HOST: plane-redis
-      REDIS_PORT: '6379'
-      REDIS_URL: redis://plane-redis:6379/
-      MINIO_ROOT_USER: access-key
-      MINIO_ROOT_PASSWORD: xQhq8cpjegmVKszB5SqbTrxqUkixu7Ks
-      AWS_REGION: ''
-      AWS_ACCESS_KEY_ID: access-key
-      AWS_SECRET_ACCESS_KEY: xQhq8cpjegmVKszB5SqbTrxqUkixu7Ks
-      AWS_S3_ENDPOINT_URL: http://plane-minio:9000
-      AWS_S3_BUCKET_NAME: uploads
       APP_DOMAIN: localhost
       FILE_SIZE_LIMIT: '5242880'
       BUCKET_NAME: uploads
       SITE_ADDRESS: :80
       TRUSTED_PROXIES: private_ranges
+      AWS_REGION: ''
+      AWS_ACCESS_KEY_ID: access-key
+      AWS_SECRET_ACCESS_KEY: BbqKaPYcrdslfNklbLNmHoEri7E1Fxqt
+      AWS_S3_ENDPOINT_URL: http://plane-minio:9000
+      AWS_S3_BUCKET_NAME: uploads
+      MINIO_ROOT_USER: access-key
+      MINIO_ROOT_PASSWORD: BbqKaPYcrdslfNklbLNmHoEri7E1Fxqt
+      REDIS_HOST: plane-redis
+      REDIS_PORT: '6379'
+      REDIS_URL: redis://plane-redis:6379/
+      PGHOST: plane-db
+      PGDATABASE: plane
+      POSTGRES_USER: plane
+      POSTGRES_PASSWORD: nOkCJMrJhnEozipE9GfrH7Vr9PRRhbn9
+      POSTGRES_DB: plane
+      POSTGRES_PORT: '5432'
+      PGDATA: /var/lib/postgresql/data
+      WEB_URL: https://localhost
+      DEBUG: '0'
+      CORS_ALLOWED_ORIGINS: https://localhost
+      GUNICORN_WORKERS: '1'
+      USE_MINIO: '1'
+      DATABASE_URL: postgresql://plane:nOkCJMrJhnEozipE9GfrH7Vr9PRRhbn9@plane-db:5432/plane
+      SECRET_KEY: RGsqid5eh8TiAnTteP3/n4uF77pUlJt3q63mWs40ieNvKYrhKcnlLJjO73em0Zp/
+      AMQP_URL: amqp://plane:84qhNosEG8tiPCHjpWiL3m8IzHxpfVCG@plane-mq:5672/plane
+      API_KEY_RATE_LIMIT: 60/minute
+      MINIO_ENDPOINT_SSL: '0'
+      LIVE_SERVER_SECRET_KEY: f9xSNrKfWRcJUacnPFmtd7Sfr8kMwQtlE8rYCiW9UzJKSlEyeE0hn8RvH1UZDnYs
+      WEBHOOK_ALLOWED_IPS: ''
+      WEBHOOK_ALLOWED_HOSTS: ''
     depends_on:
       plane-db:
         condition: service_healthy
@@ -98,41 +98,41 @@ services:
     volumes:
     - logs_worker:/code/plane/logs
     environment:
-      WEB_URL: https://localhost
-      DEBUG: '0'
-      CORS_ALLOWED_ORIGINS: https://localhost
-      GUNICORN_WORKERS: '1'
-      USE_MINIO: '1'
-      DATABASE_URL: postgresql://plane:uiRuMIuMFM2YTafVGdH03ZoLwxtK3zcB@plane-db:5432/plane
-      SECRET_KEY: N0Xum6mcOLQuwiIzBWY16sauC5NWW+hf1C40Rot/rSmeZTNhFYo1cgDSWBtfiLfO
-      AMQP_URL: amqp://plane:vZ2vQFxqUaVL5yRgC5WrkKAbq4iBHzs1@plane-mq:5672/plane
-      API_KEY_RATE_LIMIT: 60/minute
-      MINIO_ENDPOINT_SSL: '0'
-      LIVE_SERVER_SECRET_KEY: WIMsBk2XBjm+l2x057cVTmxXYfyetEhGsrrVLNcjWke1/HsiWrdzXE+1iX32/Rh1
-      WEBHOOK_ALLOWED_IPS: ''
-      WEBHOOK_ALLOWED_HOSTS: ''
-      PGHOST: plane-db
-      PGDATABASE: plane
-      POSTGRES_USER: plane
-      POSTGRES_PASSWORD: uiRuMIuMFM2YTafVGdH03ZoLwxtK3zcB
-      POSTGRES_DB: plane
-      POSTGRES_PORT: '5432'
-      PGDATA: /var/lib/postgresql/data
-      REDIS_HOST: plane-redis
-      REDIS_PORT: '6379'
-      REDIS_URL: redis://plane-redis:6379/
-      MINIO_ROOT_USER: access-key
-      MINIO_ROOT_PASSWORD: xQhq8cpjegmVKszB5SqbTrxqUkixu7Ks
-      AWS_REGION: ''
-      AWS_ACCESS_KEY_ID: access-key
-      AWS_SECRET_ACCESS_KEY: xQhq8cpjegmVKszB5SqbTrxqUkixu7Ks
-      AWS_S3_ENDPOINT_URL: http://plane-minio:9000
-      AWS_S3_BUCKET_NAME: uploads
       APP_DOMAIN: localhost
       FILE_SIZE_LIMIT: '5242880'
       BUCKET_NAME: uploads
       SITE_ADDRESS: :80
       TRUSTED_PROXIES: private_ranges
+      AWS_REGION: ''
+      AWS_ACCESS_KEY_ID: access-key
+      AWS_SECRET_ACCESS_KEY: BbqKaPYcrdslfNklbLNmHoEri7E1Fxqt
+      AWS_S3_ENDPOINT_URL: http://plane-minio:9000
+      AWS_S3_BUCKET_NAME: uploads
+      MINIO_ROOT_USER: access-key
+      MINIO_ROOT_PASSWORD: BbqKaPYcrdslfNklbLNmHoEri7E1Fxqt
+      REDIS_HOST: plane-redis
+      REDIS_PORT: '6379'
+      REDIS_URL: redis://plane-redis:6379/
+      PGHOST: plane-db
+      PGDATABASE: plane
+      POSTGRES_USER: plane
+      POSTGRES_PASSWORD: nOkCJMrJhnEozipE9GfrH7Vr9PRRhbn9
+      POSTGRES_DB: plane
+      POSTGRES_PORT: '5432'
+      PGDATA: /var/lib/postgresql/data
+      WEB_URL: https://localhost
+      DEBUG: '0'
+      CORS_ALLOWED_ORIGINS: https://localhost
+      GUNICORN_WORKERS: '1'
+      USE_MINIO: '1'
+      DATABASE_URL: postgresql://plane:nOkCJMrJhnEozipE9GfrH7Vr9PRRhbn9@plane-db:5432/plane
+      SECRET_KEY: RGsqid5eh8TiAnTteP3/n4uF77pUlJt3q63mWs40ieNvKYrhKcnlLJjO73em0Zp/
+      AMQP_URL: amqp://plane:84qhNosEG8tiPCHjpWiL3m8IzHxpfVCG@plane-mq:5672/plane
+      API_KEY_RATE_LIMIT: 60/minute
+      MINIO_ENDPOINT_SSL: '0'
+      LIVE_SERVER_SECRET_KEY: f9xSNrKfWRcJUacnPFmtd7Sfr8kMwQtlE8rYCiW9UzJKSlEyeE0hn8RvH1UZDnYs
+      WEBHOOK_ALLOWED_IPS: ''
+      WEBHOOK_ALLOWED_HOSTS: ''
     depends_on:
       plane-db:
         condition: service_healthy
@@ -149,41 +149,41 @@ services:
     volumes:
     - logs_beat-worker:/code/plane/logs
     environment:
-      WEB_URL: https://localhost
-      DEBUG: '0'
-      CORS_ALLOWED_ORIGINS: https://localhost
-      GUNICORN_WORKERS: '1'
-      USE_MINIO: '1'
-      DATABASE_URL: postgresql://plane:uiRuMIuMFM2YTafVGdH03ZoLwxtK3zcB@plane-db:5432/plane
-      SECRET_KEY: N0Xum6mcOLQuwiIzBWY16sauC5NWW+hf1C40Rot/rSmeZTNhFYo1cgDSWBtfiLfO
-      AMQP_URL: amqp://plane:vZ2vQFxqUaVL5yRgC5WrkKAbq4iBHzs1@plane-mq:5672/plane
-      API_KEY_RATE_LIMIT: 60/minute
-      MINIO_ENDPOINT_SSL: '0'
-      LIVE_SERVER_SECRET_KEY: WIMsBk2XBjm+l2x057cVTmxXYfyetEhGsrrVLNcjWke1/HsiWrdzXE+1iX32/Rh1
-      WEBHOOK_ALLOWED_IPS: ''
-      WEBHOOK_ALLOWED_HOSTS: ''
-      PGHOST: plane-db
-      PGDATABASE: plane
-      POSTGRES_USER: plane
-      POSTGRES_PASSWORD: uiRuMIuMFM2YTafVGdH03ZoLwxtK3zcB
-      POSTGRES_DB: plane
-      POSTGRES_PORT: '5432'
-      PGDATA: /var/lib/postgresql/data
-      REDIS_HOST: plane-redis
-      REDIS_PORT: '6379'
-      REDIS_URL: redis://plane-redis:6379/
-      MINIO_ROOT_USER: access-key
-      MINIO_ROOT_PASSWORD: xQhq8cpjegmVKszB5SqbTrxqUkixu7Ks
-      AWS_REGION: ''
-      AWS_ACCESS_KEY_ID: access-key
-      AWS_SECRET_ACCESS_KEY: xQhq8cpjegmVKszB5SqbTrxqUkixu7Ks
-      AWS_S3_ENDPOINT_URL: http://plane-minio:9000
-      AWS_S3_BUCKET_NAME: uploads
       APP_DOMAIN: localhost
       FILE_SIZE_LIMIT: '5242880'
       BUCKET_NAME: uploads
       SITE_ADDRESS: :80
       TRUSTED_PROXIES: private_ranges
+      AWS_REGION: ''
+      AWS_ACCESS_KEY_ID: access-key
+      AWS_SECRET_ACCESS_KEY: BbqKaPYcrdslfNklbLNmHoEri7E1Fxqt
+      AWS_S3_ENDPOINT_URL: http://plane-minio:9000
+      AWS_S3_BUCKET_NAME: uploads
+      MINIO_ROOT_USER: access-key
+      MINIO_ROOT_PASSWORD: BbqKaPYcrdslfNklbLNmHoEri7E1Fxqt
+      REDIS_HOST: plane-redis
+      REDIS_PORT: '6379'
+      REDIS_URL: redis://plane-redis:6379/
+      PGHOST: plane-db
+      PGDATABASE: plane
+      POSTGRES_USER: plane
+      POSTGRES_PASSWORD: nOkCJMrJhnEozipE9GfrH7Vr9PRRhbn9
+      POSTGRES_DB: plane
+      POSTGRES_PORT: '5432'
+      PGDATA: /var/lib/postgresql/data
+      WEB_URL: https://localhost
+      DEBUG: '0'
+      CORS_ALLOWED_ORIGINS: https://localhost
+      GUNICORN_WORKERS: '1'
+      USE_MINIO: '1'
+      DATABASE_URL: postgresql://plane:nOkCJMrJhnEozipE9GfrH7Vr9PRRhbn9@plane-db:5432/plane
+      SECRET_KEY: RGsqid5eh8TiAnTteP3/n4uF77pUlJt3q63mWs40ieNvKYrhKcnlLJjO73em0Zp/
+      AMQP_URL: amqp://plane:84qhNosEG8tiPCHjpWiL3m8IzHxpfVCG@plane-mq:5672/plane
+      API_KEY_RATE_LIMIT: 60/minute
+      MINIO_ENDPOINT_SSL: '0'
+      LIVE_SERVER_SECRET_KEY: f9xSNrKfWRcJUacnPFmtd7Sfr8kMwQtlE8rYCiW9UzJKSlEyeE0hn8RvH1UZDnYs
+      WEBHOOK_ALLOWED_IPS: ''
+      WEBHOOK_ALLOWED_HOSTS: ''
     depends_on:
       plane-db:
         condition: service_healthy
@@ -200,41 +200,41 @@ services:
     volumes:
     - logs_migrator:/code/plane/logs
     environment:
-      WEB_URL: https://localhost
-      DEBUG: '0'
-      CORS_ALLOWED_ORIGINS: https://localhost
-      GUNICORN_WORKERS: '1'
-      USE_MINIO: '1'
-      DATABASE_URL: postgresql://plane:uiRuMIuMFM2YTafVGdH03ZoLwxtK3zcB@plane-db:5432/plane
-      SECRET_KEY: N0Xum6mcOLQuwiIzBWY16sauC5NWW+hf1C40Rot/rSmeZTNhFYo1cgDSWBtfiLfO
-      AMQP_URL: amqp://plane:vZ2vQFxqUaVL5yRgC5WrkKAbq4iBHzs1@plane-mq:5672/plane
-      API_KEY_RATE_LIMIT: 60/minute
-      MINIO_ENDPOINT_SSL: '0'
-      LIVE_SERVER_SECRET_KEY: WIMsBk2XBjm+l2x057cVTmxXYfyetEhGsrrVLNcjWke1/HsiWrdzXE+1iX32/Rh1
-      WEBHOOK_ALLOWED_IPS: ''
-      WEBHOOK_ALLOWED_HOSTS: ''
-      PGHOST: plane-db
-      PGDATABASE: plane
-      POSTGRES_USER: plane
-      POSTGRES_PASSWORD: uiRuMIuMFM2YTafVGdH03ZoLwxtK3zcB
-      POSTGRES_DB: plane
-      POSTGRES_PORT: '5432'
-      PGDATA: /var/lib/postgresql/data
-      REDIS_HOST: plane-redis
-      REDIS_PORT: '6379'
-      REDIS_URL: redis://plane-redis:6379/
-      MINIO_ROOT_USER: access-key
-      MINIO_ROOT_PASSWORD: xQhq8cpjegmVKszB5SqbTrxqUkixu7Ks
-      AWS_REGION: ''
-      AWS_ACCESS_KEY_ID: access-key
-      AWS_SECRET_ACCESS_KEY: xQhq8cpjegmVKszB5SqbTrxqUkixu7Ks
-      AWS_S3_ENDPOINT_URL: http://plane-minio:9000
-      AWS_S3_BUCKET_NAME: uploads
       APP_DOMAIN: localhost
       FILE_SIZE_LIMIT: '5242880'
       BUCKET_NAME: uploads
       SITE_ADDRESS: :80
       TRUSTED_PROXIES: private_ranges
+      AWS_REGION: ''
+      AWS_ACCESS_KEY_ID: access-key
+      AWS_SECRET_ACCESS_KEY: BbqKaPYcrdslfNklbLNmHoEri7E1Fxqt
+      AWS_S3_ENDPOINT_URL: http://plane-minio:9000
+      AWS_S3_BUCKET_NAME: uploads
+      MINIO_ROOT_USER: access-key
+      MINIO_ROOT_PASSWORD: BbqKaPYcrdslfNklbLNmHoEri7E1Fxqt
+      REDIS_HOST: plane-redis
+      REDIS_PORT: '6379'
+      REDIS_URL: redis://plane-redis:6379/
+      PGHOST: plane-db
+      PGDATABASE: plane
+      POSTGRES_USER: plane
+      POSTGRES_PASSWORD: nOkCJMrJhnEozipE9GfrH7Vr9PRRhbn9
+      POSTGRES_DB: plane
+      POSTGRES_PORT: '5432'
+      PGDATA: /var/lib/postgresql/data
+      WEB_URL: https://localhost
+      DEBUG: '0'
+      CORS_ALLOWED_ORIGINS: https://localhost
+      GUNICORN_WORKERS: '1'
+      USE_MINIO: '1'
+      DATABASE_URL: postgresql://plane:nOkCJMrJhnEozipE9GfrH7Vr9PRRhbn9@plane-db:5432/plane
+      SECRET_KEY: RGsqid5eh8TiAnTteP3/n4uF77pUlJt3q63mWs40ieNvKYrhKcnlLJjO73em0Zp/
+      AMQP_URL: amqp://plane:84qhNosEG8tiPCHjpWiL3m8IzHxpfVCG@plane-mq:5672/plane
+      API_KEY_RATE_LIMIT: 60/minute
+      MINIO_ENDPOINT_SSL: '0'
+      LIVE_SERVER_SECRET_KEY: f9xSNrKfWRcJUacnPFmtd7Sfr8kMwQtlE8rYCiW9UzJKSlEyeE0hn8RvH1UZDnYs
+      WEBHOOK_ALLOWED_IPS: ''
+      WEBHOOK_ALLOWED_HOSTS: ''
     depends_on:
       plane-db:
         condition: service_healthy
@@ -248,7 +248,7 @@ services:
       PGHOST: plane-db
       PGDATABASE: plane
       POSTGRES_USER: plane
-      POSTGRES_PASSWORD: uiRuMIuMFM2YTafVGdH03ZoLwxtK3zcB
+      POSTGRES_PASSWORD: nOkCJMrJhnEozipE9GfrH7Vr9PRRhbn9
       POSTGRES_DB: plane
       POSTGRES_PORT: '5432'
       PGDATA: /var/lib/postgresql/data
@@ -282,7 +282,7 @@ services:
       RABBITMQ_HOST: plane-mq
       RABBITMQ_PORT: '5672'
       RABBITMQ_DEFAULT_USER: plane
-      RABBITMQ_DEFAULT_PASS: vZ2vQFxqUaVL5yRgC5WrkKAbq4iBHzs1
+      RABBITMQ_DEFAULT_PASS: 84qhNosEG8tiPCHjpWiL3m8IzHxpfVCG
       RABBITMQ_DEFAULT_VHOST: plane
       RABBITMQ_VHOST: plane
     volumes:
@@ -303,7 +303,7 @@ services:
     command: server /export --console-address ":9090"
     environment:
       MINIO_ROOT_USER: access-key
-      MINIO_ROOT_PASSWORD: xQhq8cpjegmVKszB5SqbTrxqUkixu7Ks
+      MINIO_ROOT_PASSWORD: BbqKaPYcrdslfNklbLNmHoEri7E1Fxqt
     volumes:
     - uploads:/export
   proxy:
@@ -424,7 +424,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.3.1"
-  update_at: "2026-12-15"
+  update_at: "2026-12-16"
   website: https://plane.so
   repo: https://github.com/makeplane/plane
   docs: https://docs.plane.so/

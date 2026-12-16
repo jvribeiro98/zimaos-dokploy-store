@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       LOUEZ_MODE: standalone
-      DATABASE_URL: mysql://louez:MUq0Jm2v7FmDClzwtQlnHgco1EobXY8c@mysql:3306/louez
+      DATABASE_URL: mysql://louez:RClxDldDBUFO7BjOuEKlk5fdMw7Dejkw@mysql:3306/louez
       AUTH_URL: https://localhost
       AUTH_TRUST_HOST: 'true'
       NEXT_PUBLIC_APP_URL: https://localhost
@@ -14,7 +14,7 @@ services:
       S3_REGION: us-east-1
       S3_BUCKET: louez
       S3_ACCESS_KEY_ID: louez
-      S3_SECRET_ACCESS_KEY: efruUutvQNhf6BqhkpiUliH2HtUHbUIY
+      S3_SECRET_ACCESS_KEY: cDaIQwI7kaeDwcc0rbqbuz5Z9jaQEpW4
       S3_PUBLIC_URL: /files
     volumes:
     - louez-data:/app/data
@@ -33,8 +33,8 @@ services:
     environment:
       MYSQL_DATABASE: louez
       MYSQL_USER: louez
-      MYSQL_PASSWORD: MUq0Jm2v7FmDClzwtQlnHgco1EobXY8c
-      MYSQL_ROOT_PASSWORD: Nh9XTtBe1SK4LYaT6aKygTxz8TjPZWs2
+      MYSQL_PASSWORD: RClxDldDBUFO7BjOuEKlk5fdMw7Dejkw
+      MYSQL_ROOT_PASSWORD: ctxTJjYnl4V0qrPYXLMyYYR1L6s6H0eT
     volumes:
     - mysql-data:/var/lib/mysql
     healthcheck:
@@ -57,7 +57,7 @@ services:
     - mkdir -p /data/louez && exec minio server /data
     environment:
       MINIO_ROOT_USER: louez
-      MINIO_ROOT_PASSWORD: efruUutvQNhf6BqhkpiUliH2HtUHbUIY
+      MINIO_ROOT_PASSWORD: cDaIQwI7kaeDwcc0rbqbuz5Z9jaQEpW4
     volumes:
     - minio-data:/data
     healthcheck:
@@ -93,7 +93,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.1.0"
-  update_at: "2026-12-15"
+  update_at: "2026-12-16"
   website: https://louez.io
   repo: https://github.com/Synapsr/Louez
   docs: https://github.com/Synapsr/Louez#readme

@@ -16,9 +16,9 @@ services:
     - SEARCH=true
     - NO_INDEX=true
     - MEILI_NO_ANALYTICS=true
-    - MEILI_MASTER_KEY=3XPHYhAyqxTjVX0XCtYKMmBX3y8Nb1ca
-    - JWT_SECRET=PYkl6XfEYXuJ0xbXBoIdvRYIuU3FgxKpZjMw9ATQY40ffOknz6P4CL3A2L2k4rLs
-    - JWT_REFRESH_SECRET=2u0tBWICFD5D6CeaqG9hl6hgC0Fj468TsUxxXFcSdGO4UHbHSAQPnT6dWDeOy03V
+    - MEILI_MASTER_KEY=n5Kx4fib3gbTb0shX9yJORJQK0GJFkjs
+    - JWT_SECRET=Z9IAk0JNuUh4ymE6Y6wjMypklNaFPm4deBDlSUn9RftZNvHVjYdyxHqxXCpXUrNl
+    - JWT_REFRESH_SECRET=p12Fu9eYhERxcP40tpAx4smdkqgt3REpHPd4OvF23ck5zIDYNoZ6PxVkePZny0eH
     - CREDS_KEY=f34be427ebb29de8d88c107a71546019685ed8b241d8f2ed00c3df97ad2566f0
     - CREDS_IV=e2341419ec3dd3d19b13a1a87fafcbfb
     - RAG_PORT=${RAG_PORT:-8000}
@@ -56,7 +56,7 @@ services:
     environment:
     - MEILI_HOST=http://meilisearch:7700
     - MEILI_NO_ANALYTICS=true
-    - MEILI_MASTER_KEY=3XPHYhAyqxTjVX0XCtYKMmBX3y8Nb1ca
+    - MEILI_MASTER_KEY=n5Kx4fib3gbTb0shX9yJORJQK0GJFkjs
     volumes:
     - meili_data:/meili_data
   vectordb:
@@ -64,7 +64,7 @@ services:
     environment:
     - POSTGRES_DB=librechat_db
     - POSTGRES_USER=librechat_user
-    - POSTGRES_PASSWORD=C76iLRhSmJaXwc8Z
+    - POSTGRES_PASSWORD=n6ZcmUlpCCvTQvIH
     restart: always
     volumes:
     - postgres_data:/var/lib/postgresql/data
@@ -75,13 +75,13 @@ services:
     - VECTOR_DB_TYPE=pgvector
     - POSTGRES_DB=librechat_db
     - POSTGRES_USER=librechat_user
-    - POSTGRES_PASSWORD=C76iLRhSmJaXwc8Z
+    - POSTGRES_PASSWORD=n6ZcmUlpCCvTQvIH
     - RAG_PORT=${RAG_PORT:-8000}
     - OPENAI_API_KEY=
     - RAG_OPENAI_API_KEY=
     - GOOGLE_KEY=
     - RAG_GOOGLE_API_KEY=
-    - JWT_SECRET=PYkl6XfEYXuJ0xbXBoIdvRYIuU3FgxKpZjMw9ATQY40ffOknz6P4CL3A2L2k4rLs
+    - JWT_SECRET=Z9IAk0JNuUh4ymE6Y6wjMypklNaFPm4deBDlSUn9RftZNvHVjYdyxHqxXCpXUrNl
     - COLLECTION_NAME=${COLLECTION_NAME:-librechat_collection}
     - CHUNK_SIZE=1500
     - CHUNK_OVERLAP=100
@@ -119,7 +119,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-15"
+  update_at: "2026-12-16"
   website: https://librechat.ai
   repo: https://github.com/danny-avila/librechat
   docs: https://docs.librechat.ai

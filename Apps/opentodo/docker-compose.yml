@@ -1,13 +1,13 @@
 name: opentodo
 services:
   opentodo:
-    image: ghcr.io/opentodoapp/opentodo:1.4.2
+    image: ghcr.io/opentodoapp/opentodo:1.20.0
     restart: unless-stopped
     expose:
     - 8080
     environment:
     - OPENTODO_BASE_URL=
-    - OPENTODO_SETUP_TOKEN=iNzsjP7Aj1CYBrgajbSxcVWgL1DkcJ3t
+    - OPENTODO_SETUP_TOKEN=IOvS4hsqocT1gvHD14nU6ZpRkjgu5Coe
     - OPENTODO_ALLOW_SIGNUP=false
     - OPENTODO_TRUSTED_PROXIES=
     volumes:
@@ -46,8 +46,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "1.4.2"
-  update_at: "2026-12-15"
+  version: "1.20.0"
+  update_at: "2026-12-16"
   website: https://open-todo.app
   repo: https://github.com/OpenTodoApp/OpenTodo
   docs: https://open-todo.app/docs/self-hosting/dokploy/

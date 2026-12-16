@@ -7,7 +7,7 @@ services:
       root_db:
         condition: service_healthy
     environment:
-      NC_DB: pg://root_db:5432?u=postgres&p=o86Cwb3a7VCUHjPgOCnfA0GDzicyzEz5&d=root_db
+      NC_DB: pg://root_db:5432?u=postgres&p=eUvuxIg8g9uGfJpJtbgallw43OtLulnP&d=root_db
     volumes:
     - nc_data:/usr/app/data
     ports:
@@ -20,7 +20,7 @@ services:
     environment:
       POSTGRES_DB: root_db
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: o86Cwb3a7VCUHjPgOCnfA0GDzicyzEz5
+      POSTGRES_PASSWORD: eUvuxIg8g9uGfJpJtbgallw43OtLulnP
     healthcheck:
       test:
       - CMD-SHELL
@@ -55,7 +55,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-15"
+  update_at: "2026-12-16"
   website: https://nocodb.com/
   repo: https://github.com/nocodb/nocodb
   docs: https://docs.nocodb.com/

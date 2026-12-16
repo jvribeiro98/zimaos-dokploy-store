@@ -7,10 +7,10 @@ services:
       litellm-db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://litellm:vNXqd6CQTpSMZaaSk6IZDMEGZfidDbBl@litellm-db:5432/litellm
-      LITELLM_MASTER_KEY: 9mQs59FT428FeYolgpaCLSfKayI12LGL49s4TwIPvlf1e12KlFo0NXuJvU1DtvYj
+      DATABASE_URL: postgresql://litellm:sU6vklVpFonrX44g4vhVCjfYRk76V1oi@litellm-db:5432/litellm
+      LITELLM_MASTER_KEY: PfNkH5m4bFfb3zqldy7t4RvwDDMs1DnaY5082Ue7Y9N7pkSi6ub1se7uItKoDYoY
       UI_USERNAME: admin
-      UI_PASSWORD: FYW6J2lDtWubE5TXLfdyCmwr0abWF8g9
+      UI_PASSWORD: CbRKkfadu0R9jKf349E77qPCyrifEoDM
       STORE_MODEL_IN_DB: 'True'
       OPENAI_API_KEY: ''
       OPENAI_BASE_URL: ''
@@ -48,7 +48,7 @@ services:
     environment:
       POSTGRES_DB: litellm
       POSTGRES_USER: litellm
-      POSTGRES_PASSWORD: vNXqd6CQTpSMZaaSk6IZDMEGZfidDbBl
+      POSTGRES_PASSWORD: sU6vklVpFonrX44g4vhVCjfYRk76V1oi
 volumes:
   litellm-db: {}
 x-casaos:
@@ -71,7 +71,7 @@ x-casaos:
   - amd64
   - arm64
   version: "main-stable"
-  update_at: "2026-12-15"
+  update_at: "2026-12-16"
   website: https://docs.litellm.ai
   repo: https://github.com/BerriAI/litellm
   docs: https://docs.litellm.ai/docs/proxy/quick_start

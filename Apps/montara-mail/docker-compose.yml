@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: montara
-      POSTGRES_PASSWORD: sY80ZqTImrwj0sqXu6xslrQPnYlRxbYT
+      POSTGRES_PASSWORD: e2WoBZ5h72GpDwNQmFO2UHHew3BRSSFO
       POSTGRES_DB: montara_mail_agent
     volumes:
     - postgres-data:/var/lib/postgresql
@@ -28,11 +28,11 @@ services:
       ENV: production
       PORT: '8080'
       APP_NAME: montara-mail-agent
-      APP_SECRET: V7U/Ans/oe+Z+n35GpvzN+BWz5QwlBufhrz0wvH4xMg=
-      DB_DSN: postgres://montara:sY80ZqTImrwj0sqXu6xslrQPnYlRxbYT@postgres:5432/montara_mail_agent?sslmode=disable
+      APP_SECRET: iTnO6WI8PptUWud9pGzqF6nHJTSdAtzvUVMLCq1koQw=
+      DB_DSN: postgres://montara:e2WoBZ5h72GpDwNQmFO2UHHew3BRSSFO@postgres:5432/montara_mail_agent?sslmode=disable
       MIGRATE_ON_BOOT: 'true'
       SEED_ON_BOOT: 'true'
-      SUPER_USER: admin@example.com:GPp6pZXdzcR2YhQWtHwiGQGb
+      SUPER_USER: admin@example.com:lW2uaMn74JzeLXg60yhoJ5je
       AUTH_BASE_URL: https://localhost
       FROM_ADDRESS: ''
       RESEND_API_KEY: ''
@@ -91,7 +91,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.8.0"
-  update_at: "2026-12-15"
+  update_at: "2026-12-16"
   website: https://montaramail.web.id
   repo: https://github.com/montara-project/montara-mail-agent
   docs: https://docs.montaramail.web.id

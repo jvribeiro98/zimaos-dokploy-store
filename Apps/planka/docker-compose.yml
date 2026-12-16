@@ -8,11 +8,11 @@ services:
         condition: service_healthy
     environment:
     - BASE_URL=http://localhost
-    - DATABASE_URL=postgresql://postgres:Sy6fDqywgcO42TXTRHJEFwrSxjZVXwKg@postgres:5432/planka
-    - SECRET_KEY=mhHOTFYoQkgWUq+t/8IN/f+tBtaRchlR9rh7W6snxQTGDXsOEUtUH01FLjt0fdff90Ydgz4LoG/Wig5VtA81YA==
+    - DATABASE_URL=postgresql://postgres:euW2dLQdP5hNj7QXOFZVU1UL1siKGUKT@postgres:5432/planka
+    - SECRET_KEY=wxd+nuMZZuvSHZLb/GLd6dJS7Lzr7pIn03WFyd8QFD3NP54mVRzWceUX5Djl6D5hQoOpPjAi4mdXgtjKvdt92w==
     - TRUST_PROXY=true
     - DEFAULT_ADMIN_EMAIL=admin@planka.local
-    - DEFAULT_ADMIN_PASSWORD=juiWYv3VlvXOGVSmkDAiGXlA0iy5lx02
+    - DEFAULT_ADMIN_PASSWORD=XVP0bGbd4AF607idA8FjihOaLb3G2i49
     - DEFAULT_ADMIN_NAME=Admin
     - DEFAULT_ADMIN_USERNAME=admin
     volumes:
@@ -28,7 +28,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_DB=planka
-    - POSTGRES_PASSWORD=Sy6fDqywgcO42TXTRHJEFwrSxjZVXwKg
+    - POSTGRES_PASSWORD=euW2dLQdP5hNj7QXOFZVU1UL1siKGUKT
     volumes:
     - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -62,7 +62,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.3.1"
-  update_at: "2026-12-15"
+  update_at: "2026-12-16"
   website: https://planka.app
   repo: https://github.com/plankanban/planka
   docs: https://docs.planka.cloud

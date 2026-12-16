@@ -1,0 +1,43 @@
+name: autotouch-webhook-starter
+services:
+  autotouch-webhook-starter:
+    image: ghcr.io/autotouch-ai/autotouch-webhook-starter:0.1.0
+    restart: unless-stopped
+    expose:
+    - '8080'
+    environment:
+    - PORT=8080
+    - AUTOTOUCH_API_KEY=
+    - AUTOTOUCH_API_BASE_URL=https://app.autotouch.ai/api
+    - WEBHOOK_SIGNING_SECRET=
+    - SYNC_COMPANIES=true
+    - DRY_RUN=false
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.autotouch-webhook-starter
+  main: autotouch-webhook-starter
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/autotouch-webhook-starter/icon.svg
+  title:
+    en_US: Autotouch Webhook Starter
+  tagline:
+    en_US: Lightweight TypeScript inbound webhook receiver and B2B lead/company sync service for A...
+  description:
+    en_US: Lightweight TypeScript inbound webhook receiver and B2B lead/company sync service for Autotouch AI with HMAC-SHA256
+      verification and dry-run preview mode.
+  author: Dokploy Community
+  developer: Autotouch Webhook Starter
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "0.1.0"
+  update_at: "2026-12-16"
+  website: https://www.autotouch.ai
+  repo: https://github.com/Autotouch-AI/autotouch-webhook-starter
+  docs: https://www.autotouch.ai/docs/api

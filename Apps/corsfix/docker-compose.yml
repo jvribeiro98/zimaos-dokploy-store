@@ -7,11 +7,11 @@ services:
     expose:
     - '3000'
     environment:
-      MONGODB_URI: mongodb://corsfix:33555e88a041f5f9c88fcfab49efc9352890133000b3f2508a2e1df4fefcb70b51178ce5a835f44dc5d28bbc68f803e4813c224fd717fa9102aa680d5f6502cb@mongodb:27017/db?authSource=admin
-      REDIS_URI: redis://default:fd4834fd8ca3756d3fd0cf0df82081614b530b73e4b2efcf2c77a467c6e33817902fdef6d0926f3c2ee1bfaaf55e90e39ca3e5efe974d60888799811946a6379@redis:6379
+      MONGODB_URI: mongodb://corsfix:e12670ef2ebbd7a9d1e2ecb24c08152b2071677f51916bea5c07730c309f2b187932aaecfb077f524f629776ca47b602601f1efea152f5eeadc1d531fc4832ef@mongodb:27017/db?authSource=admin
+      REDIS_URI: redis://default:db52ad4e0740af92937fb32a270be02e6e9802d44cfae47d39a50abc032ab24a1662554ceda607db5dcc2f75d017e6d612e70ff4574ec05403ff70ce9e15fa6b@redis:6379
       KEK_VERSION: KEK_VERSION_1
-      KEK_VERSION_1: OauH1DGMwBT7ur3H+GTeAIRiXdyKigLrDr0iManQIwk=
-      AUTH_SECRET: dU2HrPyOtap3RqbyX44AYnmxaT7thDy5D3s1pFcrVL0=
+      KEK_VERSION_1: HRfJGW+llgtXX53qHsOU91yRhYDbOB+n25RmlZPeQZg=
+      AUTH_SECRET: dmm4VcqCkhNMcMmTsjXHMV/GR6ob8WqWlAJcWsJ8MmI=
       AUTH_TRUST_HOST: 'true'
       AUTH_URL: http://localhost
       PROXY_DOMAIN: localhost
@@ -31,9 +31,9 @@ services:
     expose:
     - '80'
     environment:
-      MONGODB_URI: mongodb://corsfix:33555e88a041f5f9c88fcfab49efc9352890133000b3f2508a2e1df4fefcb70b51178ce5a835f44dc5d28bbc68f803e4813c224fd717fa9102aa680d5f6502cb@mongodb:27017/db?authSource=admin
-      REDIS_URI: redis://default:fd4834fd8ca3756d3fd0cf0df82081614b530b73e4b2efcf2c77a467c6e33817902fdef6d0926f3c2ee1bfaaf55e90e39ca3e5efe974d60888799811946a6379@redis:6379
-      KEK_VERSION_1: OauH1DGMwBT7ur3H+GTeAIRiXdyKigLrDr0iManQIwk=
+      MONGODB_URI: mongodb://corsfix:e12670ef2ebbd7a9d1e2ecb24c08152b2071677f51916bea5c07730c309f2b187932aaecfb077f524f629776ca47b602601f1efea152f5eeadc1d531fc4832ef@mongodb:27017/db?authSource=admin
+      REDIS_URI: redis://default:db52ad4e0740af92937fb32a270be02e6e9802d44cfae47d39a50abc032ab24a1662554ceda607db5dcc2f75d017e6d612e70ff4574ec05403ff70ce9e15fa6b@redis:6379
+      KEK_VERSION_1: HRfJGW+llgtXX53qHsOU91yRhYDbOB+n25RmlZPeQZg=
       APP_DOMAIN: localhost
       RPM: '180'
       ALLOWED_ORIGINS: ''
@@ -48,7 +48,7 @@ services:
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: corsfix
-      MONGO_INITDB_ROOT_PASSWORD: 33555e88a041f5f9c88fcfab49efc9352890133000b3f2508a2e1df4fefcb70b51178ce5a835f44dc5d28bbc68f803e4813c224fd717fa9102aa680d5f6502cb
+      MONGO_INITDB_ROOT_PASSWORD: e12670ef2ebbd7a9d1e2ecb24c08152b2071677f51916bea5c07730c309f2b187932aaecfb077f524f629776ca47b602601f1efea152f5eeadc1d531fc4832ef
       MONGO_INITDB_DATABASE: db
     volumes:
     - mongodb-data:/data/db
@@ -72,7 +72,7 @@ services:
     - --appendonly
     - 'yes'
     environment:
-      REDIS_PASSWORD: fd4834fd8ca3756d3fd0cf0df82081614b530b73e4b2efcf2c77a467c6e33817902fdef6d0926f3c2ee1bfaaf55e90e39ca3e5efe974d60888799811946a6379
+      REDIS_PASSWORD: db52ad4e0740af92937fb32a270be02e6e9802d44cfae47d39a50abc032ab24a1662554ceda607db5dcc2f75d017e6d612e70ff4574ec05403ff70ce9e15fa6b
     volumes:
     - redis-data:/data
     healthcheck:
@@ -108,7 +108,7 @@ x-casaos:
   - amd64
   - arm64
   version: "8899bb15e71c7238285ccefc4c95a0cd47daeaf0"
-  update_at: "2026-12-15"
+  update_at: "2026-12-16"
   website: https://corsfix.com
   repo: https://github.com/corsfix/corsfix
   docs: https://corsfix.com/docs/open-source/self-hosting

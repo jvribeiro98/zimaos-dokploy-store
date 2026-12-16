@@ -1,12 +1,12 @@
 # 🏪 Dokploy Templates para ZimaOS & CasaOS
 
-Catálogo com **802 aplicações auto-hospedadas (self-hosted)** convertidas automaticamente do [Dokploy/templates](https://github.com/Dokploy/templates) para o formato nativo da Loja de Aplicativos do **ZimaOS** e **CasaOS** (suporte aos protocolos v2 e v1 ZIP).
+Catálogo com **804 aplicações auto-hospedadas (self-hosted)** convertidas automaticamente do [Dokploy/templates](https://github.com/Dokploy/templates) para o formato nativo da Loja de Aplicativos do **ZimaOS** e **CasaOS** (suporte aos protocolos v2 e v1 ZIP).
 
 ---
 
 ## 📊 Estatísticas
-- **Total de Apps:** `802`
-- **Categorias:** `Productivity: 203` `Networking: 129` `Developer: 121` `Others: 117` `AI: 85` `Media: 70` `Finance: 33` `Social: 24` `Home: 20`
+- **Total de Apps:** `804`
+- **Categorias:** `Productivity: 204` `Networking: 129` `Developer: 122` `Others: 117` `AI: 85` `Media: 70` `Finance: 33` `Social: 24` `Home: 20`
 - **Sincronização:** Atualizado diariamente via GitHub Actions direto do Dokploy Canary.
 
 ---
@@ -25,7 +25,7 @@ Catálogo com **802 aplicações auto-hospedadas (self-hosted)** convertidas aut
    https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/store.json
    ```
 4. Clique em **Adicionar** / **Confirmar**.
-5. Aguarde alguns segundos até o ZimaOS sincronizar todos os 802 aplicativos no seu catálogo!
+5. Aguarde alguns segundos até o ZimaOS sincronizar todos os 804 aplicativos no seu catálogo!
 
 ---
 
@@ -34,7 +34,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 
 ---
 
-## 📦 Lista Completa de Aplicativos (802)
+## 📦 Lista Completa de Aplicativos (804)
 
 ### 📁 Media (70 apps)
 
@@ -110,7 +110,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **yt-dlp-webui** | `yt-dlp-webui` | yt-dlp-webui is a web interface for yt-dlp, allowing you to download videos and audio f... | [Compose](Apps/yt-dlp-webui/docker-compose.yml) |
 | **Zipline** | `zipline` | A ShareX/file upload server that is easy to use, packed with features, and with an easy... | [Compose](Apps/zipline/docker-compose.yml) |
 | **zurg** | `zurg` | zurg serves your Real-Debrid library as a WebDAV folder that Plex, Jellyfin, Emby and I... | [Compose](Apps/zurg/docker-compose.yml) |
-### 📁 Productivity (203 apps)
+### 📁 Productivity (204 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
@@ -216,6 +216,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Mailpit** | `mailpit` | Mailpit is a tiny, self-contained, and secure email & SMTP testing tool with API for de... | [Compose](Apps/mailpit/docker-compose.yml) |
 | **Mailu** | `mailu` | Full-featured open-source mail server as a set of Docker containers: SMTP (Postfix), IM... | [Compose](Apps/mailu/docker-compose.yml) |
 | **Maily** | `maily` | Temporary email REST API gateway with multi-provider rotation, real-time SSE streaming,... | [Compose](Apps/maily/docker-compose.yml) |
+| **MarbleSend Community** | `marblesend` | Self-hosted email marketing: contacts and groups, email design, campaigns sent through... | [Compose](Apps/marblesend/docker-compose.yml) |
 | **Markup** | `markup` | Markup is a fast, keyboard-first markdown workspace with live preview, graph view, whit... | [Compose](Apps/markup/docker-compose.yml) |
 | **Mautic** | `mautic` | Mautic is the world's largest open-source marketing automation project | [Compose](Apps/mautic/docker-compose.yml) |
 | **MaxIO** | `maxio` | MaxIO is a lightweight, single-binary S3-compatible object storage server written in Rust | [Compose](Apps/maxio/docker-compose.yml) |
@@ -628,7 +629,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Synapse** | `synapse` | Synapse is the reference homeserver implementation for Matrix, an open standard for sec... | [Compose](Apps/synapse/docker-compose.yml) |
 | **Tuwunel** | `tuwunel` | High performance Matrix homeserver written in Rust | [Compose](Apps/tuwunel/docker-compose.yml) |
 | **Zulip** | `zulip` | Open-source threaded team chat designed to keep team communication organized and produc... | [Compose](Apps/zulip/docker-compose.yml) |
-### 📁 Developer (121 apps)
+### 📁 Developer (122 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
@@ -637,6 +638,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Appwrite** | `appwrite` | Appwrite is an end-to-end platform for building Web, Mobile, Native, or Backend apps, p... | [Compose](Apps/appwrite/docker-compose.yml) |
 | **ArangoDB** | `arangodb` | ArangoDB is a native multi-model database with flexible data models for documents, grap... | [Compose](Apps/arangodb/docker-compose.yml) |
 | **Autobase** | `autobase` | Autobase for PostgreSQL® is an open-source alternative to cloud-managed databases (self... | [Compose](Apps/autobase/docker-compose.yml) |
+| **Autotouch Webhook Starter** | `autotouch-webhook-starter` | Lightweight TypeScript inbound webhook receiver and B2B lead/company sync service for A... | [Compose](Apps/autotouch-webhook-starter/docker-compose.yml) |
 | **Baserow** | `baserow` | Baserow is an open source database management tool that allows you to create and manage... | [Compose](Apps/baserow/docker-compose.yml) |
 | **Budibase** | `budibase` | Budibase is an open-source low-code platform that saves engineers 100s of hours buildin... | [Compose](Apps/budibase/docker-compose.yml) |
 | **Bytebase** | `bytebase` | Bytebase is a database management tool that allows you to manage your databases with ease | [Compose](Apps/bytebase/docker-compose.yml) |

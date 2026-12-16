@@ -334,6 +334,11 @@ services:
       volume: *id003
     - secrets-global-management:/run/cybedefend-secrets:ro
     environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
+      DB_SSL_ENABLED: 'false'
       CYBEDEFEND_EDITION: community
       SERVICE_AUTH_PEER_KEYS_DIR: /run/cybedefend-secrets
       REDIS_PASSWORD_FILE: /run/cybedefend-secrets/redis-password
@@ -352,11 +357,6 @@ services:
       GRPC_URL_FILE_MANAGEMENT_SERVICE: file-management:50051
       GRPC_URL_EXTERNAL_INTEGRATIONS_SERVICE: external-integrations:50051
       GRPC_URL_POLICY_MANAGEMENT_SERVICE: policy-management:50060
-      DB_TYPE: postgres
-      DB_HOST: postgres
-      DB_PORT: '5432'
-      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
-      DB_SSL_ENABLED: 'false'
       DB_DATABASE: cybedefend_global_management
       DB_USERNAME: cybedefend_global_management
       AUTH_SIGNING_KEY_ENCRYPTION_KEY_FILE: /run/cybedefend-secrets/AUTH_SIGNING_KEY_ENCRYPTION_KEY
@@ -397,6 +397,11 @@ services:
     tmpfs: *id006
     image: ghcr.io/cybedefend/cybedefend-security-scanning:1.0.2
     environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
+      DB_SSL_ENABLED: 'false'
       CYBEDEFEND_EDITION: community
       SERVICE_AUTH_PEER_KEYS_DIR: /run/cybedefend-secrets
       REDIS_PASSWORD_FILE: /run/cybedefend-secrets/redis-password
@@ -415,11 +420,6 @@ services:
       GRPC_URL_FILE_MANAGEMENT_SERVICE: file-management:50051
       GRPC_URL_EXTERNAL_INTEGRATIONS_SERVICE: external-integrations:50051
       GRPC_URL_POLICY_MANAGEMENT_SERVICE: policy-management:50060
-      DB_TYPE: postgres
-      DB_HOST: postgres
-      DB_PORT: '5432'
-      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
-      DB_SSL_ENABLED: 'false'
       DB_DATABASE: cybedefend_scanning
       DB_USERNAME: cybedefend_scanning
       SCAN_METADATA_ENCRYPTION_KEY_FILE: /run/cybedefend-secrets/SCAN_METADATA_ENCRYPTION_KEY
@@ -449,6 +449,11 @@ services:
     tmpfs: *id006
     image: ghcr.io/cybedefend/cybedefend-security-scanning:1.0.2
     environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
+      DB_SSL_ENABLED: 'false'
       CYBEDEFEND_EDITION: community
       SERVICE_AUTH_PEER_KEYS_DIR: /run/cybedefend-secrets
       REDIS_PASSWORD_FILE: /run/cybedefend-secrets/redis-password
@@ -467,11 +472,6 @@ services:
       GRPC_URL_FILE_MANAGEMENT_SERVICE: file-management:50051
       GRPC_URL_EXTERNAL_INTEGRATIONS_SERVICE: external-integrations:50051
       GRPC_URL_POLICY_MANAGEMENT_SERVICE: policy-management:50060
-      DB_TYPE: postgres
-      DB_HOST: postgres
-      DB_PORT: '5432'
-      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
-      DB_SSL_ENABLED: 'false'
       DB_DATABASE: cybedefend_scanning
       DB_USERNAME: cybedefend_scanning
       SCAN_METADATA_ENCRYPTION_KEY_FILE: /run/cybedefend-secrets/SCAN_METADATA_ENCRYPTION_KEY
@@ -509,6 +509,11 @@ services:
     - secrets-analysis-reporting:/run/cybedefend-secrets:ro
     - /tmp
     environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
+      DB_SSL_ENABLED: 'false'
       CYBEDEFEND_EDITION: community
       SERVICE_AUTH_PEER_KEYS_DIR: /run/cybedefend-secrets
       REDIS_PASSWORD_FILE: /run/cybedefend-secrets/redis-password
@@ -527,11 +532,6 @@ services:
       GRPC_URL_FILE_MANAGEMENT_SERVICE: file-management:50051
       GRPC_URL_EXTERNAL_INTEGRATIONS_SERVICE: external-integrations:50051
       GRPC_URL_POLICY_MANAGEMENT_SERVICE: policy-management:50060
-      DB_TYPE: postgres
-      DB_HOST: postgres
-      DB_PORT: '5432'
-      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
-      DB_SSL_ENABLED: 'false'
       DB_DATABASE: cybedefend_analysis_and_reporting
       DB_USERNAME: cybedefend_analysis_and_reporting
       SECRET_ENCRYPTION_KEY_FILE: /run/cybedefend-secrets/SECRET_ENCRYPTION_KEY
@@ -557,6 +557,11 @@ services:
     - secrets-analysis-reporting:/run/cybedefend-secrets:ro
     - /tmp
     environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
+      DB_SSL_ENABLED: 'false'
       CYBEDEFEND_EDITION: community
       SERVICE_AUTH_PEER_KEYS_DIR: /run/cybedefend-secrets
       REDIS_PASSWORD_FILE: /run/cybedefend-secrets/redis-password
@@ -575,11 +580,6 @@ services:
       GRPC_URL_FILE_MANAGEMENT_SERVICE: file-management:50051
       GRPC_URL_EXTERNAL_INTEGRATIONS_SERVICE: external-integrations:50051
       GRPC_URL_POLICY_MANAGEMENT_SERVICE: policy-management:50060
-      DB_TYPE: postgres
-      DB_HOST: postgres
-      DB_PORT: '5432'
-      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
-      DB_SSL_ENABLED: 'false'
       DB_DATABASE: cybedefend_analysis_and_reporting
       DB_USERNAME: cybedefend_analysis_and_reporting
       SECRET_ENCRYPTION_KEY_FILE: /run/cybedefend-secrets/SECRET_ENCRYPTION_KEY
@@ -615,6 +615,11 @@ services:
     - secrets-analysis-reporting:/run/cybedefend-secrets:ro
     - /tmp
     environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
+      DB_SSL_ENABLED: 'false'
       CYBEDEFEND_EDITION: community
       SERVICE_AUTH_PEER_KEYS_DIR: /run/cybedefend-secrets
       REDIS_PASSWORD_FILE: /run/cybedefend-secrets/redis-password
@@ -633,11 +638,6 @@ services:
       GRPC_URL_FILE_MANAGEMENT_SERVICE: file-management:50051
       GRPC_URL_EXTERNAL_INTEGRATIONS_SERVICE: external-integrations:50051
       GRPC_URL_POLICY_MANAGEMENT_SERVICE: policy-management:50060
-      DB_TYPE: postgres
-      DB_HOST: postgres
-      DB_PORT: '5432'
-      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
-      DB_SSL_ENABLED: 'false'
       DB_DATABASE: cybedefend_analysis_and_reporting
       DB_USERNAME: cybedefend_analysis_and_reporting
       SECRET_ENCRYPTION_KEY_FILE: /run/cybedefend-secrets/SECRET_ENCRYPTION_KEY
@@ -664,6 +664,11 @@ services:
     - /tmp
     mem_limit: 1g
     environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
+      DB_SSL_ENABLED: 'false'
       CYBEDEFEND_EDITION: community
       SERVICE_AUTH_PEER_KEYS_DIR: /run/cybedefend-secrets
       REDIS_PASSWORD_FILE: /run/cybedefend-secrets/redis-password
@@ -682,11 +687,6 @@ services:
       GRPC_URL_FILE_MANAGEMENT_SERVICE: file-management:50051
       GRPC_URL_EXTERNAL_INTEGRATIONS_SERVICE: external-integrations:50051
       GRPC_URL_POLICY_MANAGEMENT_SERVICE: policy-management:50060
-      DB_TYPE: postgres
-      DB_HOST: postgres
-      DB_PORT: '5432'
-      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
-      DB_SSL_ENABLED: 'false'
       DB_DATABASE: cybedefend_file_management
       DB_USERNAME: cybedefend_file_management
       NODE_PATH: /app/file-management-service/node_modules
@@ -721,6 +721,11 @@ services:
     - /tmp
     mem_limit: 2g
     environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
+      DB_SSL_ENABLED: 'false'
       CYBEDEFEND_EDITION: community
       SERVICE_AUTH_PEER_KEYS_DIR: /run/cybedefend-secrets
       REDIS_PASSWORD_FILE: /run/cybedefend-secrets/redis-password
@@ -739,11 +744,6 @@ services:
       GRPC_URL_FILE_MANAGEMENT_SERVICE: file-management:50051
       GRPC_URL_EXTERNAL_INTEGRATIONS_SERVICE: external-integrations:50051
       GRPC_URL_POLICY_MANAGEMENT_SERVICE: policy-management:50060
-      DB_TYPE: postgres
-      DB_HOST: postgres
-      DB_PORT: '5432'
-      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
-      DB_SSL_ENABLED: 'false'
       DB_DATABASE: cybedefend_file_management
       DB_USERNAME: cybedefend_file_management
       NODE_PATH: /app/file-management-service/node_modules
@@ -775,6 +775,11 @@ services:
     - secrets-external-integrations:/run/cybedefend-secrets:ro
     - /tmp
     environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
+      DB_SSL_ENABLED: 'false'
       CYBEDEFEND_EDITION: community
       SERVICE_AUTH_PEER_KEYS_DIR: /run/cybedefend-secrets
       REDIS_PASSWORD_FILE: /run/cybedefend-secrets/redis-password
@@ -793,11 +798,6 @@ services:
       GRPC_URL_FILE_MANAGEMENT_SERVICE: file-management:50051
       GRPC_URL_EXTERNAL_INTEGRATIONS_SERVICE: external-integrations:50051
       GRPC_URL_POLICY_MANAGEMENT_SERVICE: policy-management:50060
-      DB_TYPE: postgres
-      DB_HOST: postgres
-      DB_PORT: '5432'
-      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
-      DB_SSL_ENABLED: 'false'
       DB_DATABASE: cybedefend_external_integrations
       DB_USERNAME: cybedefend_external_integrations
       CONTAINER_REGISTRY_ENCRYPTION_KEY_FILE: /run/cybedefend-secrets/CONTAINER_REGISTRY_ENCRYPTION_KEY
@@ -842,6 +842,11 @@ services:
     - secrets-external-integrations:/run/cybedefend-secrets:ro
     - /tmp
     environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
+      DB_SSL_ENABLED: 'false'
       CYBEDEFEND_EDITION: community
       SERVICE_AUTH_PEER_KEYS_DIR: /run/cybedefend-secrets
       REDIS_PASSWORD_FILE: /run/cybedefend-secrets/redis-password
@@ -860,11 +865,6 @@ services:
       GRPC_URL_FILE_MANAGEMENT_SERVICE: file-management:50051
       GRPC_URL_EXTERNAL_INTEGRATIONS_SERVICE: external-integrations:50051
       GRPC_URL_POLICY_MANAGEMENT_SERVICE: policy-management:50060
-      DB_TYPE: postgres
-      DB_HOST: postgres
-      DB_PORT: '5432'
-      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
-      DB_SSL_ENABLED: 'false'
       DB_DATABASE: cybedefend_external_integrations
       DB_USERNAME: cybedefend_external_integrations
       CONTAINER_REGISTRY_ENCRYPTION_KEY_FILE: /run/cybedefend-secrets/CONTAINER_REGISTRY_ENCRYPTION_KEY
@@ -923,6 +923,11 @@ services:
       volume: *id003
     - secrets-policy-management:/run/cybedefend-secrets:ro
     environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
+      DB_SSL_ENABLED: 'false'
       CYBEDEFEND_EDITION: community
       SERVICE_AUTH_PEER_KEYS_DIR: /run/cybedefend-secrets
       REDIS_PASSWORD_FILE: /run/cybedefend-secrets/redis-password
@@ -941,11 +946,6 @@ services:
       GRPC_URL_FILE_MANAGEMENT_SERVICE: file-management:50051
       GRPC_URL_EXTERNAL_INTEGRATIONS_SERVICE: external-integrations:50051
       GRPC_URL_POLICY_MANAGEMENT_SERVICE: policy-management:50060
-      DB_TYPE: postgres
-      DB_HOST: postgres
-      DB_PORT: '5432'
-      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
-      DB_SSL_ENABLED: 'false'
       DB_DATABASE: cybedefend_policy
       DB_USERNAME: cybedefend_policy
       NODE_PATH: /app/policy-management-service/node_modules
@@ -982,6 +982,11 @@ services:
       volume: *id003
     - secrets-policy-management:/run/cybedefend-secrets:ro
     environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
+      DB_SSL_ENABLED: 'false'
       CYBEDEFEND_EDITION: community
       SERVICE_AUTH_PEER_KEYS_DIR: /run/cybedefend-secrets
       REDIS_PASSWORD_FILE: /run/cybedefend-secrets/redis-password
@@ -1000,11 +1005,6 @@ services:
       GRPC_URL_FILE_MANAGEMENT_SERVICE: file-management:50051
       GRPC_URL_EXTERNAL_INTEGRATIONS_SERVICE: external-integrations:50051
       GRPC_URL_POLICY_MANAGEMENT_SERVICE: policy-management:50060
-      DB_TYPE: postgres
-      DB_HOST: postgres
-      DB_PORT: '5432'
-      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
-      DB_SSL_ENABLED: 'false'
       DB_DATABASE: cybedefend_policy
       DB_USERNAME: cybedefend_policy
       NODE_PATH: /app/policy-management-service/node_modules
@@ -1171,6 +1171,11 @@ services:
     - secrets-analysis-reporting:/run/cybedefend-secrets:ro
     - /tmp
     environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
+      DB_SSL_ENABLED: 'false'
       CYBEDEFEND_EDITION: community
       SERVICE_AUTH_PEER_KEYS_DIR: /run/cybedefend-secrets
       REDIS_PASSWORD_FILE: /run/cybedefend-secrets/redis-password
@@ -1189,11 +1194,6 @@ services:
       GRPC_URL_FILE_MANAGEMENT_SERVICE: file-management:50051
       GRPC_URL_EXTERNAL_INTEGRATIONS_SERVICE: external-integrations:50051
       GRPC_URL_POLICY_MANAGEMENT_SERVICE: policy-management:50060
-      DB_TYPE: postgres
-      DB_HOST: postgres
-      DB_PORT: '5432'
-      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
-      DB_SSL_ENABLED: 'false'
       DB_DATABASE: cybedefend_analysis_and_reporting
       DB_USERNAME: cybedefend_analysis_and_reporting
       SECRET_ENCRYPTION_KEY_FILE: /run/cybedefend-secrets/SECRET_ENCRYPTION_KEY
@@ -1221,6 +1221,11 @@ services:
     - secrets-external-integrations:/run/cybedefend-secrets:ro
     - /tmp
     environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_PORT: '5432'
+      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
+      DB_SSL_ENABLED: 'false'
       CYBEDEFEND_EDITION: community
       SERVICE_AUTH_PEER_KEYS_DIR: /run/cybedefend-secrets
       REDIS_PASSWORD_FILE: /run/cybedefend-secrets/redis-password
@@ -1239,11 +1244,6 @@ services:
       GRPC_URL_FILE_MANAGEMENT_SERVICE: file-management:50051
       GRPC_URL_EXTERNAL_INTEGRATIONS_SERVICE: external-integrations:50051
       GRPC_URL_POLICY_MANAGEMENT_SERVICE: policy-management:50060
-      DB_TYPE: postgres
-      DB_HOST: postgres
-      DB_PORT: '5432'
-      DB_PASSWORD_FILE: /run/cybedefend-secrets/db-password
-      DB_SSL_ENABLED: 'false'
       DB_DATABASE: cybedefend_external_integrations
       DB_USERNAME: cybedefend_external_integrations
       CONTAINER_REGISTRY_ENCRYPTION_KEY_FILE: /run/cybedefend-secrets/CONTAINER_REGISTRY_ENCRYPTION_KEY
@@ -1413,7 +1413,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.2"
-  update_at: "2026-12-15"
+  update_at: "2026-12-16"
   website: https://www.cybedefend.com/open-source
   repo: https://github.com/CybeDefend/cybedefend
   docs: https://github.com/CybeDefend/cybedefend/blob/main/deploy/community/README.md

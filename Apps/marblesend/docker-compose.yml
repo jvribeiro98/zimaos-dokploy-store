@@ -1,0 +1,79 @@
+name: marblesend
+services:
+  marblesend:
+    image: ghcr.io/marblesend/marblesend:1.10.7
+    restart: unless-stopped
+    expose:
+    - 80
+    environment:
+      MARBLESEND_SETUP_TOKEN: JFpHHkR0arIb64sEhrCMxQyvG3yaclLt
+    volumes:
+    - marblesend-app:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+  worker:
+    image: ghcr.io/marblesend/marblesend:1.10.7
+    restart: unless-stopped
+    user: www-data
+    entrypoint:
+    - sh
+    - -c
+    command:
+    - while true; do if [ -f /var/www/html/app/config/config.php ]; then php /var/www/html/worker.php; fi; sleep 60; done
+    volumes:
+    - marblesend-app:/var/www/html
+    depends_on:
+    - marblesend
+    - db
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: marblesend
+      MARIADB_USER: marblesend
+      MARIADB_PASSWORD: lQjEJqdoeHgYf9n2u83vKfSAvtuviwcD
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+    - marblesend-db:/var/lib/mysql
+    healthcheck:
+      test:
+      - CMD
+      - healthcheck.sh
+      - --connect
+      - --innodb_initialized
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  marblesend-app: {}
+  marblesend-db: {}
+x-casaos:
+  id: com.dokploy.marblesend
+  main: marblesend
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/marblesend/icon.svg
+  title:
+    en_US: MarbleSend Community
+  tagline:
+    en_US: 'Self-hosted email marketing: contacts and groups, email design, campaigns sent through...'
+  description:
+    en_US: 'Self-hosted email marketing: contacts and groups, email design, campaigns sent through your own SMTP service,
+      opens and clicks.'
+  author: Dokploy Community
+  developer: MarbleSend Community
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "1.10.7"
+  update_at: "2026-12-16"
+  website: https://marblesend.com/
+  repo: https://github.com/marblesend/marblesend
+  docs: https://marblesend.com/en/docs/

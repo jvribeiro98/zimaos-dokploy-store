@@ -1,7 +1,7 @@
 name: yuvomi
 services:
   yuvomi:
-    image: ghcr.io/ulsklyc/yuvomi:2.80.0
+    image: ghcr.io/ulsklyc/yuvomi:2.100.0
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -11,8 +11,8 @@ services:
       DOCUMENT_STORAGE_LOCAL_PATH: /documents
       SESSION_SECURE: 'true'
       TRUST_PROXY: '1'
-      SESSION_SECRET: pbiYdyNKe9fKMUubek2mKg8kXYPJWvoIF9FQuJPI1Nw6lBSmWGKrBdhM3X1rCOl6
-      DB_ENCRYPTION_KEY: 7H8gsjABeqcyRm5RtDGsDCvCR1bYWl2BEPWx936kbjE1B9eh7RG8r5ctBLpHg5Es
+      SESSION_SECRET: dJ39oKDCMdsbBexFwDtJghozTv6YKycyNbit4njdAafcrKkMGllQWU9ddIsFfkuZ
+      DB_ENCRYPTION_KEY: kARHsTYqT2riSOStbWJJkulTTQ4iNOimOa0kOg9iV2mxtb5NqESilXCv8KuQvtKy
     volumes:
     - yuvomi-data:/data
     - yuvomi-backups:/backups
@@ -59,8 +59,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "2.80.0"
-  update_at: "2026-12-15"
+  version: "2.100.0"
+  update_at: "2026-12-16"
   website: https://yuvomi.cloud/
   repo: https://github.com/ulsklyc/yuvomi
   docs: https://github.com/ulsklyc/yuvomi#readme
