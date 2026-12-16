@@ -4,7 +4,7 @@ services:
     image: mysql:8.4.11
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: RT8JhUk1A3W3DxG6yTVF1DPrlMS2IJzf
+      MYSQL_ROOT_PASSWORD: SEGPgVEWonvsj3LECTq3Yc4Z72ep6fTs
     volumes:
     - azerothcore-database:/var/lib/mysql
     healthcheck:
@@ -25,9 +25,9 @@ services:
     environment:
       AC_DATA_DIR: /azerothcore/env/dist/data
       AC_LOGS_DIR: /azerothcore/env/dist/logs
-      AC_LOGIN_DATABASE_INFO: azerothcore-database;3306;root;RT8JhUk1A3W3DxG6yTVF1DPrlMS2IJzf;acore_auth
-      AC_WORLD_DATABASE_INFO: azerothcore-database;3306;root;RT8JhUk1A3W3DxG6yTVF1DPrlMS2IJzf;acore_world
-      AC_CHARACTER_DATABASE_INFO: azerothcore-database;3306;root;RT8JhUk1A3W3DxG6yTVF1DPrlMS2IJzf;acore_characters
+      AC_LOGIN_DATABASE_INFO: azerothcore-database;3306;root;SEGPgVEWonvsj3LECTq3Yc4Z72ep6fTs;acore_auth
+      AC_WORLD_DATABASE_INFO: azerothcore-database;3306;root;SEGPgVEWonvsj3LECTq3Yc4Z72ep6fTs;acore_world
+      AC_CHARACTER_DATABASE_INFO: azerothcore-database;3306;root;SEGPgVEWonvsj3LECTq3Yc4Z72ep6fTs;acore_characters
     volumes:
     - azerothcore-config:/azerothcore/env/dist/etc
     - azerothcore-logs:/azerothcore/env/dist/logs
@@ -43,7 +43,7 @@ services:
     image: mysql:8.4.11
     restart: 'no'
     environment:
-      MYSQL_PWD: RT8JhUk1A3W3DxG6yTVF1DPrlMS2IJzf
+      MYSQL_PWD: SEGPgVEWonvsj3LECTq3Yc4Z72ep6fTs
       REALM_ADDRESS: localhost
     entrypoint:
     - /bin/sh
@@ -63,7 +63,7 @@ services:
     environment:
       AC_LOGS_DIR: /azerothcore/env/dist/logs
       AC_TEMP_DIR: /azerothcore/env/dist/temp
-      AC_LOGIN_DATABASE_INFO: azerothcore-database;3306;root;RT8JhUk1A3W3DxG6yTVF1DPrlMS2IJzf;acore_auth
+      AC_LOGIN_DATABASE_INFO: azerothcore-database;3306;root;SEGPgVEWonvsj3LECTq3Yc4Z72ep6fTs;acore_auth
     ports:
     - 3724:3724/tcp
     volumes:
@@ -81,9 +81,9 @@ services:
     environment:
       AC_DATA_DIR: /azerothcore/env/dist/data
       AC_LOGS_DIR: /azerothcore/env/dist/logs
-      AC_LOGIN_DATABASE_INFO: azerothcore-database;3306;root;RT8JhUk1A3W3DxG6yTVF1DPrlMS2IJzf;acore_auth
-      AC_WORLD_DATABASE_INFO: azerothcore-database;3306;root;RT8JhUk1A3W3DxG6yTVF1DPrlMS2IJzf;acore_world
-      AC_CHARACTER_DATABASE_INFO: azerothcore-database;3306;root;RT8JhUk1A3W3DxG6yTVF1DPrlMS2IJzf;acore_characters
+      AC_LOGIN_DATABASE_INFO: azerothcore-database;3306;root;SEGPgVEWonvsj3LECTq3Yc4Z72ep6fTs;acore_auth
+      AC_WORLD_DATABASE_INFO: azerothcore-database;3306;root;SEGPgVEWonvsj3LECTq3Yc4Z72ep6fTs;acore_world
+      AC_CHARACTER_DATABASE_INFO: azerothcore-database;3306;root;SEGPgVEWonvsj3LECTq3Yc4Z72ep6fTs;acore_characters
     ports:
     - 8085:8085/tcp
     volumes:

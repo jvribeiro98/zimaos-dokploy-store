@@ -7,9 +7,9 @@ services:
     - 3000
     environment:
       APP_DOMAIN: localhost
-      SECRET_KEY_BASE: 1891f6b28b200080e65122cdd601b0f134974d6df02487d15a66aba94f23d51358a9a4301ecda0f78629fa9f89cbbd58e801fa867d9d942d1ae780497b6b6e57
+      SECRET_KEY_BASE: ceef5bed75bafff8cf3b567bc4e41254ff351ce282cb9ec25b98912891e1c89213c0cacbff0a594a79a9c3ba906625b66625452a95144d5ca61f4992cbeb72e1
       POSTGRES_USER: sure
-      POSTGRES_PASSWORD: 6576dbfb4771e48e779e1556e16f0f8f51d567c9d59f4faa0e3c7886bf78cdef
+      POSTGRES_PASSWORD: 1ae0874360986f13eb3d70f24067d18ed593400aa158525a4f7be663f0494a8a
       POSTGRES_DB: sure
       REDIS_URL: redis://redis:6379/1
       DB_HOST: postgresql
@@ -47,9 +47,9 @@ services:
     command: bundle exec sidekiq
     environment:
       APP_DOMAIN: localhost
-      SECRET_KEY_BASE: 1891f6b28b200080e65122cdd601b0f134974d6df02487d15a66aba94f23d51358a9a4301ecda0f78629fa9f89cbbd58e801fa867d9d942d1ae780497b6b6e57
+      SECRET_KEY_BASE: ceef5bed75bafff8cf3b567bc4e41254ff351ce282cb9ec25b98912891e1c89213c0cacbff0a594a79a9c3ba906625b66625452a95144d5ca61f4992cbeb72e1
       POSTGRES_USER: sure
-      POSTGRES_PASSWORD: 6576dbfb4771e48e779e1556e16f0f8f51d567c9d59f4faa0e3c7886bf78cdef
+      POSTGRES_PASSWORD: 1ae0874360986f13eb3d70f24067d18ed593400aa158525a4f7be663f0494a8a
       POSTGRES_DB: sure
       REDIS_URL: redis://redis:6379/1
       DB_HOST: postgresql
@@ -83,7 +83,7 @@ services:
     - sure-postgresql-data:/var/lib/postgresql/data
     environment:
       POSTGRES_USER: sure
-      POSTGRES_PASSWORD: 6576dbfb4771e48e779e1556e16f0f8f51d567c9d59f4faa0e3c7886bf78cdef
+      POSTGRES_PASSWORD: 1ae0874360986f13eb3d70f24067d18ed593400aa158525a4f7be663f0494a8a
       POSTGRES_DB: sure
     healthcheck:
       test:

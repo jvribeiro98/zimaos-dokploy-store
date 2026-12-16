@@ -11,7 +11,7 @@ services:
     - ENTE_DB_PORT=5432
     - ENTE_DB_NAME=ente_db
     - ENTE_DB_USER=ente
-    - ENTE_DB_PASSWORD=32YH6JKNAHvPJ8m1WXwNJvgvKCvn3BSf
+    - ENTE_DB_PASSWORD=sixFRPsDrKggXopGKIdm0CgJ5P4K5j00
     - ENTE_PHOTOS_ORIGIN=http://localhost
     - ENTE_APPS_PUBLIC_ALBUMS=http://localhost
     - ENTE_APPS_ACCOUNTS=http://localhost
@@ -19,21 +19,21 @@ services:
     - ENTE_S3_B2_EU_CEN_ENDPOINT=http://localhost
     - ENTE_S3_B2_EU_CEN_REGION=us-east-1
     - ENTE_S3_B2_EU_CEN_KEY=enteadmin
-    - ENTE_S3_B2_EU_CEN_SECRET=qWNng27XZzXq5SP23KGYCPhuVZpLk9Hc
+    - ENTE_S3_B2_EU_CEN_SECRET=hDO3rLbz2T3J6deTF6NvJjK935O741BL
     - ENTE_S3_B2_EU_CEN_BUCKET=b2-eu-cen
     - ENTE_S3_B2_EU_CEN_USE_PATH_STYLE_URLS=true
     - ENTE_S3_B2_EU_CEN_ARE_LOCAL_BUCKETS=true
     - ENTE_S3_WASABI_EU_CENTRAL_2_V3_ENDPOINT=http://localhost
     - ENTE_S3_WASABI_EU_CENTRAL_2_V3_REGION=us-east-1
     - ENTE_S3_WASABI_EU_CENTRAL_2_V3_KEY=enteadmin
-    - ENTE_S3_WASABI_EU_CENTRAL_2_V3_SECRET=qWNng27XZzXq5SP23KGYCPhuVZpLk9Hc
+    - ENTE_S3_WASABI_EU_CENTRAL_2_V3_SECRET=hDO3rLbz2T3J6deTF6NvJjK935O741BL
     - ENTE_S3_WASABI_EU_CENTRAL_2_V3_BUCKET=wasabi-eu-central-2-v3
     - ENTE_S3_WASABI_EU_CENTRAL_2_V3_USE_PATH_STYLE_URLS=true
     - ENTE_S3_WASABI_EU_CENTRAL_2_V3_ARE_LOCAL_BUCKETS=true
     - ENTE_S3_SCW_EU_FR_V3_ENDPOINT=http://localhost
     - ENTE_S3_SCW_EU_FR_V3_REGION=us-east-1
     - ENTE_S3_SCW_EU_FR_V3_KEY=enteadmin
-    - ENTE_S3_SCW_EU_FR_V3_SECRET=qWNng27XZzXq5SP23KGYCPhuVZpLk9Hc
+    - ENTE_S3_SCW_EU_FR_V3_SECRET=hDO3rLbz2T3J6deTF6NvJjK935O741BL
     - ENTE_S3_SCW_EU_FR_V3_BUCKET=scw-eu-fr-v3
     - ENTE_S3_SCW_EU_FR_V3_USE_PATH_STYLE_URLS=true
     - ENTE_S3_SCW_EU_FR_V3_ARE_LOCAL_BUCKETS=true
@@ -79,7 +79,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=ente
-    - POSTGRES_PASSWORD=32YH6JKNAHvPJ8m1WXwNJvgvKCvn3BSf
+    - POSTGRES_PASSWORD=sixFRPsDrKggXopGKIdm0CgJ5P4K5j00
     - POSTGRES_DB=ente_db
     volumes:
     - pg-data:/var/lib/postgresql/data
@@ -106,7 +106,7 @@ services:
 
       '
     environment:
-    - S3_SECRET=qWNng27XZzXq5SP23KGYCPhuVZpLk9Hc
+    - S3_SECRET=hDO3rLbz2T3J6deTF6NvJjK935O741BL
     volumes:
     - s3-data:/storage
     expose:
@@ -130,7 +130,7 @@ services:
       s3 ls
     environment:
     - AWS_ACCESS_KEY_ID=enteadmin
-    - AWS_SECRET_ACCESS_KEY=qWNng27XZzXq5SP23KGYCPhuVZpLk9Hc
+    - AWS_SECRET_ACCESS_KEY=hDO3rLbz2T3J6deTF6NvJjK935O741BL
     - AWS_DEFAULT_REGION=us-east-1
     depends_on:
       s3:

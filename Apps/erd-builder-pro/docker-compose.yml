@@ -9,8 +9,8 @@ services:
       db:
         condition: service_healthy
     environment:
-    - DATABASE_URL=postgresql://postgres:QCJvRXy7Yv9h46ZxCUqbo0HOyWVVgSNk@db:5432/erd_builder_pro
-    - ERD_ENCRYPTION_KEY=lIm642DHmepywiTDxYEAf6oreJsxjXg3TrdQKVaYYy41uxk5
+    - DATABASE_URL=postgresql://postgres:G7WE4ZDlfLK4FOHy0TVX3TY7EDXj5qDX@db:5432/erd_builder_pro
+    - ERD_ENCRYPTION_KEY=Aeekz00YhgsmfEuCTk0F8L1f1dEexzk7P4WtQscJgg1tDQwk
     - ERDBPRO_LICENSE_STATE_FILE=/app/data/.erdbpro/license-state.json
     volumes:
     - erd-builder-pro-data:/app/data
@@ -22,7 +22,7 @@ services:
     image: postgres:17
     restart: unless-stopped
     environment:
-    - POSTGRES_PASSWORD=QCJvRXy7Yv9h46ZxCUqbo0HOyWVVgSNk
+    - POSTGRES_PASSWORD=G7WE4ZDlfLK4FOHy0TVX3TY7EDXj5qDX
     - POSTGRES_DB=erd_builder_pro
     volumes:
     - erd-builder-pro-db:/var/lib/postgresql/data

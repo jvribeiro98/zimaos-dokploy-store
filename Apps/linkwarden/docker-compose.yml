@@ -2,9 +2,9 @@ name: linkwarden
 services:
   linkwarden:
     environment:
-    - NEXTAUTH_SECRET=y4kti149OBzvLTNxiU0uu7kLhomcCaewgPqduZlKG0w=
+    - NEXTAUTH_SECRET=0ybdsFxCWYbC+OfWH8Nv7Me5KOyyH1XVTNgnaD1xsXY=
     - NEXTAUTH_URL=http://localhost/api/v1/auth
-    - DATABASE_URL=postgresql://linkwarden:lgEmgui6cjexmcWmewSfKswfOvSsz6Ts@postgres:5432/linkwarden
+    - DATABASE_URL=postgresql://linkwarden:RUrDL1bDslrGl8iYFJZjq6moQnU0dNpi@postgres:5432/linkwarden
     restart: unless-stopped
     image: ghcr.io/linkwarden/linkwarden:v2.9.3
     expose:
@@ -30,7 +30,7 @@ services:
     environment:
       POSTGRES_USER: linkwarden
       POSTGRES_DB: linkwarden
-      POSTGRES_PASSWORD: lgEmgui6cjexmcWmewSfKswfOvSsz6Ts
+      POSTGRES_PASSWORD: RUrDL1bDslrGl8iYFJZjq6moQnU0dNpi
     volumes:
     - postgres-data:/var/lib/postgresql/data
     healthcheck:

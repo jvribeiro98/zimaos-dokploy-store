@@ -8,8 +8,8 @@ services:
         condition: service_healthy
     environment:
       APP_URL: http://localhost
-      DATABASE_URL: postgres://leafdesk:64kLaLaHb7MSxCXaTNM2EDHoneuK84cb@db:5432/leafdesk
-      BETTER_AUTH_SECRET: 5jHNx39P03jsM7x9QX8w4E3kWPT04bDsyetCLz6aRkQqn5rEFLQCIcZRSRhqxtRm
+      DATABASE_URL: postgres://leafdesk:VAQ2wAZhxWXffVFtOiXOL6yKTQCsPwIs@db:5432/leafdesk
+      BETTER_AUTH_SECRET: 0BYYtlsgI914aHoydSmcLPzMwex2PJiPqWPe8Yg6h5T5hzaAntITW3zhm5KRWTbW
       DISABLE_SIGNUP: 'false'
       SMTP_URL: ''
       MAIL_FROM: ''
@@ -30,7 +30,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: leafdesk
-      POSTGRES_PASSWORD: 64kLaLaHb7MSxCXaTNM2EDHoneuK84cb
+      POSTGRES_PASSWORD: VAQ2wAZhxWXffVFtOiXOL6yKTQCsPwIs
       POSTGRES_DB: leafdesk
     volumes:
     - leafdesk-db:/var/lib/postgresql

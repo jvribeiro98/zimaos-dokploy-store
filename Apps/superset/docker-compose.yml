@@ -9,12 +9,12 @@ services:
     volumes:
     - /DATA/AppData/$AppID/superset/superset_config.py:/etc/superset/superset_config.py
     environment:
-      SECRET_KEY: Dcx2SKPJ4KOBaQlJKUPaJifop2e97s
+      SECRET_KEY: zwUvzIYUlyLGweRnAJCgzosCc7A1Os
       MAPBOX_API_KEY: ''
       POSTGRES_USER: superset
-      POSTGRES_PASSWORD: fhrxHonuQ2r0Ynzoeu0s1WGW9Hf091
+      POSTGRES_PASSWORD: niprWyu7wj7D7wO91MWlNlgtUWTpDC
       POSTGRES_DB: superset
-      REDIS_PASSWORD: c1fRjD9ZfEQePEkqkvqw8Eh6Iw4ItR
+      REDIS_PASSWORD: QPe8URwIW217hfoOqanIZQPZYsdIAh
       POSTGRES_HOST: superset_postgres
       REDIS_HOST: superset_redis
     ports:
@@ -26,7 +26,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: superset
-      POSTGRES_PASSWORD: fhrxHonuQ2r0Ynzoeu0s1WGW9Hf091
+      POSTGRES_PASSWORD: niprWyu7wj7D7wO91MWlNlgtUWTpDC
       POSTGRES_DB: superset
     volumes:
     - superset_postgres_data:/var/lib/postgresql

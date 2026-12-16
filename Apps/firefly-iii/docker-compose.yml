@@ -7,7 +7,7 @@ services:
       firefly-iii-db:
         condition: service_healthy
     environment:
-      APP_KEY: base64:arq7cwywQMTJ8ffrZTC/eSGKlWA9WgLy6ATjME2sMbo=
+      APP_KEY: base64:Rdwl/GRDXLc+4zlno7uAOTIGBQY2CQvbATPMzCo+3bE=
       APP_URL: https://localhost
       TRUSTED_PROXIES: '**'
       TZ: UTC
@@ -19,8 +19,8 @@ services:
       DB_PORT: '3306'
       DB_DATABASE: firefly
       DB_USERNAME: firefly
-      DB_PASSWORD: PAT57x8JKSHD797r2l6JiMfddneHjlEJ
-      STATIC_CRON_TOKEN: 8ad7cb84f8ee314f55ca3897a339f9fcc1ddfc3fea132f7e46a6ac078c001320
+      DB_PASSWORD: WHmbsADhFqVqIhoXYuJi05gp4vvCaj7X
+      STATIC_CRON_TOKEN: 4410413b49fa304e6dbb4ca04109e5040771748d445aecfe33e064434f45251d
     expose:
     - '8080'
     volumes:
@@ -35,7 +35,7 @@ services:
     environment:
       MYSQL_DATABASE: firefly
       MYSQL_USER: firefly
-      MYSQL_PASSWORD: PAT57x8JKSHD797r2l6JiMfddneHjlEJ
+      MYSQL_PASSWORD: WHmbsADhFqVqIhoXYuJi05gp4vvCaj7X
       MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
     volumes:
     - firefly-iii-db:/var/lib/mysql
@@ -55,7 +55,7 @@ services:
     - firefly-iii
     environment:
       TZ: UTC
-      STATIC_CRON_TOKEN: 8ad7cb84f8ee314f55ca3897a339f9fcc1ddfc3fea132f7e46a6ac078c001320
+      STATIC_CRON_TOKEN: 4410413b49fa304e6dbb4ca04109e5040771748d445aecfe33e064434f45251d
     command:
     - sh
     - -c

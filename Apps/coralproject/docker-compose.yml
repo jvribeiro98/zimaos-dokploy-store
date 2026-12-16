@@ -5,9 +5,9 @@ services:
     expose:
     - '3000'
     environment:
-    - MONGODB_URI=mongodb://mongo:mZqMoLuShduV1JTR@mongo:27017
-    - REDIS_URI=redis://default:oAKQ1HsCj4x8Gstp@redis:6379
-    - SIGNING_SECRET=z9ydteydKMSrSVVjAtSzIWwaoBfqVhY8lnWr5YX0qQS2A
+    - MONGODB_URI=mongodb://mongo:AhJQXRQhOb1v9EkN@mongo:27017
+    - REDIS_URI=redis://default:n5Mq5v7WbWx58MMs@redis:6379
+    - SIGNING_SECRET=r8X0ERi84hPEOkzJzRQX0SFBvSMCUBfQf34vczFlkJFrg
     - NODE_ENV=production
     depends_on:
     - mongo
@@ -20,7 +20,7 @@ services:
   mongo:
     image: mongo:4
     environment:
-    - MONGO_INITDB_ROOT_PASSWORD=mZqMoLuShduV1JTR
+    - MONGO_INITDB_ROOT_PASSWORD=AhJQXRQhOb1v9EkN
     - MONGO_INITDB_ROOT_USERNAME=mongo
     volumes:
     - mongo-data:/data/db

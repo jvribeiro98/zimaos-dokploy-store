@@ -5,17 +5,17 @@ services:
     restart: unless-stopped
     environment:
     - PUBLIC_URL=https://localhost
-    - SECRET_KEY=YgeffDVVg7QzrPouvXGqnOxoegIZPCyc2U7ytrHWhK7aEzlZ2ANWXpoITEDsKvU3
-    - SETUP_CODE=7FUxu4lSIDjuCNCUlyQ4o5TMkx0qPXf0
-    - DATABASE_URL=postgres://pulse:T06z1niBGVq0FqK3UY754VUjdqPuubOm@postgres:5432/pulse?sslmode=disable
-    - REDIS_URL=redis://:ApiCLUBEdvSejOMTk6tNKQz8ANFUuvOH@redis:6379/0
+    - SECRET_KEY=dETBU1KOQ2AL16vAdxaYKqzTM8EozwkpfPSS9ZEXlEdOJIF9u6fX3XyykxjF3KZA
+    - SETUP_CODE=x7kqhXFRcMtqLMoChaVmaIMsph2e2VGL
+    - DATABASE_URL=postgres://pulse:GSTogkhIv3vG53xe5vObxQ8KVA55OwVh@postgres:5432/pulse?sslmode=disable
+    - REDIS_URL=redis://:FiQo5dsYzPBcVtJeOlMSr6CPQZaXsL2e@redis:6379/0
     - CLICKHOUSE_ADDR=clickhouse:9000
     - CLICKHOUSE_USERNAME=pulse
-    - CLICKHOUSE_PASSWORD=cPpCIrFW7baqpg7dysyMviMm9BDag62e
+    - CLICKHOUSE_PASSWORD=uzRjFbIS7q1WJWjM6mS8SSeNPjHJkurY
     - LIGHTHOUSE_RUNNER_URL=http://pulse-runner:8086
-    - LIGHTHOUSE_RUNNER_TOKEN=c9YOd1CGYy8yQmi11gwFfGyvsMmdeKQRsftGGQ3rjsq0Zlnd6xS6Jw2DMK8YS4le
+    - LIGHTHOUSE_RUNNER_TOKEN=5Pi0LRtdOy39vqwH5WRkt4H9XBrqdAGORWIKfI9urpN1Qt9ahIwakCgn09y1vzIh
     - PICTURE_RUNNER_URL=http://pulse-runner-picture:8086
-    - PICTURE_RUNNER_TOKEN=OnoG9bxATO42wOfZ4ti2rYqAeJX6YVDTPVG6xGnq2ehLRiEq69JX4113xMEC4FVt
+    - PICTURE_RUNNER_TOKEN=hjT1bZfAbLICxQLOixinViOCN5cwqgkSNggYXC3bEdjSzGfjV21lbDlocfsgywxX
     - PULSE_TELEMETRY=on
     depends_on:
       postgres:
@@ -46,7 +46,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=pulse
-    - POSTGRES_PASSWORD=T06z1niBGVq0FqK3UY754VUjdqPuubOm
+    - POSTGRES_PASSWORD=GSTogkhIv3vG53xe5vObxQ8KVA55OwVh
     - POSTGRES_DB=pulse
     volumes:
     - postgres-data:/var/lib/postgresql/data
@@ -67,7 +67,7 @@ services:
     restart: unless-stopped
     environment:
     - CLICKHOUSE_USER=pulse
-    - CLICKHOUSE_PASSWORD=cPpCIrFW7baqpg7dysyMviMm9BDag62e
+    - CLICKHOUSE_PASSWORD=uzRjFbIS7q1WJWjM6mS8SSeNPjHJkurY
     volumes:
     - clickhouse-data:/var/lib/clickhouse
     ulimits:
@@ -124,7 +124,7 @@ services:
     restart: unless-stopped
     environment:
     - RUNNER_MODE=lighthouse
-    - LIGHTHOUSE_RUNNER_TOKEN=c9YOd1CGYy8yQmi11gwFfGyvsMmdeKQRsftGGQ3rjsq0Zlnd6xS6Jw2DMK8YS4le
+    - LIGHTHOUSE_RUNNER_TOKEN=5Pi0LRtdOy39vqwH5WRkt4H9XBrqdAGORWIKfI9urpN1Qt9ahIwakCgn09y1vzIh
     - RUNNER_EGRESS_PROXY=on
     healthcheck:
       test:
@@ -146,7 +146,7 @@ services:
     restart: unless-stopped
     environment:
     - RUNNER_MODE=picture
-    - PICTURE_RUNNER_TOKEN=OnoG9bxATO42wOfZ4ti2rYqAeJX6YVDTPVG6xGnq2ehLRiEq69JX4113xMEC4FVt
+    - PICTURE_RUNNER_TOKEN=hjT1bZfAbLICxQLOixinViOCN5cwqgkSNggYXC3bEdjSzGfjV21lbDlocfsgywxX
     - RUNNER_EGRESS_PROXY=on
     healthcheck:
       test:

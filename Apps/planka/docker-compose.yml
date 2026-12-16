@@ -8,11 +8,11 @@ services:
         condition: service_healthy
     environment:
     - BASE_URL=http://localhost
-    - DATABASE_URL=postgresql://postgres:euW2dLQdP5hNj7QXOFZVU1UL1siKGUKT@postgres:5432/planka
-    - SECRET_KEY=wxd+nuMZZuvSHZLb/GLd6dJS7Lzr7pIn03WFyd8QFD3NP54mVRzWceUX5Djl6D5hQoOpPjAi4mdXgtjKvdt92w==
+    - DATABASE_URL=postgresql://postgres:BWqs9HuPxTwFVhEtUP7UOX6N00Ld3e8E@postgres:5432/planka
+    - SECRET_KEY=9vrEzXl8Up/rRc6Y4gFe9YM4fSwz2iivZZFnnA313NyIwwPpcfQzo5HKQe9Er5uySLquw3SuCQD50Ea+AjQ6qg==
     - TRUST_PROXY=true
     - DEFAULT_ADMIN_EMAIL=admin@planka.local
-    - DEFAULT_ADMIN_PASSWORD=XVP0bGbd4AF607idA8FjihOaLb3G2i49
+    - DEFAULT_ADMIN_PASSWORD=MFADdACKKkkF8yUVmXkcIFiqNDJUgQci
     - DEFAULT_ADMIN_NAME=Admin
     - DEFAULT_ADMIN_USERNAME=admin
     volumes:
@@ -28,7 +28,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_DB=planka
-    - POSTGRES_PASSWORD=euW2dLQdP5hNj7QXOFZVU1UL1siKGUKT
+    - POSTGRES_PASSWORD=BWqs9HuPxTwFVhEtUP7UOX6N00Ld3e8E
     volumes:
     - pgdata:/var/lib/postgresql/data
     healthcheck:

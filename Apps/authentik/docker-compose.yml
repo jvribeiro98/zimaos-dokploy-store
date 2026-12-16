@@ -14,7 +14,7 @@ services:
     volumes:
     - database:/var/lib/postgresql
     environment:
-      POSTGRES_PASSWORD: x5Ozv5IhMNugz6RUqPolm5jouJy7BBGY
+      POSTGRES_PASSWORD: AsD7FDTmpSLq7gPcuX0YbOLqCPTeUcIj
       POSTGRES_USER: authentik
       POSTGRES_DB: authentik
     expose:
@@ -25,12 +25,12 @@ services:
     command: server
     shm_size: 512mb
     environment:
-      AUTHENTIK_SECRET_KEY: FzIoLFFRKhPa4B0jytSnPgM7u3Jl1cZJvzjhzwyHhljRy1TpYZpcvLgX0XKGE3gG
+      AUTHENTIK_SECRET_KEY: DMLGWZfm8kZERvwrSr7nJSwYY82vL1Fl6R8JCDjVpix2EgwKCDhS6BjVFEawoUKm
       AUTHENTIK_WEB__BASE_URL: https://localhost
       AUTHENTIK_POSTGRESQL__HOST: postgresql
       AUTHENTIK_POSTGRESQL__USER: authentik
       AUTHENTIK_POSTGRESQL__NAME: authentik
-      AUTHENTIK_POSTGRESQL__PASSWORD: x5Ozv5IhMNugz6RUqPolm5jouJy7BBGY
+      AUTHENTIK_POSTGRESQL__PASSWORD: AsD7FDTmpSLq7gPcuX0YbOLqCPTeUcIj
     volumes:
     - data:/data
     - custom-templates:/templates
@@ -50,12 +50,12 @@ services:
     command: worker
     shm_size: 512mb
     environment:
-      AUTHENTIK_SECRET_KEY: FzIoLFFRKhPa4B0jytSnPgM7u3Jl1cZJvzjhzwyHhljRy1TpYZpcvLgX0XKGE3gG
+      AUTHENTIK_SECRET_KEY: DMLGWZfm8kZERvwrSr7nJSwYY82vL1Fl6R8JCDjVpix2EgwKCDhS6BjVFEawoUKm
       AUTHENTIK_WEB__BASE_URL: https://localhost
       AUTHENTIK_POSTGRESQL__HOST: postgresql
       AUTHENTIK_POSTGRESQL__USER: authentik
       AUTHENTIK_POSTGRESQL__NAME: authentik
-      AUTHENTIK_POSTGRESQL__PASSWORD: x5Ozv5IhMNugz6RUqPolm5jouJy7BBGY
+      AUTHENTIK_POSTGRESQL__PASSWORD: AsD7FDTmpSLq7gPcuX0YbOLqCPTeUcIj
     user: root
     volumes:
     - data:/data

@@ -25,7 +25,7 @@ services:
     environment:
     - BACKEND_PORT=8201
     - GIN_MODE=release
-    - JWT_SECRET=pds7L6D8Thp4Nb4RjIENUqf8ZfKt11iJ82A5ENwAId1c66YWJ4F2GzRxSM9Gvnl4
+    - JWT_SECRET=gi1ucFAgcVwJ0fviIpf9gvSU8ZwKborrpZwJW7Na2Wk2I9iopI783IxdthrXjJha
     - COOKIE_DOMAIN=localhost
     - FRONTEND_URL=https://localhost
     - ALLOW_UNSECURE=false
@@ -35,13 +35,13 @@ services:
     - DATABASE_PORT=3306
     - DATABASE_NAME=alexandrie
     - DATABASE_USER=alexandrie
-    - DATABASE_PASSWORD=1xbxweG1mHFBjQ1P73Pg2nLJsQVz0xaj
+    - DATABASE_PASSWORD=BCslD6SsPnC65zro04e7GTUUhu8tE7pY
     - MINIO_ENDPOINT=rustfs:9000
     - MINIO_PUBLIC_URL=https://localhost
     - MINIO_SECURE=false
     - MINIO_INSECURE_TLS=false
     - MINIO_ACCESSKEY=alexandrie-key
-    - MINIO_SECRETKEY=5oD5O9c6nfxvTTtfMrTdPXbzgXaXu6pP
+    - MINIO_SECRETKEY=2Vah9pfysoiyUf71lmLGuVbVFw8WALkT
     - MINIO_BUCKET=alexandrie
     - SMTP_HOST=
     - SMTP_MAIL=
@@ -58,10 +58,10 @@ services:
     image: mysql:8.0
     restart: unless-stopped
     environment:
-    - MYSQL_ROOT_PASSWORD=YSCy2Ks1i31uNN6rQvChZpEhyOx3LTHl
+    - MYSQL_ROOT_PASSWORD=yEiptsDfJSI0i22ksLxiraUY4U0R3q9k
     - MYSQL_DATABASE=alexandrie
     - MYSQL_USER=alexandrie
-    - MYSQL_PASSWORD=1xbxweG1mHFBjQ1P73Pg2nLJsQVz0xaj
+    - MYSQL_PASSWORD=BCslD6SsPnC65zro04e7GTUUhu8tE7pY
     volumes:
     - mysql_data:/var/lib/mysql
     expose:
@@ -79,7 +79,7 @@ services:
     restart: unless-stopped
     environment:
     - RUSTFS_ACCESS_KEY=alexandrie-key
-    - RUSTFS_SECRET_KEY=5oD5O9c6nfxvTTtfMrTdPXbzgXaXu6pP
+    - RUSTFS_SECRET_KEY=2Vah9pfysoiyUf71lmLGuVbVFw8WALkT
     - RUSTFS_CONSOLE_ENABLE=false
     - RUSTFS_LOG_LEVEL=info
     expose:

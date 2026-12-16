@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: PKqmKACiAZAZRxY7fM8x9nxLLoeiwaqw
+      POSTGRES_PASSWORD: s5QMLQEazpbSnOinBym6sOtaJ2IVTkjS
     healthcheck:
       test:
       - CMD-SHELL
@@ -23,7 +23,7 @@ services:
     - minio_data:/data
     environment:
       MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: auQpPAbxFUnAa0odQqlI0tl9ftrj206s
+      MINIO_ROOT_PASSWORD: F8x9FqbHV2RSTJBE6R8RRoCFBIzUysBg
     restart: unless-stopped
   chrome:
     image: ghcr.io/browserless/chromium:v2.18.0
@@ -32,7 +32,7 @@ services:
     environment:
       TIMEOUT: '10000'
       CONCURRENT: '10'
-      TOKEN: mIApUPl3K3WcWtxneKMooxtiFiFxDXjl
+      TOKEN: w4W5DEBtAEBDdlxGgXXF7kdc5NhgVdUi
       EXIT_ON_HEALTH_FAILURE: 'true'
       PRE_REQUEST_HEALTH_CHECK: 'true'
     restart: unless-stopped
@@ -47,18 +47,18 @@ services:
       NODE_ENV: production
       PUBLIC_URL: https://localhost
       STORAGE_URL: https://localhost/default
-      CHROME_TOKEN: mIApUPl3K3WcWtxneKMooxtiFiFxDXjl
+      CHROME_TOKEN: w4W5DEBtAEBDdlxGgXXF7kdc5NhgVdUi
       CHROME_URL: ws://chrome:3000
-      DATABASE_URL: postgresql://postgres:PKqmKACiAZAZRxY7fM8x9nxLLoeiwaqw@postgres:5432/postgres
-      ACCESS_TOKEN_SECRET: Nb90uyYAOtPVhcrDlCSj8geUIlEBx3o1toivQJUnKFEb2bUhCAeW52e5XedrHRtt
-      REFRESH_TOKEN_SECRET: WWk5m9mNlVpzS5uWqDxBbKjHVEnMG1gNwkIOrbC4dSYbNs92SV3jfQGyVGU3MNRk
+      DATABASE_URL: postgresql://postgres:s5QMLQEazpbSnOinBym6sOtaJ2IVTkjS@postgres:5432/postgres
+      ACCESS_TOKEN_SECRET: IqvqgePLnz16m1KIahtifPlmWJ1FtxCAGwttmeMDGIlv66t23o4gAKHcnCJ7IcZD
+      REFRESH_TOKEN_SECRET: 1r8ttcNaAgsGmuG7ymKtqbnRNVQDY2nBFbVMYFx9rEvcasH3TitkBFgL0BAn63E8
       MAIL_FROM: noreply@localhost
       STORAGE_ENDPOINT: minio
       STORAGE_PORT: '9000'
       STORAGE_REGION: us-east-1
       STORAGE_BUCKET: default
       STORAGE_ACCESS_KEY: minioadmin
-      STORAGE_SECRET_KEY: auQpPAbxFUnAa0odQqlI0tl9ftrj206s
+      STORAGE_SECRET_KEY: F8x9FqbHV2RSTJBE6R8RRoCFBIzUysBg
       STORAGE_USE_SSL: 'false'
       STORAGE_SKIP_BUCKET_CHECK: 'false'
     restart: unless-stopped

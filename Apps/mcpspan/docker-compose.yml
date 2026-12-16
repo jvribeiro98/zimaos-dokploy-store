@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: mcpspan
-      POSTGRES_PASSWORD: Zv45aTepiSCFCnFNIXGlqgmXJaZ7pQPY
+      POSTGRES_PASSWORD: 4NkAlP9963p4h14DWHdDq4iiPkxE34Es
       POSTGRES_DB: mcpspan
     volumes:
     - db-data:/var/lib/postgresql/data
@@ -23,7 +23,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://mcpspan:Zv45aTepiSCFCnFNIXGlqgmXJaZ7pQPY@db:5432/mcpspan
+      DATABASE_URL: postgres://mcpspan:4NkAlP9963p4h14DWHdDq4iiPkxE34Es@db:5432/mcpspan
     command:
     - ./node_modules/.bin/node-pg-migrate
     - up
@@ -34,9 +34,9 @@ services:
       migrate:
         condition: service_completed_successfully
     environment:
-      DATABASE_URL: postgres://mcpspan:Zv45aTepiSCFCnFNIXGlqgmXJaZ7pQPY@db:5432/mcpspan
+      DATABASE_URL: postgres://mcpspan:4NkAlP9963p4h14DWHdDq4iiPkxE34Es@db:5432/mcpspan
       PORT: '6271'
-      API_KEY_SECRET: hxd8pg9GsLfbADLSwMKM8XVrtQeK8/ZorZ9BaM+7tPKU94kdurqhTJ/NYqDdYaEj
+      API_KEY_SECRET: dnSghimhUddaMt5/wvPUzumaCkDiZL8iFTER55G7+n3G/IfXHgrIPjtWWyApJfys
       MCPSPAN_DASHBOARD_URL: http://localhost
     expose:
     - 6271

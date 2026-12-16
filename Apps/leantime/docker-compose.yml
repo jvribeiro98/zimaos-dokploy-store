@@ -7,10 +7,10 @@ services:
     - 8080
     environment:
     - LEAN_APP_URL=http://localhost
-    - LEAN_SESSION_PASSWORD=esFdNVkhnfwgrbElnxfb8LRu2p070iSm
+    - LEAN_SESSION_PASSWORD=pT8NI7z3RJFfQk9RS0fcEk2yAnlGRx4B
     - LEAN_DB_HOST=db
     - LEAN_DB_USER=leantime
-    - LEAN_DB_PASSWORD=sp6BaMP90fH4J1PW
+    - LEAN_DB_PASSWORD=PsE7DYJNAJ0qSGzy
     - LEAN_DB_DATABASE=leantime
     volumes:
     - leantime-files:/var/www/html/userfiles
@@ -25,10 +25,10 @@ services:
     image: mariadb:11
     restart: unless-stopped
     environment:
-    - MYSQL_ROOT_PASSWORD=bCjwotVwDX2Q79pw
+    - MYSQL_ROOT_PASSWORD=t4RXS9jVzbi9BaGX
     - MYSQL_DATABASE=leantime
     - MYSQL_USER=leantime
-    - MYSQL_PASSWORD=sp6BaMP90fH4J1PW
+    - MYSQL_PASSWORD=PsE7DYJNAJ0qSGzy
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     volumes:
     - db-data:/var/lib/mysql

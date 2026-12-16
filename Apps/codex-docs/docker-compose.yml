@@ -6,9 +6,9 @@ services:
     - '3000'
     environment:
     - APP_CONFIG_database_driver=mongodb
-    - APP_CONFIG_database_mongodb_uri=mongodb://mongo:qqPg6sp97Iawx2Jf@mongo:27017
-    - APP_CONFIG_auth_password=WVHQnIS3GSrFBAf9
-    - APP_CONFIG_auth_secret=Vp6Y58XwGywMBQARbmtlIE981VN0CgOk
+    - APP_CONFIG_database_mongodb_uri=mongodb://mongo:f4WmPp2czZqXqwFZ@mongo:27017
+    - APP_CONFIG_auth_password=Qko0qn4bx9KBs2dt
+    - APP_CONFIG_auth_secret=ctTeRshM9S4f6lkWVoba8f2tJKZfXsL5
     volumes:
     - uploads:/usr/src/app/uploads
     - db:/usr/src/app/db
@@ -23,7 +23,7 @@ services:
   mongo:
     image: mongo:4
     environment:
-    - MONGO_INITDB_ROOT_PASSWORD=qqPg6sp97Iawx2Jf
+    - MONGO_INITDB_ROOT_PASSWORD=f4WmPp2czZqXqwFZ
     - MONGO_INITDB_ROOT_USERNAME=mongo
     volumes:
     - mongo-data:/data/db

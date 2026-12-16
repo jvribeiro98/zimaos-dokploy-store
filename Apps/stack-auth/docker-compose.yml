@@ -4,7 +4,7 @@ services:
     image: postgres:17
     environment:
     - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=jC0Zm7MLR5pXUYLU3OHato2tUucecdQs
+    - POSTGRES_PASSWORD=4YpWsT93Al3sQ00SEANiaAu8fd8RUhrj
     - POSTGRES_DB=stackframe
     volumes:
     - stack-auth-db-data:/var/lib/postgresql/data
@@ -23,13 +23,13 @@ services:
     image: stackauth/server:latest
     environment:
     - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=jC0Zm7MLR5pXUYLU3OHato2tUucecdQs
+    - POSTGRES_PASSWORD=4YpWsT93Al3sQ00SEANiaAu8fd8RUhrj
     - POSTGRES_DB=stackframe
     - NEXT_PUBLIC_STACK_API_URL=http://localhost
     - NEXT_PUBLIC_STACK_DASHBOARD_URL=http://localhost
-    - STACK_DATABASE_CONNECTION_STRING=postgres://postgres:jC0Zm7MLR5pXUYLU3OHato2tUucecdQs@stack-auth-db/stackframe
-    - STACK_DIRECT_DATABASE_CONNECTION_STRING=postgres://postgres:jC0Zm7MLR5pXUYLU3OHato2tUucecdQs@stack-auth-db/stackframe
-    - STACK_SERVER_SECRET=Kt6dIMyvdfjAH6Zh0GBo3rye2t9q5prezcue7yuTr6ieSjVw6EkvqsWHxGhOzEuR
+    - STACK_DATABASE_CONNECTION_STRING=postgres://postgres:4YpWsT93Al3sQ00SEANiaAu8fd8RUhrj@stack-auth-db/stackframe
+    - STACK_DIRECT_DATABASE_CONNECTION_STRING=postgres://postgres:4YpWsT93Al3sQ00SEANiaAu8fd8RUhrj@stack-auth-db/stackframe
+    - STACK_SERVER_SECRET=pyBDPZjesFlIJKwXbqi2zmHF3kG9fLdBOIkyKIORKVPAOamuCRmtsAMD3OpJ4dJL
     - STACK_SEED_INTERNAL_PROJECT_ALLOW_LOCALHOST=True
     - STACK_SEED_INTERNAL_PROJECT_SIGN_UP_ENABLED=True
     - STACK_RUN_MIGRATIONS=True

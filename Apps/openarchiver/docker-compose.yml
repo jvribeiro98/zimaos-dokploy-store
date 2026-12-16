@@ -9,18 +9,18 @@ services:
       PORT_FRONTEND: '3000'
       APP_URL: http://localhost
       ORIGIN: http://localhost
-      DATABASE_URL: postgres://admin:IrBLs4o8zWbj7Yefh5nYpkgYEzZDwj1Y@postgres:5432/open_archive
+      DATABASE_URL: postgres://admin:V1hWGaJlPUG9rxngMuX1q3a0MzauPhYa@postgres:5432/open_archive
       MEILI_HOST: http://meilisearch:7700
-      MEILI_MASTER_KEY: zM8fdxeiiSqGsazmrh18xp7PfKMAjogH
+      MEILI_MASTER_KEY: QkndOPQkr9KLU5UhRuHFImvSwmXIO6CF
       REDIS_HOST: valkey
       REDIS_PORT: '6379'
-      REDIS_PASSWORD: UxTQY4JlctIIGxUB94QZCuJN5Xgnab8u
+      REDIS_PASSWORD: K56cNllLzAMYNeSj1p8zhzcEA1jFMWj2
       STORAGE_TYPE: local
       STORAGE_LOCAL_ROOT_PATH: /var/data/open-archiver
       BODY_SIZE_LIMIT: 100M
-      JWT_SECRET: mtlVzmL4RXFQNKh5GCkD7GHRoSqtUfoRkhM3OYJQGtc7zRn5oVDoH6bUiCQN8Hrj
+      JWT_SECRET: 7VJopMscM5uRCBr7fYmA1zM8UT1Hw1PQdQTkTBbzQRCWGTla5GySgA12SCKEM7Fh
       JWT_EXPIRES_IN: 7d
-      ENCRYPTION_KEY: H6qXh8MhtdoIGG0rlk70TdOZdsFmhx3G5I4aB9A7WbRbCSHV2OhJADFTzfJn33bR
+      ENCRYPTION_KEY: 2aVMPJ8g08wO1s38c60Km3GwKYvdOJWQAnYxFunHOkF9WMwnXTWRDnUEntGfTEUX
       TIKA_URL: http://tika:9998
     volumes:
     - oa-data:/var/data/open-archiver
@@ -39,7 +39,7 @@ services:
     environment:
       POSTGRES_DB: open_archive
       POSTGRES_USER: admin
-      POSTGRES_PASSWORD: IrBLs4o8zWbj7Yefh5nYpkgYEzZDwj1Y
+      POSTGRES_PASSWORD: V1hWGaJlPUG9rxngMuX1q3a0MzauPhYa
     volumes:
     - oa-pgdata:/var/lib/postgresql/data
   valkey:
@@ -52,7 +52,7 @@ services:
     image: getmeili/meilisearch:v1.59.0
     restart: unless-stopped
     environment:
-      MEILI_MASTER_KEY: zM8fdxeiiSqGsazmrh18xp7PfKMAjogH
+      MEILI_MASTER_KEY: QkndOPQkr9KLU5UhRuHFImvSwmXIO6CF
     volumes:
     - oa-meili:/meili_data
   tika:

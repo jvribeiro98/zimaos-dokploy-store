@@ -22,9 +22,9 @@ services:
     - 3001
     environment:
       APP_URL: http://localhost
-      DATABASE_URL: postgresql://cachkey:79f35fc466ab0e84ad46cf262cb4a16dd1defc3744bb18b1f6533e26fb796562@postgres:5432/cachkey
-      BETTER_AUTH_SECRET: A0e13cnMaXBsBTVHW+tx87MWO62DfSbKl5K0zTpeGMMtOo4t4o9NJamrl9KvTUXM
-      ENCRYPTION_KEY: CzcfQVjoIaFbc3Z7QwJckQmb7KxlrMLhGR0ZU0iacqk=
+      DATABASE_URL: postgresql://cachkey:6b02c395d8bc4457631bd6b2717bdfe46888404debfee26164677c2776114215@postgres:5432/cachkey
+      BETTER_AUTH_SECRET: FZtDL/bxZmZOTH488pWVDIDIVO3qPH3Tqzz2BaH/os65o594Mvr+sy6OZMcHb24o
+      ENCRYPTION_KEY: k7zsvdETguj9xMaSh/GGRoEGzCmI04UJQFIYKMDC9rg=
       EMAIL_PROVIDER: smtp
       EMAIL_FROM: Cachkey <no-reply@example.com>
       SMTP_HOST: ''
@@ -41,7 +41,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: cachkey
-      POSTGRES_PASSWORD: 79f35fc466ab0e84ad46cf262cb4a16dd1defc3744bb18b1f6533e26fb796562
+      POSTGRES_PASSWORD: 6b02c395d8bc4457631bd6b2717bdfe46888404debfee26164677c2776114215
       POSTGRES_DB: cachkey
     volumes:
     - postgres-data:/var/lib/postgresql/data

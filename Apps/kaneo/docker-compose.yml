@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: kaneo
       POSTGRES_USER: kaneo
-      POSTGRES_PASSWORD: VBou8TcOea8dsbnDfRpoBJO176CeAAB9
+      POSTGRES_PASSWORD: O35N8cUceQoaYIdPz3roeq5RoMIRE4V9
     volumes:
     - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
@@ -20,8 +20,8 @@ services:
     image: ghcr.io/usekaneo/kaneo:2.35.0
     environment:
       KANEO_CLIENT_URL: http://localhost
-      AUTH_SECRET: b0cd9637396fe97f500ae774e79a38d69556aa5462b0c27abba493f886b16853417523d9129f4f45385997d82e4ac1b09b2313e455bfacbc4cb01b59f7090bc8
-      DATABASE_URL: postgresql://kaneo:VBou8TcOea8dsbnDfRpoBJO176CeAAB9@postgres:5432/kaneo
+      AUTH_SECRET: aa70fcfa7a93110f3e7715aca718311ba7094fa6cd3f63b8283351b864f447d6750e5bc11b31b5fa60caa8129c343f2d16e219a6018b1a666dcc72c3bfb9f936
+      DATABASE_URL: postgresql://kaneo:O35N8cUceQoaYIdPz3roeq5RoMIRE4V9@postgres:5432/kaneo
     expose:
     - 5173
     depends_on:

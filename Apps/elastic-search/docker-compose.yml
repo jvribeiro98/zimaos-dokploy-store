@@ -4,7 +4,7 @@ services:
     image: docker.elastic.co/elasticsearch/elasticsearch:9.5.3
     restart: unless-stopped
     environment:
-    - ELASTIC_PASSWORD=qVLQW8D9ElEXVUDqAtQNulCRJhHOLnjs
+    - ELASTIC_PASSWORD=cRHFOjEriNua0OEemN1KmtWxbt34SbAY
     - discovery.type=single-node
     - xpack.security.enabled=true
     - xpack.security.http.ssl.enabled=false
@@ -30,13 +30,13 @@ services:
     environment:
     - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
     - ELASTICSEARCH_USERNAME=kibana_system
-    - ELASTICSEARCH_PASSWORD=K9LlviOeq5gtvbqMvmL4lifscUBASVFl
+    - ELASTICSEARCH_PASSWORD=O4VAU03JPJ1AhUN8DLHeGFSJv2k4Yd4M
     - ELASTICSEARCH_PUBLICBASEURL=https://localhost
     - SERVER_PUBLICBASEURL=https://localhost
     - XPACK_SECURITY_SECURECOOKIES=true
-    - XPACK_SECURITY_ENCRYPTIONKEY=mZlvUJc6ek99Ufq0ETCoQo2MSJ4jsJnB8Py82Sh5GnJwLHqL3cLKTIg7qEsi1C77
-    - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=J9mpyFwTzGp9AyADBoVelsuznZ5E2XuBEodOwevZaR9NQeH4v06NqaoomyBX7TyC
-    - XPACK_REPORTING_ENCRYPTIONKEY=VStIif1owlog2Eayfd1liMHxFFX7Fw66fNubw1ScsnJrAENWUdBGE4cf42THdqJh
+    - XPACK_SECURITY_ENCRYPTIONKEY=zs4QMkwIkB34RWARBqxPC4QIbCJgRA2ldfzhBuNK39lYBfYMJjtxtbKHhTe7hvS7
+    - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=uPoJ0sbTPt3HmvfGZ4EM3XjwePVAOWcRiSXgErsmdWwgON0gb5OqumCnf3UlvbWM
+    - XPACK_REPORTING_ENCRYPTIONKEY=gcaqp1QhIPtZs5PZpgRoYNs8VzBTkM5qPmh9JKdSLxGwIb8pD9sn3y1k3fXFjKnQ
     mem_limit: 2g
     expose:
     - '5601'
@@ -60,8 +60,8 @@ services:
   setup:
     image: docker.elastic.co/elasticsearch/elasticsearch:9.5.3
     environment:
-    - ELASTIC_PASSWORD=qVLQW8D9ElEXVUDqAtQNulCRJhHOLnjs
-    - KIBANA_PASSWORD=K9LlviOeq5gtvbqMvmL4lifscUBASVFl
+    - ELASTIC_PASSWORD=cRHFOjEriNua0OEemN1KmtWxbt34SbAY
+    - KIBANA_PASSWORD=O4VAU03JPJ1AhUN8DLHeGFSJv2k4Yd4M
     depends_on:
       elasticsearch:
         condition: service_healthy

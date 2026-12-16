@@ -10,7 +10,7 @@ services:
     - MYSQL_HOST=nextcloud_db
     - MYSQL_DATABASE=nextcloud
     - MYSQL_USER=nextcloud
-    - MYSQL_PASSWORD=HCjXbt6tT5FJwxqq9cXc1jjYp2qPQwSw
+    - MYSQL_PASSWORD=J9wRQoKkGuTtvO5jfB8WhUmBmbtF0R6J
     depends_on:
     - nextcloud_db
     - nextcloud_redis
@@ -27,7 +27,7 @@ services:
     - MYSQL_HOST=nextcloud_db
     - MYSQL_DATABASE=nextcloud
     - MYSQL_USER=nextcloud
-    - MYSQL_PASSWORD=HCjXbt6tT5FJwxqq9cXc1jjYp2qPQwSw
+    - MYSQL_PASSWORD=J9wRQoKkGuTtvO5jfB8WhUmBmbtF0R6J
     entrypoint: /cron.sh
     depends_on:
     - nextcloud_db
@@ -38,10 +38,10 @@ services:
     volumes:
     - nextcloud_db_data:/var/lib/mysql
     environment:
-    - MYSQL_ROOT_PASSWORD=8RNPUIEGOijpNsmk7lgyMKdVahDb5jVU
+    - MYSQL_ROOT_PASSWORD=0WOMFsGMF7PpNr3I9x13IsaerZ3vJWgF
     - MYSQL_DATABASE=nextcloud
     - MYSQL_USER=nextcloud
-    - MYSQL_PASSWORD=HCjXbt6tT5FJwxqq9cXc1jjYp2qPQwSw
+    - MYSQL_PASSWORD=J9wRQoKkGuTtvO5jfB8WhUmBmbtF0R6J
   nextcloud_redis:
     image: redis:alpine
     restart: always

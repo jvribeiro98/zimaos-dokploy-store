@@ -20,7 +20,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://nodedr:Yx1RFOWU2qAIq3JXEvRtJLEI82Lvl3SU@db:5432/nodedr_restaurant
+      DATABASE_URL: postgresql://nodedr:hLdZGTiJLiWgkXCfQi8Dqii1swX1LHGO@db:5432/nodedr_restaurant
       JWT_EXPIRES_IN: 12h
       PORT: '4000'
       CORS_ORIGIN: https://localhost
@@ -34,7 +34,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: nodedr
-      POSTGRES_PASSWORD: Yx1RFOWU2qAIq3JXEvRtJLEI82Lvl3SU
+      POSTGRES_PASSWORD: hLdZGTiJLiWgkXCfQi8Dqii1swX1LHGO
       POSTGRES_DB: nodedr_restaurant
     volumes:
     - orderrestro-pg:/var/lib/postgresql/data

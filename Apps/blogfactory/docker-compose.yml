@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: blogfactory
       POSTGRES_USER: blogfactory
-      POSTGRES_PASSWORD: dgdIOPhXSVDGWz4mZmlhxzKZodHq2yRETyeCMUvGb9M8pVcb
+      POSTGRES_PASSWORD: 1nPrDNNMztIfmpeQvdE0FhiOmxyQGVvGGMUZ4tJYklUxiA0s
     volumes:
     - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -22,7 +22,7 @@ services:
     command: server /data --console-address :9001
     environment:
       MINIO_ROOT_USER: blogfactory
-      MINIO_ROOT_PASSWORD: BZm4D8u1FWxRka48qIwjklcsxtZLgtwSwMj3tm9vISJMn4db
+      MINIO_ROOT_PASSWORD: bxbRhrFySfDXlAcJp1sv0y6cKg2HxdxTcDzEAmuc33YQLDiM
     volumes:
     - minio-data:/data
     healthcheck:
@@ -49,18 +49,18 @@ services:
       NODE_ENV: production
       PORT: '3000'
       BLOGFACTORY_SELF_HOSTED: 'true'
-      DATABASE_URL: postgresql://blogfactory:dgdIOPhXSVDGWz4mZmlhxzKZodHq2yRETyeCMUvGb9M8pVcb@postgres:5432/blogfactory
-      JWT_SECRET: gzIqgE9EX5jLtE5a3Cczh066HGzPfvYz2aAWJqmUfRPYNxw3qPwFdhTpY3aXJwGb
-      API_KEY_ENCRYPTION_SECRET: Mvjakn/qU8oLnXNQ/sGoLlChgkqUq+dg0rR+AQU1zmRlFiw5v0Q8F4Eq23j6KKEr
+      DATABASE_URL: postgresql://blogfactory:1nPrDNNMztIfmpeQvdE0FhiOmxyQGVvGGMUZ4tJYklUxiA0s@postgres:5432/blogfactory
+      JWT_SECRET: D5TGAgj1TANgdeixEZO6qntTU48n7lt26nMtEMaClaK0+SIQXzGET7KsyTqfaaAw
+      API_KEY_ENCRYPTION_SECRET: 8iAtEx4TNxl/0ZAdjWlaxEmIdqTkiWUb4sf+TIr56VmhbrVpRwuqTzdYofWuCqqn
       ADMIN_EMAILS: admin@example.com
       BLOGFACTORY_ALLOW_SIGNUP: 'true'
-      CRON_SECRET: OyIquJ4+4IgD4+RJSBssXXLnPqzwQCyLlLrth1LAa/ST9LJk42peOcZNm8f25EPu
+      CRON_SECRET: JLQdF3elXupSz9mIq5/pjAsgdJPjNVsJUwccPxJkzQkpO/ZvfsjOKBWrEvjSy85A
       WEB_APP_URL: https://localhost
       MCP_APP_URL: http://web/mcp-review.html
       MCP_ALLOWED_ORIGINS: https://localhost
       S3_ENDPOINT: http://minio:9000
       S3_ACCESS_KEY_ID: blogfactory
-      S3_SECRET_ACCESS_KEY: BZm4D8u1FWxRka48qIwjklcsxtZLgtwSwMj3tm9vISJMn4db
+      S3_SECRET_ACCESS_KEY: bxbRhrFySfDXlAcJp1sv0y6cKg2HxdxTcDzEAmuc33YQLDiM
       S3_BUCKET: blogfactory
       S3_REGION: us-east-1
     healthcheck:
@@ -100,7 +100,7 @@ services:
       api:
         condition: service_healthy
     environment:
-      CRON_SECRET: OyIquJ4+4IgD4+RJSBssXXLnPqzwQCyLlLrth1LAa/ST9LJk42peOcZNm8f25EPu
+      CRON_SECRET: JLQdF3elXupSz9mIq5/pjAsgdJPjNVsJUwccPxJkzQkpO/ZvfsjOKBWrEvjSy85A
       CRON_INTERVAL_SECONDS: '21600'
     entrypoint:
     - /bin/sh

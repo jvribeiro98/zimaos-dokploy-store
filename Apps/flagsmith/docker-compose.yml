@@ -3,7 +3,7 @@ services:
   postgres:
     image: postgres:15.5-alpine
     environment:
-      POSTGRES_PASSWORD: KFytidXkjzFRHY96
+      POSTGRES_PASSWORD: YhiMhmsKlwMgT0Gn
       POSTGRES_DB: flagsmith
     volumes:
     - pgdata:/var/lib/postgresql/data
@@ -19,12 +19,12 @@ services:
   flagsmith:
     image: docker.flagsmith.com/flagsmith/flagsmith:2.177.1
     environment:
-      DATABASE_URL: postgresql://postgres:KFytidXkjzFRHY96@postgres:5432/flagsmith
+      DATABASE_URL: postgresql://postgres:YhiMhmsKlwMgT0Gn@postgres:5432/flagsmith
       USE_POSTGRES_FOR_ANALYTICS: 'true'
       ENVIRONMENT: production
       DJANGO_ALLOWED_HOSTS: '*'
       FLAGSMITH_DOMAIN: localhost
-      DJANGO_SECRET_KEY: QYjIv7R5
+      DJANGO_SECRET_KEY: H3BWp146
       TASK_RUN_METHOD: TASK_PROCESSOR
       PROMETHEUS_ENABLED: 'true'
     expose:
@@ -40,7 +40,7 @@ services:
   flagsmith-task-processor:
     image: docker.flagsmith.com/flagsmith/flagsmith:2.177.1
     environment:
-      DATABASE_URL: postgresql://postgres:KFytidXkjzFRHY96@postgres:5432/flagsmith
+      DATABASE_URL: postgresql://postgres:YhiMhmsKlwMgT0Gn@postgres:5432/flagsmith
       USE_POSTGRES_FOR_ANALYTICS: 'true'
       DJANGO_ALLOWED_HOSTS: '*'
       PROMETHEUS_ENABLED: 'true'

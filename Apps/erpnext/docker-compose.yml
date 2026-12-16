@@ -220,10 +220,10 @@ services:
     - sites:/home/frappe/frappe-bench/sites
     environment:
       SITE_NAME: localhost
-      ADMIN_PASSWORD: NBZwTHjmLmaagtzjvPU5MeUdFg5q3a5o
+      ADMIN_PASSWORD: JIfFme7Lw9GYyn39bV81OIG37gJSmDiS
       DB_HOST: db
       DB_PORT: ${DB_PORT:-3306}
-      DB_ROOT_PASSWORD: gqXaaF24xfGw4lDyUwfsTUFs5KAEa7dV
+      DB_ROOT_PASSWORD: kl7KnLPozj720EAmYHlFeKdAK1mfjYdP
       INSTALL_APP_ARGS: --install-app erpnext
     restart: unless-stopped
   migration:
@@ -263,8 +263,8 @@ services:
     - --skip-character-set-client-handshake
     - --skip-innodb-read-only-compressed
     environment:
-    - MYSQL_ROOT_PASSWORD=gqXaaF24xfGw4lDyUwfsTUFs5KAEa7dV
-    - MARIADB_ROOT_PASSWORD=gqXaaF24xfGw4lDyUwfsTUFs5KAEa7dV
+    - MYSQL_ROOT_PASSWORD=kl7KnLPozj720EAmYHlFeKdAK1mfjYdP
+    - MARIADB_ROOT_PASSWORD=kl7KnLPozj720EAmYHlFeKdAK1mfjYdP
     volumes:
     - db-data:/var/lib/mysql
     restart: unless-stopped

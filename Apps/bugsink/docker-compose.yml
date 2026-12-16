@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: bugsinkuser
-      POSTGRES_PASSWORD: WVBB7dU5Q8DPciRJbqMdgWPpiEkif674
+      POSTGRES_PASSWORD: fPR8OEUFN2Px2grQg9tuSWrWvzfX4aQL
       POSTGRES_DB: bugsink
     volumes:
     - db-data:/var/lib/postgresql/data
@@ -26,10 +26,10 @@ services:
     expose:
     - 8000
     environment:
-      SECRET_KEY: 3rg1413ArEOT5YlvTij9ybJSqliGC6A9CxMjzM9nZd8lAbt3Cp2kGbwAFyyZMb6r
+      SECRET_KEY: Avzp4p24IooJ7DMFjBm0NCGOfvXovbyCVn93Wd0WQbAe29mHCPiWegKX1rChy2Us
       CREATE_SUPERUSER: admin:admin
       PORT: '8000'
-      DATABASE_URL: postgresql://bugsinkuser:WVBB7dU5Q8DPciRJbqMdgWPpiEkif674@db:5432/bugsink
+      DATABASE_URL: postgresql://bugsinkuser:fPR8OEUFN2Px2grQg9tuSWrWvzfX4aQL@db:5432/bugsink
       BEHIND_HTTPS_PROXY: 'false'
       BASE_URL: https://localhost
     healthcheck:

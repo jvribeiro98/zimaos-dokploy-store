@@ -227,10 +227,10 @@ services:
     - sites:/home/frappe/frappe-bench/sites
     environment:
       SITE_NAME: localhost
-      ADMIN_PASSWORD: FkJMUAsjuC8ffPYMO9lOfDBytMkAZjGn
+      ADMIN_PASSWORD: w9TeXeEV1H7E3iCy5rPZ3b65rdR8ZZuu
       DB_HOST: db
       DB_PORT: ${DB_PORT:-3306}
-      DB_ROOT_PASSWORD: fAXPRilKQfswtY0QMj4AJWldc1HYpr2N
+      DB_ROOT_PASSWORD: BCjJoKmUtsJzqiVjPwWJe1W7tcL4rbzz
       INSTALL_APP_ARGS: --install-app lms
       ENABLE_SCHEDULER: '1'
     restart: unless-stopped
@@ -277,7 +277,7 @@ services:
     - --collation-server=utf8mb4_unicode_ci
     - --skip-character-set-client-handshake
     environment:
-    - MARIADB_ROOT_PASSWORD=fAXPRilKQfswtY0QMj4AJWldc1HYpr2N
+    - MARIADB_ROOT_PASSWORD=BCjJoKmUtsJzqiVjPwWJe1W7tcL4rbzz
     volumes:
     - db-data:/var/lib/mysql
     restart: unless-stopped

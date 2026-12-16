@@ -4,7 +4,7 @@ services:
     image: rabithua/rote-backend:${IMAGE_TAG:-latest}
     pull_policy: always
     environment:
-      POSTGRESQL_URL: postgresql://rote:N1gCJeQ21JvWsgNCstKmtdioGjazfpXK@rote-postgres:5432/rote
+      POSTGRESQL_URL: postgresql://rote:qjDhKIwYgigyRncIscaf2KjcUQ2Oth7L@rote-postgres:5432/rote
     depends_on:
       rote-postgres:
         condition: service_healthy
@@ -30,7 +30,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: rote
-      POSTGRES_PASSWORD: N1gCJeQ21JvWsgNCstKmtdioGjazfpXK
+      POSTGRES_PASSWORD: qjDhKIwYgigyRncIscaf2KjcUQ2Oth7L
       POSTGRES_DB: rote
     volumes:
     - rote-postgres-data:/var/lib/postgresql/data

@@ -16,9 +16,9 @@ services:
     - SEARCH=true
     - NO_INDEX=true
     - MEILI_NO_ANALYTICS=true
-    - MEILI_MASTER_KEY=n5Kx4fib3gbTb0shX9yJORJQK0GJFkjs
-    - JWT_SECRET=Z9IAk0JNuUh4ymE6Y6wjMypklNaFPm4deBDlSUn9RftZNvHVjYdyxHqxXCpXUrNl
-    - JWT_REFRESH_SECRET=p12Fu9eYhERxcP40tpAx4smdkqgt3REpHPd4OvF23ck5zIDYNoZ6PxVkePZny0eH
+    - MEILI_MASTER_KEY=PFgNhg9gb0MOWRuhEoEzC54PucVeR3Pj
+    - JWT_SECRET=5kCx8usQE4sNqNr4V3fkmAjMSx9NS08PEdz3zncPPVfYIHyGd1wRRkSzADG9DM9J
+    - JWT_REFRESH_SECRET=5bNuR1ZBj6s1bAJKBp522aO7wSpPL7Ezp9fyJEye3RhItHKbtNlEMp2pc0QwILtW
     - CREDS_KEY=f34be427ebb29de8d88c107a71546019685ed8b241d8f2ed00c3df97ad2566f0
     - CREDS_IV=e2341419ec3dd3d19b13a1a87fafcbfb
     - RAG_PORT=${RAG_PORT:-8000}
@@ -56,7 +56,7 @@ services:
     environment:
     - MEILI_HOST=http://meilisearch:7700
     - MEILI_NO_ANALYTICS=true
-    - MEILI_MASTER_KEY=n5Kx4fib3gbTb0shX9yJORJQK0GJFkjs
+    - MEILI_MASTER_KEY=PFgNhg9gb0MOWRuhEoEzC54PucVeR3Pj
     volumes:
     - meili_data:/meili_data
   vectordb:
@@ -64,7 +64,7 @@ services:
     environment:
     - POSTGRES_DB=librechat_db
     - POSTGRES_USER=librechat_user
-    - POSTGRES_PASSWORD=n6ZcmUlpCCvTQvIH
+    - POSTGRES_PASSWORD=uz5C9roKfvPHSdw3
     restart: always
     volumes:
     - postgres_data:/var/lib/postgresql/data
@@ -75,13 +75,13 @@ services:
     - VECTOR_DB_TYPE=pgvector
     - POSTGRES_DB=librechat_db
     - POSTGRES_USER=librechat_user
-    - POSTGRES_PASSWORD=n6ZcmUlpCCvTQvIH
+    - POSTGRES_PASSWORD=uz5C9roKfvPHSdw3
     - RAG_PORT=${RAG_PORT:-8000}
     - OPENAI_API_KEY=
     - RAG_OPENAI_API_KEY=
     - GOOGLE_KEY=
     - RAG_GOOGLE_API_KEY=
-    - JWT_SECRET=Z9IAk0JNuUh4ymE6Y6wjMypklNaFPm4deBDlSUn9RftZNvHVjYdyxHqxXCpXUrNl
+    - JWT_SECRET=5kCx8usQE4sNqNr4V3fkmAjMSx9NS08PEdz3zncPPVfYIHyGd1wRRkSzADG9DM9J
     - COLLECTION_NAME=${COLLECTION_NAME:-librechat_collection}
     - CHUNK_SIZE=1500
     - CHUNK_OVERLAP=100

@@ -9,12 +9,12 @@ services:
     environment:
       APP_MODE: self-hosted
       NODE_ENV: production
-      DATABASE_URL: postgresql://customermates:86139b133cb4607b8e7cefca31596126@customermates-postgres:5432/customermates
+      DATABASE_URL: postgresql://customermates:f3c1e20c283a294316d2fc3f75a3c452@customermates-postgres:5432/customermates
       WORKFLOW_TARGET_WORLD: '@workflow/world-postgres'
-      WORKFLOW_POSTGRES_URL: postgresql://customermates:86139b133cb4607b8e7cefca31596126@customermates-postgres:5432/customermates
+      WORKFLOW_POSTGRES_URL: postgresql://customermates:f3c1e20c283a294316d2fc3f75a3c452@customermates-postgres:5432/customermates
       BASE_URL: http://localhost
-      BETTER_AUTH_SECRET: 1fd6cffbae2c1676a7ac7e9127597f1dd89dae48826fe83e9f1043d5c1e07f32
-      CRON_SECRET: 23d007c6a51a4f7d9f3a400d95383bad10ae5f318ffb9ac841e3353726b63541
+      BETTER_AUTH_SECRET: cfcf7ec14929b47c533e2095b8c3732f8d4840da8e9b7b79718b27d08ca7b9f0
+      CRON_SECRET: 082cc906b17f63bd71558aa593adb494e67e7dafb1f1a71e4a2b04aaefa466df
       RESEND_API_KEY: ''
       RESEND_OPERATOR_EMAIL: mail@your-company.com
     expose:
@@ -28,7 +28,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: customermates
-      POSTGRES_PASSWORD: 86139b133cb4607b8e7cefca31596126
+      POSTGRES_PASSWORD: f3c1e20c283a294316d2fc3f75a3c452
       POSTGRES_DB: customermates
     volumes:
     - customermates-postgres-data:/var/lib/postgresql/data

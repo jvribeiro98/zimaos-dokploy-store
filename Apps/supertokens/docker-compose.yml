@@ -6,7 +6,7 @@ services:
     expose:
     - '3567'
     environment:
-    - POSTGRESQL_CONNECTION_URI=postgresql://supertokens:iXpzly8xyjzgW8kaJtYEEOmbZJa4QAHC@postgres:5432/supertokens
+    - POSTGRESQL_CONNECTION_URI=postgresql://supertokens:af8hZ7pwfVxRzW0jTEBhRU5AfkHNzLgi@postgres:5432/supertokens
     depends_on:
       postgres:
         condition: service_healthy
@@ -19,7 +19,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=supertokens
-    - POSTGRES_PASSWORD=iXpzly8xyjzgW8kaJtYEEOmbZJa4QAHC
+    - POSTGRES_PASSWORD=af8hZ7pwfVxRzW0jTEBhRU5AfkHNzLgi
     - POSTGRES_DB=supertokens
     volumes:
     - pg-data:/var/lib/postgresql/data

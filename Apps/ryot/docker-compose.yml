@@ -3,8 +3,8 @@ services:
   ryot-app:
     image: ignisda/ryot:v7.10
     environment:
-    - DATABASE_URL=postgres://postgres:4HvabCfVTa6XVk7RSPE4ZWoz2DYOHe6E@ryot-db:5432/postgres
-    - SERVER_ADMIN_ACCESS_TOKEN=b0cG9wxrflN/VGR+ClON1qhrfa8ntojjgfND87dOdTs=
+    - DATABASE_URL=postgres://postgres:o8EZJeZng7LN4Mgu9rR6SIjwfCQiF6Mc@ryot-db:5432/postgres
+    - SERVER_ADMIN_ACCESS_TOKEN=OURlDhpChJKlDQuodguqtnN4dC+ASNu7hXaHBivhjQ4=
     - TZ=UTC
     depends_on:
       ryot-db:
@@ -20,7 +20,7 @@ services:
     volumes:
     - ryot-postgres-data:/var/lib/postgresql/data
     environment:
-    - POSTGRES_PASSWORD=4HvabCfVTa6XVk7RSPE4ZWoz2DYOHe6E
+    - POSTGRES_PASSWORD=o8EZJeZng7LN4Mgu9rR6SIjwfCQiF6Mc
     - POSTGRES_USER=postgres
     - POSTGRES_DB=postgres
     - TZ=UTC

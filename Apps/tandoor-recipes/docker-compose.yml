@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: tandoor
-      POSTGRES_PASSWORD: tTTDQUdGmqsGhiKTIPfZuCg4ea5j6CtJ
+      POSTGRES_PASSWORD: 2UPS5TaxGOUFcMfcbVCmWGWkmlF74n2t
       POSTGRES_DB: tandoor
     volumes:
     - tandoor_db_data:/var/lib/postgresql/data
@@ -15,13 +15,13 @@ services:
     depends_on:
     - tandoor-db
     environment:
-      SECRET_KEY: F2OpaautLU4jaNJHkfLAyzRwrvznpE5iqZzUNFFoSrKop6QD9N5YfqUH9X6yqknP
+      SECRET_KEY: 6Z48Ci5f78ZVoUUzNAmj15pThNzejXuQd30garyGFHu2AMLlu1MPAFCliPuaxVBw
       TANDOOR_PORT: '8080'
       DB_ENGINE: django.db.backends.postgresql
       POSTGRES_HOST: tandoor-db
       POSTGRES_PORT: '5432'
       POSTGRES_USER: tandoor
-      POSTGRES_PASSWORD: tTTDQUdGmqsGhiKTIPfZuCg4ea5j6CtJ
+      POSTGRES_PASSWORD: 2UPS5TaxGOUFcMfcbVCmWGWkmlF74n2t
       POSTGRES_DB: tandoor
       ALLOWED_HOSTS: localhost
       CSRF_TRUSTED_ORIGINS: https://localhost

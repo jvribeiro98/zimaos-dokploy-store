@@ -338,10 +338,10 @@ services:
     environment:
       SITE_NAME: frappe.lending
       MAIN_DOMAIN: ${main_domain}
-      ADMIN_PASSWORD: O7tODpSWWHy2GuRwCsg0crMGy0WdyD8b
+      ADMIN_PASSWORD: VuX9DGyDIOVvq0YOwjg806izaZFozR2t
       DB_HOST: db
       DB_PORT: ${DB_PORT:-3306}
-      DB_ROOT_PASSWORD: An6kWWFt31HoqkBRlJG3Tm4PPBj5ZFS7
+      DB_ROOT_PASSWORD: hNT4Nhe6QgQWskN9BU5yLir3CehkG1Ry
       INSTALL_APP_ARGS: --install-app erpnext --install-app lending
     restart: unless-stopped
   migration:
@@ -382,8 +382,8 @@ services:
     - --skip-character-set-client-handshake
     - --skip-innodb-read-only-compressed
     environment:
-    - MYSQL_ROOT_PASSWORD=An6kWWFt31HoqkBRlJG3Tm4PPBj5ZFS7
-    - MARIADB_ROOT_PASSWORD=An6kWWFt31HoqkBRlJG3Tm4PPBj5ZFS7
+    - MYSQL_ROOT_PASSWORD=hNT4Nhe6QgQWskN9BU5yLir3CehkG1Ry
+    - MARIADB_ROOT_PASSWORD=hNT4Nhe6QgQWskN9BU5yLir3CehkG1Ry
     volumes:
     - db-data:/var/lib/mysql
     restart: unless-stopped

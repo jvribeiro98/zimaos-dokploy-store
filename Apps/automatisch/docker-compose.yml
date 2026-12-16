@@ -11,14 +11,14 @@ services:
     - WEB_APP_URL=http://localhost
     - APP_ENV=production
     - REDIS_HOST=automatisch-redis
-    - REDIS_PASSWORD=H6eGStoyNSXRmg0P
+    - REDIS_PASSWORD=lJC6H64PLMDDBM5d
     - POSTGRES_HOST=automatisch-postgres
     - POSTGRES_DATABASE=automatisch
     - POSTGRES_USERNAME=postgres
-    - POSTGRES_PASSWORD=6FqCyBhNvCMFIt8K
-    - ENCRYPTION_KEY=56GgBQOpa9AjU70vaTKvQwvvb4DBnJGL
-    - WEBHOOK_SECRET_KEY=4JiLKiCNbpg8jf4YBZz73rDNrpuiPOX1
-    - APP_SECRET_KEY=8ZxF9lQMpJLhVuwQI529AmYmjc9auXfM
+    - POSTGRES_PASSWORD=pWjyGUqfSUZeNKxT
+    - ENCRYPTION_KEY=VnP2ZOo2EPBfE1G2cSm4snAdNevAfbyR
+    - WEBHOOK_SECRET_KEY=2MKptJXRWlMIPmiCRfjup3mEudwjCBbR
+    - APP_SECRET_KEY=2EWhVMi7ASoHe6pLiuxkIVxSkPvoFvqD
     volumes:
     - storage:/automatisch/storage
     depends_on:
@@ -36,14 +36,14 @@ services:
     environment:
     - APP_ENV=production
     - REDIS_HOST=automatisch-redis
-    - REDIS_PASSWORD=H6eGStoyNSXRmg0P
+    - REDIS_PASSWORD=lJC6H64PLMDDBM5d
     - POSTGRES_HOST=automatisch-postgres
     - POSTGRES_DATABASE=automatisch
     - POSTGRES_USERNAME=postgres
-    - POSTGRES_PASSWORD=6FqCyBhNvCMFIt8K
-    - ENCRYPTION_KEY=56GgBQOpa9AjU70vaTKvQwvvb4DBnJGL
-    - WEBHOOK_SECRET_KEY=4JiLKiCNbpg8jf4YBZz73rDNrpuiPOX1
-    - APP_SECRET_KEY=8ZxF9lQMpJLhVuwQI529AmYmjc9auXfM
+    - POSTGRES_PASSWORD=pWjyGUqfSUZeNKxT
+    - ENCRYPTION_KEY=VnP2ZOo2EPBfE1G2cSm4snAdNevAfbyR
+    - WEBHOOK_SECRET_KEY=2MKptJXRWlMIPmiCRfjup3mEudwjCBbR
+    - APP_SECRET_KEY=2EWhVMi7ASoHe6pLiuxkIVxSkPvoFvqD
     - WORKER=true
     volumes:
     - storage:/automatisch/storage
@@ -54,7 +54,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=6FqCyBhNvCMFIt8K
+    - POSTGRES_PASSWORD=pWjyGUqfSUZeNKxT
     - POSTGRES_DB=automatisch
     volumes:
     - postgres_data:/var/lib/postgresql/data

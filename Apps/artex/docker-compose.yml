@@ -14,13 +14,13 @@ services:
     - ARTEX_PG_HOST=postgres
     - ARTEX_PG_PORT=5432
     - ARTEX_PG_USER=artex
-    - ARTEX_PG_PASSWORD=oHjH2GNxo4B5GWiIEZekduc4iebo3MVd
+    - ARTEX_PG_PASSWORD=DVN5ipV3aKt8ySKZUSovJHJslzp3ZJqn
     - ARTEX_PG_DBNAME=artex
     - ARTEX_PG_SSLMODE=disable
     - ARTEX_JWT_KEY_DIR=/app/keys
     - ARTEX_SANDBOX=required
     - ARTEX_RUNNER_URL=http://artex-runner:8789
-    - ARTEX_RUNNER_TOKEN=eltjuvL5PC2xY5V91aFof0IKCkFSBGLc
+    - ARTEX_RUNNER_TOKEN=yI4zXdyTEXezKnE9qyv2WgSbr6ozllZJ
     expose:
     - '8787'
     volumes:
@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
     environment:
     - DOCKER_SOCK=/var/run/docker.sock
-    - ARTEX_RUNNER_TOKEN=eltjuvL5PC2xY5V91aFof0IKCkFSBGLc
+    - ARTEX_RUNNER_TOKEN=yI4zXdyTEXezKnE9qyv2WgSbr6ozllZJ
     - ARTEX_WORKER_IMAGE=ghcr.io/baarai/artex-worker:0.7.1
     - ARTEX_EGRESS_PROXY_IMAGE=ghcr.io/baarai/artex-egress-proxy:0.7.1
     - ARTEX_WORKSPACE_ROOT=/app/data/tasks
@@ -57,7 +57,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=artex
-    - POSTGRES_PASSWORD=oHjH2GNxo4B5GWiIEZekduc4iebo3MVd
+    - POSTGRES_PASSWORD=DVN5ipV3aKt8ySKZUSovJHJslzp3ZJqn
     - POSTGRES_DB=artex
     volumes:
     - pgdata:/var/lib/postgresql/data

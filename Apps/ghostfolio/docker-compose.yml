@@ -6,11 +6,11 @@ services:
     expose:
     - 3333
     environment:
-    - DATABASE_URL=postgresql://ghostfolio:dtDAJ64mQ1yZx8FAkU8XvQCf@ghostfolio-db:5432/ghostfolio?sslmode=disable
+    - DATABASE_URL=postgresql://ghostfolio:zgLSefv865EzmVBw6p7V2FND@ghostfolio-db:5432/ghostfolio?sslmode=disable
     - REDIS_HOST=ghostfolio-redis
     - REDIS_PORT=6379
-    - ACCESS_TOKEN_SALT=ybaIaAC9XPSFUaamA2ZQUArUNY+jpXh1RYniWjM0pdY=
-    - JWT_SECRET_KEY=9iCUx87/5WPR6ZwyaXxnKZOxz5gscUbwiL/d0e6BClo=
+    - ACCESS_TOKEN_SALT=hTLTjgs9qjXbUuCMpYJQMDL4iEA/25NOaVOpYZc1/Bg=
+    - JWT_SECRET_KEY=5y+oQRxE/QK6zYl5WNTllM6wSizgT95BrBjaZaA1mrA=
     depends_on:
     - ghostfolio-db
     - ghostfolio-redis
@@ -24,7 +24,7 @@ services:
     environment:
     - POSTGRES_DB=ghostfolio
     - POSTGRES_USER=ghostfolio
-    - POSTGRES_PASSWORD=dtDAJ64mQ1yZx8FAkU8XvQCf
+    - POSTGRES_PASSWORD=zgLSefv865EzmVBw6p7V2FND
     volumes:
     - db_data:/var/lib/postgresql/data
   ghostfolio-redis:
