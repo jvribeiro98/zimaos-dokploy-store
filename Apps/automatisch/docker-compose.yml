@@ -11,14 +11,14 @@ services:
     - WEB_APP_URL=http://localhost
     - APP_ENV=production
     - REDIS_HOST=automatisch-redis
-    - REDIS_PASSWORD=lJC6H64PLMDDBM5d
+    - REDIS_PASSWORD=XlbYKcbEf8TZcpPg
     - POSTGRES_HOST=automatisch-postgres
     - POSTGRES_DATABASE=automatisch
     - POSTGRES_USERNAME=postgres
-    - POSTGRES_PASSWORD=pWjyGUqfSUZeNKxT
-    - ENCRYPTION_KEY=VnP2ZOo2EPBfE1G2cSm4snAdNevAfbyR
-    - WEBHOOK_SECRET_KEY=2MKptJXRWlMIPmiCRfjup3mEudwjCBbR
-    - APP_SECRET_KEY=2EWhVMi7ASoHe6pLiuxkIVxSkPvoFvqD
+    - POSTGRES_PASSWORD=V25cXe93AsDs8Xi2
+    - ENCRYPTION_KEY=pMHtyZVDEDkMCcsfStEkt8XLirWwJKdR
+    - WEBHOOK_SECRET_KEY=Gg5pMytjqI6pnmbTAnB8mqgRkcnF0zvj
+    - APP_SECRET_KEY=hARNJDgc6wWLqAULBodg9MxX3FTVfOiX
     volumes:
     - storage:/automatisch/storage
     depends_on:
@@ -36,14 +36,14 @@ services:
     environment:
     - APP_ENV=production
     - REDIS_HOST=automatisch-redis
-    - REDIS_PASSWORD=lJC6H64PLMDDBM5d
+    - REDIS_PASSWORD=XlbYKcbEf8TZcpPg
     - POSTGRES_HOST=automatisch-postgres
     - POSTGRES_DATABASE=automatisch
     - POSTGRES_USERNAME=postgres
-    - POSTGRES_PASSWORD=pWjyGUqfSUZeNKxT
-    - ENCRYPTION_KEY=VnP2ZOo2EPBfE1G2cSm4snAdNevAfbyR
-    - WEBHOOK_SECRET_KEY=2MKptJXRWlMIPmiCRfjup3mEudwjCBbR
-    - APP_SECRET_KEY=2EWhVMi7ASoHe6pLiuxkIVxSkPvoFvqD
+    - POSTGRES_PASSWORD=V25cXe93AsDs8Xi2
+    - ENCRYPTION_KEY=pMHtyZVDEDkMCcsfStEkt8XLirWwJKdR
+    - WEBHOOK_SECRET_KEY=Gg5pMytjqI6pnmbTAnB8mqgRkcnF0zvj
+    - APP_SECRET_KEY=hARNJDgc6wWLqAULBodg9MxX3FTVfOiX
     - WORKER=true
     volumes:
     - storage:/automatisch/storage
@@ -54,7 +54,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=pWjyGUqfSUZeNKxT
+    - POSTGRES_PASSWORD=V25cXe93AsDs8Xi2
     - POSTGRES_DB=automatisch
     volumes:
     - postgres_data:/var/lib/postgresql/data
@@ -97,7 +97,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.15.0"
-  update_at: "2026-12-16"
+  update_at: "2026-12-17"
   website: https://automatisch.io/docs
   repo: https://github.com/automatisch/automatisch
   docs: https://automatisch.io/docs

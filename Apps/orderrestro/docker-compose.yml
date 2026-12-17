@@ -20,7 +20,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://nodedr:hLdZGTiJLiWgkXCfQi8Dqii1swX1LHGO@db:5432/nodedr_restaurant
+      DATABASE_URL: postgresql://nodedr:ECaHkhBNSUgHFUoJGVHuKztes0Avdn8W@db:5432/nodedr_restaurant
       JWT_EXPIRES_IN: 12h
       PORT: '4000'
       CORS_ORIGIN: https://localhost
@@ -34,7 +34,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: nodedr
-      POSTGRES_PASSWORD: hLdZGTiJLiWgkXCfQi8Dqii1swX1LHGO
+      POSTGRES_PASSWORD: ECaHkhBNSUgHFUoJGVHuKztes0Avdn8W
       POSTGRES_DB: nodedr_restaurant
     volumes:
     - orderrestro-pg:/var/lib/postgresql/data
@@ -70,7 +70,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.49.0"
-  update_at: "2026-12-16"
+  update_at: "2026-12-17"
   website: https://orderrestro.nodedr.com
   repo: https://github.com/Raktim94/nodedr-restaurant-pos
   docs: https://github.com/Raktim94/nodedr-restaurant-pos#readme

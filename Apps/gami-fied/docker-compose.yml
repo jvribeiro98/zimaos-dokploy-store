@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: gami
       POSTGRES_USER: gami
-      POSTGRES_PASSWORD: wRXCrMxlJLVuq7NtqJBILn8klv1M1Grh
+      POSTGRES_PASSWORD: BvKnqLWJG8QPvR1R5xnMpTXqy4i11AUG
     volumes:
     - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -24,7 +24,7 @@ services:
     - -c
     - exec redis-server --appendonly yes --maxmemory-policy noeviction --requirepass "$$REDIS_PASSWORD"
     environment:
-      REDIS_PASSWORD: ZI5RdJXDs3TNUVU0vAwvNGOZsNEEqsGh
+      REDIS_PASSWORD: Bvip0jJ9fnE24oHfrxgTTKWFUAqh7rLB
     volumes:
     - redis_data:/data
     healthcheck:
@@ -41,7 +41,7 @@ services:
     - packages/database/dist/migrate.js
     restart: 'no'
     environment:
-      DATABASE_URL: postgres://gami:wRXCrMxlJLVuq7NtqJBILn8klv1M1Grh@gami-postgres:5432/gami
+      DATABASE_URL: postgres://gami:BvKnqLWJG8QPvR1R5xnMpTXqy4i11AUG@gami-postgres:5432/gami
       NODE_ENV: production
     depends_on:
       gami-postgres:
@@ -52,18 +52,18 @@ services:
     expose:
     - 3001
     environment:
-      DATABASE_URL: postgres://gami:wRXCrMxlJLVuq7NtqJBILn8klv1M1Grh@gami-postgres:5432/gami
+      DATABASE_URL: postgres://gami:BvKnqLWJG8QPvR1R5xnMpTXqy4i11AUG@gami-postgres:5432/gami
       REDIS_HOST: gami-redis
       REDIS_PORT: '6379'
-      REDIS_PASSWORD: ZI5RdJXDs3TNUVU0vAwvNGOZsNEEqsGh
+      REDIS_PASSWORD: Bvip0jJ9fnE24oHfrxgTTKWFUAqh7rLB
       NODE_ENV: production
       PORT: '3001'
       HOST: 0.0.0.0
-      BETTER_AUTH_SECRET: YWLAVlUafUmUnlgoDytF3k4zfRBwPscYqzCoJMCJUIoUUOinqRGWpJ49vqJUuyRc
+      BETTER_AUTH_SECRET: AGvTkF3Zu7mVN7ia/kHLz2Mt2NQI9z+L9+8P59jm3St3uFMraWinxlXghj5pGyAg
       BETTER_AUTH_URL: https://localhost
       NEXT_PUBLIC_APP_URL: https://localhost
-      ENCRYPTION_MASTER_KEY: LjAASOYd4IEeNOPVvhau/tJxC+/Etcnc+jOT357lHiidloP9YqA7j8OL/LV2DJlS
-      PLATFORM_BOOTSTRAP_SECRET: +gRRULCBmsyBk/gjnjZy0H9SAO1nfZ3yrhMnZ4sSo4H334YR4jZTX38SL1Vsm+1U
+      ENCRYPTION_MASTER_KEY: Yf2QBI3WVkXXzt8LCWO+qccDOEcUHCYc6azE+t8/5+joFWfk217+B5ApT+pRJoB3
+      PLATFORM_BOOTSTRAP_SECRET: syA86tQFgbUMG9C5AeKXaDPhL/XzHORK53JTrT5ECXmZChqrJpTS4+MHbXc3t3Jz
       BACKUP_STORAGE_PATH: /app/storage/backups
       TRUST_PROXY: 'true'
     volumes:
@@ -87,15 +87,15 @@ services:
     image: ghcr.io/gami-fied/gami-worker:${GAMI_VERSION:-1.3.2}
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgres://gami:wRXCrMxlJLVuq7NtqJBILn8klv1M1Grh@gami-postgres:5432/gami
+      DATABASE_URL: postgres://gami:BvKnqLWJG8QPvR1R5xnMpTXqy4i11AUG@gami-postgres:5432/gami
       REDIS_HOST: gami-redis
       REDIS_PORT: '6379'
-      REDIS_PASSWORD: ZI5RdJXDs3TNUVU0vAwvNGOZsNEEqsGh
+      REDIS_PASSWORD: Bvip0jJ9fnE24oHfrxgTTKWFUAqh7rLB
       NODE_ENV: production
-      BETTER_AUTH_SECRET: YWLAVlUafUmUnlgoDytF3k4zfRBwPscYqzCoJMCJUIoUUOinqRGWpJ49vqJUuyRc
+      BETTER_AUTH_SECRET: AGvTkF3Zu7mVN7ia/kHLz2Mt2NQI9z+L9+8P59jm3St3uFMraWinxlXghj5pGyAg
       BETTER_AUTH_URL: https://localhost
       NEXT_PUBLIC_APP_URL: https://localhost
-      ENCRYPTION_MASTER_KEY: LjAASOYd4IEeNOPVvhau/tJxC+/Etcnc+jOT357lHiidloP9YqA7j8OL/LV2DJlS
+      ENCRYPTION_MASTER_KEY: Yf2QBI3WVkXXzt8LCWO+qccDOEcUHCYc6azE+t8/5+joFWfk217+B5ApT+pRJoB3
       TRUST_PROXY: 'true'
       OUTBOX_POLL_INTERVAL_MS: '1000'
     depends_on:
@@ -155,7 +155,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.3.2"
-  update_at: "2026-12-16"
+  update_at: "2026-12-17"
   website: https://gami.fied.cc
   repo: https://github.com/gami-fied/gami.fied
   docs: https://gami.fied.cc/docs/

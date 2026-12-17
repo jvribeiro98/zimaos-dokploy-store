@@ -5,10 +5,10 @@ services:
     restart: unless-stopped
     stop_grace_period: 30s
     environment:
-    - BDR_ADMIN_TOKEN=6a962e7aef55271182db6d546c23c46eca22cfa477433842e544408d5be647d9
-    - BDR_SECRET_KEY=vb+5t5XahujdadGBchqveLoAjw14OIAZCLL0N8DWL80=
-    - BDR_KOPIA_PASSWORD=89a118211a760ab6ad66eff7664b680eddf94a8c0a8abafa076903dd8307735c
-    - BDR_KOPIA_CONTROL_PASSWORD=315426956c83be435750eafb8bafe352ca2b872351293295706461e9bceb5ebf
+    - BDR_ADMIN_TOKEN=ae857067c2e8762ab2d4714f7e0dd7557b5f331994076c1ece8a3352ecc25d85
+    - BDR_SECRET_KEY=/e8mYLkkUkIU7X1Nh5jb2vWjVEmBccy/FnBkPQrZ0sk=
+    - BDR_KOPIA_PASSWORD=268600d10998876b010aa1869df7fe85771c77ad656af1f661ad6209ce0744a1
+    - BDR_KOPIA_CONTROL_PASSWORD=a6bf44ed054eeca4b6e584214cd2a89aef9f7384002bbfeb20cc77bc6c65742c
     - BDR_PUBLIC_HOST=localhost
     - BDR_PUBLIC_URL=https://localhost
     - BDR_AGENT_PORT=8443
@@ -51,8 +51,8 @@ services:
     image: ghcr.io/juansoler/bdr-control:v0.16.59
     restart: unless-stopped
     environment:
-    - BDR_KOPIA_PASSWORD=89a118211a760ab6ad66eff7664b680eddf94a8c0a8abafa076903dd8307735c
-    - BDR_KOPIA_CONTROL_PASSWORD=315426956c83be435750eafb8bafe352ca2b872351293295706461e9bceb5ebf
+    - BDR_KOPIA_PASSWORD=268600d10998876b010aa1869df7fe85771c77ad656af1f661ad6209ce0744a1
+    - BDR_KOPIA_CONTROL_PASSWORD=a6bf44ed054eeca4b6e584214cd2a89aef9f7384002bbfeb20cc77bc6c65742c
     entrypoint:
     - /bin/sh
     - -c
@@ -122,7 +122,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.16.59"
-  update_at: "2026-12-16"
+  update_at: "2026-12-17"
   website: https://juansoler.github.io/bdr/
   repo: https://github.com/juansoler/bdr
   docs: https://github.com/juansoler/bdr#readme

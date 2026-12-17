@@ -6,7 +6,7 @@ services:
     expose:
     - '3567'
     environment:
-    - MYSQL_CONNECTION_URI=mysql://root:MUcJNcWLIvsCuAXf94TlRPHw5AN3WL40@mysql:3306/supertokens
+    - MYSQL_CONNECTION_URI=mysql://root:ufi8GJIP4gx7Zzk5xFZUq3SQrEGK3qKU@mysql:3306/supertokens
     depends_on:
       mysql:
         condition: service_healthy
@@ -18,7 +18,7 @@ services:
     image: mysql:8.4
     restart: unless-stopped
     environment:
-    - MYSQL_ROOT_PASSWORD=MUcJNcWLIvsCuAXf94TlRPHw5AN3WL40
+    - MYSQL_ROOT_PASSWORD=ufi8GJIP4gx7Zzk5xFZUq3SQrEGK3qKU
     - MYSQL_DATABASE=supertokens
     volumes:
     - supertokens-mysql-data:/var/lib/mysql
@@ -52,7 +52,7 @@ x-casaos:
   - amd64
   - arm64
   version: "10.1.4"
-  update_at: "2026-12-16"
+  update_at: "2026-12-17"
   website: https://supertokens.com
   repo: https://github.com/supertokens/supertokens-core
   docs: https://supertokens.com/docs

@@ -7,8 +7,8 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://marketing_dashboard:hpixnaLyM5yJOunvTS1K4NrACxXf8Ptb@postgres:5432/marketing_dashboard?schema=public
-      DIRECT_URL: postgresql://marketing_dashboard:hpixnaLyM5yJOunvTS1K4NrACxXf8Ptb@postgres:5432/marketing_dashboard?schema=public
+      DATABASE_URL: postgresql://marketing_dashboard:Z1ZUDAqViffYV2KztN9eRtmUxO8wOwso@postgres:5432/marketing_dashboard?schema=public
+      DIRECT_URL: postgresql://marketing_dashboard:Z1ZUDAqViffYV2KztN9eRtmUxO8wOwso@postgres:5432/marketing_dashboard?schema=public
       MARKETING_APP_URL: https://localhost
       MARKETING_COLLECTOR_UPSTREAM_URL: https://localhost/api/ingest/browser
       MARKETING_SESSION_TIMEOUT_MINUTES: '30'
@@ -19,7 +19,7 @@ services:
       MARKETING_INGEST_RATE_LIMIT_WINDOW_MS: '60000'
       MARKETING_ENABLE_PILOT_API: 'false'
       MARKETING_DASHBOARD_ADMIN_USER: admin
-      MARKETING_DASHBOARD_ADMIN_PASSWORD: eu1HjS8IJbv8O0GEYbvS9P8ArdcbEoN7
+      MARKETING_DASHBOARD_ADMIN_PASSWORD: VwRK94BrGBqiwgl8xtJCGbAqjgd1ExPK
     expose:
     - 3000
     healthcheck:
@@ -40,7 +40,7 @@ services:
     environment:
       POSTGRES_DB: marketing_dashboard
       POSTGRES_USER: marketing_dashboard
-      POSTGRES_PASSWORD: hpixnaLyM5yJOunvTS1K4NrACxXf8Ptb
+      POSTGRES_PASSWORD: Z1ZUDAqViffYV2KztN9eRtmUxO8wOwso
     volumes:
     - marketing-dashboard-postgres:/var/lib/postgresql/data
     healthcheck:
@@ -73,7 +73,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-16"
+  update_at: "2026-12-17"
   website: https://github.com/abel-yelin/marketing-dashboard
   repo: https://github.com/abel-yelin/marketing-dashboard
   docs: https://github.com/abel-yelin/marketing-dashboard/blob/main/docs/production-deployment.md

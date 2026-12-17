@@ -7,8 +7,8 @@ services:
     - mariadb
     environment:
     - DEBUG=false
-    - SECURITY_SALT=PN+mDZKM2n8uD6GqrCtJd/39+tCfSq2aF7d8CPtAv00=
-    - DATABASE_URL=mysql://admin:rLGpUNSppzckAVHJhhAypxTVEMqs2F9v@mariadb:3306/cakephp?encoding=utf8mb4
+    - SECURITY_SALT=+YWqGcX1tjqc0xL/gYvD4ZHF1o51GXEoaa+BsWBvRbk=
+    - DATABASE_URL=mysql://admin:qIC3fKgBOd9c4JjcBoKpqt60suiSpYDL@mariadb:3306/cakephp?encoding=utf8mb4
     expose:
     - 80
     ports:
@@ -19,10 +19,10 @@ services:
     image: mariadb:11
     restart: unless-stopped
     environment:
-    - MARIADB_ROOT_PASSWORD=EoHnOgG485HlGELIJfEjSNBfItFdOOjk
+    - MARIADB_ROOT_PASSWORD=TPBfZQy78rHcqnQNfqAnOIBC7JhxXHFl
     - MARIADB_DATABASE=cakephp
     - MARIADB_USER=admin
-    - MARIADB_PASSWORD=rLGpUNSppzckAVHJhhAypxTVEMqs2F9v
+    - MARIADB_PASSWORD=qIC3fKgBOd9c4JjcBoKpqt60suiSpYDL
     volumes:
     - mariadb-data:/var/lib/mysql
     expose:
@@ -50,7 +50,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-16"
+  update_at: "2026-12-17"
   website: https://cakephp.org/
   repo: https://github.com/TheMusicDev/cakephp-hello
   docs: https://book.cakephp.org/5/en/index.html

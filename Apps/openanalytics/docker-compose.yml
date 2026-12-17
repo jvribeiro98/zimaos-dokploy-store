@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_USER: openanalytics
       POSTGRES_DB: openanalytics
-      POSTGRES_PASSWORD: KM6ifxFABAuxcYICUPu4ztVfAcd01S38
+      POSTGRES_PASSWORD: 19RDvw2pCNJ1NkBoeONtavaCjuhWJvw4
     volumes:
     - pg-data:/var/lib/postgresql/data
     healthcheck:
@@ -20,10 +20,10 @@ services:
     image: ${OA_IMAGE_REPO:-ghcr.io/openlabs-so/openanalytics}/clickhouse:${OA_IMAGE_TAG:-v0.5.0}
     restart: unless-stopped
     environment:
-      CLICKHOUSE_INGEST_PASSWORD: f4n8CpM59UeAnZfWNZUsUqyO38PJGONL
-      CLICKHOUSE_READ_PASSWORD: WUJvlt5OHefxNiCrIlAaZvLoMTqoroAr
-      CLICKHOUSE_MAINTENANCE_PASSWORD: Zu4f8uBLzLZ7Em6bwtbt1TzncizD44Jo
-      CLICKHOUSE_MIGRATION_PASSWORD: LvzEpJQ0Juo0j9yOgDPJKvmTHdxw4p0L
+      CLICKHOUSE_INGEST_PASSWORD: yaHmweYt8DoVJUJzpPQr74sPlkj0witn
+      CLICKHOUSE_READ_PASSWORD: kmfDhfoBOXCOq1AEHXzDJ7FTTTRlw5dA
+      CLICKHOUSE_MAINTENANCE_PASSWORD: o7LzpEnW3ZWyOApN6282oYmDVS1ioWoP
+      CLICKHOUSE_MIGRATION_PASSWORD: iU0UTjVGvo8lKTWQy8n83fnWABM86rXj
     volumes:
     - ch-data:/var/lib/clickhouse
     ulimits:
@@ -44,7 +44,7 @@ services:
     image: ${OA_IMAGE_REPO:-ghcr.io/openlabs-so/openanalytics}/valkey:${OA_IMAGE_TAG:-v0.5.0}
     restart: unless-stopped
     environment:
-      VALKEY_PASSWORD: 2ZvPl4EgP5DnGJQ8PMvTUUzeBbGf7eVf
+      VALKEY_PASSWORD: tf6Cm3IhgSEKzecjxqwpMtW5LZL9ftJk
       OA_VALKEY_CONF: /usr/local/etc/valkey/valkey-queue.conf
     volumes:
     - valkey-queue-data:/data
@@ -59,7 +59,7 @@ services:
     image: ${OA_IMAGE_REPO:-ghcr.io/openlabs-so/openanalytics}/valkey:${OA_IMAGE_TAG:-v0.5.0}
     restart: unless-stopped
     environment:
-      VALKEY_PASSWORD: kzT2QoPyotA4UproAJnnlS6fIO35qAGP
+      VALKEY_PASSWORD: GBWKOcYPJjg10JTcYBWNVzUeUeh15t11
       OA_VALKEY_CONF: /usr/local/etc/valkey/valkey-realtime.conf
     volumes:
     - valkey-realtime-data:/data
@@ -129,11 +129,11 @@ services:
     - node packages/postgres/dist/cli.js && node packages/clickhouse/dist/cli.js
     environment:
       ENVIRONMENT: production
-      POSTGRES_MIGRATION_URL: postgres://openanalytics:KM6ifxFABAuxcYICUPu4ztVfAcd01S38@postgres:5432/openanalytics
+      POSTGRES_MIGRATION_URL: postgres://openanalytics:19RDvw2pCNJ1NkBoeONtavaCjuhWJvw4@postgres:5432/openanalytics
       CLICKHOUSE_URL: http://clickhouse:8123
       CLICKHOUSE_DATABASE: analytics
       CLICKHOUSE_MIGRATION_USER: oa_migration
-      CLICKHOUSE_MIGRATION_PASSWORD: LvzEpJQ0Juo0j9yOgDPJKvmTHdxw4p0L
+      CLICKHOUSE_MIGRATION_PASSWORD: iU0UTjVGvo8lKTWQy8n83fnWABM86rXj
     depends_on:
       postgres:
         condition: service_healthy
@@ -150,8 +150,8 @@ services:
       CLICKHOUSE_URL: http://clickhouse:8123
       CLICKHOUSE_DB: analytics
       CLICKHOUSE_READ_USER: oa_read
-      CLICKHOUSE_READ_PASSWORD: WUJvlt5OHefxNiCrIlAaZvLoMTqoroAr
-      REALTIME_CACHE_REDIS_URL: redis://:kzT2QoPyotA4UproAJnnlS6fIO35qAGP@valkey-realtime:6379
+      CLICKHOUSE_READ_PASSWORD: kmfDhfoBOXCOq1AEHXzDJ7FTTTRlw5dA
+      REALTIME_CACHE_REDIS_URL: redis://:GBWKOcYPJjg10JTcYBWNVzUeUeh15t11@valkey-realtime:6379
       QUERY_SIGNING_KEY_ID: oa-selfhost-1
       QUERY_SIGNING_PUBLIC_KEY_FILE: /keys/query.public.pem
     volumes:
@@ -181,17 +181,17 @@ services:
       ENVIRONMENT: production
       LOG_LEVEL: info
       PORT: '8082'
-      DATABASE_URL: postgres://openanalytics:KM6ifxFABAuxcYICUPu4ztVfAcd01S38@postgres:5432/openanalytics
-      REALTIME_CACHE_REDIS_URL: redis://:kzT2QoPyotA4UproAJnnlS6fIO35qAGP@valkey-realtime:6379
+      DATABASE_URL: postgres://openanalytics:19RDvw2pCNJ1NkBoeONtavaCjuhWJvw4@postgres:5432/openanalytics
+      REALTIME_CACHE_REDIS_URL: redis://:GBWKOcYPJjg10JTcYBWNVzUeUeh15t11@valkey-realtime:6379
       QUERY_GATEWAY_URL: http://gateway:8081
       AUTH_BASE_URL: https://localhost
       APP_BASE_URL: https://localhost
       COLLECTOR_BASE_URL: https://localhost
       AUTH_TRUSTED_ORIGINS: https://localhost
       PRODUCT_NAME: Open Analytics
-      AUTH_SECRET: DJWR1kivlv5oZYhka7qWFgSKzT0v1WJXfUcHdcGaz5DL+oPfIj1YX0DcPYuKl68vNZpPAIrXxKoUQu9LKpRYhg==
-      TRIAL_IDENTITY_SECRET: 8F3TNCsg2g7yBuqQfYLIE4diJbuKjK5UBXwBagu5lCUBnKVGjPu2czPdXcbk6prJJkmGDSJGbufoeGEtK2zd9g==
-      CREDENTIAL_SOURCE_SECRET: 4WKyfI+EbmjmUDaDI/pe/FxiTHYR3C2XZVn1PIIyzjodNIMsJvSL50rPCIHTzusW/F2R5rUOpMRNBF+3+7gnww==
+      AUTH_SECRET: DsUTpNoMSjjlSXP+wFkXMitLY01R8EGpHTMV7eZPRSF3lwoeKjlFpWPQQbAnbkO98T0Gp9Bmjav8vNRwaEm1IQ==
+      TRIAL_IDENTITY_SECRET: Orv8p+BB2+FdHbckw5wBL6pbJwo2N7SZzFfVVCKDkGpi6Xk1XOWW2AGKrdNSG1+p2r7JnPg61UdqbCZD5Ovc8g==
+      CREDENTIAL_SOURCE_SECRET: FCZ2+vIFfXawrOML1NMnTaP1CFzoRZhL6oo3Lnz8l8l1crsIU+Nx1zmZM2sPEeMCw5T46ayr5XoXdIK7vE3W0A==
       OA_CREDENTIAL_KEYRING_FILE: /keyring/credential-keyring.json
       QUERY_SIGNING_KEY_ID: oa-selfhost-1
       AUTH_PASSWORD_SIGNIN: enabled
@@ -218,10 +218,10 @@ services:
       ENVIRONMENT: production
       LOG_LEVEL: info
       PORT: '8083'
-      DATABASE_URL: postgres://openanalytics:KM6ifxFABAuxcYICUPu4ztVfAcd01S38@postgres:5432/openanalytics
-      EVENT_STREAM_REDIS_URL: redis://:2ZvPl4EgP5DnGJQ8PMvTUUzeBbGf7eVf@valkey-queue:6379
-      REALTIME_CACHE_REDIS_URL: redis://:kzT2QoPyotA4UproAJnnlS6fIO35qAGP@valkey-realtime:6379
-      ANONYMOUS_IDENTITY_SECRET: ISU96X+TIz3BuOlcpVIK+ew0/zPp0LyYM0oVvzFYl74PZF6cBubklVuQpFFRp9DyWD65VgObIwNU8zC+qo3uBA==
+      DATABASE_URL: postgres://openanalytics:19RDvw2pCNJ1NkBoeONtavaCjuhWJvw4@postgres:5432/openanalytics
+      EVENT_STREAM_REDIS_URL: redis://:tf6Cm3IhgSEKzecjxqwpMtW5LZL9ftJk@valkey-queue:6379
+      REALTIME_CACHE_REDIS_URL: redis://:GBWKOcYPJjg10JTcYBWNVzUeUeh15t11@valkey-realtime:6379
+      ANONYMOUS_IDENTITY_SECRET: mYNvAmS+leBzKmIb1V0n9ly9Dq5UuRs+GYqSN5Ys45jZ6c8pyD2qM2fpe/YQnmfhxSbg93BuQqfbv7suAk/aAw==
       ANONYMOUS_IDENTITY_KEY_VERSION: '1'
       GEOIP_DB_PATH: /geoip/dbip-city-lite.mmdb
     volumes:
@@ -246,7 +246,7 @@ services:
       ENVIRONMENT: production
       LOG_LEVEL: info
       PORT: '8084'
-      REALTIME_CACHE_REDIS_URL: redis://:kzT2QoPyotA4UproAJnnlS6fIO35qAGP@valkey-realtime:6379
+      REALTIME_CACHE_REDIS_URL: redis://:GBWKOcYPJjg10JTcYBWNVzUeUeh15t11@valkey-realtime:6379
       REALTIME_TOKEN_VERIFY_KEY_FILE: /keys/realtime.public.pem
     volumes:
     - keys-realtime:/keys:ro
@@ -266,16 +266,16 @@ services:
       ENVIRONMENT: production
       LOG_LEVEL: info
       PORT: '8085'
-      DATABASE_URL: postgres://openanalytics:KM6ifxFABAuxcYICUPu4ztVfAcd01S38@postgres:5432/openanalytics
-      EVENT_STREAM_REDIS_URL: redis://:2ZvPl4EgP5DnGJQ8PMvTUUzeBbGf7eVf@valkey-queue:6379
-      REALTIME_CACHE_REDIS_URL: redis://:kzT2QoPyotA4UproAJnnlS6fIO35qAGP@valkey-realtime:6379
+      DATABASE_URL: postgres://openanalytics:19RDvw2pCNJ1NkBoeONtavaCjuhWJvw4@postgres:5432/openanalytics
+      EVENT_STREAM_REDIS_URL: redis://:tf6Cm3IhgSEKzecjxqwpMtW5LZL9ftJk@valkey-queue:6379
+      REALTIME_CACHE_REDIS_URL: redis://:GBWKOcYPJjg10JTcYBWNVzUeUeh15t11@valkey-realtime:6379
       CLICKHOUSE_URL: http://clickhouse:8123
       CLICKHOUSE_DB: analytics
       CLICKHOUSE_INGEST_USER: oa_ingest
-      CLICKHOUSE_INGEST_PASSWORD: f4n8CpM59UeAnZfWNZUsUqyO38PJGONL
+      CLICKHOUSE_INGEST_PASSWORD: yaHmweYt8DoVJUJzpPQr74sPlkj0witn
       CLICKHOUSE_MAINTENANCE_USER: oa_maintenance
-      CLICKHOUSE_MAINTENANCE_PASSWORD: Zu4f8uBLzLZ7Em6bwtbt1TzncizD44Jo
-      ANONYMOUS_IDENTITY_SECRET: ISU96X+TIz3BuOlcpVIK+ew0/zPp0LyYM0oVvzFYl74PZF6cBubklVuQpFFRp9DyWD65VgObIwNU8zC+qo3uBA==
+      CLICKHOUSE_MAINTENANCE_PASSWORD: o7LzpEnW3ZWyOApN6282oYmDVS1ioWoP
+      ANONYMOUS_IDENTITY_SECRET: mYNvAmS+leBzKmIb1V0n9ly9Dq5UuRs+GYqSN5Ys45jZ6c8pyD2qM2fpe/YQnmfhxSbg93BuQqfbv7suAk/aAw==
       ANONYMOUS_IDENTITY_KEY_VERSION: '1'
       OA_CREDENTIAL_KEYRING_FILE: /keyring/credential-keyring.json
       PRODUCT_NAME: Open Analytics
@@ -371,7 +371,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.5.0"
-  update_at: "2026-12-16"
+  update_at: "2026-12-17"
   website: https://getopen.so
   repo: https://github.com/OpenLabs-so/openanalytics
   docs: https://github.com/OpenLabs-so/openanalytics/blob/main/infra/selfhost/DOKPLOY.md
