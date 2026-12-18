@@ -6,7 +6,7 @@ services:
     expose:
     - '8888'
     environment:
-    - DATABASE_URL=postgresql://hatchet:swiHcNU7ewnaV2fky2cd6t5XLMdHbRV1@postgres:5432/hatchet
+    - DATABASE_URL=postgresql://hatchet:sPxWIa77rCOw36CYpZs9n3649pYpqXWX@postgres:5432/hatchet
     - SERVER_GRPC_BIND_ADDRESS=0.0.0.0
     - SERVER_GRPC_INSECURE=true
     - SERVER_URL=http://localhost
@@ -24,7 +24,7 @@ services:
     command: postgres -c max_connections=200
     environment:
     - POSTGRES_USER=hatchet
-    - POSTGRES_PASSWORD=swiHcNU7ewnaV2fky2cd6t5XLMdHbRV1
+    - POSTGRES_PASSWORD=sPxWIa77rCOw36CYpZs9n3649pYpqXWX
     - POSTGRES_DB=hatchet
     volumes:
     - hatchet-data:/var/lib/postgresql/data
@@ -59,7 +59,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.120.24"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://hatchet.run
   repo: https://github.com/hatchet-dev/hatchet
   docs: https://docs.hatchet.run

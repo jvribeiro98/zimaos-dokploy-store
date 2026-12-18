@@ -7,8 +7,8 @@ services:
       postgres:
         condition: service_healthy
     environment:
-    - PBW_ENCRYPTION_KEY=7LuGS4Xtfk7kc5Bu57Mr9VzFvkV5VPvRkJjW9lsQzUQ=
-    - PBW_POSTGRES_CONN_STRING=postgresql://postgres:cj0TfJCfQjPCMDJ5CwV7vA3niPMpBCHk@postgres:5432/pgbackweb?sslmode=disable
+    - PBW_ENCRYPTION_KEY=gP3iJZ/7kZZAETO/TezpVm54A72xee9wx0nIqNy2DKw=
+    - PBW_POSTGRES_CONN_STRING=postgresql://postgres:zrf9uZapwcMIC6NDAfoj9YbRvvRFI1Zk@postgres:5432/pgbackweb?sslmode=disable
     volumes:
     - backups:/backups
     expose:
@@ -23,7 +23,7 @@ services:
     environment:
     - POSTGRES_USER=postgres
     - POSTGRES_DB=pgbackweb
-    - POSTGRES_PASSWORD=cj0TfJCfQjPCMDJ5CwV7vA3niPMpBCHk
+    - POSTGRES_PASSWORD=zrf9uZapwcMIC6NDAfoj9YbRvvRFI1Zk
     volumes:
     - pgdata:/var/lib/postgresql
     healthcheck:
@@ -58,7 +58,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.5.2"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://github.com/eduardolat/pgbackweb
   repo: https://github.com/eduardolat/pgbackweb
   docs: https://github.com/eduardolat/pgbackweb#readme

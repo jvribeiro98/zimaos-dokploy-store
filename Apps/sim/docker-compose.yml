@@ -5,13 +5,13 @@ services:
     restart: unless-stopped
     environment:
     - NODE_ENV=production
-    - DATABASE_URL=postgresql://postgres:gIy7JLTI527tFS8crlr2ewHYVmmBErWw@db:5432/simstudio
+    - DATABASE_URL=postgresql://postgres:yBlb2SxRq2pUBizaLPi2bivVtOIatGbS@db:5432/simstudio
     - BETTER_AUTH_URL=http://localhost
     - NEXT_PUBLIC_APP_URL=http://localhost
-    - BETTER_AUTH_SECRET=yiHvW3uPOHHQ0N0YVyzbmPYzuiBt9Hn9
-    - ENCRYPTION_KEY=33a1818ccff788f87798525d141bd499200bf4b6aee13ee14d1c5fae7380a2df7d878a2584d6ab5293d6fd88f504a42eec097ecee26a809164b2215b0f3e25e5
-    - API_ENCRYPTION_KEY=f8fa35362f9b212f731f17afbbe607beb0cd3a2793872a370898e866053896a79b497bb14efb4a4e56bfa899f9893135c34365ea70cb2bdac26500b7c295f7f1
-    - INTERNAL_API_SECRET=iCkAI7gbeJguxbrdZmDpwuZhV1eUbrHu
+    - BETTER_AUTH_SECRET=U5VVUI3DbL9wymBuInywpMxXtkRaTmtx
+    - ENCRYPTION_KEY=4532d46763bb03f95d25626e01f2acb091f2d07329ada1b86831d49939d5091604a7231af36001099505c4f8f1419d33cd63fa00653da27fab9058c442ddaec5
+    - API_ENCRYPTION_KEY=741fd0a83681fcfb17f87918b74e30c1b5b54ae2592b7edfe71160b700cf7a87c05cf92c7feb115764cf6ae5d760ed68b1a42461a0ffec5185795221fa1eb6cf
+    - INTERNAL_API_SECRET=vSPAtVwWZzvfmgjPXBD5pfGLkuxEDBjf
     - SOCKET_SERVER_URL=http://realtime:3002
     depends_on:
       db:
@@ -39,11 +39,11 @@ services:
     restart: unless-stopped
     environment:
     - NODE_ENV=production
-    - DATABASE_URL=postgresql://postgres:gIy7JLTI527tFS8crlr2ewHYVmmBErWw@db:5432/simstudio
+    - DATABASE_URL=postgresql://postgres:yBlb2SxRq2pUBizaLPi2bivVtOIatGbS@db:5432/simstudio
     - NEXT_PUBLIC_APP_URL=http://localhost
     - BETTER_AUTH_URL=http://localhost
-    - BETTER_AUTH_SECRET=yiHvW3uPOHHQ0N0YVyzbmPYzuiBt9Hn9
-    - INTERNAL_API_SECRET=iCkAI7gbeJguxbrdZmDpwuZhV1eUbrHu
+    - BETTER_AUTH_SECRET=U5VVUI3DbL9wymBuInywpMxXtkRaTmtx
+    - INTERNAL_API_SECRET=vSPAtVwWZzvfmgjPXBD5pfGLkuxEDBjf
     depends_on:
       db:
         condition: service_healthy
@@ -61,7 +61,7 @@ services:
     image: ghcr.io/simstudioai/migrations:latest
     working_dir: /app/packages/db
     environment:
-    - DATABASE_URL=postgresql://postgres:gIy7JLTI527tFS8crlr2ewHYVmmBErWw@db:5432/simstudio
+    - DATABASE_URL=postgresql://postgres:yBlb2SxRq2pUBizaLPi2bivVtOIatGbS@db:5432/simstudio
     depends_on:
       db:
         condition: service_healthy
@@ -75,7 +75,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=gIy7JLTI527tFS8crlr2ewHYVmmBErWw
+    - POSTGRES_PASSWORD=yBlb2SxRq2pUBizaLPi2bivVtOIatGbS
     - POSTGRES_DB=simstudio
     volumes:
     - postgres_data:/var/lib/postgresql/data
@@ -108,7 +108,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://sim.ai
   repo: https://github.com/simstudioai/sim
   docs: https://docs.sim.ai

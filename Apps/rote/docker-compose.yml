@@ -4,7 +4,7 @@ services:
     image: rabithua/rote-backend:${IMAGE_TAG:-latest}
     pull_policy: always
     environment:
-      POSTGRESQL_URL: postgresql://rote:BhZuums5D1Z0rdRliTrPEHDGKtaYOdjU@rote-postgres:5432/rote
+      POSTGRESQL_URL: postgresql://rote:8TOKbfWH7cY4dqjAIpqB0dS42LaiVg0E@rote-postgres:5432/rote
     depends_on:
       rote-postgres:
         condition: service_healthy
@@ -30,7 +30,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: rote
-      POSTGRES_PASSWORD: BhZuums5D1Z0rdRliTrPEHDGKtaYOdjU
+      POSTGRES_PASSWORD: 8TOKbfWH7cY4dqjAIpqB0dS42LaiVg0E
       POSTGRES_DB: rote
     volumes:
     - rote-postgres-data:/var/lib/postgresql/data
@@ -65,7 +65,7 @@ x-casaos:
   - amd64
   - arm64
   version: "-latest}"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://rote.ink
   repo: https://github.com/Rabithua/Rote
   docs: https://github.com/Rabithua/Rote/tree/main/doc/userguide

@@ -7,14 +7,14 @@ services:
       DATASOURCES_DEFAULT_HOST: mariadb
       DATASOURCES_DEFAULT_PORT: '3306'
       DATASOURCES_DEFAULT_USERNAME: passbolt
-      DATASOURCES_DEFAULT_PASSWORD: KKqZMIotA9ZBXwyDFqCmVPUFxGhLLGwB
+      DATASOURCES_DEFAULT_PASSWORD: rITkRcbXkvxZBsuAj6FHA4gob9Q8Gspu
       DATASOURCES_DEFAULT_DATABASE: passbolt
       PASSBOLT_PLUGINS_JWT_AUTHENTICATION_ENABLED: 'true'
       EMAIL_DEFAULT_FROM: passbolt@localhost
       EMAIL_TRANSPORT_DEFAULT_HOST: smtp.example.com
       EMAIL_TRANSPORT_DEFAULT_PORT: '587'
       EMAIL_TRANSPORT_DEFAULT_USERNAME: noreply@example.com
-      EMAIL_TRANSPORT_DEFAULT_PASSWORD: ZjiqdizO59Ogn5nS
+      EMAIL_TRANSPORT_DEFAULT_PASSWORD: XMzkwbfLMYLntVJb
       EMAIL_TRANSPORT_DEFAULT_TLS: 'true'
     volumes:
     - gpg_volume:/etc/passbolt/gpg
@@ -46,10 +46,10 @@ services:
   mariadb:
     image: mariadb:11
     environment:
-      MARIADB_ROOT_PASSWORD: HppD994kNxYfHu5valM6mFh56durrbmT
+      MARIADB_ROOT_PASSWORD: 7cF9qb03sNsHH76haZcT586PjvU2TFrP
       MARIADB_DATABASE: passbolt
       MARIADB_USER: passbolt
-      MARIADB_PASSWORD: KKqZMIotA9ZBXwyDFqCmVPUFxGhLLGwB
+      MARIADB_PASSWORD: rITkRcbXkvxZBsuAj6FHA4gob9Q8Gspu
     volumes:
     - passbolt_mariadb_data:/var/lib/mysql
     healthcheck:
@@ -89,7 +89,7 @@ x-casaos:
   - amd64
   - arm64
   version: "latest-ce"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://www.passbolt.com/
   repo: https://github.com/passbolt/passbolt_api
   docs: https://www.passbolt.com/docs/

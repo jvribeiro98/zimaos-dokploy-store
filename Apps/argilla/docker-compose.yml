@@ -8,10 +8,10 @@ services:
     environment:
     - ARGILLA_HOME_PATH=/var/lib/argilla
     - ARGILLA_ELASTICSEARCH=http://argilla-elasticsearch:9200
-    - ARGILLA_DATABASE_URL=postgresql+asyncpg://postgres:qfij5gqd85WC4Mj5@argilla-db:5432/argilla
-    - ARGILLA_REDIS_URL=redis://:2SLOdeQyRWGgDJnm@argilla-redis:6379/0
+    - ARGILLA_DATABASE_URL=postgresql+asyncpg://postgres:hBFQFU6zh54reRk0@argilla-db:5432/argilla
+    - ARGILLA_REDIS_URL=redis://:zkE3UWj5bbV5iaDH@argilla-redis:6379/0
     - USERNAME=admin
-    - PASSWORD=xdPh30yA
+    - PASSWORD=OFCVNG8y
     - API_KEY=argilla.apikey
     - WORKSPACE=default
     volumes:
@@ -31,8 +31,8 @@ services:
     - BACKGROUND_NUM_WORKERS=2
     - ARGILLA_HOME_PATH=/var/lib/argilla
     - ARGILLA_ELASTICSEARCH=http://argilla-elasticsearch:9200
-    - ARGILLA_DATABASE_URL=postgresql+asyncpg://postgres:qfij5gqd85WC4Mj5@argilla-db:5432/argilla
-    - ARGILLA_REDIS_URL=redis://:2SLOdeQyRWGgDJnm@argilla-redis:6379/0
+    - ARGILLA_DATABASE_URL=postgresql+asyncpg://postgres:hBFQFU6zh54reRk0@argilla-db:5432/argilla
+    - ARGILLA_REDIS_URL=redis://:zkE3UWj5bbV5iaDH@argilla-redis:6379/0
     volumes:
     - argilladata:/var/lib/argilla
     command: python -m argilla_server worker --num-workers ${BACKGROUND_NUM_WORKERS}
@@ -57,7 +57,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=qfij5gqd85WC4Mj5
+    - POSTGRES_PASSWORD=hBFQFU6zh54reRk0
     - POSTGRES_DB=argilla
     volumes:
     - dbdata:/var/lib/postgresql/data
@@ -65,7 +65,7 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
     environment:
-    - REDIS_PASSWORD=2SLOdeQyRWGgDJnm
+    - REDIS_PASSWORD=zkE3UWj5bbV5iaDH
     command: redis-server --requirepass ${REDIS_PASSWORD}
     volumes:
     - redisdata:/data
@@ -95,7 +95,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://www.argilla.io/
   repo: https://github.com/argilla-io/argilla
   docs: https://docs.argilla.io/

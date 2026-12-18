@@ -6,11 +6,11 @@ services:
     expose:
     - 3333
     environment:
-    - DATABASE_URL=postgresql://ghostfolio:W9BJYYqrQUaaOugpa6vWM2YE@ghostfolio-db:5432/ghostfolio?sslmode=disable
+    - DATABASE_URL=postgresql://ghostfolio:b1F0Q63NqD5EC4jVkAYi4kjl@ghostfolio-db:5432/ghostfolio?sslmode=disable
     - REDIS_HOST=ghostfolio-redis
     - REDIS_PORT=6379
-    - ACCESS_TOKEN_SALT=TTfDVtYXuRBr4lqklbw2nop+ej9TdSOVjMhSygfC3aY=
-    - JWT_SECRET_KEY=x74X7qPm26/x8FLBfDECd/R4sNo9ZJhoe2LskTFdOmM=
+    - ACCESS_TOKEN_SALT=dofpd2ubvF3fvUdn50VVGOxDg9mIQYzwcIzPBjnA+oA=
+    - JWT_SECRET_KEY=JDp+dRerZ7JN3NXg2rEuj50WVuC4DR+XkfW0G5d8vhM=
     depends_on:
     - ghostfolio-db
     - ghostfolio-redis
@@ -24,7 +24,7 @@ services:
     environment:
     - POSTGRES_DB=ghostfolio
     - POSTGRES_USER=ghostfolio
-    - POSTGRES_PASSWORD=W9BJYYqrQUaaOugpa6vWM2YE
+    - POSTGRES_PASSWORD=b1F0Q63NqD5EC4jVkAYi4kjl
     volumes:
     - db_data:/var/lib/postgresql/data
   ghostfolio-redis:
@@ -57,7 +57,7 @@ x-casaos:
   - amd64
   - arm64
   version: "3.100.0"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://ghostfol.io
   repo: https://github.com/ghostfolio/ghostfolio
   docs: https://ghostfol.io/en/resources

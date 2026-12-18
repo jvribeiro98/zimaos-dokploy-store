@@ -4,8 +4,8 @@ services:
     image: blinkospace/blinko:1.6.3
     environment:
       NODE_ENV: production
-      NEXTAUTH_SECRET: cstRDvVbyW2VfIspAmWMchyFTxyOyDFh
-      DATABASE_URL: postgresql://postgres:5SVWaNQeOirvm7xx78vzd6rxY2ZrHEOq@blinko-postgres:5432/postgres
+      NEXTAUTH_SECRET: WgHRrpwpxnxbPeY2tKWmr9mxJFVWMra0
+      DATABASE_URL: postgresql://postgres:rOZwAOFT6sY0jQeq2dfgkTZnkg73Vzux@blinko-postgres:5432/postgres
       NEXTAUTH_URL: http://localhost
       NEXT_PUBLIC_BASE_URL: http://localhost
     depends_on:
@@ -28,7 +28,7 @@ services:
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 5SVWaNQeOirvm7xx78vzd6rxY2ZrHEOq
+      POSTGRES_PASSWORD: rOZwAOFT6sY0jQeq2dfgkTZnkg73Vzux
       TZ: Asia/Shanghai
     volumes:
     - blinko-db:/var/lib/postgresql/data
@@ -65,7 +65,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.6.3"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://blinko.space/
   repo: https://github.com/blinkospace/blinko
   docs: https://docs.blinko.space/

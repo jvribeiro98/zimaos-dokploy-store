@@ -25,7 +25,7 @@ services:
     environment:
     - BACKEND_PORT=8201
     - GIN_MODE=release
-    - JWT_SECRET=Idugch06cGMbleQCofbxMpbDedeVL2slTJ5EknCCqhTgcQVfQQzUkEMA4a1HPZSV
+    - JWT_SECRET=UwGM7JOEywCOk6PjL1qRyM0bn3Vs36wwVae64015mqsbBIRtoNPkkIez097Vgfex
     - COOKIE_DOMAIN=localhost
     - FRONTEND_URL=https://localhost
     - ALLOW_UNSECURE=false
@@ -35,13 +35,13 @@ services:
     - DATABASE_PORT=3306
     - DATABASE_NAME=alexandrie
     - DATABASE_USER=alexandrie
-    - DATABASE_PASSWORD=mIEv7883oa05Q7GCYJahD7XzRtYVzLI6
+    - DATABASE_PASSWORD=Dx3GC4bqqAfULawYybMo9aSQwMrdLqPk
     - MINIO_ENDPOINT=rustfs:9000
     - MINIO_PUBLIC_URL=https://localhost
     - MINIO_SECURE=false
     - MINIO_INSECURE_TLS=false
     - MINIO_ACCESSKEY=alexandrie-key
-    - MINIO_SECRETKEY=ayqEiCTXBs5OHvvuoQzsrsDdvSOO7rvN
+    - MINIO_SECRETKEY=DNqhuzbefiOjH9c33l45yIaiQGGDZ1bE
     - MINIO_BUCKET=alexandrie
     - SMTP_HOST=
     - SMTP_MAIL=
@@ -58,10 +58,10 @@ services:
     image: mysql:8.0
     restart: unless-stopped
     environment:
-    - MYSQL_ROOT_PASSWORD=buKNhWYMUWIW52NYmBT3RrK5CqrfP4Ot
+    - MYSQL_ROOT_PASSWORD=wNeCxGhf1ywkigtpw9nzb0qaIPR4fKj2
     - MYSQL_DATABASE=alexandrie
     - MYSQL_USER=alexandrie
-    - MYSQL_PASSWORD=mIEv7883oa05Q7GCYJahD7XzRtYVzLI6
+    - MYSQL_PASSWORD=Dx3GC4bqqAfULawYybMo9aSQwMrdLqPk
     volumes:
     - mysql_data:/var/lib/mysql
     expose:
@@ -79,7 +79,7 @@ services:
     restart: unless-stopped
     environment:
     - RUSTFS_ACCESS_KEY=alexandrie-key
-    - RUSTFS_SECRET_KEY=ayqEiCTXBs5OHvvuoQzsrsDdvSOO7rvN
+    - RUSTFS_SECRET_KEY=DNqhuzbefiOjH9c33l45yIaiQGGDZ1bE
     - RUSTFS_CONSOLE_ENABLE=false
     - RUSTFS_LOG_LEVEL=info
     expose:
@@ -120,7 +120,7 @@ x-casaos:
   - amd64
   - arm64
   version: "8.14.4"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://alexandrie-hub.fr
   repo: https://github.com/Smaug6739/Alexandrie
   docs: https://alexandrie-hub.fr

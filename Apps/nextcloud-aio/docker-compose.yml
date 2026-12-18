@@ -10,7 +10,7 @@ services:
     - MYSQL_HOST=nextcloud_db
     - MYSQL_DATABASE=nextcloud
     - MYSQL_USER=nextcloud
-    - MYSQL_PASSWORD=dcSQAKCk8BCyzJ4i6yJ6HdbLNd1etgX9
+    - MYSQL_PASSWORD=6kliEy60z6CKImwaWKqD9aUCnfrRwOYN
     depends_on:
     - nextcloud_db
     - nextcloud_redis
@@ -27,7 +27,7 @@ services:
     - MYSQL_HOST=nextcloud_db
     - MYSQL_DATABASE=nextcloud
     - MYSQL_USER=nextcloud
-    - MYSQL_PASSWORD=dcSQAKCk8BCyzJ4i6yJ6HdbLNd1etgX9
+    - MYSQL_PASSWORD=6kliEy60z6CKImwaWKqD9aUCnfrRwOYN
     entrypoint: /cron.sh
     depends_on:
     - nextcloud_db
@@ -38,10 +38,10 @@ services:
     volumes:
     - nextcloud_db_data:/var/lib/mysql
     environment:
-    - MYSQL_ROOT_PASSWORD=Eu2GZpfUERt8u9bJ2VIhqOTABykYO9FZ
+    - MYSQL_ROOT_PASSWORD=ySGW1RQIGdGpAlsWaqCe86STMSppQllY
     - MYSQL_DATABASE=nextcloud
     - MYSQL_USER=nextcloud
-    - MYSQL_PASSWORD=dcSQAKCk8BCyzJ4i6yJ6HdbLNd1etgX9
+    - MYSQL_PASSWORD=6kliEy60z6CKImwaWKqD9aUCnfrRwOYN
   nextcloud_redis:
     image: redis:alpine
     restart: always
@@ -70,7 +70,7 @@ x-casaos:
   - amd64
   - arm64
   version: "33.0.6"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://nextcloud.com/
   repo: https://github.com/nextcloud/docker
   docs: https://docs.nextcloud.com/

@@ -22,9 +22,9 @@ services:
     - 3001
     environment:
       APP_URL: http://localhost
-      DATABASE_URL: postgresql://cachkey:8c93790d9eba871b77ab70fb9242f654a8a8e73958696ba276fd3fabc1b307d4@postgres:5432/cachkey
-      BETTER_AUTH_SECRET: PPAkeERHg+FFDeESAPArH/YJGjs+njaobilDq2wWoUpyMhImSQLE0VxSheBcOQp0
-      ENCRYPTION_KEY: BgkTDYRcGcUxvRkEXtmsCZXxircd9su9g2yxaZrrjzk=
+      DATABASE_URL: postgresql://cachkey:4fdc6a3ba54afa821fb25ba1de9c80f63739328f4d052af4977f4943a91ec9cc@postgres:5432/cachkey
+      BETTER_AUTH_SECRET: Pzk6KBO7QipWLnRogwFERzwW8/EggEX906wobemwRjeMZXhP4Z63VyI4q+fl0YfP
+      ENCRYPTION_KEY: rASniX60VLx7d1hifVKGK7W4GCovWR3oRp7h4VsARGQ=
       EMAIL_PROVIDER: smtp
       EMAIL_FROM: Cachkey <no-reply@example.com>
       SMTP_HOST: ''
@@ -41,7 +41,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: cachkey
-      POSTGRES_PASSWORD: 8c93790d9eba871b77ab70fb9242f654a8a8e73958696ba276fd3fabc1b307d4
+      POSTGRES_PASSWORD: 4fdc6a3ba54afa821fb25ba1de9c80f63739328f4d052af4977f4943a91ec9cc
       POSTGRES_DB: cachkey
     volumes:
     - postgres-data:/var/lib/postgresql/data
@@ -75,7 +75,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.2.0"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://github.com/Joyboy-dy/cachkey
   repo: https://github.com/Joyboy-dy/cachkey
   docs: https://github.com/Joyboy-dy/cachkey/tree/main/docs

@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: db-airbyte
       POSTGRES_USER: airbyte
-      POSTGRES_PASSWORD: QNdf4FjE246zhgcih0ZluFPHHogWyIyc
+      POSTGRES_PASSWORD: q9GirIHDEmqE53Vh693O0YM2xFZSiC2m
       PGDATA: /var/lib/postgresql/data/pgdata
     healthcheck:
       test:
@@ -30,7 +30,7 @@ services:
       \ \\\n  -s3 -s3.port=9000 -s3.config=/etc/seaweedfs/s3.json\n"
     environment:
       MINIO_ROOT_USER: minio
-      MINIO_ROOT_PASSWORD: yUXovk651ojdQcuHX2Bnd0fAOH9Od6Bw
+      MINIO_ROOT_PASSWORD: qgpfQBwykE9T7dHE8QDJ1LIYNxZTWnvH
     volumes:
     - minio-data:/storage
     restart: unless-stopped
@@ -63,7 +63,7 @@ services:
       DB_PORT: '5432'
       POSTGRES_SEEDS: db
       POSTGRES_USER: airbyte
-      POSTGRES_PWD: QNdf4FjE246zhgcih0ZluFPHHogWyIyc
+      POSTGRES_PWD: q9GirIHDEmqE53Vh693O0YM2xFZSiC2m
       POSTGRES_TLS_ENABLED: 'false'
       POSTGRES_TLS_DISABLE_HOST_VERIFICATION: 'false'
       SQL_TLS_ENABLED: 'false'
@@ -145,14 +145,14 @@ services:
     - /bin/sh
     - /scripts/bootstrap-k3s.sh
     environment:
-      AIRBYTE_ADMIN_PASSWORD: CDg5v5WoHjhkpJ0WHoEPpfbYPXD11y4e
-      AIRBYTE_ADMIN_CLIENT_ID: 2UF7Pq5SoXnQFQRzmCFx50YL7AG2tMYe
-      AIRBYTE_ADMIN_CLIENT_SECRET: aDKHbc3mp5cVYw3gtG9sysZ1O7bOnGdA
-      AIRBYTE_JWT_SIGNATURE_SECRET: 5BpBrq1Bu8xYonK7fIXrRunJSTf2QBAD
+      AIRBYTE_ADMIN_PASSWORD: s0XGCQY6872TmGl34hKQyBZgt01KtD3M
+      AIRBYTE_ADMIN_CLIENT_ID: 4i7VYUdFeaMDhKrpZpBYXACAiJVBL1ID
+      AIRBYTE_ADMIN_CLIENT_SECRET: 3caChQFYCF9OsZXZ3ygBrVTfwNxUhOyJ
+      AIRBYTE_JWT_SIGNATURE_SECRET: 9VdkoSGCzYd9rwQiSqJLv8uJqpDAoQaV
       DATABASE_USER: airbyte
-      DATABASE_PASSWORD: QNdf4FjE246zhgcih0ZluFPHHogWyIyc
+      DATABASE_PASSWORD: q9GirIHDEmqE53Vh693O0YM2xFZSiC2m
       MINIO_ROOT_USER: minio
-      MINIO_ROOT_PASSWORD: yUXovk651ojdQcuHX2Bnd0fAOH9Od6Bw
+      MINIO_ROOT_PASSWORD: qgpfQBwykE9T7dHE8QDJ1LIYNxZTWnvH
     volumes:
     - k3s-kubeconfig:/kube
     - /DATA/AppData/$AppID/config/k3s-resources.yaml:/config/k3s-resources.yaml:ro
@@ -195,7 +195,7 @@ services:
       DATABASE_URL: jdbc:postgresql://db:5432/db-airbyte
       CONFIG_DATABASE_REPLICA_URL: jdbc:postgresql://db:5432/db-airbyte
       CONFIG_DATABASE_REPLICA_USER: airbyte
-      CONFIG_DATABASE_REPLICA_PASSWORD: QNdf4FjE246zhgcih0ZluFPHHogWyIyc
+      CONFIG_DATABASE_REPLICA_PASSWORD: q9GirIHDEmqE53Vh693O0YM2xFZSiC2m
       AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
       AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
       AB_INSTANCE_ADMIN_PASSWORD: ${AIRBYTE_ADMIN_PASSWORD:?Set AIRBYTE_ADMIN_PASSWORD in .env}
@@ -239,7 +239,7 @@ services:
       DATABASE_URL: jdbc:postgresql://db:5432/db-airbyte
       CONFIG_DATABASE_REPLICA_URL: jdbc:postgresql://db:5432/db-airbyte
       CONFIG_DATABASE_REPLICA_USER: airbyte
-      CONFIG_DATABASE_REPLICA_PASSWORD: QNdf4FjE246zhgcih0ZluFPHHogWyIyc
+      CONFIG_DATABASE_REPLICA_PASSWORD: q9GirIHDEmqE53Vh693O0YM2xFZSiC2m
       AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
       AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
       AB_INSTANCE_ADMIN_PASSWORD: ${AIRBYTE_ADMIN_PASSWORD:?Set AIRBYTE_ADMIN_PASSWORD in .env}
@@ -304,7 +304,7 @@ services:
       DATABASE_URL: jdbc:postgresql://db:5432/db-airbyte
       CONFIG_DATABASE_REPLICA_URL: jdbc:postgresql://db:5432/db-airbyte
       CONFIG_DATABASE_REPLICA_USER: airbyte
-      CONFIG_DATABASE_REPLICA_PASSWORD: QNdf4FjE246zhgcih0ZluFPHHogWyIyc
+      CONFIG_DATABASE_REPLICA_PASSWORD: q9GirIHDEmqE53Vh693O0YM2xFZSiC2m
       AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
       AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
       AB_INSTANCE_ADMIN_PASSWORD: ${AIRBYTE_ADMIN_PASSWORD:?Set AIRBYTE_ADMIN_PASSWORD in .env}
@@ -355,7 +355,7 @@ services:
       DATABASE_URL: jdbc:postgresql://db:5432/db-airbyte
       CONFIG_DATABASE_REPLICA_URL: jdbc:postgresql://db:5432/db-airbyte
       CONFIG_DATABASE_REPLICA_USER: airbyte
-      CONFIG_DATABASE_REPLICA_PASSWORD: QNdf4FjE246zhgcih0ZluFPHHogWyIyc
+      CONFIG_DATABASE_REPLICA_PASSWORD: q9GirIHDEmqE53Vh693O0YM2xFZSiC2m
       AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
       AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
       AB_INSTANCE_ADMIN_PASSWORD: ${AIRBYTE_ADMIN_PASSWORD:?Set AIRBYTE_ADMIN_PASSWORD in .env}
@@ -414,7 +414,7 @@ services:
       DATABASE_URL: jdbc:postgresql://db:5432/db-airbyte
       CONFIG_DATABASE_REPLICA_URL: jdbc:postgresql://db:5432/db-airbyte
       CONFIG_DATABASE_REPLICA_USER: airbyte
-      CONFIG_DATABASE_REPLICA_PASSWORD: QNdf4FjE246zhgcih0ZluFPHHogWyIyc
+      CONFIG_DATABASE_REPLICA_PASSWORD: q9GirIHDEmqE53Vh693O0YM2xFZSiC2m
       AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
       AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
       AB_INSTANCE_ADMIN_PASSWORD: ${AIRBYTE_ADMIN_PASSWORD:?Set AIRBYTE_ADMIN_PASSWORD in .env}
@@ -473,7 +473,7 @@ services:
       DATABASE_URL: jdbc:postgresql://db:5432/db-airbyte
       CONFIG_DATABASE_REPLICA_URL: jdbc:postgresql://db:5432/db-airbyte
       CONFIG_DATABASE_REPLICA_USER: airbyte
-      CONFIG_DATABASE_REPLICA_PASSWORD: QNdf4FjE246zhgcih0ZluFPHHogWyIyc
+      CONFIG_DATABASE_REPLICA_PASSWORD: q9GirIHDEmqE53Vh693O0YM2xFZSiC2m
       AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
       AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
       AB_INSTANCE_ADMIN_PASSWORD: ${AIRBYTE_ADMIN_PASSWORD:?Set AIRBYTE_ADMIN_PASSWORD in .env}
@@ -532,7 +532,7 @@ services:
       DATABASE_URL: jdbc:postgresql://db:5432/db-airbyte
       CONFIG_DATABASE_REPLICA_URL: jdbc:postgresql://db:5432/db-airbyte
       CONFIG_DATABASE_REPLICA_USER: airbyte
-      CONFIG_DATABASE_REPLICA_PASSWORD: QNdf4FjE246zhgcih0ZluFPHHogWyIyc
+      CONFIG_DATABASE_REPLICA_PASSWORD: q9GirIHDEmqE53Vh693O0YM2xFZSiC2m
       AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
       AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
       AB_INSTANCE_ADMIN_PASSWORD: ${AIRBYTE_ADMIN_PASSWORD:?Set AIRBYTE_ADMIN_PASSWORD in .env}
@@ -652,7 +652,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.2.0"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://airbyte.com
   repo: https://github.com/airbytehq/airbyte
   docs: https://docs.airbyte.com

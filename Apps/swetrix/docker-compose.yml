@@ -19,7 +19,7 @@ services:
     image: swetrix/swetrix-api:v5.5.4
     restart: unless-stopped
     environment:
-    - SECRET_KEY_BASE=0V/qxKvYDsMx2XhaPay1fHAjByHI207j0KdWjScpIoWydf80T9I6iIYzjXeba5bX
+    - SECRET_KEY_BASE=DAJjhURwwgdLQJlj7hF1ZS1SBJvTjJ5dDk9K4YtVYv5kUkNb/RZMzz8UIvOWbwpr
     - DISABLE_REGISTRATION=false
     - SMTP_HOST=
     - SMTP_PORT=587
@@ -28,12 +28,12 @@ services:
     - FROM_EMAIL=
     - SMTP_MOCK=false
     - REDIS_HOST=redis
-    - REDIS_PASSWORD=dqNXlfCnNRMdtTl432UfJbP7bxYzALw1
+    - REDIS_PASSWORD=Ntqkzi5PxR2w2Fvf68W8NS2En6lazUm8
     - CLICKHOUSE_HOST=http://clickhouse
     - CLICKHOUSE_USER=default
     - CLICKHOUSE_PORT=8123
     - CLICKHOUSE_DATABASE=analytics
-    - CLICKHOUSE_PASSWORD=0Xd3DC3zTwpK97kXb8Po2Hwb7sNY8jCz
+    - CLICKHOUSE_PASSWORD=YtOHFShXTOfxHP4YBNUrCQTXvBo6JPrc
     depends_on:
       redis:
         condition: service_healthy
@@ -53,7 +53,7 @@ services:
     environment:
     - REDIS_PORT=6379
     - REDIS_USER=default
-    - REDIS_PASSWORD=dqNXlfCnNRMdtTl432UfJbP7bxYzALw1
+    - REDIS_PASSWORD=Ntqkzi5PxR2w2Fvf68W8NS2En6lazUm8
     healthcheck:
       test:
       - CMD-SHELL
@@ -68,7 +68,7 @@ services:
     environment:
     - CLICKHOUSE_DB=analytics
     - CLICKHOUSE_USER=default
-    - CLICKHOUSE_PASSWORD=0Xd3DC3zTwpK97kXb8Po2Hwb7sNY8jCz
+    - CLICKHOUSE_PASSWORD=YtOHFShXTOfxHP4YBNUrCQTXvBo6JPrc
     cap_add:
     - SYS_NICE
     ulimits:
@@ -175,7 +175,7 @@ x-casaos:
   - amd64
   - arm64
   version: "5.5.4"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://swetrix.com
   repo: https://github.com/Swetrix/swetrix
   docs: https://swetrix.com/docs/selfhosting/configuring

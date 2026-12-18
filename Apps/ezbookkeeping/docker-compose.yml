@@ -4,10 +4,10 @@ services:
     image: mysql:8.0
     restart: unless-stopped
     environment:
-    - MYSQL_ROOT_PASSWORD=bnlTQrg280GEVh0UvxF9WMXl9OCNKNpC
+    - MYSQL_ROOT_PASSWORD=yTQsmqodkGd9crmLeSaMW1mOFUxe944U
     - MYSQL_DATABASE=ezbookkeeping
     - MYSQL_USER=ezbookkeeping
-    - MYSQL_PASSWORD=Tw3q4d5Wh1Ak0Up2iQvqvpzEXzj77lfO
+    - MYSQL_PASSWORD=gADLvfu1Ek0wFAvniKJ03GtpW6UZTt45
     volumes:
     - mysql-data:/var/lib/mysql
   ezbookkeeping:
@@ -22,9 +22,9 @@ services:
     - EBK_DATABASE_HOST=mysql:3306
     - EBK_DATABASE_NAME=ezbookkeeping
     - EBK_DATABASE_USER=ezbookkeeping
-    - EBK_DATABASE_PASSWD=Tw3q4d5Wh1Ak0Up2iQvqvpzEXzj77lfO
+    - EBK_DATABASE_PASSWD=gADLvfu1Ek0wFAvniKJ03GtpW6UZTt45
     - EBK_LOG_MODE=file
-    - EBK_SECURITY_SECRET_KEY=i36RFn4IkDVkhoahOL4hqtCZWW9iWnlx8rhett9iha7e7UvDzK0LBwcsdxZMgMvR
+    - EBK_SECURITY_SECRET_KEY=OLeTLZOvHlVU19KIH3EAOkKT54x1xrRvVoW6RC6disIyL4Df7jyrjOYp7hENE1mF
     volumes:
     - /etc/localtime:/etc/localtime:ro
     - storage:/ezbookkeeping/storage
@@ -58,7 +58,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://github.com/mayswind/ezbookkeeping
   repo: https://github.com/mayswind/ezbookkeeping
   docs: https://github.com/mayswind/ezbookkeeping

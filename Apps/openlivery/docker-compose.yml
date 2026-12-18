@@ -22,7 +22,7 @@ services:
     environment:
       POSTGRES_DB: openlivery
       POSTGRES_USER: openlivery
-      POSTGRES_PASSWORD: b3b8ab05939a818e89ab7db54de178599fe249a06fd00a09760df18694ad8542406a90ab9d93dc2873367ddf1cb24602
+      POSTGRES_PASSWORD: 068138f4a15b33c7e0fd6a2e729df89d961df2c0a1d589404ac443c10eed1328e694fb8339508cd75b6eed8b1f47a836
     volumes:
     - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -37,10 +37,10 @@ services:
     platform: linux/amd64
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql+psycopg://openlivery:b3b8ab05939a818e89ab7db54de178599fe249a06fd00a09760df18694ad8542406a90ab9d93dc2873367ddf1cb24602@db:5432/openlivery
-      SECRET_KEY: 9e91bc8df82c75628c76220505844f413d2dfc3e6aca98dd9830e99b590d0bb4fd8fb2dd49c52a309d8886853231ccbd68854c546a78eb378586135d57abc1fa
-      ENCRYPTION_KEY: f5cbe55b5031638ae098d5a174b24dbd83a354ec3b6bd038b741ed865928e3ca4348e0dd12d8aedc982b6db617db43c6e72752b7ef04f2c6b7844ea5ecd802a0
-      WHATSAPP_BRIDGE_TOKEN: 187345a044be1ccbb7d7452c036be0c3fe823f4adfebd179b6b2d4554eb491250cb3bbbbc9b173872b67355e341f8d612d94e456c77f03f78369ee4eca4dd1b6
+      DATABASE_URL: postgresql+psycopg://openlivery:068138f4a15b33c7e0fd6a2e729df89d961df2c0a1d589404ac443c10eed1328e694fb8339508cd75b6eed8b1f47a836@db:5432/openlivery
+      SECRET_KEY: e7dde4f7957073ef59908b5a1ccbd030604b3795eb08ef4fd19fc6f17ca0c1cd9152109f80752fe4a4d22986c67d00f9f453edc2be49aa305bdcc549a1d2c2d8
+      ENCRYPTION_KEY: 7c95e19293df84eb59337d1856c00b93577da0b95585c5bcf0b49e5d782555f01556e4d526a053ba963e27cdaa12b6a1b1250eb5f602df08764ad17c74c610e2
+      WHATSAPP_BRIDGE_TOKEN: 372904fc2b83c01cf9e8391001b90eeea7e2fd50a496e46762e8139e88850ba59290ddaf003102c370e7656495dcc9ee9e69dad22e8fa50f390b77c25e15a398
       FRONTEND_URL: http://localhost
       COOKIE_SECURE: 'false'
       COOKIE_SAMESITE: lax
@@ -90,8 +90,8 @@ services:
       BACKEND_URL: http://api:8000
       WHATSAPP_BRIDGE_HOST: 0.0.0.0
       WHATSAPP_BRIDGE_PORT: '3101'
-      WHATSAPP_BRIDGE_TOKEN: 187345a044be1ccbb7d7452c036be0c3fe823f4adfebd179b6b2d4554eb491250cb3bbbbc9b173872b67355e341f8d612d94e456c77f03f78369ee4eca4dd1b6
-      WHATSAPP_STORE_URL: postgres://openlivery:b3b8ab05939a818e89ab7db54de178599fe249a06fd00a09760df18694ad8542406a90ab9d93dc2873367ddf1cb24602@db:5432/openlivery?sslmode=disable&search_path=whatsmeow
+      WHATSAPP_BRIDGE_TOKEN: 372904fc2b83c01cf9e8391001b90eeea7e2fd50a496e46762e8139e88850ba59290ddaf003102c370e7656495dcc9ee9e69dad22e8fa50f390b77c25e15a398
+      WHATSAPP_STORE_URL: postgres://openlivery:068138f4a15b33c7e0fd6a2e729df89d961df2c0a1d589404ac443c10eed1328e694fb8339508cd75b6eed8b1f47a836@db:5432/openlivery?sslmode=disable&search_path=whatsmeow
       WHATSAPP_LOG_LEVEL: silent
     depends_on:
       api:
@@ -129,7 +129,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.4.0"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://www.openlivery.com
   repo: https://github.com/sarrazola/openlivery
   docs: https://github.com/sarrazola/openlivery/blob/main/docs/en/self-hosting.md

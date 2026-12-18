@@ -7,8 +7,8 @@ services:
     - 3000
     environment:
       NEXT_PUBLIC_BASE_URL: https://localhost
-      BETTER_AUTH_SECRET: ulR7HvZrTbeyntNKRFJm6DEiDLSprPOb
-      POSTGRES_URL: postgresql://kan:vV9i05wtioIwQ9lJsICEdTx6DmpK5eBv@postgres:5432/kan_db
+      BETTER_AUTH_SECRET: J2vDsoQS0VB62fABHcb78KJ7htC3Bs6x
+      POSTGRES_URL: postgresql://kan:MrqRgGzXotDZjVcWUS1Eo8MYVLlL1Djp@postgres:5432/kan_db
       NEXT_PUBLIC_ALLOW_CREDENTIALS: 'true'
     depends_on:
       migrate:
@@ -21,7 +21,7 @@ services:
     image: ghcr.io/kanbn/kan-migrate:0.6.0
     restart: 'no'
     environment:
-      POSTGRES_URL: postgresql://kan:vV9i05wtioIwQ9lJsICEdTx6DmpK5eBv@postgres:5432/kan_db
+      POSTGRES_URL: postgresql://kan:MrqRgGzXotDZjVcWUS1Eo8MYVLlL1Djp@postgres:5432/kan_db
     depends_on:
       postgres:
         condition: service_healthy
@@ -31,7 +31,7 @@ services:
     environment:
       POSTGRES_DB: kan_db
       POSTGRES_USER: kan
-      POSTGRES_PASSWORD: vV9i05wtioIwQ9lJsICEdTx6DmpK5eBv
+      POSTGRES_PASSWORD: MrqRgGzXotDZjVcWUS1Eo8MYVLlL1Djp
     volumes:
     - kan_postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -63,7 +63,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.6.0"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://kan.bn/
   repo: https://github.com/kanbn/kan
   docs: https://docs.kan.bn/

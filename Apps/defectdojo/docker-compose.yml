@@ -39,11 +39,11 @@ services:
     - --
     - /entrypoint-uwsgi.sh
     environment:
-    - DD_DATABASE_URL=postgres://defectdojo:bcVxXNUEyV6r5rDApvnSnFPfhqRjj6fI@postgres:5432/defectdojo
+    - DD_DATABASE_URL=postgres://defectdojo:D90AJk8LCID2raLiCPViylhHoHQJ7W72@postgres:5432/defectdojo
     - DD_CELERY_BROKER_URL=redis://valkey:6379/0
     - DD_CACHE_URL=redis://valkey:6379/1
-    - DD_SECRET_KEY=nz4Ai9hXvqqkgMTBzqirWHOvOdPM6PmC85mBMlx2pvYKuzzr45
-    - DD_CREDENTIAL_AES_256_KEY=iyIUQkdjaB6T8gV8AcgohbbuvOt5vw0x
+    - DD_SECRET_KEY=jNRtXXzsxz6pGDZLZQ9X0WCYGN636mIg0OMHNZjJTo0bsbtAF2
+    - DD_CREDENTIAL_AES_256_KEY=DyG0gxRkk4OlW9PhoLDruyEZJu46l55l
     - DD_DEBUG=False
     - DD_ALLOWED_HOSTS=localhost
     - DD_CSRF_TRUSTED_ORIGINS=https://localhost
@@ -67,11 +67,11 @@ services:
     - --
     - /entrypoint-celery-beat.sh
     environment:
-    - DD_DATABASE_URL=postgres://defectdojo:bcVxXNUEyV6r5rDApvnSnFPfhqRjj6fI@postgres:5432/defectdojo
+    - DD_DATABASE_URL=postgres://defectdojo:D90AJk8LCID2raLiCPViylhHoHQJ7W72@postgres:5432/defectdojo
     - DD_CELERY_BROKER_URL=redis://valkey:6379/0
     - DD_CACHE_URL=redis://valkey:6379/1
-    - DD_SECRET_KEY=nz4Ai9hXvqqkgMTBzqirWHOvOdPM6PmC85mBMlx2pvYKuzzr45
-    - DD_CREDENTIAL_AES_256_KEY=iyIUQkdjaB6T8gV8AcgohbbuvOt5vw0x
+    - DD_SECRET_KEY=jNRtXXzsxz6pGDZLZQ9X0WCYGN636mIg0OMHNZjJTo0bsbtAF2
+    - DD_CREDENTIAL_AES_256_KEY=DyG0gxRkk4OlW9PhoLDruyEZJu46l55l
     - DD_CSRF_TRUSTED_ORIGINS=https://localhost
   celeryworker:
     image: defectdojo/defectdojo-django:3.6.0
@@ -91,11 +91,11 @@ services:
     - --
     - /entrypoint-celery-worker.sh
     environment:
-    - DD_DATABASE_URL=postgres://defectdojo:bcVxXNUEyV6r5rDApvnSnFPfhqRjj6fI@postgres:5432/defectdojo
+    - DD_DATABASE_URL=postgres://defectdojo:D90AJk8LCID2raLiCPViylhHoHQJ7W72@postgres:5432/defectdojo
     - DD_CELERY_BROKER_URL=redis://valkey:6379/0
     - DD_CACHE_URL=redis://valkey:6379/1
-    - DD_SECRET_KEY=nz4Ai9hXvqqkgMTBzqirWHOvOdPM6PmC85mBMlx2pvYKuzzr45
-    - DD_CREDENTIAL_AES_256_KEY=iyIUQkdjaB6T8gV8AcgohbbuvOt5vw0x
+    - DD_SECRET_KEY=jNRtXXzsxz6pGDZLZQ9X0WCYGN636mIg0OMHNZjJTo0bsbtAF2
+    - DD_CREDENTIAL_AES_256_KEY=DyG0gxRkk4OlW9PhoLDruyEZJu46l55l
     - DD_CSRF_TRUSTED_ORIGINS=https://localhost
     volumes:
     - type: volume
@@ -116,16 +116,16 @@ services:
     - --
     - /entrypoint-initializer.sh
     environment:
-    - DD_DATABASE_URL=postgres://defectdojo:bcVxXNUEyV6r5rDApvnSnFPfhqRjj6fI@postgres:5432/defectdojo
+    - DD_DATABASE_URL=postgres://defectdojo:D90AJk8LCID2raLiCPViylhHoHQJ7W72@postgres:5432/defectdojo
     - DD_CELERY_BROKER_URL=redis://valkey:6379/0
     - DD_CACHE_URL=redis://valkey:6379/1
-    - DD_SECRET_KEY=nz4Ai9hXvqqkgMTBzqirWHOvOdPM6PmC85mBMlx2pvYKuzzr45
-    - DD_CREDENTIAL_AES_256_KEY=iyIUQkdjaB6T8gV8AcgohbbuvOt5vw0x
+    - DD_SECRET_KEY=jNRtXXzsxz6pGDZLZQ9X0WCYGN636mIg0OMHNZjJTo0bsbtAF2
+    - DD_CREDENTIAL_AES_256_KEY=DyG0gxRkk4OlW9PhoLDruyEZJu46l55l
     - DD_ADMIN_USER=admin
     - DD_ADMIN_MAIL=admin@defectdojo.local
     - DD_ADMIN_FIRST_NAME=Admin
     - DD_ADMIN_LAST_NAME=User
-    - DD_ADMIN_PASSWORD=R0eGo9SANsuyATmc
+    - DD_ADMIN_PASSWORD=S864HelATcn7m2Kn
     - DD_INITIALIZE=true
     - DD_CSRF_TRUSTED_ORIGINS=https://localhost
     restart: unless-stopped
@@ -136,7 +136,7 @@ services:
     - PGDATA=/var/lib/postgresql/data
     - POSTGRES_DB=defectdojo
     - POSTGRES_USER=defectdojo
-    - POSTGRES_PASSWORD=bcVxXNUEyV6r5rDApvnSnFPfhqRjj6fI
+    - POSTGRES_PASSWORD=D90AJk8LCID2raLiCPViylhHoHQJ7W72
     volumes:
     - defectdojo_postgres:/var/lib/postgresql
   valkey:
@@ -169,7 +169,7 @@ x-casaos:
   - amd64
   - arm64
   version: "3.6.0"
-  update_at: "2026-12-17"
+  update_at: "2026-12-18"
   website: https://defectdojo.com/
   repo: https://github.com/DefectDojo/django-DefectDojo
   docs: https://documentation.defectdojo.com/
