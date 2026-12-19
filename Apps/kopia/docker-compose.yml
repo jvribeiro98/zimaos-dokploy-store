@@ -1,0 +1,57 @@
+name: kopia
+services:
+  kopia:
+    image: kopia/kopia:0.23.1
+    hostname: kopia
+    restart: unless-stopped
+    expose:
+    - '51515'
+    command:
+    - server
+    - start
+    - --insecure
+    - --address=0.0.0.0:51515
+    - --server-username=admin
+    - --server-password=${server_password}
+    environment:
+      KOPIA_PASSWORD: xePdEK2TJ7YqvHw2H1Iq
+    volumes:
+    - kopia-config:/app/config
+    - kopia-cache:/app/cache
+    - kopia-logs:/app/logs
+    - kopia-repository:/repository
+    - kopia-data:/data
+    ports:
+    - target: 51515
+      published: "51515"
+      protocol: tcp
+volumes:
+  kopia-config: null
+  kopia-cache: null
+  kopia-logs: null
+  kopia-repository: null
+  kopia-data: null
+x-casaos:
+  id: com.dokploy.kopia
+  main: kopia
+  index: /
+  port_map: "51515"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/kopia/icon.svg
+  title:
+    en_US: Kopia
+  tagline:
+    en_US: Fast, encrypted, deduplicated backups with a web UI for snapshots, policies and restores
+  description:
+    en_US: Fast, encrypted, deduplicated backups with a web UI for snapshots, policies and restores.
+  author: Dokploy Community
+  developer: Kopia
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.23.1"
+  update_at: "2026-12-19"
+  website: https://kopia.io
+  repo: https://github.com/kopia/kopia
+  docs: https://kopia.io/docs/

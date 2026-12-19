@@ -1,0 +1,44 @@
+name: lanraragi
+services:
+  lanraragi:
+    image: difegue/lanraragi:v.0.9.82
+    restart: unless-stopped
+    expose:
+    - '3000'
+    volumes:
+    - content:/home/koyomi/lanraragi/content
+    - thumb:/home/koyomi/lanraragi/thumb
+    - database:/home/koyomi/lanraragi/database
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+volumes:
+  content: null
+  thumb: null
+  database: null
+x-casaos:
+  id: com.dokploy.lanraragi
+  main: lanraragi
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/lanraragi/icon.svg
+  title:
+    en_US: LANraragi
+  tagline:
+    en_US: LANraragi is a web application for archival and reading of manga and comics
+  description:
+    en_US: LANraragi is a web application for archival and reading of manga and comics. Upload comic archives (zip, rar, 7z,
+      cbz, cbr and more), browse them in a responsive library, and read them in the browser. Redis is bundled in the image.
+  author: Dokploy Community
+  developer: LANraragi
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "0.9.82"
+  update_at: "2026-12-19"
+  website: https://lanraragi.info
+  repo: https://github.com/Difegue/LANraragi
+  docs: https://sugoi.gitbook.io/lanraragi

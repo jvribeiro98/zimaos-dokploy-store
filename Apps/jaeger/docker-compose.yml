@@ -1,0 +1,38 @@
+name: jaeger
+services:
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    restart: unless-stopped
+    expose:
+    - '16686'
+    - '4317'
+    - '4318'
+    ports:
+    - target: 16686
+      published: "16686"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.jaeger
+  main: jaeger
+  index: /
+  port_map: "16686"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/jaeger/icon.svg
+  title:
+    en_US: Jaeger
+  tagline:
+    en_US: Distributed tracing platform for monitoring and troubleshooting microservices, with a w...
+  description:
+    en_US: Distributed tracing platform for monitoring and troubleshooting microservices, with a web UI for searching and
+      visualising traces.
+  author: Dokploy Community
+  developer: Jaeger
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "2.23.0"
+  update_at: "2026-12-19"
+  website: https://www.jaegertracing.io
+  repo: https://github.com/jaegertracing/jaeger
+  docs: https://www.jaegertracing.io/docs/

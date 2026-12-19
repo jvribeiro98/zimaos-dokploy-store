@@ -1,0 +1,58 @@
+name: livebook
+services:
+  livebook-init:
+    image: busybox:1.37
+    restart: 'no'
+    user: 0:0
+    command:
+    - sh
+    - -c
+    - mkdir -p /data/.livebook && chown -R 1000:1000 /data
+    volumes:
+    - livebook-data:/data
+  livebook:
+    image: ghcr.io/livebook-dev/livebook:0.19.10
+    restart: unless-stopped
+    expose:
+    - '8080'
+    environment:
+      LIVEBOOK_PASSWORD: RJaYaqQfdlCfrznW
+      LIVEBOOK_SECRET_KEY_BASE: KBeJSQ+ixsFR4jP6sqlZGSBH6AH1mdloKKToHENgOQ3j7eVH3CeS+jsp0oxKd0jm
+      LIVEBOOK_HOME: /data
+      LIVEBOOK_DATA_PATH: /data/.livebook
+      LIVEBOOK_PROXY_HEADERS: x-forwarded-for,x-forwarded-proto
+    volumes:
+    - livebook-data:/data
+    depends_on:
+      livebook-init:
+        condition: service_completed_successfully
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  livebook-data: null
+x-casaos:
+  id: com.dokploy.livebook
+  main: livebook
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/livebook/icon.svg
+  title:
+    en_US: Livebook
+  tagline:
+    en_US: Interactive Elixir notebooks for code and data workflows, with collaboration and schedu...
+  description:
+    en_US: Interactive Elixir notebooks for code and data workflows, with collaboration and scheduled execution.
+  author: Dokploy Community
+  developer: Livebook
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "0.19.10"
+  update_at: "2026-12-19"
+  website: https://livebook.dev
+  repo: https://github.com/livebook-dev/livebook
+  docs: https://livebook.dev/#install

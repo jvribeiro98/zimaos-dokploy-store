@@ -1,21 +1,21 @@
 name: pulse-analytics
 services:
   pulse-analytics:
-    image: ghcr.io/ciphera-net/pulse-ce:1.0.0
+    image: ghcr.io/ciphera-net/pulse-ce:1.0.2
     restart: unless-stopped
     environment:
     - PUBLIC_URL=https://localhost
-    - SECRET_KEY=ebY3KyJuyDe0Hw2MOkBLdrdQyM1dOzjM722kmWWHdI9iPwHPDlMneSmcMEWOO8hV
-    - SETUP_CODE=u35UV4IFeudw1DP8T0JXQBREGAXF6WCs
-    - DATABASE_URL=postgres://pulse:OCr9BTfE0qbNzdfcqG1RpA43P7iWgnyk@postgres:5432/pulse?sslmode=disable
-    - REDIS_URL=redis://:KImBnttYjShlzShFBFZivklkStlJNRr2@redis:6379/0
+    - SECRET_KEY=DeWS0Oa33C1jpE9lYqrXu6tfObciKL7W7ZZhUnzqlHNAcSPdsrGqDGcUGAXzXDsB
+    - SETUP_CODE=hqE1scmKxpkgqasITp93BzaNByQwk1ke
+    - DATABASE_URL=postgres://pulse:VugUg7C9n1KZdQGWuiXffrGX7ZegC60s@postgres:5432/pulse?sslmode=disable
+    - REDIS_URL=redis://:sK301dE26I9qihrC1Uh4t2lnWuukkcC3@redis:6379/0
     - CLICKHOUSE_ADDR=clickhouse:9000
     - CLICKHOUSE_USERNAME=pulse
-    - CLICKHOUSE_PASSWORD=ic6xdv6Ti0Ga1UCIZoAfnXre0gCT1LBg
+    - CLICKHOUSE_PASSWORD=a7TJWLYCQxuYXufL9lxsioc37ZL1fMqi
     - LIGHTHOUSE_RUNNER_URL=http://pulse-runner:8086
-    - LIGHTHOUSE_RUNNER_TOKEN=DxiuKpiaj3iZDwJS1tFZR7bzT7ChAUty3meHOC3vvOWkwlipk2jYYEw1rw4XMNaI
+    - LIGHTHOUSE_RUNNER_TOKEN=9Cq6ER5ahQpZBR1pvkK7Ku9s3PjMRBFQ48ZQ3uqxhwZqHUuhb4l0nIdM4agLcEzm
     - PICTURE_RUNNER_URL=http://pulse-runner-picture:8086
-    - PICTURE_RUNNER_TOKEN=dfNXdfcdoBXYCdtpnXTfoEnGDkPZgDmOTzKb6V5iqJO1YEWiDBQyDoYjZaHNMGPt
+    - PICTURE_RUNNER_TOKEN=uPGuBuiZxVf0lRwwId7oSVxOltp1iitUdMMTKNaBcC3aRLk8pp4y1TIuRCbnlGOO
     - PULSE_TELEMETRY=on
     depends_on:
       postgres:
@@ -46,7 +46,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=pulse
-    - POSTGRES_PASSWORD=OCr9BTfE0qbNzdfcqG1RpA43P7iWgnyk
+    - POSTGRES_PASSWORD=VugUg7C9n1KZdQGWuiXffrGX7ZegC60s
     - POSTGRES_DB=pulse
     volumes:
     - postgres-data:/var/lib/postgresql/data
@@ -63,11 +63,11 @@ services:
         max-size: 10m
         max-file: '5'
   clickhouse:
-    image: ghcr.io/ciphera-net/pulse-ce-clickhouse:1.0.0
+    image: ghcr.io/ciphera-net/pulse-ce-clickhouse:1.0.2
     restart: unless-stopped
     environment:
     - CLICKHOUSE_USER=pulse
-    - CLICKHOUSE_PASSWORD=ic6xdv6Ti0Ga1UCIZoAfnXre0gCT1LBg
+    - CLICKHOUSE_PASSWORD=a7TJWLYCQxuYXufL9lxsioc37ZL1fMqi
     volumes:
     - clickhouse-data:/var/lib/clickhouse
     ulimits:
@@ -120,11 +120,11 @@ services:
         max-size: 10m
         max-file: '5'
   pulse-runner:
-    image: ghcr.io/ciphera-net/pulse-ce-runner:1.0.0
+    image: ghcr.io/ciphera-net/pulse-ce-runner:1.0.2
     restart: unless-stopped
     environment:
     - RUNNER_MODE=lighthouse
-    - LIGHTHOUSE_RUNNER_TOKEN=DxiuKpiaj3iZDwJS1tFZR7bzT7ChAUty3meHOC3vvOWkwlipk2jYYEw1rw4XMNaI
+    - LIGHTHOUSE_RUNNER_TOKEN=9Cq6ER5ahQpZBR1pvkK7Ku9s3PjMRBFQ48ZQ3uqxhwZqHUuhb4l0nIdM4agLcEzm
     - RUNNER_EGRESS_PROXY=on
     healthcheck:
       test:
@@ -142,11 +142,11 @@ services:
         max-size: 10m
         max-file: '5'
   pulse-runner-picture:
-    image: ghcr.io/ciphera-net/pulse-ce-runner:1.0.0
+    image: ghcr.io/ciphera-net/pulse-ce-runner:1.0.2
     restart: unless-stopped
     environment:
     - RUNNER_MODE=picture
-    - PICTURE_RUNNER_TOKEN=dfNXdfcdoBXYCdtpnXTfoEnGDkPZgDmOTzKb6V5iqJO1YEWiDBQyDoYjZaHNMGPt
+    - PICTURE_RUNNER_TOKEN=uPGuBuiZxVf0lRwwId7oSVxOltp1iitUdMMTKNaBcC3aRLk8pp4y1TIuRCbnlGOO
     - RUNNER_EGRESS_PROXY=on
     healthcheck:
       test:
@@ -185,8 +185,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "1.0.0"
-  update_at: "2026-12-18"
+  version: "1.0.2"
+  update_at: "2026-12-19"
   website: https://pulse.ciphera.net/self-hosted
   repo: https://github.com/ciphera-net/pulse-ce
   docs: https://docs.ciphera.net/pulse/self-hosting/install

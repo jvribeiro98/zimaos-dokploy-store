@@ -1,0 +1,48 @@
+name: ejabberd
+services:
+  ejabberd:
+    image: ghcr.io/processone/ejabberd:26.09
+    restart: unless-stopped
+    expose:
+    - '1880'
+    - '5222'
+    - '5280'
+    environment:
+      EJABBERD_MACRO_HOST: localhost
+      REGISTER_ADMIN_PASSWORD: f4NzRVsP4NYJ4bnh2viD
+    volumes:
+    - ejabberd-database:/opt/ejabberd/database
+    - ejabberd-logs:/opt/ejabberd/logs
+    - ejabberd-upload:/opt/ejabberd/upload
+    ports:
+    - target: 1880
+      published: "1880"
+      protocol: tcp
+volumes:
+  ejabberd-database: null
+  ejabberd-logs: null
+  ejabberd-upload: null
+x-casaos:
+  id: com.dokploy.ejabberd
+  main: ejabberd
+  index: /
+  port_map: "1880"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/ejabberd/icon.svg
+  title:
+    en_US: ejabberd
+  tagline:
+    en_US: Robust, scalable XMPP instant messaging server with a web admin console, MQTT broker an...
+  description:
+    en_US: Robust, scalable XMPP instant messaging server with a web admin console, MQTT broker and SIP service.
+  author: Dokploy Community
+  developer: ejabberd
+  category: Social
+  architectures:
+  - amd64
+  - arm64
+  version: "26.09"
+  update_at: "2026-12-19"
+  website: https://www.ejabberd.im
+  repo: https://github.com/processone/ejabberd
+  docs: https://docs.ejabberd.im

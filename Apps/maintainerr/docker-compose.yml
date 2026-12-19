@@ -1,0 +1,55 @@
+name: maintainerr
+services:
+  maintainerr-init:
+    image: busybox:1.37
+    restart: 'no'
+    user: 0:0
+    command:
+    - sh
+    - -c
+    - mkdir -p /opt/data && chown -R 1000:1000 /opt/data
+    volumes:
+    - maintainerr-data:/opt/data
+  maintainerr:
+    image: ghcr.io/maintainerr/maintainerr:3.34.0
+    restart: unless-stopped
+    user: 1000:1000
+    expose:
+    - '6246'
+    environment:
+      TZ: Africa/Cairo
+    volumes:
+    - maintainerr-data:/opt/data
+    depends_on:
+      maintainerr-init:
+        condition: service_completed_successfully
+    ports:
+    - target: 6246
+      published: "6246"
+      protocol: tcp
+volumes:
+  maintainerr-data: null
+x-casaos:
+  id: com.dokploy.maintainerr
+  main: maintainerr
+  index: /
+  port_map: "6246"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/maintainerr/icon.svg
+  title:
+    en_US: Maintainerr
+  tagline:
+    en_US: Rule-based collection manager that automatically cleans up watched media on Plex, Jelly...
+  description:
+    en_US: Rule-based collection manager that automatically cleans up watched media on Plex, Jellyfin and Emby.
+  author: Dokploy Community
+  developer: Maintainerr
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "3.34.0"
+  update_at: "2026-12-19"
+  website: https://maintainerr.info
+  repo: https://github.com/Maintainerr/Maintainerr
+  docs: https://docs.maintainerr.info

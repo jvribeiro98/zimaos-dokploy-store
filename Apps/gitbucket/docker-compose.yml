@@ -1,0 +1,41 @@
+name: gitbucket
+services:
+  gitbucket:
+    image: ghcr.io/gitbucket/gitbucket:4.48.0
+    restart: unless-stopped
+    expose:
+    - '8080'
+    environment:
+    - GITBUCKET_HOME=/gitbucket
+    volumes:
+    - gitbucket-data:/gitbucket
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  gitbucket-data: null
+x-casaos:
+  id: com.dokploy.gitbucket
+  main: gitbucket
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/gitbucket/icon.svg
+  title:
+    en_US: GitBucket
+  tagline:
+    en_US: Self-hosted Git platform powered by Scala with GitHub API compatibility, issues, pull r...
+  description:
+    en_US: Self-hosted Git platform powered by Scala with GitHub API compatibility, issues, pull requests and wiki.
+  author: Dokploy Community
+  developer: GitBucket
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "4.48.0"
+  update_at: "2026-12-19"
+  website: https://gitbucket.github.io
+  repo: https://github.com/gitbucket/gitbucket
+  docs: https://github.com/gitbucket/gitbucket/wiki

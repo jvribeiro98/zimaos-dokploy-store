@@ -1,0 +1,42 @@
+name: quickwit
+services:
+  quickwit:
+    image: quickwit/quickwit:0.9.3
+    restart: unless-stopped
+    expose:
+    - '7280'
+    - '7281'
+    command:
+    - run
+    volumes:
+    - quickwit-data:/quickwit/qwdata
+    ports:
+    - target: 7280
+      published: "7280"
+      protocol: tcp
+volumes:
+  quickwit-data: null
+x-casaos:
+  id: com.dokploy.quickwit
+  main: quickwit
+  index: /
+  port_map: "7280"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/quickwit/icon.svg
+  title:
+    en_US: Quickwit
+  tagline:
+    en_US: Cloud-native search engine for logs and traces, with a web UI and REST API
+  description:
+    en_US: Cloud-native search engine for logs and traces, with a web UI and REST API.
+  author: Dokploy Community
+  developer: Quickwit
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "0.9.3"
+  update_at: "2026-12-19"
+  website: https://quickwit.io
+  repo: https://github.com/quickwit-oss/quickwit
+  docs: https://quickwit.io/docs/

@@ -1,0 +1,38 @@
+name: srs
+services:
+  srs:
+    image: ossrs/srs:v6.0-r4
+    restart: unless-stopped
+    expose:
+    - '8080'
+    - '1935'
+    - '1985'
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.srs
+  main: srs
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/srs/icon.svg
+  title:
+    en_US: SRS
+  tagline:
+    en_US: Simple high-efficiency live streaming server for RTMP, WebRTC, HLS, HTTP-FLV and SRT, w...
+  description:
+    en_US: Simple high-efficiency live streaming server for RTMP, WebRTC, HLS, HTTP-FLV and SRT, with a built-in web console
+      and players.
+  author: Dokploy Community
+  developer: SRS
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "6.0-r4"
+  update_at: "2026-12-19"
+  website: https://ossrs.io
+  repo: https://github.com/ossrs/srs
+  docs: https://ossrs.io/lts/en-us/docs/v6/doc/getting-started

@@ -1,0 +1,41 @@
+name: orchard-core
+services:
+  orchard-core:
+    image: orchardproject/orchardcore-cms-linux:3.0.1
+    restart: unless-stopped
+    expose:
+    - '80'
+    environment:
+      ASPNETCORE_URLS: http://+:80
+    volumes:
+    - orchard-core-data:/app/App_Data
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  orchard-core-data: null
+x-casaos:
+  id: com.dokploy.orchard-core
+  main: orchard-core
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/orchard-core/icon.svg
+  title:
+    en_US: Orchard Core
+  tagline:
+    en_US: Modular, multi-tenant
+  description:
+    en_US: Modular, multi-tenant .NET CMS and application framework with a web admin.
+  author: Dokploy Community
+  developer: Orchard Core
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "3.0.1"
+  update_at: "2026-12-19"
+  website: https://orchardcore.net
+  repo: https://github.com/OrchardCMS/OrchardCore
+  docs: https://docs.orchardcore.net

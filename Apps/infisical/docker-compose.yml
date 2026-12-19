@@ -10,10 +10,10 @@ services:
         condition: service_started
     environment:
     - NODE_ENV=production
-    - ENCRYPTION_KEY=47ba9a29a2e8f743c7695148d5dc2a97fbea629bd082c0ca2e5529ffc9dc24eb
-    - AUTH_SECRET=Fa4v+FS5kS7YuEmpdL95OtX6GQ7cZLcb0ds7N9eywbg=
+    - ENCRYPTION_KEY=7eef9e69e485a75b88ae1cb2949928eaba80a66103f94593a99b8504bf2b88bb
+    - AUTH_SECRET=lfEr1tqWmNxb0RT+ejtvIaJRLmttwCqwmPwJfFKWVC0=
     - SITE_URL=http://localhost
-    - DB_CONNECTION_URI=postgres://infisical:ggis76LWvNudxun6hTJTAengeOzarYdh@db:5432/infisical
+    - DB_CONNECTION_URI=postgres://infisical:XpX2wLWbNYyb21kGBkJ6RS8xJjro5mat@db:5432/infisical
     - REDIS_URL=redis://redis:6379
     - SMTP_HOST=
     - SMTP_PORT=587
@@ -34,7 +34,7 @@ services:
     image: postgres:14-alpine
     restart: always
     environment:
-    - POSTGRES_PASSWORD=ggis76LWvNudxun6hTJTAengeOzarYdh
+    - POSTGRES_PASSWORD=XpX2wLWbNYyb21kGBkJ6RS8xJjro5mat
     - POSTGRES_USER=infisical
     - POSTGRES_DB=infisical
     volumes:
@@ -67,7 +67,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.162.6"
-  update_at: "2026-12-18"
+  update_at: "2026-12-19"
   website: https://infisical.com/
   repo: https://github.com/Infisical/infisical
   docs: https://infisical.com/docs/documentation/getting-started/introduction

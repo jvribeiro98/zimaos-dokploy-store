@@ -1,0 +1,42 @@
+name: screego
+services:
+  screego:
+    image: screego/server:1.12.6
+    restart: unless-stopped
+    expose:
+    - '5050'
+    - '3478'
+    environment:
+      SCREEGO_EXTERNAL_IP: dns:localhost
+      SCREEGO_SECRET: hh1JYFd9hXVdlttVqH5BqSq4tu0NXKkt7KaBNP/AuVY=
+      SCREEGO_SERVER_ADDRESS: 0.0.0.0:5050
+      SCREEGO_AUTH_MODE: none
+      SCREEGO_TRUST_PROXY_HEADERS: 'true'
+    ports:
+    - target: 5050
+      published: "5050"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.screego
+  main: screego
+  index: /
+  port_map: "5050"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/screego/icon.svg
+  title:
+    en_US: Screego
+  tagline:
+    en_US: Self-hosted WebRTC screen sharing for developers, with an integrated TURN server
+  description:
+    en_US: Self-hosted WebRTC screen sharing for developers, with an integrated TURN server.
+  author: Dokploy Community
+  developer: Screego
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "1.12.6"
+  update_at: "2026-12-19"
+  website: https://screego.net
+  repo: https://github.com/screego/server
+  docs: https://github.com/screego/server#readme

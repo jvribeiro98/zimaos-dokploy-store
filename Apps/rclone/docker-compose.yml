@@ -1,0 +1,69 @@
+name: rclone
+services:
+  rclone:
+    image: rclone/rclone:1.76.0
+    restart: unless-stopped
+    expose:
+    - '5572'
+    - '5573'
+    command:
+    - gui
+    - --no-open-browser
+    - --addr
+    - :5572
+    - --api-addr
+    - :5573
+    - --user
+    - admin
+    - --pass
+    - ${admin_password}
+    volumes:
+    - rclone-config:/config
+    - rclone-data:/data
+    - rclone-cache:/root/.cache
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+    - rclone
+    expose:
+    - '8080'
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "cat > /etc/caddy/Caddyfile <<'EOF'\n:8080 {\n    @login {\n        path /login\n        not query url=*\n    }\n  \
+      \  redir @login /login?url=/api 302\n    handle_path /api/* {\n        reverse_proxy rclone:5573\n    }\n    handle\
+      \ {\n        reverse_proxy rclone:5572\n    }\n}\nEOF\nexec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile\n"
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  rclone-config: null
+  rclone-data: null
+  rclone-cache: null
+x-casaos:
+  id: com.dokploy.rclone
+  main: proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/rclone/icon.svg
+  title:
+    en_US: Rclone
+  tagline:
+    en_US: Sync files to and from cloud storage, with the rclone web GUI for managing remotes and...
+  description:
+    en_US: Sync files to and from cloud storage, with the rclone web GUI for managing remotes and transfers.
+  author: Dokploy Community
+  developer: Rclone
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "1.76.0"
+  update_at: "2026-12-19"
+  website: https://rclone.org
+  repo: https://github.com/rclone/rclone
+  docs: https://rclone.org/docs/

@@ -1,0 +1,63 @@
+name: writefreely
+services:
+  writefreely-init:
+    image: ghcr.io/writefreely/writefreely:v0.17.3
+    restart: 'no'
+    user: 0:0
+    entrypoint: /bin/sh
+    environment:
+    - APP_URL=http://localhost
+    command:
+    - -c
+    - "set -e\nmkdir -p /data/keys\nif [ ! -f /data/config.ini ]; then\n  cat > /data/config.ini <<EOF\n[server]\nport = 8080\n\
+      bind = 0.0.0.0\nkeys_parent_dir = /data\n[database]\ntype = sqlite3\nfilename = /data/writefreely.db\n[app]\nsite_name\
+      \ = WriteFreely\nhost = $$APP_URL\nsingle_user = false\nopen_registration = true\nfederation = false\nEOF\nfi\nif [\
+      \ ! -f /data/writefreely.db ]; then\n  cmd/writefreely/writefreely -c /data/config.ini db init\nfi\nif [ -z \"$$(ls\
+      \ -A /data/keys 2>/dev/null)\" ]; then\n  cmd/writefreely/writefreely -c /data/config.ini keys generate\nfi\nchown -R\
+      \ 2:2 /data\n"
+    volumes:
+    - writefreely-data:/data
+  writefreely:
+    image: ghcr.io/writefreely/writefreely:v0.17.3
+    restart: unless-stopped
+    command:
+    - -c
+    - /data/config.ini
+    expose:
+    - '8080'
+    volumes:
+    - writefreely-data:/data
+    depends_on:
+      writefreely-init:
+        condition: service_completed_successfully
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  writefreely-data: null
+x-casaos:
+  id: com.dokploy.writefreely
+  main: writefreely
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/writefreely/icon.svg
+  title:
+    en_US: WriteFreely
+  tagline:
+    en_US: WriteFreely is a minimalist, Markdown-first blogging platform
+  description:
+    en_US: WriteFreely is a minimalist, Markdown-first blogging platform. This template runs it with SQLite and an init service
+      that writes the config, initializes the database and generates keys automatically, so no SSH setup is needed.
+  author: Dokploy Community
+  developer: WriteFreely
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.17.3"
+  update_at: "2026-12-19"
+  website: https://writefreely.org
+  repo: https://github.com/writefreely/writefreely
+  docs: https://writefreely.org/docs

@@ -1,0 +1,62 @@
+name: arcane
+services:
+  arcane:
+    image: getarcaneapp/manager:v3.4.0
+    restart: unless-stopped
+    stop_grace_period: 15s
+    cgroup: host
+    expose:
+    - 3552
+    volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+    - arcane-data:/app/data
+    - arcane-builds:/builds
+    environment:
+    - ARCANE_APP_URL=http://localhost
+    - ARCANE_ENCRYPTION_KEY=lcrAt0P8Kjj9uJodRdiytjKCHzeQ2zeD
+    - ARCANE_DEFAULT_ADMIN_USERNAME=arcane
+    - ARCANE_DEFAULT_ADMIN_PASSWORD=Aa1-972qpWuwUXbMtEIIF9Z0NIIAUPfPYapx
+    - ARCANE_TRUSTED_PROXIES=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+    - TZ=UTC
+    healthcheck:
+      test:
+      - CMD
+      - ./arcane
+      - health
+      - --timeout
+      - 2s
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+    ports:
+    - target: 3552
+      published: "3552"
+      protocol: tcp
+volumes:
+  arcane-data: null
+  arcane-builds: null
+x-casaos:
+  id: com.dokploy.arcane
+  main: arcane
+  index: /
+  port_map: "3552"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/arcane/icon.svg
+  title:
+    en_US: Arcane
+  tagline:
+    en_US: Arcane is a modern web interface for managing Docker containers, images, volumes, netwo...
+  description:
+    en_US: Arcane is a modern web interface for managing Docker containers, images, volumes, networks, and Compose projects.
+  author: Dokploy Community
+  developer: Arcane
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "3.4.0"
+  update_at: "2026-12-19"
+  website: https://getarcane.app
+  repo: https://github.com/getarcaneapp/arcane
+  docs: https://getarcane.app/docs

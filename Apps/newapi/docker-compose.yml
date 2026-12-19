@@ -6,9 +6,9 @@ services:
     expose:
     - '3000'
     environment:
-    - SQL_DSN=postgres://newapi:BE0iU0iaViSFn7eiqXqd6Ld6o4rkjrgp@postgresql:5432/newapi?sslmode=disable&TimeZone=UTC
+    - SQL_DSN=postgres://newapi:f42ZZneFgl2pQtJCQyoZPUo5WanEsXub@postgresql:5432/newapi?sslmode=disable&TimeZone=UTC
     - REDIS_CONN_STRING=redis://redis:6379
-    - SESSION_SECRET=2a23fc42bf46d244659a740c9a178965129ab15a644755f3d54499963ee6df9783e9872643fc9d5ba57ad050554f2fea4cd19e6382be88b53367c7e403c0ac1c
+    - SESSION_SECRET=34caadae395927c865d8a305771bde4af4f85518aefc4e6fd193d6b98e537ab83ab52c8f2f5afb1746cb2c5f88d8609f089bd1465f65918c918d8e52f3c2dd20
     - TZ=UTC
     - ERROR_LOG_ENABLED=true
     volumes:
@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=newapi
-    - POSTGRES_PASSWORD=BE0iU0iaViSFn7eiqXqd6Ld6o4rkjrgp
+    - POSTGRES_PASSWORD=f42ZZneFgl2pQtJCQyoZPUo5WanEsXub
     - POSTGRES_DB=newapi
     volumes:
     - pg-data:/var/lib/postgresql/data
@@ -76,7 +76,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.9.3.0"
-  update_at: "2026-12-18"
+  update_at: "2026-12-19"
   website: https://www.newapi.ai
   repo: https://github.com/QuantumNous/new-api
   docs: https://docs.newapi.ai

@@ -1,0 +1,43 @@
+name: promptfoo
+services:
+  promptfoo:
+    image: ghcr.io/promptfoo/promptfoo:0.127.0
+    restart: unless-stopped
+    environment:
+    - PROMPTFOO_DISABLE_TELEMETRY=1
+    - PROMPTFOO_DISABLE_UPDATE=1
+    expose:
+    - '3000'
+    volumes:
+    - promptfoo-data:/home/promptfoo/.promptfoo
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+volumes:
+  promptfoo-data: null
+x-casaos:
+  id: com.dokploy.promptfoo
+  main: promptfoo
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/promptfoo/icon.svg
+  title:
+    en_US: Promptfoo
+  tagline:
+    en_US: Tool for testing prompts, agents and RAGs with eval comparisons and red-teaming; self-h...
+  description:
+    en_US: Tool for testing prompts, agents and RAGs with eval comparisons and red-teaming; self-hosted server stores and
+      shares eval results.
+  author: Dokploy Community
+  developer: Promptfoo
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "0.127.0"
+  update_at: "2026-12-19"
+  website: https://www.promptfoo.dev
+  repo: https://github.com/promptfoo/promptfoo
+  docs: https://www.promptfoo.dev/docs/usage/self-hosting/

@@ -1,0 +1,49 @@
+name: tubesync
+services:
+  tubesync:
+    image: ghcr.io/meeb/tubesync:v0.19.4
+    restart: unless-stopped
+    stop_grace_period: 30m
+    expose:
+    - '4848'
+    environment:
+      TZ: Africa/Cairo
+      PUID: '1000'
+      PGID: '1000'
+      HTTP_USER: admin
+      HTTP_PASS: ru5QM6BunEhczHOg
+      DJANGO_SECRET_KEY: TCz9NRih1yW5Hsz4WRaIVOEVx2yFXUNw
+    volumes:
+    - tubesync-config:/config
+    - tubesync-downloads:/downloads
+    ports:
+    - target: 4848
+      published: "4848"
+      protocol: tcp
+volumes:
+  tubesync-config: null
+  tubesync-downloads: null
+x-casaos:
+  id: com.dokploy.tubesync
+  main: tubesync
+  index: /
+  port_map: "4848"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/tubesync/icon.svg
+  title:
+    en_US: TubeSync
+  tagline:
+    en_US: YouTube PVR that automatically downloads new videos from subscribed channels and playlists
+  description:
+    en_US: YouTube PVR that automatically downloads new videos from subscribed channels and playlists.
+  author: Dokploy Community
+  developer: TubeSync
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "0.19.4"
+  update_at: "2026-12-19"
+  website: https://github.com/meeb/tubesync
+  repo: https://github.com/meeb/tubesync
+  docs: https://github.com/meeb/tubesync#readme

@@ -1,0 +1,35 @@
+name: mockserver
+services:
+  mockserver:
+    image: mockserver/mockserver:9.4.0
+    restart: unless-stopped
+    expose:
+    - '1080'
+    ports:
+    - target: 1080
+      published: "1080"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.mockserver
+  main: mockserver
+  index: /
+  port_map: "1080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/mockserver/icon.svg
+  title:
+    en_US: MockServer
+  tagline:
+    en_US: HTTP mock server and proxy for testing APIs, with a live dashboard of requests and expe...
+  description:
+    en_US: HTTP mock server and proxy for testing APIs, with a live dashboard of requests and expectations.
+  author: Dokploy Community
+  developer: MockServer
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "9.4.0"
+  update_at: "2026-12-19"
+  website: https://www.mock-server.com
+  repo: https://github.com/mock-server/mockserver
+  docs: https://www.mock-server.com/mock_server/getting_started.html

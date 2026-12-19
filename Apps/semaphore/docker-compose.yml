@@ -1,0 +1,48 @@
+name: semaphore
+services:
+  semaphore:
+    image: semaphoreui/semaphore:v2.20.23
+    restart: unless-stopped
+    expose:
+    - '3000'
+    environment:
+      SEMAPHORE_DB_DIALECT: sqlite
+      SEMAPHORE_DB_PATH: /var/lib/semaphore
+      SEMAPHORE_PLAYBOOK_PATH: /tmp/semaphore/
+      SEMAPHORE_ADMIN: admin
+      SEMAPHORE_ADMIN_NAME: Admin
+      SEMAPHORE_ADMIN_EMAIL: admin@localhost
+      SEMAPHORE_ADMIN_PASSWORD: 6Se8scGhPQF91787
+      SEMAPHORE_ACCESS_KEY_ENCRYPTION: SuIM8dHiyZKd2cKAZK3WRxtVAK9MB1/3CvXWlVWmfnk=
+    volumes:
+    - semaphore-data:/var/lib/semaphore
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+volumes:
+  semaphore-data: null
+x-casaos:
+  id: com.dokploy.semaphore
+  main: semaphore
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/semaphore/icon.svg
+  title:
+    en_US: Semaphore
+  tagline:
+    en_US: Modern web UI for running Ansible, Terraform, OpenTofu, PowerShell and Bash tasks with...
+  description:
+    en_US: Modern web UI for running Ansible, Terraform, OpenTofu, PowerShell and Bash tasks with schedules and logs.
+  author: Dokploy Community
+  developer: Semaphore
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "2.20.23"
+  update_at: "2026-12-19"
+  website: https://semaphoreui.com
+  repo: https://github.com/ansible-semaphore/semaphore
+  docs: https://semaphoreui.com/docs

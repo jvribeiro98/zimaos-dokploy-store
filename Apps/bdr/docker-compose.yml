@@ -1,18 +1,20 @@
 name: bdr
 services:
   bdr:
-    image: ghcr.io/juansoler/bdr-control:v0.16.59
+    image: ghcr.io/juansoler/bdr-control:v0.31.2
     restart: unless-stopped
     stop_grace_period: 30s
     environment:
-    - BDR_ADMIN_TOKEN=1f9302abb5c7d612d89971d38b2a42c4ffb5cc5450689adebc5575b63c6f0d7a
-    - BDR_SECRET_KEY=zZOOgAbOvzi37vPpEhZET3osDYM0nKhM7lxPDYuYPuQ=
-    - BDR_KOPIA_PASSWORD=fabeaec81f340869caed05fe20f1c8220bb4ad7e2986f90501aa9fb32fb4d3e8
-    - BDR_KOPIA_CONTROL_PASSWORD=e9804a0d18b4c28e8e3228c2e9df70b66b04af37be2934296c4e3f7a3e6bd7cc
+    - BDR_ADMIN_TOKEN=95b313005bb728e8a3559bb59c7897b35454ef7f5ce122c450adf4c17a98c6e8
+    - BDR_SECRET_KEY=XV0L2ziA9GSRW8JKg4tAff47fonN576F4mDPrh5ZyJ0=
+    - BDR_KOPIA_PASSWORD=28403c7200bba093a8679e7c6beaf86c446b8cdf77a8373b04f122d0a7c2aa0e
+    - BDR_KOPIA_CONTROL_PASSWORD=4a82443e62eaed53eab775b88953058ca5848a753839a21cf850cc47ced8a878
     - BDR_PUBLIC_HOST=localhost
     - BDR_PUBLIC_URL=https://localhost
     - BDR_AGENT_PORT=8443
     - BDR_KOPIA_PORT=51515
+    - BDR_ADMIN_EMAIL=${BDR_ADMIN_EMAIL:-}
+    - BDR_ADMIN_PASSWORD=${BDR_ADMIN_PASSWORD:-}
     entrypoint:
     - /bin/sh
     - -c
@@ -24,7 +26,7 @@ services:
       \ \\\n  BDR_KOPIA_SERVER_CONTROL_USER=bdr-control \\\n  BDR_KOPIA_SERVER_CONTROL_PASSWORD=\"$$BDR_KOPIA_CONTROL_PASSWORD\"\
       \nexec /opt/bdr/bin/bdr-control \\\n  --addr 0.0.0.0:8080 \\\n  --agent-addr 0.0.0.0:8443 \\\n  --public-url \"$$BDR_PUBLIC_URL\"\
       \ \\\n  --agent-url \"https://$$BDR_PUBLIC_HOST:$$BDR_AGENT_PORT\" \\\n  --agent-tls-names \"$$BDR_PUBLIC_HOST,localhost\"\
-      \ \\\n  --data-dir /data \\\n  --downloads-dir /opt/bdr/agents \\\n  --kopia-binary /opt/bdr/bin/kopia\n"
+      \ \\\n  --data-dir /data \\\n  --downloads-dir /opt/bdr/agents \\\n  --kopia-binary /opt/bdr/bin/kopia \\\n  --trust-proxy\n"
     ports:
     - '8443'
     - target: 8080
@@ -48,11 +50,11 @@ services:
       kopia-server:
         condition: service_healthy
   kopia-server:
-    image: ghcr.io/juansoler/bdr-control:v0.16.59
+    image: ghcr.io/juansoler/bdr-control:v0.31.2
     restart: unless-stopped
     environment:
-    - BDR_KOPIA_PASSWORD=fabeaec81f340869caed05fe20f1c8220bb4ad7e2986f90501aa9fb32fb4d3e8
-    - BDR_KOPIA_CONTROL_PASSWORD=e9804a0d18b4c28e8e3228c2e9df70b66b04af37be2934296c4e3f7a3e6bd7cc
+    - BDR_KOPIA_PASSWORD=28403c7200bba093a8679e7c6beaf86c446b8cdf77a8373b04f122d0a7c2aa0e
+    - BDR_KOPIA_CONTROL_PASSWORD=4a82443e62eaed53eab775b88953058ca5848a753839a21cf850cc47ced8a878
     entrypoint:
     - /bin/sh
     - -c
@@ -113,16 +115,17 @@ x-casaos:
     en_US: 'BDR Self-Hosted is an open source backup and disaster recovery platform: a single contr...'
   description:
     en_US: 'BDR Self-Hosted is an open source backup and disaster recovery platform: a single control plane with a web panel,
-      agents for Linux, Windows and macOS, and client-side encrypted file backups powered by Kopia. It also runs native SQL
-      Server and PostgreSQL backups and verifies that restore points are recoverable.'
+      agents for Linux, Windows and macOS, and client-side encrypted backups powered by Kopia — files, Proxmox VMs, VMware
+      ESXi/vCenter, SQL Server and PostgreSQL. It ships an OpenAPI 3.1 API with its bdrctl CLI and verifies that restore points
+      are recoverable.'
   author: Dokploy Community
   developer: BDR Self-Hosted
   category: Productivity
   architectures:
   - amd64
   - arm64
-  version: "0.16.59"
-  update_at: "2026-12-18"
+  version: "0.31.2"
+  update_at: "2026-12-19"
   website: https://juansoler.github.io/bdr/
   repo: https://github.com/juansoler/bdr
-  docs: https://github.com/juansoler/bdr#readme
+  docs: https://juansoler.github.io/bdr/docs/

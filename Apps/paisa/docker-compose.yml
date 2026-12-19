@@ -1,0 +1,40 @@
+name: paisa
+services:
+  paisa:
+    image: ananthakumaran/paisa:v0.8.1
+    restart: unless-stopped
+    expose:
+    - '7500'
+    volumes:
+    - paisa-data:/root/Documents/paisa
+    ports:
+    - target: 7500
+      published: "7500"
+      protocol: tcp
+volumes:
+  paisa-data: null
+x-casaos:
+  id: com.dokploy.paisa
+  main: paisa
+  index: /
+  port_map: "7500"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/paisa/icon.svg
+  title:
+    en_US: Paisa
+  tagline:
+    en_US: Personal finance manager built on the plain-text ledger format, with dashboards, budget...
+  description:
+    en_US: Personal finance manager built on the plain-text ledger format, with dashboards, budgets and reports for your accounts
+      and investments.
+  author: Dokploy Community
+  developer: Paisa
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  version: "0.8.1"
+  update_at: "2026-12-19"
+  website: https://paisa.fyi
+  repo: https://github.com/ananthakumaran/paisa
+  docs: https://paisa.fyi

@@ -1,77 +1,105 @@
 name: reactive-resume
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
+    restart: unless-stopped
     volumes:
-    - postgres_data:/var/lib/postgresql/data
+    - postgres_data:/var/lib/postgresql
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: Tjk7sApGXVVjsnivXl7cIDUtcxJqrYX8
+      POSTGRES_PASSWORD: aa1a175a3e1c76de8e52679b657f33308d4e0375ff35d965df616f464bb7caa6
     healthcheck:
       test:
       - CMD-SHELL
-      - pg_isready -U postgres -d postgres
+      - pg_isready -h 127.0.0.1 -U postgres -d postgres
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 10
+  rustfs:
+    image: rustfs/rustfs:1.0.7
     restart: unless-stopped
-  minio:
-    image: minio/minio:latest
-    command: server /data
+    command: /data
     volumes:
-    - minio_data:/data
+    - rustfs_data:/data
     environment:
-      MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: 4acFZjImpjX2aMqfwpweXMYoLoKgEkOI
-    restart: unless-stopped
-  chrome:
-    image: ghcr.io/browserless/chromium:v2.18.0
-    extra_hosts:
-    - host.docker.internal:host-gateway
-    environment:
-      TIMEOUT: '10000'
-      CONCURRENT: '10'
-      TOKEN: bYKgnWn0AURz5i6A8vxu2jcGR6QYNV18
-      EXIT_ON_HEALTH_FAILURE: 'true'
-      PRE_REQUEST_HEALTH_CHECK: 'true'
-    restart: unless-stopped
-  app:
-    image: amruthpillai/reactive-resume:latest
+      RUSTFS_ACCESS_KEY: 271ff11d4dbdf01ac079
+      RUSTFS_SECRET_KEY: e576d679c374f077b9bf6997948d05dcac03c447a0af2261fce95ce634d8bde4
+      RUSTFS_ADDRESS: :9000
+      RUSTFS_CONSOLE_ADDRESS: :9001
+      RUSTFS_CONSOLE_ENABLE: 'true'
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -fsS
+      - http://127.0.0.1:9000/health/ready
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+  rustfs_create_bucket:
+    image: amazon/aws-cli:2.44.3
+    restart: on-failure
     depends_on:
-    - postgres
-    - minio
-    - chrome
+      rustfs:
+        condition: service_healthy
+    environment:
+      AWS_ACCESS_KEY_ID: 271ff11d4dbdf01ac079
+      AWS_SECRET_ACCESS_KEY: e576d679c374f077b9bf6997948d05dcac03c447a0af2261fce95ce634d8bde4
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_EC2_METADATA_DISABLED: 'true'
+      AWS_PAGER: ''
+    entrypoint:
+    - /bin/sh
+    - -ec
+    - "aws --endpoint-url http://rustfs:9000 s3api head-bucket --bucket default ||\n  aws --endpoint-url http://rustfs:9000\
+      \ s3api create-bucket --bucket default\n"
+  reactive-resume:
+    image: amruthpillai/reactive-resume:v6
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rustfs:
+        condition: service_healthy
+      rustfs_create_bucket:
+        condition: service_completed_successfully
     environment:
       PORT: '3000'
       NODE_ENV: production
-      PUBLIC_URL: https://localhost
-      STORAGE_URL: https://localhost/default
-      CHROME_TOKEN: bYKgnWn0AURz5i6A8vxu2jcGR6QYNV18
-      CHROME_URL: ws://chrome:3000
-      DATABASE_URL: postgresql://postgres:Tjk7sApGXVVjsnivXl7cIDUtcxJqrYX8@postgres:5432/postgres
-      ACCESS_TOKEN_SECRET: dfk7mYMPJVIcqcBLqEcskLuPLMI9bEpFwHNJFSThNPd4omD9cTiP1dIzv7JeciAu
-      REFRESH_TOKEN_SECRET: IwSI1mQgkSzOc02394ouHAYdjbd9g7p2KlkpfvuPwXmRf7mlUY1JYP67pyN5r1kw
-      MAIL_FROM: noreply@localhost
-      STORAGE_ENDPOINT: minio
-      STORAGE_PORT: '9000'
-      STORAGE_REGION: us-east-1
-      STORAGE_BUCKET: default
-      STORAGE_ACCESS_KEY: minioadmin
-      STORAGE_SECRET_KEY: 4acFZjImpjX2aMqfwpweXMYoLoKgEkOI
-      STORAGE_USE_SSL: 'false'
-      STORAGE_SKIP_BUCKET_CHECK: 'false'
-    restart: unless-stopped
+      APP_URL: https://localhost
+      AUTH_SECRET: 051b90b96412a822aca866d809fd7ed3a7a79f59eb74115fa1cd51cfc870585d
+      FLAG_DISABLE_SIGNUPS: 'false'
+      DATABASE_URL: postgresql://postgres:aa1a175a3e1c76de8e52679b657f33308d4e0375ff35d965df616f464bb7caa6@postgres:5432/postgres
+      SMTP_FROM: noreply@localhost
+      STORAGE_BACKEND: s3
+      S3_ENDPOINT: http://rustfs:9000
+      S3_REGION: us-east-1
+      S3_BUCKET: default
+      S3_ACCESS_KEY_ID: 271ff11d4dbdf01ac079
+      S3_SECRET_ACCESS_KEY: e576d679c374f077b9bf6997948d05dcac03c447a0af2261fce95ce634d8bde4
+      S3_FORCE_PATH_STYLE: 'true'
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:3000/api/health').then(r => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1));
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     ports:
     - target: 3000
       published: "3000"
       protocol: tcp
 volumes:
-  minio_data: null
+  rustfs_data: null
   postgres_data: null
 x-casaos:
   id: com.dokploy.reactive-resume
-  main: app
+  main: reactive-resume
   index: /
   port_map: "3000"
   scheme: http
@@ -88,8 +116,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "1.0.0"
-  update_at: "2026-12-18"
+  version: "6"
+  update_at: "2026-12-19"
   website: https://rxresu.me/
   repo: https://github.com/AmruthPillai/Reactive-Resume
   docs: https://docs.rxresu.me/

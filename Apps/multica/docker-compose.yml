@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: multica
       POSTGRES_USER: multica
-      POSTGRES_PASSWORD: uj1Yml8noDmJm3nIx8AKwKyYWqpiq8nR
+      POSTGRES_PASSWORD: pR3NwTck1AHHYsvmF3NpfCJ3RABMYCBV
     volumes:
     - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -27,9 +27,9 @@ services:
     volumes:
     - backend_uploads:/app/data/uploads
     environment:
-      DATABASE_URL: postgres://multica:uj1Yml8noDmJm3nIx8AKwKyYWqpiq8nR@postgres:5432/multica?sslmode=disable
+      DATABASE_URL: postgres://multica:pR3NwTck1AHHYsvmF3NpfCJ3RABMYCBV@postgres:5432/multica?sslmode=disable
       PORT: '8080'
-      JWT_SECRET: yZcOMvDCg6U9GzFU1qMnxF7nViN9UPz6o2IoArtTvyeZOhmGqCE2I4Nm5KBmin0c
+      JWT_SECRET: bFaYLwvQWfs68R36rqP9TiDqMf73iACeQkMmANry7akcaSSGV6t6HKnlOYPPPBFl
       FRONTEND_ORIGIN: https://localhost
       ALLOWED_ORIGINS: https://localhost
       MULTICA_APP_URL: https://localhost
@@ -84,7 +84,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-18"
+  update_at: "2026-12-19"
   website: https://multica.ai
   repo: https://github.com/multica-ai/multica
   docs: https://github.com/multica-ai/multica/blob/main/SELF_HOSTING.md

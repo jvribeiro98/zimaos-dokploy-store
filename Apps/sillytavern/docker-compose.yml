@@ -1,0 +1,53 @@
+name: sillytavern
+services:
+  sillytavern:
+    image: ghcr.io/sillytavern/sillytavern:1.19.1
+    restart: unless-stopped
+    environment:
+    - NODE_ENV=production
+    - SILLYTAVERN_WHITELISTMODE=false
+    - SILLYTAVERN_BASICAUTHMODE=true
+    - SILLYTAVERN_BASICAUTHUSER_USERNAME=admin
+    - SILLYTAVERN_BASICAUTHUSER_PASSWORD=4Yd9iiWWcpTM7viH
+    - SILLYTAVERN_RATELIMITING_PREFERREALIPHEADER=true
+    expose:
+    - '8000'
+    volumes:
+    - config:/home/node/app/config
+    - data:/home/node/app/data
+    - plugins:/home/node/app/plugins
+    - extensions:/home/node/app/public/scripts/extensions/third-party
+    ports:
+    - target: 8000
+      published: "8000"
+      protocol: tcp
+volumes:
+  config: null
+  data: null
+  plugins: null
+  extensions: null
+x-casaos:
+  id: com.dokploy.sillytavern
+  main: sillytavern
+  index: /
+  port_map: "8000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/sillytavern/icon.svg
+  title:
+    en_US: SillyTavern
+  tagline:
+    en_US: SillyTavern is a web interface for interacting with large language models, with charact...
+  description:
+    en_US: SillyTavern is a web interface for interacting with large language models, with character cards, chat history,
+      and support for many model APIs. This template runs it with basic authentication enabled.
+  author: Dokploy Community
+  developer: SillyTavern
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "1.19.1"
+  update_at: "2026-12-19"
+  website: https://sillytavern.app
+  repo: https://github.com/SillyTavern/SillyTavern
+  docs: https://docs.sillytavern.app

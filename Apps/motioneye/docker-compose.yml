@@ -1,0 +1,43 @@
+name: motioneye
+services:
+  motioneye:
+    image: ghcr.io/motioneye-project/motioneye:0.44.0
+    restart: unless-stopped
+    expose:
+    - '8765'
+    environment:
+      TZ: Etc/UTC
+    volumes:
+    - motioneye-config:/etc/motioneye
+    - motioneye-media:/var/lib/motioneye
+    ports:
+    - target: 8765
+      published: "8765"
+      protocol: tcp
+volumes:
+  motioneye-config: null
+  motioneye-media: null
+x-casaos:
+  id: com.dokploy.motioneye
+  main: motioneye
+  index: /
+  port_map: "8765"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/motioneye/icon.svg
+  title:
+    en_US: MotionEye
+  tagline:
+    en_US: Web frontend for the motion daemon to view and manage cameras, with motion detection an...
+  description:
+    en_US: Web frontend for the motion daemon to view and manage cameras, with motion detection and recording.
+  author: Dokploy Community
+  developer: MotionEye
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "0.44.0"
+  update_at: "2026-12-19"
+  website: https://github.com/motioneye-project/motioneye
+  repo: https://github.com/motioneye-project/motioneye
+  docs: https://github.com/motioneye-project/motioneye/wiki

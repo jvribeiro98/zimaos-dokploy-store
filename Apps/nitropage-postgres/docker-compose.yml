@@ -4,7 +4,7 @@ services:
     image: codeberg.org/nitropage/nitropage:0.70.3
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://nitropage:9T3VyrVtN0tX4AE68qgXCV8DyYtFMxZf@postgres:5432/nitropage
+      DATABASE_URL: postgresql://nitropage:87HUx1WqEDf1PlHKB7YMhn8rjcANjNEM@postgres:5432/nitropage
     depends_on:
     - postgres
     ports:
@@ -17,7 +17,7 @@ services:
     environment:
       POSTGRES_DB: nitropage
       POSTGRES_USER: nitropage
-      POSTGRES_PASSWORD: 9T3VyrVtN0tX4AE68qgXCV8DyYtFMxZf
+      POSTGRES_PASSWORD: 87HUx1WqEDf1PlHKB7YMhn8rjcANjNEM
     volumes:
     - nitropage-pgdata:/var/lib/postgresql/data
 volumes:
@@ -44,7 +44,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.70.3"
-  update_at: "2026-12-18"
+  update_at: "2026-12-19"
   website: https://nitropage.org
   repo: https://github.com/nitropage/nitropage
   docs: https://nitropage.org

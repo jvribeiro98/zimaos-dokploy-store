@@ -1,0 +1,43 @@
+name: pyroscope
+services:
+  pyroscope:
+    image: grafana/pyroscope:1.18.1
+    restart: unless-stopped
+    command:
+    - -storage.backend=filesystem
+    - -storage.filesystem.dir=/data
+    - -self-profiling.disable-push=true
+    expose:
+    - '4040'
+    volumes:
+    - pyroscope-data:/data
+    ports:
+    - target: 4040
+      published: "4040"
+      protocol: tcp
+volumes:
+  pyroscope-data: null
+x-casaos:
+  id: com.dokploy.pyroscope
+  main: pyroscope
+  index: /
+  port_map: "4040"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/pyroscope/icon.svg
+  title:
+    en_US: Pyroscope
+  tagline:
+    en_US: Continuous profiling platform that finds CPU and memory hot paths down to the line of c...
+  description:
+    en_US: Continuous profiling platform that finds CPU and memory hot paths down to the line of code, with flame-graph visualisation.
+  author: Dokploy Community
+  developer: Pyroscope
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "1.18.1"
+  update_at: "2026-12-19"
+  website: https://grafana.com/oss/pyroscope/
+  repo: https://github.com/grafana/pyroscope
+  docs: https://grafana.com/docs/pyroscope/latest/
