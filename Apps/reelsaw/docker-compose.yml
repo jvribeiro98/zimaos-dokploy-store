@@ -25,8 +25,8 @@ services:
       RUN_HTTP: 'true'
       RUN_WORKERS: 'true'
       TRUST_PROXY: 'true'
-      DATABASE_URL: postgres://reelsaw:1GluT3rH6wY9rJAJ0qYPSWECo4CujOtV@db:5432/reelsaw
-      BETTER_AUTH_SECRET: Eh5XgzmagcxTOACpNdiPlIFCFMeFT4Pj20/HHXuiFwpztvaYFDDdpdVYCiQkmX3Z
+      DATABASE_URL: postgres://reelsaw:jqDgrCx7qp12KcLbzqGKGJCAC4bgTa7l@db:5432/reelsaw
+      BETTER_AUTH_SECRET: YkaQj+eXVuJ24heNqHamTS7bSi9BmLNIXW+cWu08RR63U5svQQFtd3Wo0af3ONEo
       APP_URL: https://localhost
       SIGNUP_MODE: open
       AI_MODEL: openai:gpt-4o-mini
@@ -54,7 +54,7 @@ services:
       retries: 20
     environment:
       POSTGRES_USER: reelsaw
-      POSTGRES_PASSWORD: 1GluT3rH6wY9rJAJ0qYPSWECo4CujOtV
+      POSTGRES_PASSWORD: jqDgrCx7qp12KcLbzqGKGJCAC4bgTa7l
       POSTGRES_DB: reelsaw
     volumes:
     - pgdata:/var/lib/postgresql/data
@@ -85,7 +85,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.18.2"
-  update_at: "2026-12-19"
+  update_at: "2026-12-20"
   website: https://reelsaw.com
   repo: https://github.com/osbytes/reelsaw
   docs: https://github.com/osbytes/reelsaw#readme

@@ -10,7 +10,7 @@ services:
     - GITEA__database__HOST=mysql:3306
     - GITEA__database__NAME=gitea
     - GITEA__database__USER=gitea
-    - GITEA__database__PASSWD=R4h6w1qApxRDYR9JGv4zc4Vq
+    - GITEA__database__PASSWD=wFVa1n3MEdoAJ2po5J0TOEbW
     volumes:
     - gitea-data:/data
     expose:
@@ -36,9 +36,9 @@ services:
     image: docker.io/library/mysql:8
     restart: unless-stopped
     environment:
-    - MYSQL_ROOT_PASSWORD=vEQejhfxdxBZawapixxNgb9L
+    - MYSQL_ROOT_PASSWORD=CDVFzLlWaXW0TPpfpa6RdK1R
     - MYSQL_USER=gitea
-    - MYSQL_PASSWORD=R4h6w1qApxRDYR9JGv4zc4Vq
+    - MYSQL_PASSWORD=wFVa1n3MEdoAJ2po5J0TOEbW
     - MYSQL_DATABASE=gitea
     command:
     - --default-authentication-plugin=mysql_native_password
@@ -69,7 +69,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.24.4"
-  update_at: "2026-12-19"
+  update_at: "2026-12-20"
   website: https://gitea.io/
   repo: https://github.com/go-gitea/gitea
   docs: https://docs.gitea.com/

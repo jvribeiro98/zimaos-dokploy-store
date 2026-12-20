@@ -1,12 +1,12 @@
 # 🏪 Dokploy Templates para ZimaOS & CasaOS
 
-Catálogo com **829 aplicações auto-hospedadas (self-hosted)** convertidas automaticamente do [Dokploy/templates](https://github.com/Dokploy/templates) para o formato nativo da Loja de Aplicativos do **ZimaOS** e **CasaOS** (suporte aos protocolos v2 e v1 ZIP).
+Catálogo com **833 aplicações auto-hospedadas (self-hosted)** convertidas automaticamente do [Dokploy/templates](https://github.com/Dokploy/templates) para o formato nativo da Loja de Aplicativos do **ZimaOS** e **CasaOS** (suporte aos protocolos v2 e v1 ZIP).
 
 ---
 
 ## 📊 Estatísticas
-- **Total de Apps:** `829`
-- **Categorias:** `Productivity: 210` `Networking: 129` `Developer: 129` `Others: 119` `AI: 88` `Media: 75` `Finance: 34` `Social: 25` `Home: 20`
+- **Total de Apps:** `833`
+- **Categorias:** `Productivity: 211` `Networking: 129` `Developer: 129` `Others: 120` `AI: 88` `Media: 76` `Finance: 34` `Social: 25` `Home: 21`
 - **Sincronização:** Atualizado diariamente via GitHub Actions direto do Dokploy Canary.
 
 ---
@@ -25,7 +25,7 @@ Catálogo com **829 aplicações auto-hospedadas (self-hosted)** convertidas aut
    https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/store.json
    ```
 4. Clique em **Adicionar** / **Confirmar**.
-5. Aguarde alguns segundos até o ZimaOS sincronizar todos os 829 aplicativos no seu catálogo!
+5. Aguarde alguns segundos até o ZimaOS sincronizar todos os 833 aplicativos no seu catálogo!
 
 ---
 
@@ -34,9 +34,9 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 
 ---
 
-## 📦 Lista Completa de Aplicativos (829)
+## 📦 Lista Completa de Aplicativos (833)
 
-### 📁 Media (75 apps)
+### 📁 Media (76 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
@@ -44,6 +44,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Ampache** | `ampache` | Ampache is a web-based audio/video streaming application and file manager allowing you... | [Compose](Apps/ampache/docker-compose.yml) |
 | **Audiobookshelf** | `audiobookshelf` | Audiobookshelf is a self-hosted server designed to manage and play your audiobooks and... | [Compose](Apps/audiobookshelf/docker-compose.yml) |
 | **AzuraCast** | `azuracast` | AzuraCast is a self-hosted, all-in-one web radio management suite | [Compose](Apps/azuracast/docker-compose.yml) |
+| **Black Candy** | `blackcandy` | Self-hosted music streaming server and personal music center with web and mobile apps | [Compose](Apps/blackcandy/docker-compose.yml) |
 | **Booklore** | `booklore` | Booklore is an application for managing and serving book-related data, backed by a Mari... | [Compose](Apps/booklore/docker-compose.yml) |
 | **BookOrbit** | `bookorbit` | BookOrbit is a self-hosted reading space to organize, track, and read your personal boo... | [Compose](Apps/bookorbit/docker-compose.yml) |
 | **Brightbean Studio** | `brightbean-studio` | Open-source, self-hostable social media management platform: schedule, publish and mana... | [Compose](Apps/brightbean-studio/docker-compose.yml) |
@@ -115,7 +116,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **yt-dlp-webui** | `yt-dlp-webui` | yt-dlp-webui is a web interface for yt-dlp, allowing you to download videos and audio f... | [Compose](Apps/yt-dlp-webui/docker-compose.yml) |
 | **Zipline** | `zipline` | A ShareX/file upload server that is easy to use, packed with features, and with an easy... | [Compose](Apps/zipline/docker-compose.yml) |
 | **zurg** | `zurg` | zurg serves your Real-Debrid library as a WebDAV folder that Plex, Jellyfin, Emby and I... | [Compose](Apps/zurg/docker-compose.yml) |
-### 📁 Productivity (210 apps)
+### 📁 Productivity (211 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
@@ -153,6 +154,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Customermates** | `customermates` | Customermates is a CRM for contacts, organizations, deals, services and tasks, with a R... | [Compose](Apps/customermates/docker-compose.yml) |
 | **Cypht** | `cypht` | Lightweight open source webmail aggregator | [Compose](Apps/cypht/docker-compose.yml) |
 | **Dagu** | `dagu` | Dagu is a self-contained workflow engine with a Web UI | [Compose](Apps/dagu/docker-compose.yml) |
+| **daylog** | `daylog` | Self-hosted notes and boards with markdown, sharing and real-time collaboration | [Compose](Apps/daylog/docker-compose.yml) |
 | **Dexio** | `dexio` | One wiki for all your agents | [Compose](Apps/dexio/docker-compose.yml) |
 | **Directus** | `directus` | Directus is an open-source headless CMS that adds an API and admin app to your SQL data... | [Compose](Apps/directus/docker-compose.yml) |
 | **DokuWiki** | `dokuwiki` | DokuWiki is a simple, lightweight wiki that needs no database: pages are stored as plai... | [Compose](Apps/dokuwiki/docker-compose.yml) |
@@ -329,11 +331,12 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **WriteFreely** | `writefreely` | WriteFreely is a minimalist, Markdown-first blogging platform | [Compose](Apps/writefreely/docker-compose.yml) |
 | **WupNext** | `wupnext` | WupNext is a self-hosted to-do and task queue app: groups, subtasks, deadlines, a built... | [Compose](Apps/wupnext/docker-compose.yml) |
 | **Yuvomi** | `yuvomi` | Privacy-first, self-hosted family planner: tasks, calendar sync, shopping, meals, budge... | [Compose](Apps/yuvomi/docker-compose.yml) |
-### 📁 Home (20 apps)
+### 📁 Home (21 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
 | **ChirpStack** | `chirpstack` | Open-source LoRaWAN Network Server for IoT applications | [Compose](Apps/chirpstack/docker-compose.yml) |
+| **Domoticz** | `domoticz` | Home automation system to monitor and control devices and sensors from a web dashboard | [Compose](Apps/domoticz/docker-compose.yml) |
 | **Eclipse Mosquitto** | `mosquitto` | A lightweight, open-source MQTT broker for IoT and home automation with persistent mess... | [Compose](Apps/mosquitto/docker-compose.yml) |
 | **EMQX** | `emqx` | A scalable and reliable MQTT broker for AI, IoT, IIoT and connected vehicles | [Compose](Apps/emqx/docker-compose.yml) |
 | **ESPHome** | `esphome` | ESPHome is an open-source system to control ESP8266/ESP32 microcontrollers through simp... | [Compose](Apps/esphome/docker-compose.yml) |
@@ -778,7 +781,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **WuzAPI** | `wuzapi` | A RESTful API service for WhatsApp with multiple device support and concurrent sessions | [Compose](Apps/wuzapi/docker-compose.yml) |
 | **Zero** | `zero` | Zero is a general-purpose sync engine for the web by Rocicorp | [Compose](Apps/zero/docker-compose.yml) |
 | **Zitadel** | `zitadel` | Open-source identity and access management platform with multi-tenancy, OpenID Connect,... | [Compose](Apps/zitadel/docker-compose.yml) |
-### 📁 Others (119 apps)
+### 📁 Others (120 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
@@ -885,6 +888,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Snipe-IT** | `snipe-it` | Snipe-IT is an open-source IT asset management system for tracking hardware, software l... | [Compose](Apps/snipe-it/docker-compose.yml) |
 | **Struxa** | `struxa` | Struxa is a self-hosted, open-source server management panel — a modern, fully typed re... | [Compose](Apps/struxa/docker-compose.yml) |
 | **Syncthing** | `syncthing` | Syncthing keeps your devices and files continuously in sync | [Compose](Apps/syncthing/docker-compose.yml) |
+| **Teedy** | `teedy` | Lightweight document management system for scanning, organizing and searching files wit... | [Compose](Apps/teedy/docker-compose.yml) |
 | **Tolgee** | `tolgee` | Developer & translator friendly web-based localization platform | [Compose](Apps/tolgee/docker-compose.yml) |
 | **Tooljet** | `tooljet` | Tooljet is an open-source low-code platform that allows you to build internal tools qui... | [Compose](Apps/tooljet/docker-compose.yml) |
 | **Traccar** | `traccar` | Traccar is an open-source GPS tracking platform that supports 2,000+ tracker models — l... | [Compose](Apps/traccar/docker-compose.yml) |

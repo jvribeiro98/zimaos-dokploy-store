@@ -1,0 +1,114 @@
+name: daylog
+services:
+  daylog:
+    image: davidartifacts/daylog:v1.5.0
+    restart: unless-stopped
+    expose:
+    - 3000
+    environment:
+    - NEXT_PUBLIC_APP_URL=http://localhost
+    - INTERNAL_APP_URL=http://127.0.0.1:3000
+    - DATABASE_URL=postgresql://daylog:1fc22d2b691dd6462bb642f685170439cb2aa0152994cc1f3e05c40d9117d516@postgres:5432/daylog?schema=public
+    - REDIS_URL=redis://:a2a6da47d207601691f75f3c49eaaaf2e3e593e63547a2383cff73e3b6163e3f@redis:6379
+    - STORAGE_PATH=/app/storage
+    - ENCRYPTION_MASTER_KEY=6e59caf2a6fcbddef7da0c6ee937317d5c286f3fef084928e5dbbe312b763f7364459a67639477e150bb2620ac25de518b396f10efb0f0ce21a251a2c5066eae
+    - ADMIN_EMAIL=
+    - ADMIN_PASSWORD=
+    - ADMIN_NAME=Admin
+    - SETUP_TOKEN=bfaa15f89f4deaa7f28add09b291c2e6b02faf16213db653b01c3e69506da4ba43a98568bc92532c35a7c7c86b1cc5ee
+    - SMTP_SERVER_HOST=
+    - SMTP_SERVER_PORT=587
+    - SMTP_SERVER_USER=
+    - SMTP_SERVER_PASS=
+    - S3_ENDPOINT=
+    - S3_REGION=
+    - S3_BUCKET=
+    - S3_ACCESS_KEY_ID=
+    - S3_SECRET_ACCESS_KEY=
+    - UNSPLASH_ACCESS_KEY=
+    - SHOW_SPONSOR_FOOTER=true
+    volumes:
+    - daylog-storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -qO
+      - /dev/null
+      - http://127.0.0.1:3000/api/v1/health
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  postgres:
+    image: postgres:16.16-alpine
+    restart: unless-stopped
+    environment:
+    - POSTGRES_USER=daylog
+    - POSTGRES_PASSWORD=1fc22d2b691dd6462bb642f685170439cb2aa0152994cc1f3e05c40d9117d516
+    - POSTGRES_DB=daylog
+    volumes:
+    - daylog-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7.4.12-alpine
+    restart: unless-stopped
+    command:
+    - redis-server
+    - --requirepass
+    - ${REDIS_PASSWORD}
+    environment:
+    - REDISCLI_AUTH=a2a6da47d207601691f75f3c49eaaaf2e3e593e63547a2383cff73e3b6163e3f
+    volumes:
+    - daylog-redis:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  daylog-storage: null
+  daylog-postgres: null
+  daylog-redis: null
+x-casaos:
+  id: com.dokploy.daylog
+  main: daylog
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/daylog/icon.svg
+  title:
+    en_US: daylog
+  tagline:
+    en_US: Self-hosted notes and boards with markdown, sharing and real-time collaboration
+  description:
+    en_US: Self-hosted notes and boards with markdown, sharing and real-time collaboration.
+  author: Dokploy Community
+  developer: daylog
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "1.5.0"
+  update_at: "2026-12-20"
+  website: https://daylog.artifacts.mx
+  repo: https://github.com/artifacts-oss/daylog
+  docs: https://github.com/artifacts-oss/daylog/tree/main/deploy

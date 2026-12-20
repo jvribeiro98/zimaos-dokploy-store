@@ -14,18 +14,18 @@ services:
     - SERVER_PORT=4000
     - APP_NAME=Bonfire
     - LANG=en_US.UTF-8
-    - SECRET_KEY_BASE=IS1q8flA2GEkdfDAAzkTVFxzFSGCBdSM4FNcSFHE0CQhPZ2oU4twDdbzYXCFrlwt
-    - SIGNING_SALT=MRKgVRaH1BYg5cahlhB1wioktr3eVvp8
-    - ENCRYPTION_SALT=iiSiPXuPdVRnsYu40Ekl86EIWkGQJGlJ
-    - RELEASE_COOKIE=96pB8h7oQNlPaaQUSJ6wWHQ7N9WgYPgI
+    - SECRET_KEY_BASE=up7dFb7sOLyljjz8poYWfTkerxJmMPhjwt8ojqptY4JLzJFYgNJ7nCr4yN0eP6Mx
+    - SIGNING_SALT=HtDciNWYI9H8JOsTsa7Dv8eqDyyUCCRP
+    - ENCRYPTION_SALT=VfMlsZvDUWPrLfqtjUa29P7UUNuFVQsv
+    - RELEASE_COOKIE=aje7eWVXUl8S6M2BFu7MDFkw7P5rHgPv
     - POSTGRES_HOST=db
     - POSTGRES_USER=postgres
     - POSTGRES_DB=bonfire_db
-    - POSTGRES_PASSWORD=6ojNRxzj2IT3Fq3pDLtcycOgud7Tt3zu
+    - POSTGRES_PASSWORD=D9KxkvaIugCCm3alXNkkl6TzcTv8hRMs
     - DB_MIGRATE_INDEXES_CONCURRENTLY=${DB_MIGRATE_INDEXES_CONCURRENTLY:-false}
     - SEARCH_ADAPTER=meili
     - SEARCH_MEILI_INSTANCE=http://search:7700
-    - MEILI_MASTER_KEY=sXCYouhYmnkOn8yKa66aYDzqFD2DMnrR
+    - MEILI_MASTER_KEY=8O270FlGDlAXFAqyQSViRuQnWqtQXj9h
     - MAIL_BACKEND=${MAIL_BACKEND:-none}
     - MAIL_SERVER=${MAIL_SERVER:-}
     - MAIL_PORT=${MAIL_PORT:-}
@@ -57,7 +57,7 @@ services:
     environment:
     - POSTGRES_USER=postgres
     - POSTGRES_DB=bonfire_db
-    - POSTGRES_PASSWORD=6ojNRxzj2IT3Fq3pDLtcycOgud7Tt3zu
+    - POSTGRES_PASSWORD=D9KxkvaIugCCm3alXNkkl6TzcTv8hRMs
     volumes:
     - db-data:/var/lib/postgresql/data
     healthcheck:
@@ -71,7 +71,7 @@ services:
     image: getmeili/meilisearch:v1.11
     restart: unless-stopped
     environment:
-    - MEILI_MASTER_KEY=sXCYouhYmnkOn8yKa66aYDzqFD2DMnrR
+    - MEILI_MASTER_KEY=8O270FlGDlAXFAqyQSViRuQnWqtQXj9h
     - MEILI_ENV=production
     - MEILI_NO_ANALYTICS=true
     volumes:
@@ -101,7 +101,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.5"
-  update_at: "2026-12-19"
+  update_at: "2026-12-20"
   website: https://bonfirenetworks.org
   repo: https://github.com/bonfire-networks/bonfire-app
   docs: https://docs.bonfirenetworks.org

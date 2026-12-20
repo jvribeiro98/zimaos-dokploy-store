@@ -1,0 +1,58 @@
+name: blackcandy
+services:
+  blackcandy:
+    image: ghcr.io/blackcandy-org/blackcandy:3.2.2
+    restart: unless-stopped
+    expose:
+    - '80'
+    environment:
+      SECRET_KEY_BASE: eYMFWfKoZ0hvxpxba92x+G1msTKykiLqERzxWy24hZJvS20wRuCyKBSKAK81ZG5r
+      MEDIA_PATH: /media_data
+      FORCE_SSL: 'true'
+    volumes:
+    - blackcandy-storage:/rails/storage
+    - blackcandy-media:/media_data
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+    - blackcandy
+    expose:
+    - '8080'
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "cat > /etc/caddy/Caddyfile <<'EOF'\n:8080 {\n    reverse_proxy blackcandy:80 {\n        header_up X-Forwarded-Proto\
+      \ https\n    }\n}\nEOF\nexec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile\n"
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  blackcandy-storage: null
+  blackcandy-media: null
+x-casaos:
+  id: com.dokploy.blackcandy
+  main: proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/blackcandy/icon.svg
+  title:
+    en_US: Black Candy
+  tagline:
+    en_US: Self-hosted music streaming server and personal music center with web and mobile apps
+  description:
+    en_US: Self-hosted music streaming server and personal music center with web and mobile apps.
+  author: Dokploy Community
+  developer: Black Candy
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "3.2.2"
+  update_at: "2026-12-20"
+  website: https://blackcandy.org
+  repo: https://github.com/blackcandy-org/blackcandy
+  docs: https://github.com/blackcandy-org/blackcandy#readme

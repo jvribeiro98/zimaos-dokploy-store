@@ -1,7 +1,7 @@
 name: zipline
 services:
   postgres:
-    image: postgres:15
+    image: postgres:16
     restart: unless-stopped
     environment:
     - POSTGRES_USER=postgres
@@ -17,11 +17,11 @@ services:
       timeout: 5s
       retries: 5
   zipline:
-    image: ghcr.io/diced/zipline:v4
+    image: ghcr.io/diced/zipline:4.8.4
     restart: unless-stopped
     environment:
     - CORE_RETURN_HTTPS=false
-    - CORE_SECRET=tE+ZFtO2mp3kVjD6CUH+aNjaBIdq+JggvJWEVYUXkQtzJzccBnwJoI2+A+nglnevlSsb9bkRcUTx8K4X3wq0mw==
+    - CORE_SECRET=04i3MQeBi8AfOW/ynlF8ZB/duiuI5ENC7m/qmzNR6d+OHODbS1fNGmQy8Z2oE0zjwt0WXeJltWXIXd5BYcledw==
     - CORE_HOSTNAME=0.0.0.0
     - CORE_PORT=3000
     - DATABASE_URL=postgres://postgres:postgres@postgres/postgres
@@ -31,6 +31,7 @@ services:
     volumes:
     - /DATA/AppData/$AppID/uploads:/zipline/uploads
     - /DATA/AppData/$AppID/public:/zipline/public
+    - /DATA/AppData/$AppID/themes:/zipline/themes
     depends_on:
     - postgres
     ports:
@@ -58,8 +59,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "3.7.9"
-  update_at: "2026-12-19"
+  version: "4.8.4"
+  update_at: "2026-12-20"
   website: https://zipline.diced.sh/
   repo: https://github.com/diced/zipline
   docs: https://zipline.diced.sh/docs/

@@ -11,8 +11,8 @@ services:
     environment:
       NODE_ENV: production
       APP_URL: http://localhost
-      APP_SECRET: 806ee844cb2aed78f0ff9a7d71bb637e8ccc27e26cf985480b87e9c55acb00c37253474d364ee68cb83d4d4b1faea9144cfc59c2482689da3faec44ed340f60d
-      DATABASE_URL: postgresql://wrenlore:da4010be47906c1d7aec15efd4b86ed3901e6b1168b982ba2183f70e4e3231d4e46d641a2adae9d113b0e1ec427212d2@db:5432/wrenlore
+      APP_SECRET: ae588fc268e273795510587a84433f83cc0ff1eb182833444e31614933547fc85e4b631a6ed2919238fbf6b3eb739c7818868c126cd423b8c8176123ea5442d6
+      DATABASE_URL: postgresql://wrenlore:a7247b5ee22aeff230d184f2837b5f0cfcb465776b521ab54d9346ddc239f4197893fee76e22e4e60f0b25d0ec4cd99a@db:5432/wrenlore
       REDIS_URL: redis://redis:6379
       MAIL_DRIVER: log
     volumes:
@@ -37,7 +37,7 @@ services:
     environment:
       POSTGRES_DB: wrenlore
       POSTGRES_USER: wrenlore
-      POSTGRES_PASSWORD: da4010be47906c1d7aec15efd4b86ed3901e6b1168b982ba2183f70e4e3231d4e46d641a2adae9d113b0e1ec427212d2
+      POSTGRES_PASSWORD: a7247b5ee22aeff230d184f2837b5f0cfcb465776b521ab54d9346ddc239f4197893fee76e22e4e60f0b25d0ec4cd99a
     volumes:
     - wrenlore-postgres:/var/lib/postgresql
     healthcheck:
@@ -97,7 +97,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.2.0"
-  update_at: "2026-12-19"
+  update_at: "2026-12-20"
   website: https://wrenlore.com/
   repo: https://github.com/wrenlore/wrenlore
   docs: https://wrenlore.com/docs/

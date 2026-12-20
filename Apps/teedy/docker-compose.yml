@@ -1,0 +1,64 @@
+name: teedy
+services:
+  teedy:
+    image: sismics/docs:v1.12
+    restart: unless-stopped
+    expose:
+    - '8080'
+    environment:
+      DOCS_BASE_URL: https://localhost
+      DATABASE_URL: jdbc:postgresql://teedy-db:5432/teedy
+      DATABASE_USER: teedy
+      DATABASE_PASSWORD: fDeobIbEzwWaGN3ltI9E0hbf
+    volumes:
+    - teedy-data:/data
+    depends_on:
+      teedy-db:
+        condition: service_healthy
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+  teedy-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: teedy
+      POSTGRES_USER: teedy
+      POSTGRES_PASSWORD: fDeobIbEzwWaGN3ltI9E0hbf
+    volumes:
+    - teedy-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U teedy -d teedy
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  teedy-data: null
+  teedy-db-data: null
+x-casaos:
+  id: com.dokploy.teedy
+  main: teedy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/teedy/icon.png
+  title:
+    en_US: Teedy
+  tagline:
+    en_US: Lightweight document management system for scanning, organizing and searching files wit...
+  description:
+    en_US: Lightweight document management system for scanning, organizing and searching files with OCR and a web UI.
+  author: Dokploy Community
+  developer: Teedy
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "1.12"
+  update_at: "2026-12-20"
+  website: https://teedy.io
+  repo: https://github.com/sismics/docs
+  docs: https://github.com/sismics/docs#readme

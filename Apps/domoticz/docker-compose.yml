@@ -1,0 +1,41 @@
+name: domoticz
+services:
+  domoticz:
+    image: domoticz/domoticz:2025.2
+    restart: unless-stopped
+    expose:
+    - '8080'
+    environment:
+      TZ: Etc/UTC
+    volumes:
+    - domoticz-userdata:/opt/domoticz/userdata
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  domoticz-userdata: null
+x-casaos:
+  id: com.dokploy.domoticz
+  main: domoticz
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/domoticz/icon.png
+  title:
+    en_US: Domoticz
+  tagline:
+    en_US: Home automation system to monitor and control devices and sensors from a web dashboard
+  description:
+    en_US: Home automation system to monitor and control devices and sensors from a web dashboard.
+  author: Dokploy Community
+  developer: Domoticz
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  version: "2025.2"
+  update_at: "2026-12-20"
+  website: https://www.domoticz.com
+  repo: https://github.com/domoticz/domoticz
+  docs: https://wiki.domoticz.com

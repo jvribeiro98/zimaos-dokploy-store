@@ -19,7 +19,7 @@ services:
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
-      MONGO_INITDB_ROOT_PASSWORD: iDMZa2rt1peFVBvCK2EPN3PXIjEXBm2I
+      MONGO_INITDB_ROOT_PASSWORD: bhjglhDTnP163D6E1owE4kHUodXO4IF4
     volumes:
     - novu-mongodb:/data/db
     healthcheck:
@@ -50,7 +50,7 @@ services:
       API_ROOT_URL: https://localhost
       PORT: '3000'
       FRONT_BASE_URL: https://localhost
-      MONGO_URL: mongodb://root:iDMZa2rt1peFVBvCK2EPN3PXIjEXBm2I@mongodb:27017/novu-db?authSource=admin
+      MONGO_URL: mongodb://root:bhjglhDTnP163D6E1owE4kHUodXO4IF4@mongodb:27017/novu-db?authSource=admin
       MONGO_MIN_POOL_SIZE: '5'
       MONGO_MAX_POOL_SIZE: '10'
       MONGO_AUTO_CREATE_INDEXES: 'true'
@@ -65,9 +65,9 @@ services:
       S3_REGION: us-east-1
       AWS_ACCESS_KEY_ID: test
       AWS_SECRET_ACCESS_KEY: test
-      JWT_SECRET: 2BOAMw1dREotvqDBAB39Z6OYEe6ZVk015kMfJyFJ8eh2JrbkIQwxaXToCCnPBv0e
-      STORE_ENCRYPTION_KEY: cMfCPIuXVh2npDKRfz9CaXqr2aIjGQ8J
-      NOVU_SECRET_KEY: IKohat7QhxsrO8MMILu0pIe4wqYJotFirAqDSuEAV67Qccz2sQij1WM0EVofaRG0
+      JWT_SECRET: Ll1qJcP5VHuAcpA2GiYGVNAR2MLIbSnX7AiT2ydGdNSUAlhY02En9XtVXPC0EvPw
+      STORE_ENCRYPTION_KEY: Y1r1wnqZURDHzfaYy9wTDTAZbY0s38Jd
+      NOVU_SECRET_KEY: Ub6v0KLpjB2JRd4FDevUUmvTQOKpX2gW0hwQrfsoq0FPijpyAMQbVaZii8ybcqWm
       SUBSCRIBER_WIDGET_JWT_EXPIRATION_TIME: 15d
       SENTRY_DSN: ''
       NEW_RELIC_ENABLED: 'false'
@@ -100,7 +100,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: '3004'
-      MONGO_URL: mongodb://root:iDMZa2rt1peFVBvCK2EPN3PXIjEXBm2I@mongodb:27017/novu-db?authSource=admin
+      MONGO_URL: mongodb://root:bhjglhDTnP163D6E1owE4kHUodXO4IF4@mongodb:27017/novu-db?authSource=admin
       MONGO_MIN_POOL_SIZE: '5'
       MONGO_MAX_POOL_SIZE: '10'
       REDIS_HOST: redis
@@ -114,7 +114,7 @@ services:
       S3_REGION: us-east-1
       AWS_ACCESS_KEY_ID: test
       AWS_SECRET_ACCESS_KEY: test
-      STORE_ENCRYPTION_KEY: cMfCPIuXVh2npDKRfz9CaXqr2aIjGQ8J
+      STORE_ENCRYPTION_KEY: Y1r1wnqZURDHzfaYy9wTDTAZbY0s38Jd
       SUBSCRIBER_WIDGET_JWT_EXPIRATION_TIME: 15d
       SENTRY_DSN: ''
       NEW_RELIC_ENABLED: 'false'
@@ -144,13 +144,13 @@ services:
     environment:
       PORT: '3002'
       NODE_ENV: production
-      MONGO_URL: mongodb://root:iDMZa2rt1peFVBvCK2EPN3PXIjEXBm2I@mongodb:27017/novu-db?authSource=admin
+      MONGO_URL: mongodb://root:bhjglhDTnP163D6E1owE4kHUodXO4IF4@mongodb:27017/novu-db?authSource=admin
       MONGO_MIN_POOL_SIZE: '5'
       MONGO_MAX_POOL_SIZE: '10'
       REDIS_HOST: redis
       REDIS_PORT: '6379'
       REDIS_PASSWORD: ''
-      JWT_SECRET: 2BOAMw1dREotvqDBAB39Z6OYEe6ZVk015kMfJyFJ8eh2JrbkIQwxaXToCCnPBv0e
+      JWT_SECRET: Ll1qJcP5VHuAcpA2GiYGVNAR2MLIbSnX7AiT2ydGdNSUAlhY02En9XtVXPC0EvPw
       WS_CONTEXT_PATH: ''
       NEW_RELIC_ENABLED: 'false'
       NEW_RELIC_APP_NAME: ''
@@ -216,7 +216,7 @@ x-casaos:
   - amd64
   - arm64
   version: "3.18.0"
-  update_at: "2026-12-19"
+  update_at: "2026-12-20"
   website: https://novu.co/
   repo: https://github.com/novuhq/novu
   docs: https://docs.novu.co/community/self-hosting-novu/deploy-with-docker
