@@ -9,8 +9,8 @@ services:
       db:
         condition: service_healthy
     environment:
-    - DATABASE_URL=postgresql://postgres:noPFU2PmZuJQdHfB4JBzqFOuPMMgWmKy@db:5432/erd_builder_pro
-    - ERD_ENCRYPTION_KEY=7xtYehIIfLzHdvNl5kBowlIpC9Z5RA3mCAWD5WtGkRDSFV91
+    - DATABASE_URL=postgresql://postgres:qG3v3rtVdSpC93GXwdJPPGEAroggi7ev@db:5432/erd_builder_pro
+    - ERD_ENCRYPTION_KEY=9IuE5fGdMxW7Q3psVaYejH68j4l3HSvNuMmw1oGr6lhakSdN
     - ERDBPRO_LICENSE_STATE_FILE=/app/data/.erdbpro/license-state.json
     volumes:
     - erd-builder-pro-data:/app/data
@@ -22,7 +22,7 @@ services:
     image: postgres:17
     restart: unless-stopped
     environment:
-    - POSTGRES_PASSWORD=noPFU2PmZuJQdHfB4JBzqFOuPMMgWmKy
+    - POSTGRES_PASSWORD=qG3v3rtVdSpC93GXwdJPPGEAroggi7ev
     - POSTGRES_DB=erd_builder_pro
     volumes:
     - erd-builder-pro-db:/var/lib/postgresql/data
@@ -62,7 +62,7 @@ x-casaos:
   - amd64
   - arm64
   version: "3.5.6"
-  update_at: "2026-12-20"
+  update_at: "2026-12-21"
   website: https://www.erdbuilderpro.com/
   repo: https://github.com/hadziqmtqn/erd-builder-pro
   docs: https://docs.erdbuilderpro.com/

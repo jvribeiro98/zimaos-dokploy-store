@@ -7,7 +7,7 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://systemprompt:FiELyQ4U7fw7gYW5JbtOSxCTFjUWZ6G5@postgres:5432/systemprompt
+      DATABASE_URL: postgres://systemprompt:ClDQ7xCmRdCc5szl54PVUmHzfIns3FOO@postgres:5432/systemprompt
       ANTHROPIC_API_KEY: ''
       OPENAI_API_KEY: ''
       GEMINI_API_KEY: ''
@@ -39,7 +39,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: systemprompt
-      POSTGRES_PASSWORD: FiELyQ4U7fw7gYW5JbtOSxCTFjUWZ6G5
+      POSTGRES_PASSWORD: ClDQ7xCmRdCc5szl54PVUmHzfIns3FOO
       POSTGRES_DB: systemprompt
     volumes:
     - postgres_data:/var/lib/postgresql
@@ -76,7 +76,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.21.0"
-  update_at: "2026-12-20"
+  update_at: "2026-12-21"
   website: https://systemprompt.io
   repo: https://github.com/systempromptio/systemprompt-template
   docs: https://systemprompt.io/documentation/

@@ -1,12 +1,12 @@
 # 🏪 Dokploy Templates para ZimaOS & CasaOS
 
-Catálogo com **833 aplicações auto-hospedadas (self-hosted)** convertidas automaticamente do [Dokploy/templates](https://github.com/Dokploy/templates) para o formato nativo da Loja de Aplicativos do **ZimaOS** e **CasaOS** (suporte aos protocolos v2 e v1 ZIP).
+Catálogo com **834 aplicações auto-hospedadas (self-hosted)** convertidas automaticamente do [Dokploy/templates](https://github.com/Dokploy/templates) para o formato nativo da Loja de Aplicativos do **ZimaOS** e **CasaOS** (suporte aos protocolos v2 e v1 ZIP).
 
 ---
 
 ## 📊 Estatísticas
-- **Total de Apps:** `833`
-- **Categorias:** `Productivity: 211` `Networking: 129` `Developer: 129` `Others: 120` `AI: 88` `Media: 76` `Finance: 34` `Social: 25` `Home: 21`
+- **Total de Apps:** `834`
+- **Categorias:** `Productivity: 211` `Networking: 129` `Developer: 129` `Others: 120` `AI: 89` `Media: 76` `Finance: 34` `Social: 25` `Home: 21`
 - **Sincronização:** Atualizado diariamente via GitHub Actions direto do Dokploy Canary.
 
 ---
@@ -25,7 +25,7 @@ Catálogo com **833 aplicações auto-hospedadas (self-hosted)** convertidas aut
    https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/store.json
    ```
 4. Clique em **Adicionar** / **Confirmar**.
-5. Aguarde alguns segundos até o ZimaOS sincronizar todos os 833 aplicativos no seu catálogo!
+5. Aguarde alguns segundos até o ZimaOS sincronizar todos os 834 aplicativos no seu catálogo!
 
 ---
 
@@ -34,7 +34,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 
 ---
 
-## 📦 Lista Completa de Aplicativos (833)
+## 📦 Lista Completa de Aplicativos (834)
 
 ### 📁 Media (76 apps)
 
@@ -489,7 +489,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Zabbix** | `zabbix` | Zabbix is an open-source enterprise-grade monitoring platform for networks, servers, vi... | [Compose](Apps/zabbix/docker-compose.yml) |
 | **Zabbix MCP Server** | `zabbix-mcp-server` | MCP server that gives AI assistants (Claude, ChatGPT, VS Code, Cursor and others) the c... | [Compose](Apps/zabbix-mcp-server/docker-compose.yml) |
 | **Zoraxy** | `zoraxy` | Zoraxy is a general purpose HTTP reverse proxy and forwarding tool - manage proxy hosts... | [Compose](Apps/zoraxy/docker-compose.yml) |
-### 📁 AI (88 apps)
+### 📁 AI (89 apps)
 
 | App | Pasta | Descrição | Compose |
 | :--- | :--- | :--- | :--- |
@@ -530,6 +530,7 @@ Este repositório possui uma GitHub Action (`.github/workflows/sync-dokploy.yml`
 | **Kokoro Web** | `kokoro-web` | Kokoro Web provides an interface for text-to-speech using advanced AI voice synthesis | [Compose](Apps/kokoro-web/docker-compose.yml) |
 | **Kortix** | `kortix` | Kortix is an open source AI Operating System: AI agents that do real work for your team... | [Compose](Apps/kortix/docker-compose.yml) |
 | **Kroki** | `kroki` | Kroki renders diagrams from text for many diagram languages (PlantUML, Graphviz, BlockD... | [Compose](Apps/kroki/docker-compose.yml) |
+| **kwant** | `kwant` | Open-source, self-hosted team of AI bots in one Rust binary + SQLite — with isolated sp... | [Compose](Apps/kwant/docker-compose.yml) |
 | **Label Studio** | `labelstudio` | Label Studio is an open-source data labeling and annotation platform for text, images,... | [Compose](Apps/labelstudio/docker-compose.yml) |
 | **Langflow** | `langflow` | Langflow is a low-code app builder for RAG and multi-agent AI applications | [Compose](Apps/langflow/docker-compose.yml) |
 | **Langfuse** | `langfuse` | Langfuse is an open-source LLM engineering platform for tracing, prompt management, eva... | [Compose](Apps/langfuse/docker-compose.yml) |

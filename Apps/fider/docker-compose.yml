@@ -7,7 +7,7 @@ services:
     - fiderPostgresData:/var/lib/postgresql/data
     environment:
       POSTGRES_USER: fider
-      POSTGRES_PASSWORD: DsdSRIxJ9WUII0NP8OS95mXnTwifUlc4
+      POSTGRES_PASSWORD: vTXz51ghqB96ymLMy9CiIgguaGgcW0Kb
       POSTGRES_DB: fider
   fider:
     image: getfider/fider:0.21.1
@@ -17,8 +17,8 @@ services:
     - mailhog
     environment:
       BASE_URL: https://localhost
-      DATABASE_URL: postgres://fider:DsdSRIxJ9WUII0NP8OS95mXnTwifUlc4@db:5432/fider?sslmode=disable
-      JWT_SECRET: PQnfHaLOaHR5sFRXHmHykiPAYA7JDEPizHKc4xGnNVuukOvwQeJrD3CzE1cdSPHM
+      DATABASE_URL: postgres://fider:vTXz51ghqB96ymLMy9CiIgguaGgcW0Kb@db:5432/fider?sslmode=disable
+      JWT_SECRET: tS2ITzpb8XidXwLejntHFtC6PXExxTuPYlJzhj9nZpesnbmMI52p6gfoEqO3tDrK
       EMAIL: smtp
       EMAIL_NOREPLY: noreply@localhost
       EMAIL_SMTP_HOST: mailhog
@@ -55,7 +55,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.21.1"
-  update_at: "2026-12-20"
+  update_at: "2026-12-21"
   website: https://fider.io/
   repo: https://github.com/getfider/fider
   docs: https://docs.fider.io/hosting-instance/

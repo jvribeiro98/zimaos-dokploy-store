@@ -9,20 +9,20 @@ services:
     - minio-init
     environment:
       NEXT_PUBLIC_BASE_URL: https://localhost
-      DATABASE_URL: postgres://postgres:HxtvvY26IMXfQX0ohBKszoMjgsPyHkGm@db:5432/rallly
-      SECRET_PASSWORD: 8IDgwMIU8f88LcXlcRE0gDGB0IEYH7Mq
+      DATABASE_URL: postgres://postgres:WcwMqOpwTGpoUyS0KCcJFIc2k5mkru9d@db:5432/rallly
+      SECRET_PASSWORD: rCFHnQJ6RvPMRKpYAqKihsMgtlzIYjVX
       SUPPORT_EMAIL: admin@example.com
       NOREPLY_EMAIL: admin@example.com
       SMTP_HOST: smtp.example.com
       SMTP_PORT: '587'
       SMTP_USER: change-me
-      SMTP_PWD: QDCyKd30NIJQnwGIkBVDPnTfn3AEvGoP
+      SMTP_PWD: ME3F0vVcmfwddDYhVvvmRfBBnrNm0WiV
       SMTP_SECURE: 'false'
       S3_ENDPOINT: http://minio:9000
       S3_BUCKET_NAME: rallly
       S3_REGION: us-east-1
       S3_ACCESS_KEY_ID: rallly
-      S3_SECRET_ACCESS_KEY: 40Zo7LRfRC4D5GNt5DlARnsD28Jg8hpi
+      S3_SECRET_ACCESS_KEY: FvfAQRKz32jhbJKIWMPNCTcNsP2ok07u
       INITIAL_ADMIN_EMAIL: admin@example.com
     ports:
     - target: 3000
@@ -33,7 +33,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_DB: rallly
-      POSTGRES_PASSWORD: HxtvvY26IMXfQX0ohBKszoMjgsPyHkGm
+      POSTGRES_PASSWORD: WcwMqOpwTGpoUyS0KCcJFIc2k5mkru9d
     volumes:
     - rallly-db:/var/lib/postgresql/data
     healthcheck:
@@ -49,7 +49,7 @@ services:
     command: server /data
     environment:
       MINIO_ROOT_USER: rallly
-      MINIO_ROOT_PASSWORD: 40Zo7LRfRC4D5GNt5DlARnsD28Jg8hpi
+      MINIO_ROOT_PASSWORD: FvfAQRKz32jhbJKIWMPNCTcNsP2ok07u
     volumes:
     - rallly-minio:/data
   minio-init:
@@ -84,7 +84,7 @@ x-casaos:
   - amd64
   - arm64
   version: "4.11.1"
-  update_at: "2026-12-20"
+  update_at: "2026-12-21"
   website: https://rallly.co/
   repo: https://github.com/lukevella/rallly
   docs: https://support.rallly.co/self-hosting/introduction
