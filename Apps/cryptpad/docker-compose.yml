@@ -1,0 +1,78 @@
+name: cryptpad
+services:
+  cryptpad-init:
+    image: busybox:1.37.0
+    user: 0:0
+    entrypoint:
+    - sh
+    - -c
+    - chown -R 4001:4001 /cryptpad/blob /cryptpad/block /cryptpad/customize /cryptpad/data /cryptpad/datastore /cryptpad/config
+    volumes:
+    - cryptpad-blob:/cryptpad/blob
+    - cryptpad-block:/cryptpad/block
+    - cryptpad-customize:/cryptpad/customize
+    - cryptpad-data:/cryptpad/data
+    - cryptpad-datastore:/cryptpad/datastore
+    - cryptpad-config:/cryptpad/config
+    restart: unless-stopped
+  cryptpad:
+    image: cryptpad/cryptpad:version-2026.10.2
+    restart: unless-stopped
+    hostname: cryptpad
+    read_only: true
+    depends_on:
+      cryptpad-init:
+        condition: service_completed_successfully
+    expose:
+    - '3000'
+    environment:
+      CPAD_MAIN_DOMAIN: https://localhost
+      CPAD_SANDBOX_DOMAIN: https://localhost
+    volumes:
+    - cryptpad-blob:/cryptpad/blob
+    - cryptpad-block:/cryptpad/block
+    - cryptpad-customize:/cryptpad/customize
+    - cryptpad-data:/cryptpad/data
+    - cryptpad-datastore:/cryptpad/datastore
+    - cryptpad-config:/cryptpad/config
+    - type: tmpfs
+      target: /tmp
+    ulimits:
+      nofile:
+        soft: 1000000
+        hard: 1000000
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+volumes:
+  cryptpad-blob: null
+  cryptpad-block: null
+  cryptpad-customize: null
+  cryptpad-data: null
+  cryptpad-datastore: null
+  cryptpad-config: null
+x-casaos:
+  id: com.dokploy.cryptpad
+  main: cryptpad
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/cryptpad/icon.svg
+  title:
+    en_US: CryptPad
+  tagline:
+    en_US: 'End-to-end encrypted collaborative office suite: documents, sheets, kanban, forms'
+  description:
+    en_US: 'End-to-end encrypted collaborative office suite: documents, sheets, kanban, forms.'
+  author: Dokploy Community
+  developer: CryptPad
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "2026.10.2"
+  update_at: "2026-12-22"
+  website: https://cryptpad.org
+  repo: https://github.com/cryptpad/cryptpad
+  docs: https://docs.cryptpad.org

@@ -1,0 +1,40 @@
+name: thanos
+services:
+  thanos:
+    image: quay.io/thanos/thanos:v0.42.5
+    restart: unless-stopped
+    command:
+    - query
+    - --http-address=0.0.0.0:10902
+    - --grpc-address=0.0.0.0:10901
+    expose:
+    - '10902'
+    - '10901'
+    ports:
+    - target: 10902
+      published: "10902"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.thanos
+  main: thanos
+  index: /
+  port_map: "10902"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/thanos/icon.svg
+  title:
+    en_US: Thanos
+  tagline:
+    en_US: Highly available Prometheus setup with long-term storage and a global query view
+  description:
+    en_US: Highly available Prometheus setup with long-term storage and a global query view.
+  author: Dokploy Community
+  developer: Thanos
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "0.42.5"
+  update_at: "2026-12-22"
+  website: https://thanos.io
+  repo: https://github.com/thanos-io/thanos
+  docs: https://thanos.io/tip/thanos/getting-started.md/

@@ -1,0 +1,115 @@
+name: koel
+services:
+  koel:
+    image: phanan/koel:10.0.0
+    restart: unless-stopped
+    depends_on:
+      koel-mariadb:
+        condition: service_healthy
+      koel-init:
+        condition: service_completed_successfully
+    expose:
+    - '80'
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: koel-mariadb
+      DB_DATABASE: koel
+      DB_USERNAME: koel
+      DB_PASSWORD: d2ywvIuxiS0UaE77yhSw
+      APP_KEY: base64:1T5zB8JaPh3mDv1/px1ulNB46G9iPU8TRW/snL5baE0=
+      APP_URL: https://localhost
+      FORCE_HTTPS: 'true'
+    volumes:
+    - koel-music:/music
+    - koel-images:/var/www/html/storage/app/public/images
+    - koel-search:/var/www/html/storage/search-indexes
+  koel-init:
+    image: phanan/koel:10.0.0
+    restart: 'no'
+    user: www-data
+    entrypoint:
+    - /bin/sh
+    - -c
+    - cd /var/www/html && php artisan koel:init --no-assets --no-scheduler --no-interaction
+    depends_on:
+      koel-mariadb:
+        condition: service_healthy
+    environment:
+      DB_CONNECTION: mysql
+      DB_HOST: koel-mariadb
+      DB_DATABASE: koel
+      DB_USERNAME: koel
+      DB_PASSWORD: d2ywvIuxiS0UaE77yhSw
+      APP_KEY: base64:1T5zB8JaPh3mDv1/px1ulNB46G9iPU8TRW/snL5baE0=
+      APP_URL: https://localhost
+      FORCE_HTTPS: 'true'
+    volumes:
+    - koel-music:/music
+    - koel-images:/var/www/html/storage/app/public/images
+    - koel-search:/var/www/html/storage/search-indexes
+  koel-mariadb:
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+      MARIADB_DATABASE: koel
+      MARIADB_USER: koel
+      MARIADB_PASSWORD: d2ywvIuxiS0UaE77yhSw
+    volumes:
+    - koel-mariadb-data:/var/lib/mysql
+    healthcheck:
+      test:
+      - CMD
+      - healthcheck.sh
+      - --connect
+      - --innodb_initialized
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  koel-proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+    - koel
+    expose:
+    - '8080'
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "cat > /etc/caddy/Caddyfile <<'EOF'\n:8080 {\n    reverse_proxy koel:80 {\n        header_up X-Forwarded-Proto https\n\
+      \        header_up X-Forwarded-Host {host}\n        header_up X-Forwarded-Port 443\n    }\n}\nEOF\nexec caddy run --config\
+      \ /etc/caddy/Caddyfile --adapter caddyfile\n"
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  koel-music: null
+  koel-images: null
+  koel-search: null
+  koel-mariadb-data: null
+x-casaos:
+  id: com.dokploy.koel
+  main: koel-proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/koel/icon.svg
+  title:
+    en_US: Koel
+  tagline:
+    en_US: 'Personal music streaming server: stream your own music library from a web player and co...'
+  description:
+    en_US: 'Personal music streaming server: stream your own music library from a web player and companion apps.'
+  author: Dokploy Community
+  developer: Koel
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "10.0.0"
+  update_at: "2026-12-22"
+  website: https://koel.dev
+  repo: https://github.com/koel/koel
+  docs: https://docs.koel.dev

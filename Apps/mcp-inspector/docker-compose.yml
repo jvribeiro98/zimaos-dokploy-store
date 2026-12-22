@@ -1,0 +1,57 @@
+name: mcp-inspector
+services:
+  mcp-inspector:
+    image: ghcr.io/modelcontextprotocol/inspector:2.18.0
+    restart: unless-stopped
+    expose:
+    - '6274'
+    - '6275'
+    environment:
+      HOST: 0.0.0.0
+      MCP_INSPECTOR_API_TOKEN: ZIqZzJ24r5sAmjwNMVxbnFIO
+      ALLOWED_ORIGINS: https://localhost
+  proxy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    depends_on:
+    - mcp-inspector
+    expose:
+    - '8080'
+    environment:
+      INSPECTOR_USERNAME: admin
+      INSPECTOR_PASSWORD: M89PIMgjqBwLVqryo5x89H2J
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "HASH=$$(caddy hash-password --plaintext \"$$INSPECTOR_PASSWORD\")\ncat > /etc/caddy/Caddyfile <<EOF\n:8080 {\n    basic_auth\
+      \ {\n        $$INSPECTOR_USERNAME $$HASH\n    }\n    reverse_proxy mcp-inspector:6274\n}\nEOF\nexec caddy run --config\
+      \ /etc/caddy/Caddyfile --adapter caddyfile\n"
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.mcp-inspector
+  main: proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/mcp-inspector/icon.svg
+  title:
+    en_US: MCP Inspector
+  tagline:
+    en_US: Visual testing tool for Model Context Protocol servers, with a web UI to inspect tools,...
+  description:
+    en_US: Visual testing tool for Model Context Protocol servers, with a web UI to inspect tools, resources and prompts.
+  author: Dokploy Community
+  developer: MCP Inspector
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "2.18.0"
+  update_at: "2026-12-22"
+  website: https://modelcontextprotocol.io
+  repo: https://github.com/modelcontextprotocol/inspector
+  docs: https://modelcontextprotocol.io/docs/tools/inspector

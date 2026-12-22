@@ -15,7 +15,7 @@ services:
     environment:
     - POSTGRES_DB=openpanel
     - POSTGRES_USER=openpanel
-    - POSTGRES_PASSWORD=CdkVKhXWw82Yh0HyE0txALl1MAU812od
+    - POSTGRES_PASSWORD=nqFsu7mk8RkSZksDB5rBWvNDqa9i5pcM
   op-kv:
     image: redis:7.2.5-alpine
     restart: always
@@ -62,11 +62,11 @@ services:
       SELF_HOSTED: 'true'
       API_URL: http://localhost/api
       DASHBOARD_URL: http://localhost
-      DATABASE_URL: postgres://openpanel:CdkVKhXWw82Yh0HyE0txALl1MAU812od@op-db:5432/openpanel?schema=public
-      DATABASE_URL_DIRECT: postgres://openpanel:CdkVKhXWw82Yh0HyE0txALl1MAU812od@op-db:5432/openpanel?schema=public
-      REDIS_URL: redis://default:5OFCHdou7Z3YAGqV1uWWhiVVxDiVq7NX@op-kv:6379
+      DATABASE_URL: postgres://openpanel:nqFsu7mk8RkSZksDB5rBWvNDqa9i5pcM@op-db:5432/openpanel?schema=public
+      DATABASE_URL_DIRECT: postgres://openpanel:nqFsu7mk8RkSZksDB5rBWvNDqa9i5pcM@op-db:5432/openpanel?schema=public
+      REDIS_URL: redis://default:Fl6b4S3lIE3ljVydlHZuToVwAMcjtmce@op-kv:6379
       CLICKHOUSE_URL: http://op-ch:8123/openpanel
-      COOKIE_SECRET: UYVdNJIvxbOm7rPlNW3WAa1i9nbMObnqhwmOEZIGeSU=
+      COOKIE_SECRET: zDQ2497buN0P0gF2FiAHH+HRMYbcWAJ/VKOzvCZannM=
       ALLOW_REGISTRATION: 'true'
       ALLOW_INVITATION: 'true'
       EMAIL_SENDER: ''
@@ -96,9 +96,9 @@ services:
       SELF_HOSTED: 'true'
       API_URL: http://localhost/api
       DASHBOARD_URL: http://localhost
-      DATABASE_URL: postgres://openpanel:CdkVKhXWw82Yh0HyE0txALl1MAU812od@op-db:5432/openpanel?schema=public
-      DATABASE_URL_DIRECT: postgres://openpanel:CdkVKhXWw82Yh0HyE0txALl1MAU812od@op-db:5432/openpanel?schema=public
-      REDIS_URL: redis://default:5OFCHdou7Z3YAGqV1uWWhiVVxDiVq7NX@op-kv:6379
+      DATABASE_URL: postgres://openpanel:nqFsu7mk8RkSZksDB5rBWvNDqa9i5pcM@op-db:5432/openpanel?schema=public
+      DATABASE_URL_DIRECT: postgres://openpanel:nqFsu7mk8RkSZksDB5rBWvNDqa9i5pcM@op-db:5432/openpanel?schema=public
+      REDIS_URL: redis://default:Fl6b4S3lIE3ljVydlHZuToVwAMcjtmce@op-kv:6379
       CLICKHOUSE_URL: http://op-ch:8123/openpanel
     healthcheck:
       test:
@@ -122,9 +122,9 @@ services:
       SELF_HOSTED: 'true'
       API_URL: http://localhost/api
       DASHBOARD_URL: http://localhost
-      DATABASE_URL: postgres://openpanel:CdkVKhXWw82Yh0HyE0txALl1MAU812od@op-db:5432/openpanel?schema=public
-      DATABASE_URL_DIRECT: postgres://openpanel:CdkVKhXWw82Yh0HyE0txALl1MAU812od@op-db:5432/openpanel?schema=public
-      REDIS_URL: redis://default:5OFCHdou7Z3YAGqV1uWWhiVVxDiVq7NX@op-kv:6379
+      DATABASE_URL: postgres://openpanel:nqFsu7mk8RkSZksDB5rBWvNDqa9i5pcM@op-db:5432/openpanel?schema=public
+      DATABASE_URL_DIRECT: postgres://openpanel:nqFsu7mk8RkSZksDB5rBWvNDqa9i5pcM@op-db:5432/openpanel?schema=public
+      REDIS_URL: redis://default:Fl6b4S3lIE3ljVydlHZuToVwAMcjtmce@op-kv:6379
       CLICKHOUSE_URL: http://op-ch:8123/openpanel
     healthcheck:
       test:
@@ -168,7 +168,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.2.1"
-  update_at: "2026-12-21"
+  update_at: "2026-12-22"
   website: https://openpanel.dev/
   repo: https://github.com/Openpanel-dev/openpanel
   docs: https://openpanel.dev/docs

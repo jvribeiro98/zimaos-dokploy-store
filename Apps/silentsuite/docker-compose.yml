@@ -19,12 +19,12 @@ services:
       published: "8080"
       protocol: tcp
   silentsuite-web:
-    image: ghcr.io/silent-suite/silentsuite-web-selfhost:v0.5.22-beta@sha256:0684fdde0c71e5b849c10f5f4992b307cabf19f311fa865d9cda5939e1bc4cb2
+    image: ghcr.io/silentsuite-io/silentsuite-web-selfhost:v0.5.26-beta@sha256:ad1bfe6c08a6b2d54f7162ac38eaf828b3c5d066ea488a94bd3a82ce2e755a53
     restart: unless-stopped
     expose:
     - '3000'
   silentsuite-init:
-    image: ghcr.io/silent-suite/silentsuite-server:v0.5.22-beta@sha256:e6db5a437a7c5ec6d64289037ab1dce19616ea5feee9cee068fe91c2a39130a0
+    image: ghcr.io/silentsuite-io/silentsuite-server:v0.5.26-beta@sha256:7feaaae98cfea326ac9c7dc417d87671aeeddeed53ed3e0fbe5c5990ae06e0c9
     user: 0:0
     restart: 'no'
     entrypoint:
@@ -37,7 +37,7 @@ services:
     - silentsuite-server-data:/data
     - silentsuite-server-config:/config
   silentsuite-server:
-    image: ghcr.io/silent-suite/silentsuite-server:v0.5.22-beta@sha256:e6db5a437a7c5ec6d64289037ab1dce19616ea5feee9cee068fe91c2a39130a0
+    image: ghcr.io/silentsuite-io/silentsuite-server:v0.5.26-beta@sha256:7feaaae98cfea326ac9c7dc417d87671aeeddeed53ed3e0fbe5c5990ae06e0c9
     restart: unless-stopped
     entrypoint:
     - /bin/sh
@@ -118,11 +118,11 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "0.5.22-beta"
-  update_at: "2026-12-21"
+  version: "0.5.26-beta"
+  update_at: "2026-12-22"
   website: https://silentsuite.io
-  repo: https://github.com/silent-suite/silentsuite
-  docs: https://github.com/silent-suite/silentsuite/blob/main/self-host/dokploy/README.md
+  repo: https://github.com/silentsuite-io/silentsuite
+  docs: https://github.com/silentsuite-io/silentsuite/blob/main/self-host/dokploy/README.md
   tips:
     before_install:
       en_US: Imported from Dokploy. Default config files were extracted to the app's files/ folder (silentsuite/router.conf,

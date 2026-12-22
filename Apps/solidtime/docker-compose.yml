@@ -1,0 +1,247 @@
+name: solidtime
+services:
+  solidtime-init:
+    image: busybox:1.37.0
+    user: 0:0
+    entrypoint:
+    - sh
+    - -c
+    - mkdir -p /storage && chown -R 1000:1000 /storage
+    volumes:
+    - solidtime-storage:/storage
+    restart: unless-stopped
+  solidtime:
+    image: solidtime/solidtime:0.24.0
+    restart: unless-stopped
+    user: 1000:1000
+    depends_on:
+      solidtime-init:
+        condition: service_completed_successfully
+      solidtime-postgres:
+        condition: service_healthy
+    expose:
+    - '8000'
+    environment:
+      CONTAINER_MODE: http
+      AUTO_DB_MIGRATE: 'true'
+      APP_NAME: solidtime
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      APP_URL: https://localhost
+      APP_FORCE_HTTPS: 'true'
+      TRUSTED_PROXIES: 0.0.0.0/0
+      APP_KEY: base64:NFwHBL5vsTOFZjlLkyREjUDpmp+/2F688OhdO9w7R0M=
+      APP_ENABLE_REGISTRATION: 'off'
+      SUPER_ADMINS: admin@localhost
+      LOG_CHANNEL: stderr_daily
+      DB_CONNECTION: pgsql
+      DB_HOST: solidtime-postgres
+      DB_PORT: '5432'
+      DB_SSL_MODE: prefer
+      DB_DATABASE: solidtime
+      DB_USERNAME: solidtime
+      DB_PASSWORD: VcWY6P7HAoJomupeisr4
+      MAIL_MAILER: log
+      MAIL_FROM_ADDRESS: no-reply@localhost
+      MAIL_FROM_NAME: solidtime
+      QUEUE_CONNECTION: database
+      FILESYSTEM_DISK: local
+      PUBLIC_FILESYSTEM_DISK: public
+      GOTENBERG_URL: http://solidtime-gotenberg:3000
+    volumes:
+    - solidtime-storage:/var/www/html/storage
+  solidtime-scheduler:
+    image: solidtime/solidtime:0.24.0
+    restart: unless-stopped
+    user: 1000:1000
+    healthcheck:
+      test:
+      - CMD
+      - 'true'
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      solidtime-init:
+        condition: service_completed_successfully
+      solidtime-postgres:
+        condition: service_healthy
+    environment:
+      CONTAINER_MODE: scheduler
+      APP_NAME: solidtime
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      APP_URL: https://localhost
+      APP_FORCE_HTTPS: 'true'
+      TRUSTED_PROXIES: 0.0.0.0/0
+      APP_KEY: base64:NFwHBL5vsTOFZjlLkyREjUDpmp+/2F688OhdO9w7R0M=
+      APP_ENABLE_REGISTRATION: 'off'
+      SUPER_ADMINS: admin@localhost
+      LOG_CHANNEL: stderr_daily
+      DB_CONNECTION: pgsql
+      DB_HOST: solidtime-postgres
+      DB_PORT: '5432'
+      DB_SSL_MODE: prefer
+      DB_DATABASE: solidtime
+      DB_USERNAME: solidtime
+      DB_PASSWORD: VcWY6P7HAoJomupeisr4
+      MAIL_MAILER: log
+      MAIL_FROM_ADDRESS: no-reply@localhost
+      MAIL_FROM_NAME: solidtime
+      QUEUE_CONNECTION: database
+      FILESYSTEM_DISK: local
+      PUBLIC_FILESYSTEM_DISK: public
+      GOTENBERG_URL: http://solidtime-gotenberg:3000
+    volumes:
+    - solidtime-storage:/var/www/html/storage
+  solidtime-worker:
+    image: solidtime/solidtime:0.24.0
+    restart: unless-stopped
+    user: 1000:1000
+    healthcheck:
+      test:
+      - CMD
+      - 'true'
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      solidtime-init:
+        condition: service_completed_successfully
+      solidtime-postgres:
+        condition: service_healthy
+    environment:
+      CONTAINER_MODE: worker
+      WORKER_COMMAND: php /var/www/html/artisan queue:work
+      APP_NAME: solidtime
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      APP_URL: https://localhost
+      APP_FORCE_HTTPS: 'true'
+      TRUSTED_PROXIES: 0.0.0.0/0
+      APP_KEY: base64:NFwHBL5vsTOFZjlLkyREjUDpmp+/2F688OhdO9w7R0M=
+      APP_ENABLE_REGISTRATION: 'off'
+      SUPER_ADMINS: admin@localhost
+      LOG_CHANNEL: stderr_daily
+      DB_CONNECTION: pgsql
+      DB_HOST: solidtime-postgres
+      DB_PORT: '5432'
+      DB_SSL_MODE: prefer
+      DB_DATABASE: solidtime
+      DB_USERNAME: solidtime
+      DB_PASSWORD: VcWY6P7HAoJomupeisr4
+      MAIL_MAILER: log
+      MAIL_FROM_ADDRESS: no-reply@localhost
+      MAIL_FROM_NAME: solidtime
+      QUEUE_CONNECTION: database
+      FILESYSTEM_DISK: local
+      PUBLIC_FILESYSTEM_DISK: public
+      GOTENBERG_URL: http://solidtime-gotenberg:3000
+    volumes:
+    - solidtime-storage:/var/www/html/storage
+  solidtime-admin-init:
+    image: solidtime/solidtime:0.24.0
+    restart: 'no'
+    user: 1000:1000
+    depends_on:
+      solidtime-init:
+        condition: service_completed_successfully
+      solidtime-postgres:
+        condition: service_healthy
+    environment:
+      APP_NAME: solidtime
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      APP_URL: https://localhost
+      APP_FORCE_HTTPS: 'true'
+      APP_KEY: base64:NFwHBL5vsTOFZjlLkyREjUDpmp+/2F688OhdO9w7R0M=
+      SUPER_ADMINS: admin@localhost
+      ADMIN_EMAIL: admin@localhost
+      ADMIN_PASSWORD: rnN5rXdX8L0m4FIjbNDZ
+      LOG_CHANNEL: stderr_daily
+      DB_CONNECTION: pgsql
+      DB_HOST: solidtime-postgres
+      DB_PORT: '5432'
+      DB_SSL_MODE: prefer
+      DB_DATABASE: solidtime
+      DB_USERNAME: solidtime
+      DB_PASSWORD: VcWY6P7HAoJomupeisr4
+      MAIL_MAILER: log
+      QUEUE_CONNECTION: database
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "if [ -f /var/www/html/storage/.solidtime-admin-initialized ]; then\n  echo \"solidtime admin already initialized\"\n\
+      \  exit 0\nfi\nfor i in $$(seq 1 60); do\n  if php /var/www/html/artisan admin:user:create Admin \"$$ADMIN_EMAIL\" --verify-email;\
+      \ then\n    break\n  fi\n  echo \"waiting for solidtime migrations...\"\n  sleep 5\ndone\nphp /var/www/html/artisan\
+      \ tinker --execute='DB::table(\"users\")->where(\"email\", getenv(\"ADMIN_EMAIL\"))->update([\"password\" => Hash::make(getenv(\"\
+      ADMIN_PASSWORD\")), \"email_verified_at\" => now()]); DB::table(\"users\")->whereNull(\"email_verified_at\")->update([\"\
+      email_verified_at\" => now()]);'\ntouch /var/www/html/storage/.solidtime-admin-initialized\necho \"solidtime admin initialized:\
+      \ $$ADMIN_EMAIL\"\n"
+    volumes:
+    - solidtime-storage:/var/www/html/storage
+  solidtime-postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: solidtime
+      POSTGRES_USER: solidtime
+      POSTGRES_PASSWORD: VcWY6P7HAoJomupeisr4
+    volumes:
+    - solidtime-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U solidtime -d solidtime
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  solidtime-gotenberg:
+    image: gotenberg/gotenberg:8
+    restart: unless-stopped
+  solidtime-proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+    - solidtime
+    expose:
+    - '8080'
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "cat > /etc/caddy/Caddyfile <<'EOF'\n:8080 {\n    reverse_proxy solidtime:8000 {\n        header_up X-Forwarded-Proto\
+      \ https\n        header_up X-Forwarded-Host {host}\n        header_up X-Forwarded-Port 443\n    }\n}\nEOF\nexec caddy\
+      \ run --config /etc/caddy/Caddyfile --adapter caddyfile\n"
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  solidtime-storage: null
+  solidtime-postgres-data: null
+x-casaos:
+  id: com.dokploy.solidtime
+  main: solidtime-proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/solidtime/icon.svg
+  title:
+    en_US: solidtime
+  tagline:
+    en_US: Modern open-source time tracking for freelancers and agencies, with projects, clients a...
+  description:
+    en_US: Modern open-source time tracking for freelancers and agencies, with projects, clients and billable rates.
+  author: Dokploy Community
+  developer: solidtime
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.24.0"
+  update_at: "2026-12-22"
+  website: https://solidtime.io
+  repo: https://github.com/solidtime-io/solidtime
+  docs: https://docs.solidtime.io

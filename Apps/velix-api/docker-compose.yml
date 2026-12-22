@@ -4,9 +4,9 @@ services:
     image: ghcr.io/paulolinder/velix-api:1.1.0
     restart: always
     environment:
-    - DATABASE_URL=postgres://postgres:8u2x2MPX09PkOfncRxYw4zsxnKR4WYVP@postgres:5432/velix?sslmode=disable
+    - DATABASE_URL=postgres://postgres:rFPMspsLtkKHI1cpzVVaHldoMFAjxJao@postgres:5432/velix?sslmode=disable
     - REDIS_URL=redis://redis:6379
-    - JWT_SECRET=2z5ZVYHYJDkRvGX0BOFI3PirS47Bmz38DZhRmL5xkgygGwVZp9gTbBHD5H23F6LK
+    - JWT_SECRET=H4ZXYJk5nn7BsNroswtk3I1XfjaqKctPK4Ww7ps8Q9AyjDZGWPB5azhE74vZb8P5
     - HTTP_PORT=8080
     - APP_ENV=production
     - LOG_LEVEL=info
@@ -29,7 +29,7 @@ services:
     restart: always
     environment:
     - POSTGRES_DB=velix
-    - POSTGRES_PASSWORD=8u2x2MPX09PkOfncRxYw4zsxnKR4WYVP
+    - POSTGRES_PASSWORD=rFPMspsLtkKHI1cpzVVaHldoMFAjxJao
     volumes:
     - postgres-data:/var/lib/postgresql/data
   redis:
@@ -61,7 +61,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.1.0"
-  update_at: "2026-12-21"
+  update_at: "2026-12-22"
   website: https://velix.dev
   repo: https://github.com/paulolinder/velix-api
   docs: https://github.com/paulolinder/velix-api#readme

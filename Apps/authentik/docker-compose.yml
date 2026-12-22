@@ -14,7 +14,7 @@ services:
     volumes:
     - database:/var/lib/postgresql
     environment:
-      POSTGRES_PASSWORD: KfI2Q20vYSHkBdWKZMvImlY4Vgtp5S77
+      POSTGRES_PASSWORD: 4XkpWR1gkW8lIka8721YRnV26VgO53WK
       POSTGRES_USER: authentik
       POSTGRES_DB: authentik
     expose:
@@ -25,12 +25,12 @@ services:
     command: server
     shm_size: 512mb
     environment:
-      AUTHENTIK_SECRET_KEY: ApifRO99uGXZwa6dM4XffE8r87GOph7WlHmdPA1uBonKHOGGEKNiJUHbiCav2xoA
+      AUTHENTIK_SECRET_KEY: CI3Yjxf0igOiFBbZBEswVg6rBcQbD7EEAO87mlmwVnMfKQAgW45qe5fikKtsABUa
       AUTHENTIK_WEB__BASE_URL: https://localhost
       AUTHENTIK_POSTGRESQL__HOST: postgresql
       AUTHENTIK_POSTGRESQL__USER: authentik
       AUTHENTIK_POSTGRESQL__NAME: authentik
-      AUTHENTIK_POSTGRESQL__PASSWORD: KfI2Q20vYSHkBdWKZMvImlY4Vgtp5S77
+      AUTHENTIK_POSTGRESQL__PASSWORD: 4XkpWR1gkW8lIka8721YRnV26VgO53WK
     volumes:
     - data:/data
     - custom-templates:/templates
@@ -50,12 +50,12 @@ services:
     command: worker
     shm_size: 512mb
     environment:
-      AUTHENTIK_SECRET_KEY: ApifRO99uGXZwa6dM4XffE8r87GOph7WlHmdPA1uBonKHOGGEKNiJUHbiCav2xoA
+      AUTHENTIK_SECRET_KEY: CI3Yjxf0igOiFBbZBEswVg6rBcQbD7EEAO87mlmwVnMfKQAgW45qe5fikKtsABUa
       AUTHENTIK_WEB__BASE_URL: https://localhost
       AUTHENTIK_POSTGRESQL__HOST: postgresql
       AUTHENTIK_POSTGRESQL__USER: authentik
       AUTHENTIK_POSTGRESQL__NAME: authentik
-      AUTHENTIK_POSTGRESQL__PASSWORD: KfI2Q20vYSHkBdWKZMvImlY4Vgtp5S77
+      AUTHENTIK_POSTGRESQL__PASSWORD: 4XkpWR1gkW8lIka8721YRnV26VgO53WK
     user: root
     volumes:
     - data:/data
@@ -97,7 +97,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2026.8.2"
-  update_at: "2026-12-21"
+  update_at: "2026-12-22"
   website: https://goauthentik.io/
   repo: https://github.com/goauthentik/authentik
   docs: https://goauthentik.io/docs/

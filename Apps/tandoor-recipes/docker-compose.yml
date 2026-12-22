@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: tandoor
-      POSTGRES_PASSWORD: Zh51ZU4D5cuDWDObdzOz3fGA7yISo8C2
+      POSTGRES_PASSWORD: P2UGrCwB1Cd9QDProvEhloaxv8gbq8t4
       POSTGRES_DB: tandoor
     volumes:
     - tandoor_db_data:/var/lib/postgresql/data
@@ -15,13 +15,13 @@ services:
     depends_on:
     - tandoor-db
     environment:
-      SECRET_KEY: khHABOWOT6ZcidPnClAFE1ba6UzcdzsATTWim33hhidu8GJ320Fx97z7W7v7IFUI
+      SECRET_KEY: 6myKnxdn5c3HeFh2z0JWgTlYJlIAppbhtEGPul15eob9otUud9uZsxorBMH4GSrJ
       TANDOOR_PORT: '8080'
       DB_ENGINE: django.db.backends.postgresql
       POSTGRES_HOST: tandoor-db
       POSTGRES_PORT: '5432'
       POSTGRES_USER: tandoor
-      POSTGRES_PASSWORD: Zh51ZU4D5cuDWDObdzOz3fGA7yISo8C2
+      POSTGRES_PASSWORD: P2UGrCwB1Cd9QDProvEhloaxv8gbq8t4
       POSTGRES_DB: tandoor
       ALLOWED_HOSTS: localhost
       CSRF_TRUSTED_ORIGINS: https://localhost
@@ -58,7 +58,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.6.11"
-  update_at: "2026-12-21"
+  update_at: "2026-12-22"
   website: https://tandoor.dev/
   repo: https://github.com/TandoorRecipes/recipes
   docs: https://docs.tandoor.dev/

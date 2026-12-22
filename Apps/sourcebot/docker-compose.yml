@@ -1,0 +1,94 @@
+name: sourcebot
+services:
+  sourcebot-init:
+    image: busybox:1.37.0
+    user: 0:0
+    entrypoint:
+    - sh
+    - -c
+    - mkdir -p /data && [ -f /data/config.json ] || echo '{}' > /data/config.json; chmod -R 777 /data
+    volumes:
+    - sourcebot-data:/data
+    restart: unless-stopped
+  sourcebot:
+    image: ghcr.io/sourcebot-dev/sourcebot:v4.0.1
+    restart: unless-stopped
+    depends_on:
+      sourcebot-init:
+        condition: service_completed_successfully
+      sourcebot-postgres:
+        condition: service_healthy
+      sourcebot-redis:
+        condition: service_healthy
+    expose:
+    - '3000'
+    environment:
+      CONFIG_PATH: /data/config.json
+      AUTH_URL: https://localhost
+      AUTH_SECRET: 4LiVHWHx6KdROk/EzqhFXrqNP62xcLEcxCpyxZhyw+E8
+      SOURCEBOT_ENCRYPTION_KEY: LX56fDCOeeXRlZvwuSSkzeoM0UBS3I6R
+      DATABASE_URL: postgresql://postgres:BLTA3wPeU2hxNdaT30Ax@sourcebot-postgres:5432/postgres
+      REDIS_URL: redis://sourcebot-redis:6379
+    volumes:
+    - sourcebot-data:/data
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  sourcebot-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: BLTA3wPeU2hxNdaT30Ax
+      POSTGRES_DB: postgres
+    volumes:
+    - sourcebot-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U postgres
+      interval: 3s
+      timeout: 3s
+      retries: 10
+  sourcebot-redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    volumes:
+    - sourcebot-redis-data:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 3s
+      timeout: 3s
+      retries: 10
+volumes:
+  sourcebot-data: null
+  sourcebot-postgres-data: null
+  sourcebot-redis-data: null
+x-casaos:
+  id: com.dokploy.sourcebot
+  main: sourcebot
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/sourcebot/icon.svg
+  title:
+    en_US: Sourcebot
+  tagline:
+    en_US: Self-hosted code search and codebase Q&A across GitHub, GitLab, Bitbucket and Gitea
+  description:
+    en_US: Self-hosted code search and codebase Q&A across GitHub, GitLab, Bitbucket and Gitea.
+  author: Dokploy Community
+  developer: Sourcebot
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "4.0.1"
+  update_at: "2026-12-22"
+  website: https://sourcebot.dev
+  repo: https://github.com/sourcebot-dev/sourcebot
+  docs: https://docs.sourcebot.dev

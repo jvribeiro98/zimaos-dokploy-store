@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: e77344deca806b2283097e52387e9ea2a1e71d446c2091f532a29d467302b189
+      POSTGRES_PASSWORD: fae7358ed297a94fc074418ff3126a88516bd59df655f0108b11acf4c40f40f0
     healthcheck:
       test:
       - CMD-SHELL
@@ -23,8 +23,8 @@ services:
     volumes:
     - rustfs_data:/data
     environment:
-      RUSTFS_ACCESS_KEY: 76696b7851cfb7ebc637
-      RUSTFS_SECRET_KEY: af9a6be9111605fbbe6785062ac8837ec63ef94fbd9f30b2bd1b6a83dc9230c9
+      RUSTFS_ACCESS_KEY: 01c4b7ed10295b30e138
+      RUSTFS_SECRET_KEY: 9f7c613edf2da7815d5872bd4e59c3aacf94130e6d5d05e46a65ef95dda321b1
       RUSTFS_ADDRESS: :9000
       RUSTFS_CONSOLE_ADDRESS: :9001
       RUSTFS_CONSOLE_ENABLE: 'true'
@@ -45,8 +45,8 @@ services:
       rustfs:
         condition: service_healthy
     environment:
-      AWS_ACCESS_KEY_ID: 76696b7851cfb7ebc637
-      AWS_SECRET_ACCESS_KEY: af9a6be9111605fbbe6785062ac8837ec63ef94fbd9f30b2bd1b6a83dc9230c9
+      AWS_ACCESS_KEY_ID: 01c4b7ed10295b30e138
+      AWS_SECRET_ACCESS_KEY: 9f7c613edf2da7815d5872bd4e59c3aacf94130e6d5d05e46a65ef95dda321b1
       AWS_DEFAULT_REGION: us-east-1
       AWS_EC2_METADATA_DISABLED: 'true'
       AWS_PAGER: ''
@@ -69,16 +69,16 @@ services:
       PORT: '3000'
       NODE_ENV: production
       APP_URL: https://localhost
-      AUTH_SECRET: 20755607cb4e01e9cd3cb3f0b545abfdb511986f9d3f1f52f9b436db89123e3b
+      AUTH_SECRET: b5d1fda98178165bb5b66d1e2d24c91519c6bb9f3ba2a6ad1f313db1c3768f9a
       FLAG_DISABLE_SIGNUPS: 'false'
-      DATABASE_URL: postgresql://postgres:e77344deca806b2283097e52387e9ea2a1e71d446c2091f532a29d467302b189@postgres:5432/postgres
+      DATABASE_URL: postgresql://postgres:fae7358ed297a94fc074418ff3126a88516bd59df655f0108b11acf4c40f40f0@postgres:5432/postgres
       SMTP_FROM: noreply@localhost
       STORAGE_BACKEND: s3
       S3_ENDPOINT: http://rustfs:9000
       S3_REGION: us-east-1
       S3_BUCKET: default
-      S3_ACCESS_KEY_ID: 76696b7851cfb7ebc637
-      S3_SECRET_ACCESS_KEY: af9a6be9111605fbbe6785062ac8837ec63ef94fbd9f30b2bd1b6a83dc9230c9
+      S3_ACCESS_KEY_ID: 01c4b7ed10295b30e138
+      S3_SECRET_ACCESS_KEY: 9f7c613edf2da7815d5872bd4e59c3aacf94130e6d5d05e46a65ef95dda321b1
       S3_FORCE_PATH_STYLE: 'true'
     healthcheck:
       test:
@@ -117,7 +117,7 @@ x-casaos:
   - amd64
   - arm64
   version: "6"
-  update_at: "2026-12-21"
+  update_at: "2026-12-22"
   website: https://rxresu.me/
   repo: https://github.com/AmruthPillai/Reactive-Resume
   docs: https://docs.rxresu.me/

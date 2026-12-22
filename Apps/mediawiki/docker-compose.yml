@@ -1,0 +1,67 @@
+name: mediawiki
+services:
+  mediawiki:
+    image: mediawiki:1.47.0
+    restart: unless-stopped
+    depends_on:
+      mediawiki-mariadb:
+        condition: service_healthy
+    expose:
+    - '80'
+    volumes:
+    - mediawiki-images:/var/www/html/images
+    - /DATA/AppData/$AppID/LocalSettings.php:/var/www/html/LocalSettings.php
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+  mediawiki-mariadb:
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: '1'
+      MARIADB_DATABASE: mediawiki
+      MARIADB_USER: mediawiki
+      MARIADB_PASSWORD: LfVXqoixrPM7kMzNfBoO
+    volumes:
+    - mediawiki-mariadb-data:/var/lib/mysql
+    healthcheck:
+      test:
+      - CMD
+      - healthcheck.sh
+      - --connect
+      - --innodb_initialized
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  mediawiki-images: null
+  mediawiki-mariadb-data: null
+x-casaos:
+  id: com.dokploy.mediawiki
+  main: mediawiki
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/mediawiki/icon.svg
+  title:
+    en_US: MediaWiki
+  tagline:
+    en_US: Free and open-source wiki software, the platform behind Wikipedia, for collaborative kn...
+  description:
+    en_US: Free and open-source wiki software, the platform behind Wikipedia, for collaborative knowledge bases.
+  author: Dokploy Community
+  developer: MediaWiki
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "1.47.0"
+  update_at: "2026-12-22"
+  website: https://www.mediawiki.org
+  repo: https://github.com/wikimedia/mediawiki
+  docs: https://www.mediawiki.org
+  tips:
+    before_install:
+      en_US: Imported from Dokploy. Default config files were extracted to the app's files/ folder (LocalSettings.php). Review
+        environment variables before starting.

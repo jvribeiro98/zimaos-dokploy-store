@@ -1,0 +1,73 @@
+name: atlantis
+services:
+  atlantis-init:
+    image: ghcr.io/runatlantis/atlantis:v0.50.0
+    user: 0:0
+    entrypoint:
+    - sh
+    - -c
+    - chown -R atlantis:atlantis /atlantis-data
+    volumes:
+    - atlantis-data:/atlantis-data
+    restart: unless-stopped
+  atlantis:
+    image: ghcr.io/runatlantis/atlantis:v0.50.0
+    restart: unless-stopped
+    depends_on:
+      atlantis-init:
+        condition: service_completed_successfully
+    command:
+    - server
+    expose:
+    - '4141'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl -f http://localhost:4141/healthz || exit 1
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    environment:
+      ATLANTIS_PORT: '4141'
+      ATLANTIS_ATLANTIS_URL: https://localhost
+      ATLANTIS_DATA_DIR: /atlantis-data
+      ATLANTIS_GH_USER: atlantis-bot
+      ATLANTIS_GH_TOKEN: S6fSkNeLqJxYidBTUe5U
+      ATLANTIS_GH_WEBHOOK_SECRET: SOqRCEeV8RMDeWW041Ia8pWJ
+      ATLANTIS_REPO_ALLOWLIST: github.com/example/*
+      ATLANTIS_WEB_BASIC_AUTH: 'true'
+      ATLANTIS_WEB_USERNAME: admin
+      ATLANTIS_WEB_PASSWORD: JNlSMqyzg7fWhxeOQaNK
+      ATLANTIS_DEFAULT_TF_VERSION: 1.9.8
+    volumes:
+    - atlantis-data:/atlantis-data
+    ports:
+    - target: 4141
+      published: "4141"
+      protocol: tcp
+volumes:
+  atlantis-data: null
+x-casaos:
+  id: com.dokploy.atlantis
+  main: atlantis
+  index: /
+  port_map: "4141"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/atlantis/icon.png
+  title:
+    en_US: Atlantis
+  tagline:
+    en_US: 'Terraform pull request automation: plan and apply from PR comments, with a web UI for l...'
+  description:
+    en_US: 'Terraform pull request automation: plan and apply from PR comments, with a web UI for locks and logs.'
+  author: Dokploy Community
+  developer: Atlantis
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "0.50.0"
+  update_at: "2026-12-22"
+  website: https://www.runatlantis.io
+  repo: https://github.com/runatlantis/atlantis
+  docs: https://www.runatlantis.io/docs

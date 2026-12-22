@@ -1,0 +1,86 @@
+name: errbit
+services:
+  errbit:
+    image: errbit/errbit:0.11.7
+    restart: unless-stopped
+    depends_on:
+      errbit-mongo:
+        condition: service_healthy
+      errbit-init:
+        condition: service_completed_successfully
+    expose:
+    - '80'
+    environment:
+      RAILS_ENV: production
+      MONGO_URL: mongodb://errbit-mongo:27017/errbit
+      SECRET_KEY_BASE: n36DxFW0ImoU1h2ZVMfYje2hY5XHhYwxLvGgHwMkXt++gqtb5ZUcdmLsHeX9db/U6vgnt7OZR9oCf4L2ZTwIFw==
+      ERRBIT_HOST: localhost
+      ERRBIT_ADMIN_EMAIL: admin@example.com
+      ERRBIT_ADMIN_USER: errbit
+      ERRBIT_ADMIN_PASSWORD: zrnmTtzVoUq4n8IsXC3x
+      ERRBIT_DISABLE_FORCE_SSL: 'false'
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+  errbit-init:
+    image: errbit/errbit:0.11.7
+    restart: 'no'
+    depends_on:
+      errbit-mongo:
+        condition: service_healthy
+    command:
+    - bundle
+    - exec
+    - rails
+    - errbit:bootstrap
+    environment:
+      RAILS_ENV: production
+      MONGO_URL: mongodb://errbit-mongo:27017/errbit
+      SECRET_KEY_BASE: n36DxFW0ImoU1h2ZVMfYje2hY5XHhYwxLvGgHwMkXt++gqtb5ZUcdmLsHeX9db/U6vgnt7OZR9oCf4L2ZTwIFw==
+      ERRBIT_HOST: localhost
+      ERRBIT_ADMIN_EMAIL: admin@example.com
+      ERRBIT_ADMIN_USER: errbit
+      ERRBIT_ADMIN_PASSWORD: zrnmTtzVoUq4n8IsXC3x
+  errbit-mongo:
+    image: mongo:7
+    restart: unless-stopped
+    command: mongod --quiet
+    volumes:
+    - errbit-mongo-data:/data/db
+    healthcheck:
+      test:
+      - CMD
+      - mongosh
+      - --quiet
+      - --eval
+      - db.adminCommand('ping')
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  errbit-mongo-data: null
+x-casaos:
+  id: com.dokploy.errbit
+  main: errbit
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/errbit/icon.svg
+  title:
+    en_US: Errbit
+  tagline:
+    en_US: Open-source, self-hosted error catcher, Airbrake API compliant, for collecting and mana...
+  description:
+    en_US: Open-source, self-hosted error catcher, Airbrake API compliant, for collecting and managing application errors.
+  author: Dokploy Community
+  developer: Errbit
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "0.11.7"
+  update_at: "2026-12-22"
+  website: https://errbit.com
+  repo: https://github.com/errbit/errbit
+  docs: https://github.com/errbit/errbit/tree/main/docs

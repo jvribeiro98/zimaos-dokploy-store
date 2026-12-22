@@ -1,0 +1,73 @@
+name: keila
+services:
+  keila:
+    image: pentacent/keila:0.40.2
+    restart: unless-stopped
+    depends_on:
+      keila-postgres:
+        condition: service_healthy
+    expose:
+    - '4000'
+    environment:
+      URL_HOST: localhost
+      URL_SCHEMA: https
+      SECRET_KEY_BASE: 9o2SELqBT8TYTOgOh+LV9D5428s9q+yIfo+dkGKlNUx5mwS5rQ0OzDAAO5xv7CaoLsxws0C7QHi8uq1y7oaI3A==
+      DB_URL: postgres://keila:Jeooz78O8tSwagtuuKDH@keila-postgres/keila
+      KEILA_USER: admin@example.com
+      KEILA_PASSWORD: m0obwVkrOfVOcd9cGfod
+      DISABLE_REGISTRATION: 'true'
+      USER_CONTENT_DIR: /var/lib/keila/uploads
+      MAILER_SMTP_HOST: smtp.example.com
+      MAILER_SMTP_PORT: '587'
+      MAILER_SMTP_USER: keila@localhost
+      MAILER_SMTP_PASSWORD: change-me
+      MAILER_SMTP_FROM_EMAIL: keila@localhost
+    volumes:
+    - keila-uploads:/var/lib/keila/uploads
+    ports:
+    - target: 4000
+      published: "4000"
+      protocol: tcp
+  keila-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: keila
+      POSTGRES_USER: keila
+      POSTGRES_PASSWORD: Jeooz78O8tSwagtuuKDH
+    volumes:
+    - keila-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U keila -d keila
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  keila-uploads: null
+  keila-postgres-data: null
+x-casaos:
+  id: com.dokploy.keila
+  main: keila
+  index: /
+  port_map: "4000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/keila/icon.svg
+  title:
+    en_US: Keila
+  tagline:
+    en_US: Open-source newsletter tool to manage contacts, build sign-up forms and send email camp...
+  description:
+    en_US: Open-source newsletter tool to manage contacts, build sign-up forms and send email campaigns.
+  author: Dokploy Community
+  developer: Keila
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.40.2"
+  update_at: "2026-12-22"
+  website: https://www.keila.io
+  repo: https://github.com/pentacent/keila
+  docs: https://www.keila.io/docs/installation

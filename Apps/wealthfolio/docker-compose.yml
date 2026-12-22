@@ -1,0 +1,51 @@
+name: wealthfolio
+services:
+  wealthfolio:
+    image: wealthfolio/wealthfolio:3.13.1
+    restart: unless-stopped
+    expose:
+    - '8088'
+    environment:
+      WF_LISTEN_ADDR: 0.0.0.0:8088
+      WF_DB_PATH: /data/wealthfolio.db
+      WF_SECRET_KEY: K2d/KAynEOw7Zfkc4KQg4iwtAFhypnVqpyFFciKUf0I=
+      WF_AUTH_PASSWORD_HASH: ''
+      WF_AUTH_REQUIRED: 'false'
+      WF_CORS_ALLOW_ORIGINS: https://localhost
+    volumes:
+    - wealthfolio-data:/data
+    read_only: true
+    tmpfs:
+    - /tmp:size=64M
+    security_opt:
+    - no-new-privileges:true
+    ports:
+    - target: 8088
+      published: "8088"
+      protocol: tcp
+volumes:
+  wealthfolio-data: null
+x-casaos:
+  id: com.dokploy.wealthfolio
+  main: wealthfolio
+  index: /
+  port_map: "8088"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/wealthfolio/icon.png
+  title:
+    en_US: Wealthfolio
+  tagline:
+    en_US: Private investment, net-worth and spending tracker with a self-hosted web app
+  description:
+    en_US: Private investment, net-worth and spending tracker with a self-hosted web app.
+  author: Dokploy Community
+  developer: Wealthfolio
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  version: "3.13.1"
+  update_at: "2026-12-22"
+  website: https://wealthfolio.ai
+  repo: https://github.com/wealthfolio/wealthfolio
+  docs: https://wealthfolio.ai/docs/guide/self-hosting/docker-compose/

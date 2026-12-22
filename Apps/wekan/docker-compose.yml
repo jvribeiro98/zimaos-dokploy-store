@@ -1,0 +1,67 @@
+name: wekan
+services:
+  wekan:
+    image: ghcr.io/wekan/wekan:v13.64
+    restart: unless-stopped
+    depends_on:
+      wekan-mongo:
+        condition: service_healthy
+    expose:
+    - '8080'
+    environment:
+      WRITABLE_PATH: /data
+      MONGO_URL: mongodb://wekan-mongo:27017/wekan?directConnection=true
+      ROOT_URL: https://localhost
+      WITH_API: 'true'
+      BROWSER_POLICY_ENABLED: 'true'
+      METEOR_REACTIVITY_ORDER: polling
+      DDP_TRANSPORT: sockjs
+    volumes:
+    - wekan-data:/data
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+  wekan-mongo:
+    image: mongo:7
+    restart: unless-stopped
+    command: mongod --oplogSize 128 --quiet
+    volumes:
+    - wekan-mongo-data:/data/db
+    healthcheck:
+      test:
+      - CMD
+      - mongosh
+      - --quiet
+      - --eval
+      - db.adminCommand('ping')
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  wekan-data: null
+  wekan-mongo-data: null
+x-casaos:
+  id: com.dokploy.wekan
+  main: wekan
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/wekan/icon.svg
+  title:
+    en_US: WeKan
+  tagline:
+    en_US: Open-source collaborative kanban board application (Trello alternative) built with Meteor
+  description:
+    en_US: Open-source collaborative kanban board application (Trello alternative) built with Meteor.
+  author: Dokploy Community
+  developer: WeKan
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "13.64"
+  update_at: "2026-12-22"
+  website: https://wekan.fi
+  repo: https://github.com/wekan/wekan
+  docs: https://github.com/wekan/wekan/wiki
