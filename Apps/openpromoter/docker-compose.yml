@@ -9,10 +9,10 @@ services:
     expose:
     - 3000
     environment:
-      DATABASE_URL: postgres://openpromoter:tDigBAaYUSbdY03hLou97fH57h0W1IQv@postgres:5432/openpromoter
+      DATABASE_URL: postgres://openpromoter:nAkuPPQCyQeYV6e9ZWZmoNIBfttMBd85@postgres:5432/openpromoter
       APP_URL: https://localhost
-      BETTER_AUTH_SECRET: KFpacDYOJFy2UafkjqBT3P6tx1GMacZ9OP8eUsYFB1o=
-      ENCRYPTION_KEY: ScTfS2w3wdBxkctlqIoobEIxTGMkqAZ5lcyuVi0B+Gs=
+      BETTER_AUTH_SECRET: QgEE9UI35+/T77D4OhrJNbmqPSLKng4FvOU4gNiBWQg=
+      ENCRYPTION_KEY: ZRQS+8DO/PMOllMT4z7M2wqg+dPbdcp1P1vfV6krav4=
       EMAIL_FROM: OpenPromoter <hello@localhost>
       SEED_DEMO: 'false'
     ports:
@@ -26,7 +26,7 @@ services:
     - openpromoter-db:/var/lib/postgresql/data
     environment:
       POSTGRES_USER: openpromoter
-      POSTGRES_PASSWORD: tDigBAaYUSbdY03hLou97fH57h0W1IQv
+      POSTGRES_PASSWORD: nAkuPPQCyQeYV6e9ZWZmoNIBfttMBd85
       POSTGRES_DB: openpromoter
     healthcheck:
       test:
@@ -58,7 +58,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.1.3"
-  update_at: "2026-12-22"
+  update_at: "2026-12-23"
   website: https://openpromoter.com/
   repo: https://github.com/openpromoter/openpromoter
   docs: https://openpromoter.com/docs/self-hosting/

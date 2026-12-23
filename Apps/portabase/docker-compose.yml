@@ -5,8 +5,8 @@ services:
     restart: unless-stopped
     environment:
     - PROJECT_URL=https://localhost
-    - PROJECT_SECRET=Oybp9cfImtlPB4Qc30DVE8kSLBGj00WcGgAPwPKUXaqqEdpVyORhbx9iVIjx7Ljy
-    - DATABASE_URL=postgresql://portabase:pDXgF9TD2vpIsTUjMqfEdjmsHqNAmZ9Y@db:5432/portabase?schema=public
+    - PROJECT_SECRET=tDyTXlr2VAhGsEbo02X66ciBHZCkx2uwStT2x3KknEsDkpeLmnFSMaJmy3rReVPH
+    - DATABASE_URL=postgresql://portabase:kpofMOmJHSxbSWxlrnCZApZttCEecxdx@db:5432/portabase?schema=public
     - PROJECT_NAME=${PROJECT_NAME:-Portabase}
     - TZ=Europe/Paris
     - LOG_LEVEL=info
@@ -51,7 +51,7 @@ services:
     environment:
     - POSTGRES_DB=portabase
     - POSTGRES_USER=portabase
-    - POSTGRES_PASSWORD=pDXgF9TD2vpIsTUjMqfEdjmsHqNAmZ9Y
+    - POSTGRES_PASSWORD=kpofMOmJHSxbSWxlrnCZApZttCEecxdx
     healthcheck:
       test:
       - CMD-SHELL
@@ -83,7 +83,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-22"
+  update_at: "2026-12-23"
   website: https://portabase.io
   repo: https://github.com/portabase/portabase
   docs: https://portabase.io/docs

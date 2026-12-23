@@ -14,13 +14,13 @@ services:
     - ARTEX_PG_HOST=postgres
     - ARTEX_PG_PORT=5432
     - ARTEX_PG_USER=artex
-    - ARTEX_PG_PASSWORD=QCDSC6zVfWvDnjBdVxbwheXO6kFU1Sw6
+    - ARTEX_PG_PASSWORD=CSHw88hxBHEHStqd6pOpXqphlPxnsd2o
     - ARTEX_PG_DBNAME=artex
     - ARTEX_PG_SSLMODE=disable
     - ARTEX_JWT_KEY_DIR=/app/keys
     - ARTEX_SANDBOX=required
     - ARTEX_RUNNER_URL=http://artex-runner:8789
-    - ARTEX_RUNNER_TOKEN=X0vhJiydI83nuGCO9Apy2ZWjb3tBGsoR
+    - ARTEX_RUNNER_TOKEN=8B8pHdxivZPafCBP7YxaLvYk20lMWQWN
     expose:
     - '8787'
     volumes:
@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
     environment:
     - DOCKER_SOCK=/var/run/docker.sock
-    - ARTEX_RUNNER_TOKEN=X0vhJiydI83nuGCO9Apy2ZWjb3tBGsoR
+    - ARTEX_RUNNER_TOKEN=8B8pHdxivZPafCBP7YxaLvYk20lMWQWN
     - ARTEX_WORKER_IMAGE=ghcr.io/baarai/artex-worker:0.7.1
     - ARTEX_EGRESS_PROXY_IMAGE=ghcr.io/baarai/artex-egress-proxy:0.7.1
     - ARTEX_WORKSPACE_ROOT=/app/data/tasks
@@ -57,7 +57,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=artex
-    - POSTGRES_PASSWORD=QCDSC6zVfWvDnjBdVxbwheXO6kFU1Sw6
+    - POSTGRES_PASSWORD=CSHw88hxBHEHStqd6pOpXqphlPxnsd2o
     - POSTGRES_DB=artex
     volumes:
     - pgdata:/var/lib/postgresql/data
@@ -104,7 +104,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.7.1"
-  update_at: "2026-12-22"
+  update_at: "2026-12-23"
   website: https://github.com/baarai/artex
   repo: https://github.com/baarai/artex
   docs: https://github.com/baarai/artex/blob/main/INSTALL.md

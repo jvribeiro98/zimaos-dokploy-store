@@ -4,14 +4,14 @@ services:
     image: falkordb/falkordb:v4.20.4-alpine
     restart: unless-stopped
     environment:
-    - REDIS_ARGS=--requirepass 5e8f3904c8a3d697602381a54e981326933ebb3d5b2aafe1238d0b531929f8cb --appendonly yes
+    - REDIS_ARGS=--requirepass 042e9dcc6df7dcbf0e53bf1c51e7c9ea25547f6e15bd6bed8f41ed938a05444b --appendonly yes
     - FALKORDB_ARGS=MAX_QUEUED_QUERIES 25 TIMEOUT 1000 RESULTSET_SIZE 10000 IMPORT_FOLDER /app/.data/import
-    - FALKORDB_PASSWORD=5e8f3904c8a3d697602381a54e981326933ebb3d5b2aafe1238d0b531929f8cb
+    - FALKORDB_PASSWORD=042e9dcc6df7dcbf0e53bf1c51e7c9ea25547f6e15bd6bed8f41ed938a05444b
     - AUTH_URL=https://localhost
-    - AUTH_SECRET=sxLhZv4DuPVqB4hG2Isnt7+A7mIYngOWRSKBDtD3dBuyhY27cY+LDxO4hwXh2MkL
+    - AUTH_SECRET=lRe5tsPpjZTGOu/t51bvA7UI68F+SqHzOyslZTcmy9X4LTO6ONor6bVO/IMeyYHK
     - NEXTAUTH_URL=https://localhost
-    - NEXTAUTH_SECRET=sxLhZv4DuPVqB4hG2Isnt7+A7mIYngOWRSKBDtD3dBuyhY27cY+LDxO4hwXh2MkL
-    - ENCRYPTION_KEY=b306d9f1d9125fbef65a6ee77a34d13f20dd0a2afe83bb3b66275a64f2097f6d
+    - NEXTAUTH_SECRET=lRe5tsPpjZTGOu/t51bvA7UI68F+SqHzOyslZTcmy9X4LTO6ONor6bVO/IMeyYHK
+    - ENCRYPTION_KEY=d5adfabf8f1d4129b5e081fec0ebcd8d2c11f81f28126a16eba6899f237acd3c
     - ALLOWED_ORIGINS=https://localhost
     - TRUST_PROXY_HEADERS=true
     - CSV_STORAGE=local
@@ -60,7 +60,7 @@ x-casaos:
   - amd64
   - arm64
   version: "4.20.4"
-  update_at: "2026-12-22"
+  update_at: "2026-12-23"
   website: https://www.falkordb.com/
   repo: https://github.com/FalkorDB/FalkorDB
   docs: https://docs.falkordb.com/

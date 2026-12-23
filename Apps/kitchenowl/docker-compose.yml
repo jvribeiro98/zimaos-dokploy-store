@@ -4,12 +4,12 @@ services:
     image: tombursch/kitchenowl:v0.7.1
     restart: unless-stopped
     environment:
-    - JWT_SECRET_KEY=d4E295y8n6WoGzsOu8wKiMxGHXKdcJ7K
+    - JWT_SECRET_KEY=kUJlfSN0q1UVaFYllhFBUNq56LKOtsOF
     - DB_DRIVER=postgresql
     - DB_HOST=db
     - DB_NAME=kitchenowl
     - DB_USER=kitchenowl
-    - DB_PASSWORD=TdyrLGUtljEefH0Y7jUdaih1
+    - DB_PASSWORD=L8qhooJO2r4ejA3GGb6FINwJ
     volumes:
     - kitchenowl_files:/data
     depends_on:
@@ -24,7 +24,7 @@ services:
     environment:
     - POSTGRES_DB=kitchenowl
     - POSTGRES_USER=kitchenowl
-    - POSTGRES_PASSWORD=TdyrLGUtljEefH0Y7jUdaih1
+    - POSTGRES_PASSWORD=L8qhooJO2r4ejA3GGb6FINwJ
     volumes:
     - kitchenowl_db:/var/lib/postgresql/data
     healthcheck:
@@ -58,7 +58,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.7.1"
-  update_at: "2026-12-22"
+  update_at: "2026-12-23"
   website: https://kitchenowl.org/
   repo: https://github.com/TomBursch/kitchenowl
   docs: https://github.com/TomBursch/kitchenowl/wiki
