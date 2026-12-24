@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: taiga
       POSTGRES_USER: taiga
-      POSTGRES_PASSWORD: kEgvk6hWkWhc9XmJEDTWv1CTk0Hddjka
+      POSTGRES_PASSWORD: Mt8roDC47YAalcztTryqRq55kgZrN8jO
     healthcheck:
       test:
       - CMD-SHELL
@@ -23,9 +23,9 @@ services:
     environment:
       POSTGRES_DB: taiga
       POSTGRES_USER: taiga
-      POSTGRES_PASSWORD: kEgvk6hWkWhc9XmJEDTWv1CTk0Hddjka
+      POSTGRES_PASSWORD: Mt8roDC47YAalcztTryqRq55kgZrN8jO
       POSTGRES_HOST: taiga-db
-      TAIGA_SECRET_KEY: xSAFdF7YHk3VuzCQbLfP4jKSpBqAccSc8uGdE4gWw5ZDxWIxo6njbgHBM8guSzE9
+      TAIGA_SECRET_KEY: BRyiPGF2kKHpyA5xBtJfHuKiEU8SwJ86dwGW3fA3tzbHH4JuQ2HBymD1O19J9ZBh
       TAIGA_SITES_SCHEME: https
       TAIGA_SITES_DOMAIN: localhost
       TAIGA_SUBPATH: ''
@@ -38,7 +38,7 @@ services:
       EMAIL_HOST_USER: user
       EMAIL_HOST_PASSWORD: password
       RABBITMQ_USER: taiga
-      RABBITMQ_PASS: ClVQJGeHMokMekQvybRqosghNzgq8ZRk
+      RABBITMQ_PASS: w7PMBJy75aWPeNmJ4MEF6FL1bEsIONrh
       RABBITMQ_VHOST: taiga
       ENABLE_TELEMETRY: 'False'
       PUBLIC_REGISTER_ENABLED: 'False'
@@ -60,9 +60,9 @@ services:
     environment:
       POSTGRES_DB: taiga
       POSTGRES_USER: taiga
-      POSTGRES_PASSWORD: kEgvk6hWkWhc9XmJEDTWv1CTk0Hddjka
+      POSTGRES_PASSWORD: Mt8roDC47YAalcztTryqRq55kgZrN8jO
       POSTGRES_HOST: taiga-db
-      TAIGA_SECRET_KEY: xSAFdF7YHk3VuzCQbLfP4jKSpBqAccSc8uGdE4gWw5ZDxWIxo6njbgHBM8guSzE9
+      TAIGA_SECRET_KEY: BRyiPGF2kKHpyA5xBtJfHuKiEU8SwJ86dwGW3fA3tzbHH4JuQ2HBymD1O19J9ZBh
       TAIGA_SITES_SCHEME: https
       TAIGA_SITES_DOMAIN: localhost
       TAIGA_SUBPATH: ''
@@ -75,7 +75,7 @@ services:
       EMAIL_HOST_USER: user
       EMAIL_HOST_PASSWORD: password
       RABBITMQ_USER: taiga
-      RABBITMQ_PASS: ClVQJGeHMokMekQvybRqosghNzgq8ZRk
+      RABBITMQ_PASS: w7PMBJy75aWPeNmJ4MEF6FL1bEsIONrh
       RABBITMQ_VHOST: taiga
       ENABLE_TELEMETRY: 'False'
       PUBLIC_REGISTER_ENABLED: 'False'
@@ -94,9 +94,9 @@ services:
     restart: unless-stopped
     hostname: taiga-async-rabbitmq
     environment:
-      RABBITMQ_ERLANG_COOKIE: EICN4lVU5WBzdeQl28tgmyawzz69uAv7
+      RABBITMQ_ERLANG_COOKIE: r5eT19Gr7aTy0hLJ57A1VNQgnz5mO6ZN
       RABBITMQ_DEFAULT_USER: taiga
-      RABBITMQ_DEFAULT_PASS: ClVQJGeHMokMekQvybRqosghNzgq8ZRk
+      RABBITMQ_DEFAULT_PASS: w7PMBJy75aWPeNmJ4MEF6FL1bEsIONrh
       RABBITMQ_DEFAULT_VHOST: taiga
     volumes:
     - taiga-async-rabbitmq-data:/var/lib/rabbitmq
@@ -113,9 +113,9 @@ services:
     restart: unless-stopped
     environment:
       RABBITMQ_USER: taiga
-      RABBITMQ_PASS: ClVQJGeHMokMekQvybRqosghNzgq8ZRk
+      RABBITMQ_PASS: w7PMBJy75aWPeNmJ4MEF6FL1bEsIONrh
       RABBITMQ_VHOST: taiga
-      TAIGA_SECRET_KEY: xSAFdF7YHk3VuzCQbLfP4jKSpBqAccSc8uGdE4gWw5ZDxWIxo6njbgHBM8guSzE9
+      TAIGA_SECRET_KEY: BRyiPGF2kKHpyA5xBtJfHuKiEU8SwJ86dwGW3fA3tzbHH4JuQ2HBymD1O19J9ZBh
     depends_on:
       taiga-events-rabbitmq:
         condition: service_started
@@ -124,9 +124,9 @@ services:
     restart: unless-stopped
     hostname: taiga-events-rabbitmq
     environment:
-      RABBITMQ_ERLANG_COOKIE: EICN4lVU5WBzdeQl28tgmyawzz69uAv7
+      RABBITMQ_ERLANG_COOKIE: r5eT19Gr7aTy0hLJ57A1VNQgnz5mO6ZN
       RABBITMQ_DEFAULT_USER: taiga
-      RABBITMQ_DEFAULT_PASS: ClVQJGeHMokMekQvybRqosghNzgq8ZRk
+      RABBITMQ_DEFAULT_PASS: w7PMBJy75aWPeNmJ4MEF6FL1bEsIONrh
       RABBITMQ_DEFAULT_VHOST: taiga
     volumes:
     - taiga-events-rabbitmq-data:/var/lib/rabbitmq
@@ -135,7 +135,7 @@ services:
     restart: unless-stopped
     environment:
       MAX_AGE: '360'
-      SECRET_KEY: xSAFdF7YHk3VuzCQbLfP4jKSpBqAccSc8uGdE4gWw5ZDxWIxo6njbgHBM8guSzE9
+      SECRET_KEY: BRyiPGF2kKHpyA5xBtJfHuKiEU8SwJ86dwGW3fA3tzbHH4JuQ2HBymD1O19J9ZBh
   taiga-gateway:
     image: nginx:1.19-alpine
     restart: unless-stopped
@@ -204,7 +204,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.19-alpine"
-  update_at: "2026-12-23"
+  update_at: "2026-12-24"
   website: https://taiga.io/
   repo: https://github.com/taigaio/taiga-docker
   docs: https://docs.taiga.io/
