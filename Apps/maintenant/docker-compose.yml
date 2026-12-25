@@ -14,7 +14,7 @@ services:
     - printf '%s:{PLAIN}%s\n' "$$AUTH_USER" "$$AUTH_PASSWORD" > /tmp/htpasswd && exec nginx -g 'daemon off;'
     environment:
       AUTH_USER: admin
-      AUTH_PASSWORD: expWaQX31m5LdwN4beIuiPT3ZIZcfMlF
+      AUTH_PASSWORD: wEG2mxs35YStmpj3sqjO56TZ9TX8SG0O
     volumes:
     - /DATA/AppData/$AppID/default.conf:/etc/nginx/conf.d/default.conf:ro
     expose:
@@ -68,7 +68,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.10.1"
-  update_at: "2026-12-24"
+  update_at: "2026-12-25"
   website: https://maintenant.dev
   repo: https://github.com/kolapsis/maintenant
   docs: https://docs.maintenant.dev/

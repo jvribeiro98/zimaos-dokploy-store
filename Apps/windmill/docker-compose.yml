@@ -7,7 +7,7 @@ services:
     volumes:
     - windmill-postgres-data:/var/lib/postgresql/data
     environment:
-      POSTGRES_PASSWORD: Sh7gVEpa3qS6T64l25GwT9zLLsU0bA8h
+      POSTGRES_PASSWORD: 3mvD7HQakoi3DUOZWagskVPrgZfbjBkt
       POSTGRES_DB: windmill
     healthcheck:
       test:
@@ -20,7 +20,7 @@ services:
     image: ghcr.io/windmill-labs/windmill:main
     restart: unless-stopped
     environment:
-    - DATABASE_URL=postgres://postgres:Sh7gVEpa3qS6T64l25GwT9zLLsU0bA8h@windmill-postgres/windmill?sslmode=disable
+    - DATABASE_URL=postgres://postgres:3mvD7HQakoi3DUOZWagskVPrgZfbjBkt@windmill-postgres/windmill?sslmode=disable
     - MODE=server
     - BASE_URL=http://localhost
     depends_on:
@@ -38,7 +38,7 @@ services:
           memory: 2048M
     restart: unless-stopped
     environment:
-    - DATABASE_URL=postgres://postgres:Sh7gVEpa3qS6T64l25GwT9zLLsU0bA8h@windmill-postgres/windmill?sslmode=disable
+    - DATABASE_URL=postgres://postgres:3mvD7HQakoi3DUOZWagskVPrgZfbjBkt@windmill-postgres/windmill?sslmode=disable
     - MODE=worker
     - WORKER_GROUP=default
     depends_on:
@@ -58,7 +58,7 @@ services:
           memory: 128M
     restart: unless-stopped
     environment:
-    - DATABASE_URL=postgres://postgres:Sh7gVEpa3qS6T64l25GwT9zLLsU0bA8h@windmill-postgres/windmill?sslmode=disable
+    - DATABASE_URL=postgres://postgres:3mvD7HQakoi3DUOZWagskVPrgZfbjBkt@windmill-postgres/windmill?sslmode=disable
     - MODE=worker
     - WORKER_GROUP=native
     - NUM_WORKERS=8
@@ -113,7 +113,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-24"
+  update_at: "2026-12-25"
   website: https://www.windmill.dev/
   repo: https://github.com/windmill-labs/windmill
   docs: https://docs.windmill.dev/

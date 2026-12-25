@@ -4,7 +4,7 @@ services:
     image: thomasjeong/osync:2.6.0
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql://osync:WIwScgdbcQBmlYDtz2b1UDKR3FZC4TfO@osync-postgres:5432/osync
+      DATABASE_URL: postgresql://osync:4iNwzrJaBwNO6PNPy61WF2knpd4fg4Ep@osync-postgres:5432/osync
       S3_ENDPOINT: http://osync-minio:9000
       COORDINATOR_DATA_DIR: /data/coordinators
     volumes:
@@ -25,7 +25,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: osync
-      POSTGRES_PASSWORD: WIwScgdbcQBmlYDtz2b1UDKR3FZC4TfO
+      POSTGRES_PASSWORD: 4iNwzrJaBwNO6PNPy61WF2knpd4fg4Ep
       POSTGRES_DB: osync
     volumes:
     - osync-postgres-data:/var/lib/postgresql/data
@@ -42,8 +42,8 @@ services:
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: osync
-      MINIO_ROOT_PASSWORD: bvqKx1hbxUyGIwb4xFo7EBRU5QGRPe1T
-      MINIO_KMS_SECRET_KEY: osync-key:8PcvIyAk9IcQZopKBohrpGZgYEgF4Bryp+mnCpy69fU=
+      MINIO_ROOT_PASSWORD: EaKvPsjMHyNlJkJX6LTV31xFD4kh8jTU
+      MINIO_KMS_SECRET_KEY: osync-key:Sh8mBq9i5UNzzS/+xwlkksXOc9okdbykF6GhS2D5a8Y=
       MINIO_KMS_AUTO_ENCRYPTION: 'on'
       MINIO_SERVER_URL: http://localhost
       MINIO_UPDATE: 'off'
@@ -89,7 +89,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.6.0"
-  update_at: "2026-12-24"
+  update_at: "2026-12-25"
   website: https://github.com/KORThomasJeong/Osync-p
   repo: https://github.com/KORThomasJeong/Osync-p
   docs: https://github.com/KORThomasJeong/Osync-p#self-hosting

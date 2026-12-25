@@ -6,12 +6,12 @@ services:
     - BUZZ_BIND_ADDR=0.0.0.0:3000
     - BUZZ_HEALTH_PORT=8080
     - BUZZ_METRICS_PORT=9102
-    - DATABASE_URL=postgres://buzz:Qe80uwlw95A7VsZzrPyqXQDOGMX0yMbK@postgres:5432/buzz
-    - REDIS_URL=redis://:uEVirnDfiFtp8XSz2v87tLEWIiOPZCDa@redis:6379
+    - DATABASE_URL=postgres://buzz:o0oPZAcOcWXKwDAUZUP8dPlW4VR9dzY7@postgres:5432/buzz
+    - REDIS_URL=redis://:iPdtKKnMfMKkeVl5Q25Jog4TIlqsZTJ5@redis:6379
     - BUZZ_S3_ENDPOINT=http://minio:9000
     - BUZZ_S3_ADDRESSING_STYLE=path
-    - BUZZ_S3_ACCESS_KEY=e9GQaqALNFHPhGaw
-    - BUZZ_S3_SECRET_KEY=wDRnMQ6psgBs9H0Bgg0XoJeDIIya9Iq9
+    - BUZZ_S3_ACCESS_KEY=uFDp1T88GdpSaBLj
+    - BUZZ_S3_SECRET_KEY=BLWciL0xmyO9blCGkQJ1MwDxHNFG2Bn8
     - BUZZ_S3_BUCKET=buzz-media
     - BUZZ_GIT_REPO_PATH=/data/git
     - BUZZ_AUTO_MIGRATE=true
@@ -26,8 +26,8 @@ services:
     - BUZZ_ALLOW_NIP_OA_AUTH=true
     - BUZZ_PUSH_ENABLED=false
     - RELAY_OWNER_PUBKEY=
-    - BUZZ_RELAY_PRIVATE_KEY=f9336abfbbe2ca3ea19c2dc23ce8d1f498ca2b93690c92fecdc1186a3cb5b6f5308a8b665c3437697ae8ba8ec768fac1d5d03dcda673e1c7b77e6fb7f9214751
-    - BUZZ_GIT_HOOK_HMAC_SECRET=672e9774a168c07836d0dca71b14992af306f894f58c8b51db3950095bf25f945d3dd156de43ad4f48c554cdaf9d6ce09999b174cc19cebcb85438110e4cffee
+    - BUZZ_RELAY_PRIVATE_KEY=d573e86efde7b4502d72b829c9ab91b84c0b55b5c97cb8474f75190f9da8d5b297c11fda39f97bc145cbc5cde1d111dc76f21ee8eb80e7be7482f382e3808651
+    - BUZZ_GIT_HOOK_HMAC_SECRET=e4f99762a25765595c26698e52a198fe1fcb5fe909803cee60b368ce1b9abed6532b6047aca29311f146df6ed048801ea0fa8f45263052a3e2bbdb5f9a1d914c
     - RUST_LOG=info
     expose:
     - '3000'
@@ -61,7 +61,7 @@ services:
     environment:
     - POSTGRES_DB=buzz
     - POSTGRES_USER=buzz
-    - POSTGRES_PASSWORD=Qe80uwlw95A7VsZzrPyqXQDOGMX0yMbK
+    - POSTGRES_PASSWORD=o0oPZAcOcWXKwDAUZUP8dPlW4VR9dzY7
     - PGDATA=/var/lib/postgresql/data/pgdata
     volumes:
     - buzz-postgres-data:/var/lib/postgresql/data
@@ -97,8 +97,8 @@ services:
     image: pgsty/silo:RELEASE.2026-09-16T00-00-00Z@sha256:635197cb9f36d01bee221d34d1c7d7960f6a95c48b0b6c01d99cd13bdae51a46
     command: server /data --console-address ":9001"
     environment:
-    - MINIO_ROOT_USER=e9GQaqALNFHPhGaw
-    - MINIO_ROOT_PASSWORD=wDRnMQ6psgBs9H0Bgg0XoJeDIIya9Iq9
+    - MINIO_ROOT_USER=uFDp1T88GdpSaBLj
+    - MINIO_ROOT_PASSWORD=BLWciL0xmyO9blCGkQJ1MwDxHNFG2Bn8
     volumes:
     - buzz-minio-data:/data
     healthcheck:
@@ -118,8 +118,8 @@ services:
       minio:
         condition: service_healthy
     environment:
-    - BUZZ_S3_ACCESS_KEY=e9GQaqALNFHPhGaw
-    - BUZZ_S3_SECRET_KEY=wDRnMQ6psgBs9H0Bgg0XoJeDIIya9Iq9
+    - BUZZ_S3_ACCESS_KEY=uFDp1T88GdpSaBLj
+    - BUZZ_S3_SECRET_KEY=BLWciL0xmyO9blCGkQJ1MwDxHNFG2Bn8
     - BUZZ_S3_BUCKET=buzz-media
     entrypoint:
     - /bin/sh
@@ -154,7 +154,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.3.0"
-  update_at: "2026-12-24"
+  update_at: "2026-12-25"
   website: https://buzz.xyz
   repo: https://github.com/block/buzz
   docs: https://engineering.block.xyz/blog/run-your-own-buzz-relay

@@ -6,9 +6,9 @@ services:
     - '3000'
     environment:
     - APP_CONFIG_database_driver=mongodb
-    - APP_CONFIG_database_mongodb_uri=mongodb://mongo:hUGFjBtpNTxLV2Ys@mongo:27017
-    - APP_CONFIG_auth_password=DwdQHfgcf7bqBhp2
-    - APP_CONFIG_auth_secret=1LGmbzEZIBxdwk9EOFVOCwiJAagv4iHS
+    - APP_CONFIG_database_mongodb_uri=mongodb://mongo:oV4YlfReN3Gp67QG@mongo:27017
+    - APP_CONFIG_auth_password=PYqZiPF9pEvNFH6r
+    - APP_CONFIG_auth_secret=hOBC9ocb5Xt7mAShy4IIKwBVJYrumaO2
     volumes:
     - uploads:/usr/src/app/uploads
     - db:/usr/src/app/db
@@ -23,7 +23,7 @@ services:
   mongo:
     image: mongo:4
     environment:
-    - MONGO_INITDB_ROOT_PASSWORD=hUGFjBtpNTxLV2Ys
+    - MONGO_INITDB_ROOT_PASSWORD=oV4YlfReN3Gp67QG
     - MONGO_INITDB_ROOT_USERNAME=mongo
     volumes:
     - mongo-data:/data/db
@@ -53,7 +53,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.2"
-  update_at: "2026-12-24"
+  update_at: "2026-12-25"
   website: https://codex.so
   repo: https://github.com/codex-team/codex.docs
   docs: https://docs.codex.so

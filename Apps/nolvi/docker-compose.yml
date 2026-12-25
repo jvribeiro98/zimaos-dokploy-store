@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: nolvi
-      POSTGRES_PASSWORD: 3651018a5cb74790411fe33d7a81c396
+      POSTGRES_PASSWORD: ecef621eecfb0571fe8d82664b7ffa91
       POSTGRES_DB: nolvi
     volumes:
     - pgdata:/var/lib/postgresql/data
@@ -27,7 +27,7 @@ services:
       3650 -nodes -subj "/CN=Nolvi Self-Host" && openssl pkcs12 -export -out /signing/nolvi-signing.p12 -inkey /tmp/key.pem
       -in /tmp/cert.pem -passout env:SIGNING_P12_PASSPHRASE && chmod 644 /signing/nolvi-signing.p12)
     environment:
-      SIGNING_P12_PASSPHRASE: 5b9fef8622d7d05b997f6eab9ee8c031
+      SIGNING_P12_PASSPHRASE: ef0567807f901f24844351ffe352aab3
     volumes:
     - signing:/signing
   api:
@@ -35,19 +35,19 @@ services:
     restart: unless-stopped
     environment:
       PORT: '3000'
-      DATABASE_URL: postgresql://nolvi:3651018a5cb74790411fe33d7a81c396@postgres:5432/nolvi?schema=public
-      BETTER_AUTH_SECRET: a304c8389996ea2b75c5115491896431b2f60a2f4ed6b8a2d6ad9ab5dffea53b7926625ebc47dc290187151dd6ce2ab8be5a3b4ee7f17a3a985fbcfec60fe971
+      DATABASE_URL: postgresql://nolvi:ecef621eecfb0571fe8d82664b7ffa91@postgres:5432/nolvi?schema=public
+      BETTER_AUTH_SECRET: efa63dbe1ec2947142d8c3f91ad101874c3edcb9ee0c5c2ec687b97bc8debe7baa97d192dc1d7f0127bb110380767366f818132b6b4c4111db0b48061343c8fa
       BETTER_AUTH_URL: https://localhost
       APP_ORIGIN: https://localhost
       PORTAL_APP_URL: https://localhost
-      PORTAL_JWT_SECRET: afe905778d65d88dc3e9a8b8ec6e605311e30091f66f79d9a9b7e42922d62c5c92299e81d3592b3ad03d2a358f538b5c57d1f7e8facd438c1229932a4837f926
-      PAYMENT_LINK_SECRET: 2fa0ba6013b2926fe1b9af225965bb069d8b617c89e30c2fa347f9195e494ab767e07db355d5381aa1d6e869c8697d32b15ba6b9f49c2201a2bedb508e6d97e6
-      WEBHOOK_ENCRYPTION_KEY: d4ec26ae8601bbe4b4e1d822b5f39b9d72ff956dcee0b74424130aaebd8f2011b03ed2f5e3915023bf4264da67ffdadaab461684f80fdadaaaa9a3fff6691cbf
-      EINVOICE_CREDENTIALS_KEYS: k1:ef5559b322a08ce7cbdeda388050ee565ba7726f40e8843cce5d358436db12ede9fcab46046f8c1e0fcd9a4a123800f306c5f0241e260a5ede723f9d754535c7
+      PORTAL_JWT_SECRET: 007fcc2e1c81cf502bb4e4f6811efdae043452a96ff550e7945162d1460bcaa27070951a3996c4e968cee5c074cc0422668764f8251c4e05960f704cbb660420
+      PAYMENT_LINK_SECRET: 65bb8ffb57f87d845f9a24f31c72ae7866e38641a274d117818add961cb55c49dd3fc6fb1ec609a06ed4c7b1d9561699910a63d3209f2c927bf11223a0c6ad85
+      WEBHOOK_ENCRYPTION_KEY: 76d748e93158b32746b36d1d0c6a7b71ac0d97d4b5b17914876fa5a15de7ea2d9408207ff63dddbdf30424f5a2c7542abd56c09f50f10304d96df4f47f07b7f3
+      EINVOICE_CREDENTIALS_KEYS: k1:78ef28afafa5bdc53edb7bc50b1dc36e0502442a24dd84205abebf6febc2c6bf63da442f56088ceee77eeed520beeb041e9051ba2404f51e87dc29c756c4ad86
       STRIPE_SECRET_KEY: sk_test_xxx
       STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
       SIGNING_P12_PATH: /run/secrets/nolvi-signing.p12
-      SIGNING_P12_PASSPHRASE: 5b9fef8622d7d05b997f6eab9ee8c031
+      SIGNING_P12_PASSPHRASE: ef0567807f901f24844351ffe352aab3
       FACTURX_URL: http://facturx:8000
       STORAGE_DRIVER: local
       STORAGE_LOCAL_DIR: /var/lib/nolvi/storage
@@ -116,7 +116,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.4.0"
-  update_at: "2026-12-24"
+  update_at: "2026-12-25"
   website: https://nolvi.solidscale.tech
   repo: https://github.com/nolvihq/nolvi
   docs: https://github.com/nolvihq/nolvi/blob/main/docs/self-hosting.md

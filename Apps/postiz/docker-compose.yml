@@ -7,8 +7,8 @@ services:
       MAIN_URL: https://localhost
       FRONTEND_URL: https://localhost
       NEXT_PUBLIC_BACKEND_URL: https://localhost/api
-      JWT_SECRET: nrTisMB5eBeaHT3GhYJQ06e1skJ+4Qka5huJXDHiCZ4=
-      DATABASE_URL: postgresql://postiz:OLYizorv4SMsdhVZjHdhb3HRR8g7dZfR@postiz-postgres:5432/postiz
+      JWT_SECRET: oK6R9k9hsrjx3NGc1FkE4ffccSPEsYBU4D65tMe67KA=
+      DATABASE_URL: postgresql://postiz:aqQWgJowYy24YHYaLzeMrcrU9FnKD9uA@postiz-postgres:5432/postiz
       REDIS_URL: redis://postiz-redis:6379
       BACKEND_INTERNAL_URL: http://127.0.0.1:3000
       TEMPORAL_ADDRESS: temporal:7233
@@ -48,7 +48,7 @@ services:
     image: postgres:17-alpine
     restart: always
     environment:
-      POSTGRES_PASSWORD: OLYizorv4SMsdhVZjHdhb3HRR8g7dZfR
+      POSTGRES_PASSWORD: aqQWgJowYy24YHYaLzeMrcrU9FnKD9uA
       POSTGRES_USER: postiz
       POSTGRES_DB: postiz
     volumes:
@@ -91,7 +91,7 @@ services:
     image: postgres:16
     restart: always
     environment:
-      POSTGRES_PASSWORD: PIo5WVCb54ndY48YboKWtE4TDrQFhfJu
+      POSTGRES_PASSWORD: QkBCjDfe1poepAQLRr2AJPlj2oDZzSpA
       POSTGRES_USER: temporal
     volumes:
     - temporal-pg-data:/var/lib/postgresql/data
@@ -114,7 +114,7 @@ services:
     - DB=postgres12
     - DB_PORT=5432
     - POSTGRES_USER=temporal
-    - POSTGRES_PWD=PIo5WVCb54ndY48YboKWtE4TDrQFhfJu
+    - POSTGRES_PWD=QkBCjDfe1poepAQLRr2AJPlj2oDZzSpA
     - POSTGRES_SEEDS=temporal-postgresql
     - ENABLE_ES=true
     - ES_SEEDS=temporal-elasticsearch
@@ -155,7 +155,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-24"
+  update_at: "2026-12-25"
   website: https://postiz.com
   repo: https://github.com/gitroomhq/postiz
   docs: https://docs.postiz.com
