@@ -14,9 +14,9 @@ services:
       PORT: '4310'
       NOD_DATA_ROOT: /var/lib/nod
       NOD_PUBLIC_URL: https://localhost}
-      NOD_AUTH_TOKEN: HkJjrirOVYd0JxL4yMeLIxpCi5U8eC7YQC7EvNrD2AUqYlHEXeLXfwceQdoJiA8G
+      NOD_AUTH_TOKEN: yy83wcsjeblpWFE9XGizi6KI4RMKVsiB27RpU4oOw8C5eOqYW5kY1BdoWUOwHu1G
       NOD_VAULT_KEY: ${NOD_VAULT_KEY:?Set NOD_VAULT_KEY in the template variables}
-      DATABASE_URL: postgres://nod:Jmx8AZFSc90Sf5RtgeyrT2T8TMti9vSh@postgres:5432/nod
+      DATABASE_URL: postgres://nod:mzSeyboNzkWPqrJXvBDB7mHACU1TkvVk@postgres:5432/nod
       DOCKER_HOST: tcp://runtime:2375
       WORKSPACE_CONTAINER: nod-workspace-${COMPOSE_PROJECT_NAME:-nod-server}
       BROWSER_CONTAINER: nod-browser-${COMPOSE_PROJECT_NAME:-nod-server}
@@ -61,7 +61,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: nod
-      POSTGRES_PASSWORD: Jmx8AZFSc90Sf5RtgeyrT2T8TMti9vSh
+      POSTGRES_PASSWORD: mzSeyboNzkWPqrJXvBDB7mHACU1TkvVk
       POSTGRES_DB: nod
     volumes:
     - postgres-data:/var/lib/postgresql/data
@@ -211,7 +211,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.1.0-9c58eeb"
-  update_at: "2026-12-25"
+  update_at: "2026-12-26"
   website: https://nod.n8n.io
   repo: https://github.com/n8n-io/nod
   docs: https://nod.n8n.io

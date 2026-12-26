@@ -14,15 +14,15 @@ services:
       URL: https://localhost
       FORCE_HTTPS: 'false'
       PROXY_HEADERS_TRUSTED: 'true'
-      SECRET_KEY: 47b4b93424b88c1f9ddfab85989d3a89d4b55d9c74469eb96d24af5ea992040b9ccc2c07f593d19d61dae0b2d2af321ca94f25ed694b93dae039730576a5a828
-      UTILS_SECRET: IcD9KoKVNF0VQM6Jj7FLsaxmGLIISALyKuZf8m7tFEI=
-      DATABASE_URL: postgres://outline:fuKB6JVq2dTWEA219bF992ziDFTp1qUl@postgres:5432/outline
+      SECRET_KEY: d252bf8a69d2e9ffc7a457dbdefe581fe2cceebd23286f4629ea77ad7e358ebf673acc94457a78c430f7af5b6991dc64551110dd95791303af06ef693be8eb88
+      UTILS_SECRET: IDiBxAgc9DCCt6LtbFTJSpRXW2EpFkCzpZNnWPEO1N0=
+      DATABASE_URL: postgres://outline:P6XATcMdwSKMsHDW099Lpq5iOAdQBAmB@postgres:5432/outline
       PGSSLMODE: disable
       REDIS_URL: redis://redis:6379
       FILE_STORAGE: local
       FILE_STORAGE_LOCAL_ROOT_DIR: /var/lib/outline/data
       OIDC_CLIENT_ID: outline
-      OIDC_CLIENT_SECRET: lKTr7vXlSSUh3ddqyJla9rS4Lu8QfPJjkgtvluy1a40=
+      OIDC_CLIENT_SECRET: NsGnvQbhuIisizI6qi6/NIez/k6llW3WR5qWEajR5RY=
       OIDC_AUTH_URI: https://dex-localhost/auth
       OIDC_TOKEN_URI: https://dex-localhost/token
       OIDC_USERINFO_URI: https://dex-localhost/userinfo
@@ -59,7 +59,7 @@ services:
     environment:
       POSTGRES_DB: outline
       POSTGRES_USER: outline
-      POSTGRES_PASSWORD: fuKB6JVq2dTWEA219bF992ziDFTp1qUl
+      POSTGRES_PASSWORD: P6XATcMdwSKMsHDW099Lpq5iOAdQBAmB
     volumes:
     - postgres_data-test-outline-khufpx:/var/lib/postgresql/data
   redis:
@@ -93,7 +93,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.82.0"
-  update_at: "2026-12-25"
+  update_at: "2026-12-26"
   website: https://getoutline.com/
   repo: https://github.com/outline/outline
   docs: https://docs.getoutline.com/s/guide
