@@ -5,17 +5,17 @@ services:
     restart: unless-stopped
     environment:
     - PUBLIC_URL=https://localhost
-    - SECRET_KEY=aHsCF82Uhe6qofdUqazgwoDfgKdte7s4X2Ka7GDRcMpHo0NL2gp1OV3JFIzhZHzt
-    - SETUP_CODE=hs9ViT1CQv3pwEH2c3x5rgU5qWdoJryv
-    - DATABASE_URL=postgres://pulse:Hb58G9zkYpOzvwKunL2jluccDyLDhYyn@postgres:5432/pulse?sslmode=disable
-    - REDIS_URL=redis://:GZ8b5kHYc6Hnl9gYpgr0kSSeD3FUM3Im@redis:6379/0
+    - SECRET_KEY=PZBDKQb3eSopq36ro3tk5LekzBPzXQ4g2qdkiHAuoA2mJdtORAKCc0vC9c5T3cgS
+    - SETUP_CODE=94KV1d7hXn2AlHMmbnqveIh1shAYMtnm
+    - DATABASE_URL=postgres://pulse:8wkbhwwp82jrnFLiEWmQpLnHV9HadQ9o@postgres:5432/pulse?sslmode=disable
+    - REDIS_URL=redis://:HUJaoS8RzgUVYj8eZabNEw2AwPassVXI@redis:6379/0
     - CLICKHOUSE_ADDR=clickhouse:9000
     - CLICKHOUSE_USERNAME=pulse
-    - CLICKHOUSE_PASSWORD=YA8ieeFAJM2AHpIoR75TVVdqr7h4Lhbr
+    - CLICKHOUSE_PASSWORD=h1wE8nj83awbmzUWCJfSHoaqlgGqim5B
     - LIGHTHOUSE_RUNNER_URL=http://pulse-runner:8086
-    - LIGHTHOUSE_RUNNER_TOKEN=vNme8LreixLXHSVe91m6HeoVsE9FpNz9lUdcp48muEPKolFhihsTCTe9KkxCNAx8
+    - LIGHTHOUSE_RUNNER_TOKEN=UOXRL9bL8z2XW5JUGzXd9KTUmtYGa2PDqIC9eQ5vhOpPNVWBF99kqdVUpGqaqKCp
     - PICTURE_RUNNER_URL=http://pulse-runner-picture:8086
-    - PICTURE_RUNNER_TOKEN=Uh8YNM8DVNDSipI9im3EnKalDPxEDqv7vzqkJQnkPBwRc9qnDbFwlgAY65tWiLhB
+    - PICTURE_RUNNER_TOKEN=veq3ZH4vWO65EvsZN68rJIB2hGuYkRjImNC28YlvohLNURuPG9tE7j6LNfi2L1l4
     - PULSE_TELEMETRY=on
     depends_on:
       postgres:
@@ -46,7 +46,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=pulse
-    - POSTGRES_PASSWORD=Hb58G9zkYpOzvwKunL2jluccDyLDhYyn
+    - POSTGRES_PASSWORD=8wkbhwwp82jrnFLiEWmQpLnHV9HadQ9o
     - POSTGRES_DB=pulse
     volumes:
     - postgres-data:/var/lib/postgresql/data
@@ -67,7 +67,7 @@ services:
     restart: unless-stopped
     environment:
     - CLICKHOUSE_USER=pulse
-    - CLICKHOUSE_PASSWORD=YA8ieeFAJM2AHpIoR75TVVdqr7h4Lhbr
+    - CLICKHOUSE_PASSWORD=h1wE8nj83awbmzUWCJfSHoaqlgGqim5B
     volumes:
     - clickhouse-data:/var/lib/clickhouse
     ulimits:
@@ -124,7 +124,7 @@ services:
     restart: unless-stopped
     environment:
     - RUNNER_MODE=lighthouse
-    - LIGHTHOUSE_RUNNER_TOKEN=vNme8LreixLXHSVe91m6HeoVsE9FpNz9lUdcp48muEPKolFhihsTCTe9KkxCNAx8
+    - LIGHTHOUSE_RUNNER_TOKEN=UOXRL9bL8z2XW5JUGzXd9KTUmtYGa2PDqIC9eQ5vhOpPNVWBF99kqdVUpGqaqKCp
     - RUNNER_EGRESS_PROXY=on
     healthcheck:
       test:
@@ -146,7 +146,7 @@ services:
     restart: unless-stopped
     environment:
     - RUNNER_MODE=picture
-    - PICTURE_RUNNER_TOKEN=Uh8YNM8DVNDSipI9im3EnKalDPxEDqv7vzqkJQnkPBwRc9qnDbFwlgAY65tWiLhB
+    - PICTURE_RUNNER_TOKEN=veq3ZH4vWO65EvsZN68rJIB2hGuYkRjImNC28YlvohLNURuPG9tE7j6LNfi2L1l4
     - RUNNER_EGRESS_PROXY=on
     healthcheck:
       test:
@@ -186,7 +186,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.2"
-  update_at: "2026-12-26"
+  update_at: "2026-12-27"
   website: https://pulse.ciphera.net/self-hosted
   repo: https://github.com/ciphera-net/pulse-ce
   docs: https://docs.ciphera.net/pulse/self-hosting/install

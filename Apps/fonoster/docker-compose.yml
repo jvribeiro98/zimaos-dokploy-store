@@ -6,7 +6,7 @@ services:
     expose:
     - 3030
     environment:
-    - SERVER_DASHBOARD_SESSION_SECRET=ewLgkkdg5C2qAS6EiKwyLiljvJkEKCbcjTSlELyJ6ybnVWVg3c62cH0Nu81j6DmY
+    - SERVER_DASHBOARD_SESSION_SECRET=tLy8tJq3asaaz1cOJ6HGdfj0I2bzONVSZoZN8rgkzP1kwewN2E8rB8PdMuWRtv8Z
     ports:
     - target: 3030
       published: "3030"
@@ -20,15 +20,15 @@ services:
     environment:
     - APISERVER_APP_URL=https://localhost
     - APISERVER_ASTERISK_ARI_PROXY_URL=http://asterisk:8088
-    - APISERVER_ASTERISK_ARI_SECRET=ZWrxnXs7FdGKdogk6lblIqIUefug6Jmw
+    - APISERVER_ASTERISK_ARI_SECRET=xfDhW6us5ZYaJgPHJUr1GRuu9YqxLwC7
     - APISERVER_ASTERISK_ARI_USERNAME=ari
     - APISERVER_AUTHZ_SERVICE_ENABLED=false
     - APISERVER_AUTHZ_SERVICE_HOST=fnauthz
     - APISERVER_AUTHZ_SERVICE_METHODS=/fonoster.calls.v1beta2.Calls/CreateCall,/fonoster.identity.v1beta2.Identity/CreateWorkspace
     - APISERVER_AUTHZ_SERVICE_PORT=50071
-    - APISERVER_CLOAK_ENCRYPTION_KEY=f71ANiiCYLaJtJaguAjBP7SRPe7seWbKkPx0CSG6hNI=
-    - APISERVER_DATABASE_URL=postgresql://postgres:0lK1x18s4yM6wD40f0u93KjbxYKCgMBR@postgres:5432/fonoster
-    - APISERVER_IDENTITY_DATABASE_URL=postgresql://postgres:0lK1x18s4yM6wD40f0u93KjbxYKCgMBR@postgres:5432/fnidentity
+    - APISERVER_CLOAK_ENCRYPTION_KEY=ks9yvAtRQOwtyf9WCYy4VYpBOD/gHxUhBJmfEAKdwNU=
+    - APISERVER_DATABASE_URL=postgresql://postgres:wKwxvU3WHsfIKvzXE8pjU1DSoO2xNKq3@postgres:5432/fonoster
+    - APISERVER_IDENTITY_DATABASE_URL=postgresql://postgres:wKwxvU3WHsfIKvzXE8pjU1DSoO2xNKq3@postgres:5432/fnidentity
     - APISERVER_IDENTITY_ISSUER=https://localhost
     - APISERVER_IDENTITY_CONTACT_VERIFICATION_REQUIRED=false
     - APISERVER_IDENTITY_TWO_FACTOR_AUTHENTICATION_REQUIRED=false
@@ -39,8 +39,8 @@ services:
     - APISERVER_IDENTITY_OAUTH2_GITHUB_CLIENT_SECRET=
     - APISERVER_IDENTITY_OAUTH2_GITHUB_ENABLED=false
     - APISERVER_INFLUXDB_INIT_ORG=fonoster
-    - APISERVER_INFLUXDB_INIT_PASSWORD=6KVQ0VtYrTYQZ0Wcjk0uFGPYYMjBaQkf
-    - APISERVER_INFLUXDB_INIT_TOKEN=QZwXZ76JsIi0fUjsVCBQ12MvHS3ZR7ZqwCsRgd6ZRCnJYgZ4bk5rWpDqQHaW0Ci5
+    - APISERVER_INFLUXDB_INIT_PASSWORD=h9ME7UEpd3ACqKYt30c5UfimUsgGVbEV
+    - APISERVER_INFLUXDB_INIT_TOKEN=KAyhXbeCBKI98N4orOSDmQNaTVcztSostsW8xAjoCe7QZQmZLXdL6DB9iow99fIv
     - APISERVER_INFLUXDB_INIT_USERNAME=influxdb
     - APISERVER_INFLUXDB_URL=http://influxdb:8086
     - APISERVER_LOGS_FORMAT=json
@@ -49,7 +49,7 @@ services:
     - APISERVER_NATS_URL=nats://nats:4222
     - APISERVER_OWNER_EMAIL=admin@localhost
     - APISERVER_OWNER_NAME=Admin User
-    - APISERVER_OWNER_PASSWORD=7NI2D2avheMLj6w4TTKnCgjBUEjmVUYU
+    - APISERVER_OWNER_PASSWORD=NNLh7xVepldt2a4kve9RGgfxrjQUv1w3
     - APISERVER_ROOT_DOMAIN=localhost
     - APISERVER_SMTP_AUTH_PASS=secret
     - APISERVER_SMTP_AUTH_USER=postmaster@localhost
@@ -93,7 +93,7 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://postgres:0lK1x18s4yM6wD40f0u93KjbxYKCgMBR@postgres:5432/routr
+      DATABASE_URL: postgresql://postgres:wKwxvU3WHsfIKvzXE8pjU1DSoO2xNKq3@postgres:5432/routr
       EXTERNAL_ADDRS: CHANGE_ME_TO_HOST_IP
       LOGS_FORMAT: none
       LOGS_LEVEL: verbose
@@ -127,7 +127,7 @@ services:
     restart: unless-stopped
     environment:
       ARI_PROXY_URL: http://asterisk:8088
-      ARI_SECRET: FmWvlNlLMx1fo1cPKZpKIzriVzDM40OY
+      ARI_SECRET: Qx6At9lwm4VC4RSN14gI7efIP3BEO8ph
       ARI_USERNAME: ari
       CODECS: g722,ulaw,alaw
       DTMF_MODE: auto_info
@@ -135,7 +135,7 @@ services:
       RTP_PORT_START: '10000'
       SIPPROXY_HOST: CHANGE_ME_TO_HOST_IP
       SIPPROXY_PORT: '5060'
-      SIPPROXY_SECRET: 0kGqr2QhE9R1sM32EPyn73vX8C4CBbQF
+      SIPPROXY_SECRET: v8zL3ADco1N6D6IMQBAVMEiUw9BPtJ1K
       SIPPROXY_USERNAME: voice
     expose:
     - 6060
@@ -144,7 +144,7 @@ services:
     restart: unless-stopped
     environment:
       PGTZ: UTC
-      POSTGRES_PASSWORD: 0lK1x18s4yM6wD40f0u93KjbxYKCgMBR
+      POSTGRES_PASSWORD: wKwxvU3WHsfIKvzXE8pjU1DSoO2xNKq3
       POSTGRES_USER: postgres
       POSTGRES_DB: fonoster
       TZ: UTC
@@ -166,11 +166,11 @@ services:
     expose:
     - 8086
     environment:
-      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: QZwXZ76JsIi0fUjsVCBQ12MvHS3ZR7ZqwCsRgd6ZRCnJYgZ4bk5rWpDqQHaW0Ci5
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: KAyhXbeCBKI98N4orOSDmQNaTVcztSostsW8xAjoCe7QZQmZLXdL6DB9iow99fIv
       DOCKER_INFLUXDB_INIT_BUCKET: calls
       DOCKER_INFLUXDB_INIT_MODE: setup
       DOCKER_INFLUXDB_INIT_ORG: fonoster
-      DOCKER_INFLUXDB_INIT_PASSWORD: 6KVQ0VtYrTYQZ0Wcjk0uFGPYYMjBaQkf
+      DOCKER_INFLUXDB_INIT_PASSWORD: h9ME7UEpd3ACqKYt30c5UfimUsgGVbEV
       DOCKER_INFLUXDB_INIT_USERNAME: influxdb
     volumes:
     - influxdb:/var/lib/influxdb2
@@ -214,7 +214,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.15.15"
-  update_at: "2026-12-26"
+  update_at: "2026-12-27"
   website: https://fonoster.com/
   repo: https://github.com/fonoster/fonoster
   docs: https://docs.fonoster.com/

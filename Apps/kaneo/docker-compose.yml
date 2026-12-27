@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: kaneo
       POSTGRES_USER: kaneo
-      POSTGRES_PASSWORD: q2UMIPhVJ9trsxJYxEfKGFErLSikAHWm
+      POSTGRES_PASSWORD: Y4JvfmetmCzhxUZqfsFE3GCZHHoXRgBd
     volumes:
     - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
@@ -20,8 +20,8 @@ services:
     image: ghcr.io/usekaneo/kaneo:2.35.0
     environment:
       KANEO_CLIENT_URL: http://localhost
-      AUTH_SECRET: c47cf29c30ff88d737b6e63cf190c2208cf4a18b6dbd28ad47dfe450cc9b79346769d655d4b0e22dd11a901783e72b03fed325393c49dc195d47359bebc2e02f
-      DATABASE_URL: postgresql://kaneo:q2UMIPhVJ9trsxJYxEfKGFErLSikAHWm@postgres:5432/kaneo
+      AUTH_SECRET: babca2761783eb7aa33a4f5efdd27d1f1089b5375cb159c306b3f91bebb0c6ac13f1bd3763b4d4dbf87de11d5f6423b4b585e5249f97787fed3a6c3f0d8cedc5
+      DATABASE_URL: postgresql://kaneo:Y4JvfmetmCzhxUZqfsFE3GCZHHoXRgBd@postgres:5432/kaneo
     expose:
     - 5173
     depends_on:
@@ -69,7 +69,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.35.0"
-  update_at: "2026-12-26"
+  update_at: "2026-12-27"
   website: https://kaneo.app/
   repo: https://github.com/usekaneo/kaneo
   docs: https://kaneo.app/docs/

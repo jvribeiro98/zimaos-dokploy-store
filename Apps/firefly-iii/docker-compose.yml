@@ -7,7 +7,7 @@ services:
       firefly-iii-db:
         condition: service_healthy
     environment:
-      APP_KEY: base64:INVxxgGTeY6uKZSzfi3CzfzOa/A0NtkOc7J0vCsK/T0=
+      APP_KEY: base64:s3uCe2YUy2YpCACGOzIOyT561W4Pvk20Yew6H43vpkU=
       APP_URL: https://localhost
       TRUSTED_PROXIES: '**'
       TZ: UTC
@@ -19,8 +19,8 @@ services:
       DB_PORT: '3306'
       DB_DATABASE: firefly
       DB_USERNAME: firefly
-      DB_PASSWORD: dR7CA0sGaheS9u4SJIZlfZp5WXo6JDr1
-      STATIC_CRON_TOKEN: 5bf77bc7672d71d3c8eb9ecf9fe997379adfb2b3600e1f8c74686b039ecbc7da
+      DB_PASSWORD: 6YWZ4lEowG47PigTO5NKZWuyNf6TSyT9
+      STATIC_CRON_TOKEN: 5f2fc1705932fef1c37ebcb78f5190e3c297774c10162629ece4a70bbd23ab49
     expose:
     - '8080'
     volumes:
@@ -35,7 +35,7 @@ services:
     environment:
       MYSQL_DATABASE: firefly
       MYSQL_USER: firefly
-      MYSQL_PASSWORD: dR7CA0sGaheS9u4SJIZlfZp5WXo6JDr1
+      MYSQL_PASSWORD: 6YWZ4lEowG47PigTO5NKZWuyNf6TSyT9
       MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
     volumes:
     - firefly-iii-db:/var/lib/mysql
@@ -55,7 +55,7 @@ services:
     - firefly-iii
     environment:
       TZ: UTC
-      STATIC_CRON_TOKEN: 5bf77bc7672d71d3c8eb9ecf9fe997379adfb2b3600e1f8c74686b039ecbc7da
+      STATIC_CRON_TOKEN: 5f2fc1705932fef1c37ebcb78f5190e3c297774c10162629ece4a70bbd23ab49
     command:
     - sh
     - -c
@@ -92,7 +92,7 @@ x-casaos:
   - amd64
   - arm64
   version: "6.6.3"
-  update_at: "2026-12-26"
+  update_at: "2026-12-27"
   website: https://www.firefly-iii.org/
   repo: https://github.com/firefly-iii/firefly-iii
   docs: https://docs.firefly-iii.org/
