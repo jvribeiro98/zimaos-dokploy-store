@@ -14,8 +14,8 @@ services:
     image: minio/minio
     environment:
     - MINIO_BROWSER_REDIRECT_URL=https://localhost/minio
-    - MINIO_ROOT_USER=MMfCdz9gSX4EHZHi
-    - MINIO_ROOT_PASSWORD=Ni7DgUnKITukeiMjsJ60iYDYe3URzfMF
+    - MINIO_ROOT_USER=VJm2gQspYoNAsZHE
+    - MINIO_ROOT_PASSWORD=puRQSsXCovQvuiPN9ARSvUAQn5ZK44tT
     command: server /data --console-address ":9001"
     volumes:
     - minio_data:/data
@@ -25,7 +25,7 @@ services:
     environment:
     - POSTGRES_USER=appflowy
     - POSTGRES_DB=appflowy
-    - POSTGRES_PASSWORD=u3ZnXzKKyy8KxH7oA8IEFXPdQZJuNVjnMRN8s9HUhgNSCAPIOOIgIYMXDRioavto
+    - POSTGRES_PASSWORD=LDd3Eci2y7HH4k6SiSEt7r982ZTVS8d7BMmXsIeC2OJW2zZt08Cul9lbaqBcgsJA
     - POSTGRES_HOST=postgres
     healthcheck:
       test:
@@ -61,12 +61,12 @@ services:
       retries: 12
     environment:
     - GOTRUE_ADMIN_EMAIL=admin@example.com
-    - GOTRUE_ADMIN_PASSWORD=SlTgSygUeLOPpm7u
+    - GOTRUE_ADMIN_PASSWORD=vZaEHGwuzAwVKgXS
     - GOTRUE_DISABLE_SIGNUP=false
     - GOTRUE_SITE_URL=appflowy-flutter://
     - GOTRUE_URI_ALLOW_LIST=**
     - API_EXTERNAL_URL=https://localhost/gotrue
-    - GOTRUE_JWT_SECRET=cejwMOPrcBDHh8jgKg4JTuL6HiUGV5Z2ejx0jNSRfVNFFju7botBPFxXCz7VLRzE
+    - GOTRUE_JWT_SECRET=zKwzs2LNO8XpqVEG0IAlwpbDEszWJJpDVKOPhFZVVBjgyGc64hvdaTlHOIwETwwZ
     - GOTRUE_JWT_EXP=7200
     - GOTRUE_JWT_ADMIN_GROUP_NAME=supabase_admin
     - GOTRUE_DB_DRIVER=postgres
@@ -111,14 +111,14 @@ services:
     - APPFLOWY_DATABASE_URL=postgres://appflowy:${POSTGRES_PASSWORD}@postgres:5432/appflowy
     - APPFLOWY_REDIS_URI=redis://redis:6379
     - APPFLOWY_WEB_URL=https://localhost
-    - APPFLOWY_GOTRUE_JWT_SECRET=cejwMOPrcBDHh8jgKg4JTuL6HiUGV5Z2ejx0jNSRfVNFFju7botBPFxXCz7VLRzE
+    - APPFLOWY_GOTRUE_JWT_SECRET=zKwzs2LNO8XpqVEG0IAlwpbDEszWJJpDVKOPhFZVVBjgyGc64hvdaTlHOIwETwwZ
     - APPFLOWY_GOTRUE_JWT_EXP=7200
     - APPFLOWY_GOTRUE_BASE_URL=http://gotrue:9999
     - APPFLOWY_S3_CREATE_BUCKET=true
     - APPFLOWY_S3_USE_MINIO=true
     - APPFLOWY_S3_MINIO_URL=http://minio:9000
-    - APPFLOWY_S3_ACCESS_KEY=MMfCdz9gSX4EHZHi
-    - APPFLOWY_S3_SECRET_KEY=Ni7DgUnKITukeiMjsJ60iYDYe3URzfMF
+    - APPFLOWY_S3_ACCESS_KEY=VJm2gQspYoNAsZHE
+    - APPFLOWY_S3_SECRET_KEY=puRQSsXCovQvuiPN9ARSvUAQn5ZK44tT
     - APPFLOWY_S3_BUCKET=appflowy
     - APPFLOWY_S3_REGION=us-east-1
     - APPFLOWY_S3_PRESIGNED_URL_ENDPOINT=https://localhost/minio-api
@@ -176,14 +176,14 @@ services:
     - AZURE_OPENAI_API_VERSION=
     - AI_DATABASE_URL=postgres://appflowy:${POSTGRES_PASSWORD}@postgres:5432/appflowy
     - AI_REDIS_URL=redis://redis:6379
-    - APPFLOWY_S3_ACCESS_KEY=MMfCdz9gSX4EHZHi
-    - APPFLOWY_S3_SECRET_KEY=Ni7DgUnKITukeiMjsJ60iYDYe3URzfMF
+    - APPFLOWY_S3_ACCESS_KEY=VJm2gQspYoNAsZHE
+    - APPFLOWY_S3_SECRET_KEY=puRQSsXCovQvuiPN9ARSvUAQn5ZK44tT
     - APPFLOWY_S3_BUCKET=appflowy
     - APPFLOWY_S3_REGION=us-east-1
     - AI_USE_MINIO=true
     - AI_MINIO_URL=http://minio:9000
     - AI_APPFLOWY_HOST=https://localhost
-    - APPFLOWY_GOTRUE_JWT_SECRET=cejwMOPrcBDHh8jgKg4JTuL6HiUGV5Z2ejx0jNSRfVNFFju7botBPFxXCz7VLRzE
+    - APPFLOWY_GOTRUE_JWT_SECRET=zKwzs2LNO8XpqVEG0IAlwpbDEszWJJpDVKOPhFZVVBjgyGc64hvdaTlHOIwETwwZ
   appflowy_worker:
     restart: on-failure
     image: appflowyinc/appflowy_worker:${APPFLOWY_WORKER_VERSION:-latest}
@@ -200,8 +200,8 @@ services:
     - APPFLOWY_WORKER_IMPORT_TICK_INTERVAL=30
     - APPFLOWY_S3_USE_MINIO=true
     - APPFLOWY_S3_MINIO_URL=http://minio:9000
-    - APPFLOWY_S3_ACCESS_KEY=MMfCdz9gSX4EHZHi
-    - APPFLOWY_S3_SECRET_KEY=Ni7DgUnKITukeiMjsJ60iYDYe3URzfMF
+    - APPFLOWY_S3_ACCESS_KEY=VJm2gQspYoNAsZHE
+    - APPFLOWY_S3_SECRET_KEY=puRQSsXCovQvuiPN9ARSvUAQn5ZK44tT
     - APPFLOWY_S3_BUCKET=appflowy
     - APPFLOWY_S3_REGION=us-east-1
     - APPFLOWY_MAILER_SMTP_HOST=
@@ -243,7 +243,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.9.3"
-  update_at: "2026-12-27"
+  update_at: "2026-12-28"
   website: https://appflowy.io/
   repo: https://github.com/AppFlowy-IO/AppFlowy
   docs: https://docs.appflowy.io/docs

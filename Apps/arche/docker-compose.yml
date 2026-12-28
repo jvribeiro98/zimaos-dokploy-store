@@ -10,19 +10,19 @@ services:
         condition: service_started
     environment:
       ARCHE_DOMAIN: localhost
-      DATABASE_URL: postgresql://postgres:wY80NgnCVXRr8ceiFXQC8WUPfN1ybbOW@postgres:5432/arche?schema=public
-      ARCHE_SESSION_PEPPER: UentzzlHDfvrMEBeXyJ4aVangEgovtuRVqAsg8qVfTw=
-      ARCHE_ENCRYPTION_KEY: rTSXVv5XucDccfNZBvKiSURQsbs5mVe5FPSohP5BYro=
-      ARCHE_INTERNAL_TOKEN: 0xBm8YxdVEW4HCr1TtzuSyzUlo1oOWxkXHd7JuxnFMk=
-      ARCHE_GATEWAY_TOKEN_SECRET: hwrRkJpIEWZATUWXc4gBKISySSoSsblzW1obPBFziMY=
-      ARCHE_CONNECTOR_OAUTH_STATE_SECRET: +BAC7I3tqjXAwZkS7RhCBRIUwjeSV51m7/CQSmHRW7c=
+      DATABASE_URL: postgresql://postgres:pWHXnAHhBk0ez8xShPC3hZTLKWTfFeb5@postgres:5432/arche?schema=public
+      ARCHE_SESSION_PEPPER: YUyuMQ+H3YfCV2zH4hdp5TUC+I7hU86pfqs/vIFvjpI=
+      ARCHE_ENCRYPTION_KEY: 32n6l28QsbsF3407JRTRR4c1bIjaqqGg38j9ezJeMGU=
+      ARCHE_INTERNAL_TOKEN: Q7Jjy+0ngpspXwiIN6zjxDwXvx8kfsOKDbd7Kns99q8=
+      ARCHE_GATEWAY_TOKEN_SECRET: aDZNdDDSr+JOnh0bxKSLn0Fo+aWqCUStZglSvQopDL8=
+      ARCHE_CONNECTOR_OAUTH_STATE_SECRET: KEQIlgT6DzQqZQkWEt3JTbZR6TaUyd7H7sQxm8F2LRg=
       ARCHE_GATEWAY_TOKEN_TTL_SECONDS: '86400'
       ARCHE_GATEWAY_BASE_URL: http://web:3000
       ARCHE_PUBLIC_BASE_URL: https://localhost
       ARCHE_SESSION_TTL_DAYS: '7'
       ARCHE_COOKIE_SECURE: 'true'
       ARCHE_SEED_ADMIN_EMAIL: admin@example.com
-      ARCHE_SEED_ADMIN_PASSWORD: 1wvFJlnF64fKdvzQ
+      ARCHE_SEED_ADMIN_PASSWORD: 0DbFAqHpKa6V9S0p
       ARCHE_SEED_ADMIN_SLUG: admin
       CONTAINER_PROXY_HOST: docker-socket-proxy
       CONTAINER_PROXY_PORT: '2375'
@@ -47,7 +47,7 @@ services:
     environment:
       POSTGRES_DB: arche
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: wY80NgnCVXRr8ceiFXQC8WUPfN1ybbOW
+      POSTGRES_PASSWORD: pWHXnAHhBk0ez8xShPC3hZTLKWTfFeb5
     volumes:
     - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -94,7 +94,7 @@ x-casaos:
   - amd64
   - arm64
   version: "latest}"
-  update_at: "2026-12-27"
+  update_at: "2026-12-28"
   website: https://github.com/peaberry-studio/arche
   repo: https://github.com/peaberry-studio/arche
   docs: https://github.com/peaberry-studio/arche#readme

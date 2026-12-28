@@ -7,10 +7,10 @@ services:
     - 8080
     environment:
     - LEAN_APP_URL=http://localhost
-    - LEAN_SESSION_PASSWORD=ua58nDDy4vYiYsMaO2aYVrF8K99MljoQ
+    - LEAN_SESSION_PASSWORD=4VzAZsAaEoOf6Z0WUnY4bLK92m8Synuu
     - LEAN_DB_HOST=db
     - LEAN_DB_USER=leantime
-    - LEAN_DB_PASSWORD=xh4qoU4Y9UiDJTCc
+    - LEAN_DB_PASSWORD=JhilmnclRfvJ3Q8f
     - LEAN_DB_DATABASE=leantime
     volumes:
     - leantime-files:/var/www/html/userfiles
@@ -25,10 +25,10 @@ services:
     image: mariadb:11
     restart: unless-stopped
     environment:
-    - MYSQL_ROOT_PASSWORD=A1nDuHBBuComEz26
+    - MYSQL_ROOT_PASSWORD=xr6k4EzbqHl0LcaQ
     - MYSQL_DATABASE=leantime
     - MYSQL_USER=leantime
-    - MYSQL_PASSWORD=xh4qoU4Y9UiDJTCc
+    - MYSQL_PASSWORD=JhilmnclRfvJ3Q8f
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     volumes:
     - db-data:/var/lib/mysql
@@ -56,7 +56,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-27"
+  update_at: "2026-12-28"
   website: https://leantime.io/
   repo: https://github.com/Leantime/leantime
   docs: https://docs.leantime.io/

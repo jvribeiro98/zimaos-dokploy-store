@@ -6,7 +6,7 @@ services:
     - '8080'
     environment:
     - COMMENTO_ORIGIN=http://localhost
-    - COMMENTO_POSTGRES=postgres://postgres:JfhnCtyYLkw2p7BP@postgres:5432/postgres?sslmode=disable
+    - COMMENTO_POSTGRES=postgres://postgres:hgVumFq26FuafGrG@postgres:5432/postgres?sslmode=disable
     - COMMENTO_ENABLE_WILDCARDS=true
     depends_on:
     - postgres
@@ -18,7 +18,7 @@ services:
   postgres:
     image: postgres:11
     environment:
-    - POSTGRES_PASSWORD=JfhnCtyYLkw2p7BP
+    - POSTGRES_PASSWORD=hgVumFq26FuafGrG
     - POSTGRES_DB=postgres
     - POSTGRES_USER=postgres
     volumes:
@@ -48,7 +48,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.8.7"
-  update_at: "2026-12-27"
+  update_at: "2026-12-28"
   website: https://commento.io/
   repo: https://github.com/souramoo/commentoplusplus
   docs: https://commento.io/

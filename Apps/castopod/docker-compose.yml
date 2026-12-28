@@ -12,12 +12,12 @@ services:
     environment:
     - MYSQL_DATABASE=castopod
     - MYSQL_USER=castopod
-    - MYSQL_PASSWORD=xbwbGo3aOktFzukgyH6k50sdLQg3IzZw
+    - MYSQL_PASSWORD=qmpdtqWG9kjSv5XCRe6c2bER4RnOYile
     - CP_BASEURL=https://localhost
-    - CP_ANALYTICS_SALT=g11POo4xFZDa2VRJrEHHh75tH9xVczwxzptGR1HCdblPSTLvwFUIcZMh3Go9cWyq
+    - CP_ANALYTICS_SALT=uk2lDJ60XJ2RH3pQchH3FNMU1jvgWkZhJfhZNUQ30OMVtT5ZMBKGbUEU4Hgay8C0
     - CP_CACHE_HANDLER=redis
     - CP_REDIS_HOST=redis
-    - CP_REDIS_PASSWORD=EX4V3D20eFX8kuXAptsG6PRcNuwaQbyu
+    - CP_REDIS_PASSWORD=ygv3KCDJogucnSlRFgIC6AJZrNzy1Cre
     volumes:
     - castopod-media:/app/public/media
     expose:
@@ -40,10 +40,10 @@ services:
     image: mariadb:12.1
     restart: unless-stopped
     environment:
-    - MYSQL_ROOT_PASSWORD=VJOqNOYCzwIvUG3LNIqsuH8BsVxxEp8L
+    - MYSQL_ROOT_PASSWORD=Gp0NhEomZepfhVJCckLLM5EcvFCLgMYI
     - MYSQL_DATABASE=castopod
     - MYSQL_USER=castopod
-    - MYSQL_PASSWORD=xbwbGo3aOktFzukgyH6k50sdLQg3IzZw
+    - MYSQL_PASSWORD=qmpdtqWG9kjSv5XCRe6c2bER4RnOYile
     volumes:
     - castopod-db:/var/lib/mysql
     healthcheck:
@@ -88,7 +88,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.15.7"
-  update_at: "2026-12-27"
+  update_at: "2026-12-28"
   website: https://castopod.org
   repo: https://github.com/ad-aures/castopod
   docs: https://docs.castopod.org
