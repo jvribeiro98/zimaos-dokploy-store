@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 1yRACCZvL0zuJuN3ORAwApYkyZXNt2Vh
+      POSTGRES_PASSWORD: ZtkkCreaudOOb56LNqd6VN5l8EF8QhmR
       POSTGRES_DB: postgres
       TZ: UTC
       PGTZ: UTC
@@ -25,7 +25,7 @@ services:
     environment:
       CLICKHOUSE_DB: default
       CLICKHOUSE_USER: clickhouse
-      CLICKHOUSE_PASSWORD: Ey8Tc8ebAc5EPBMspxzMLRcQFyh0kvoI
+      CLICKHOUSE_PASSWORD: 4mFwR8e9f76y6KDZX7HnbTUozT5egG9v
     healthcheck:
       test: wget --no-verbose --tries=1 --spider http://localhost:8123/ping || exit 1
       interval: 5s
@@ -42,7 +42,7 @@ services:
     command: -c 'mkdir -p /data/langfuse && minio server --address ":9000" --console-address ":9001" /data'
     environment:
       MINIO_ROOT_USER: minio
-      MINIO_ROOT_PASSWORD: bSZ6fZqru6wRte4Jpze17xuriP2rv17D
+      MINIO_ROOT_PASSWORD: 2SnvyWmS0FE5f2ZP31nXjM0MQEtbGo4b
     healthcheck:
       test:
       - CMD
@@ -85,34 +85,34 @@ services:
         condition: service_healthy
     environment:
       NEXTAUTH_URL: http://localhost
-      DATABASE_URL: postgresql://postgres:1yRACCZvL0zuJuN3ORAwApYkyZXNt2Vh@postgres:5432/postgres
-      SALT: u9pTRoXsTPyXEWnqqEwIGSg7UaSau0Ot
-      ENCRYPTION_KEY: 784b85f90badf4ca9bfc2cf63e339c94dc9a6e92a52232092ed16e6965bffea5856f45f0217345d7ad586c881c45f8d8588bfa990378a14b58bcc1b3c8296210
+      DATABASE_URL: postgresql://postgres:ZtkkCreaudOOb56LNqd6VN5l8EF8QhmR@postgres:5432/postgres
+      SALT: nbwJLlOKBDUJxHfqyEYGAxr0ypdHg5eD
+      ENCRYPTION_KEY: 117ad946eb8875bf63480a694ba8abf4cfd597fdfc1085081b55d7c27fca5f30b3fc2b8f5608e04951ee888398f6b5bde21736ce08b2b08a04699fc7dc41c313
       TELEMETRY_ENABLED: 'true'
       LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: 'false'
       CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
       CLICKHOUSE_URL: http://clickhouse:8123
       CLICKHOUSE_USER: clickhouse
-      CLICKHOUSE_PASSWORD: Ey8Tc8ebAc5EPBMspxzMLRcQFyh0kvoI
+      CLICKHOUSE_PASSWORD: 4mFwR8e9f76y6KDZX7HnbTUozT5egG9v
       CLICKHOUSE_CLUSTER_ENABLED: 'false'
       LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
       LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
       LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: minio
-      LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: bSZ6fZqru6wRte4Jpze17xuriP2rv17D
+      LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: 2SnvyWmS0FE5f2ZP31nXjM0MQEtbGo4b
       LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
       LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: 'true'
       LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
       LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
       LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
       LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: minio
-      LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: bSZ6fZqru6wRte4Jpze17xuriP2rv17D
+      LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: 2SnvyWmS0FE5f2ZP31nXjM0MQEtbGo4b
       LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://minio:9000
       LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: 'true'
       LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
       LANGFUSE_S3_BATCH_EXPORT_ENABLED: 'false'
       REDIS_HOST: redis
       REDIS_PORT: '6379'
-      REDIS_AUTH: I881S0K7GwqTjBmJ2m5Ix05OuZya4mCB
+      REDIS_AUTH: as57Rc6SZfRYFK8YQ5KaGmBcWcdFMyBl
       REDIS_TLS_ENABLED: 'false'
   langfuse-web:
     image: docker.io/langfuse/langfuse:4
@@ -120,37 +120,37 @@ services:
     depends_on: *id001
     environment:
       NEXTAUTH_URL: http://localhost
-      DATABASE_URL: postgresql://postgres:1yRACCZvL0zuJuN3ORAwApYkyZXNt2Vh@postgres:5432/postgres
-      SALT: u9pTRoXsTPyXEWnqqEwIGSg7UaSau0Ot
-      ENCRYPTION_KEY: 784b85f90badf4ca9bfc2cf63e339c94dc9a6e92a52232092ed16e6965bffea5856f45f0217345d7ad586c881c45f8d8588bfa990378a14b58bcc1b3c8296210
+      DATABASE_URL: postgresql://postgres:ZtkkCreaudOOb56LNqd6VN5l8EF8QhmR@postgres:5432/postgres
+      SALT: nbwJLlOKBDUJxHfqyEYGAxr0ypdHg5eD
+      ENCRYPTION_KEY: 117ad946eb8875bf63480a694ba8abf4cfd597fdfc1085081b55d7c27fca5f30b3fc2b8f5608e04951ee888398f6b5bde21736ce08b2b08a04699fc7dc41c313
       TELEMETRY_ENABLED: 'true'
       LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: 'false'
       CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
       CLICKHOUSE_URL: http://clickhouse:8123
       CLICKHOUSE_USER: clickhouse
-      CLICKHOUSE_PASSWORD: Ey8Tc8ebAc5EPBMspxzMLRcQFyh0kvoI
+      CLICKHOUSE_PASSWORD: 4mFwR8e9f76y6KDZX7HnbTUozT5egG9v
       CLICKHOUSE_CLUSTER_ENABLED: 'false'
       LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
       LANGFUSE_S3_EVENT_UPLOAD_REGION: auto
       LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: minio
-      LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: bSZ6fZqru6wRte4Jpze17xuriP2rv17D
+      LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: 2SnvyWmS0FE5f2ZP31nXjM0MQEtbGo4b
       LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://minio:9000
       LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: 'true'
       LANGFUSE_S3_EVENT_UPLOAD_PREFIX: events/
       LANGFUSE_S3_MEDIA_UPLOAD_BUCKET: langfuse
       LANGFUSE_S3_MEDIA_UPLOAD_REGION: auto
       LANGFUSE_S3_MEDIA_UPLOAD_ACCESS_KEY_ID: minio
-      LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: bSZ6fZqru6wRte4Jpze17xuriP2rv17D
+      LANGFUSE_S3_MEDIA_UPLOAD_SECRET_ACCESS_KEY: 2SnvyWmS0FE5f2ZP31nXjM0MQEtbGo4b
       LANGFUSE_S3_MEDIA_UPLOAD_ENDPOINT: http://localhost
       LANGFUSE_S3_MEDIA_UPLOAD_FORCE_PATH_STYLE: 'true'
       LANGFUSE_S3_MEDIA_UPLOAD_PREFIX: media/
       LANGFUSE_S3_BATCH_EXPORT_ENABLED: 'false'
       REDIS_HOST: redis
       REDIS_PORT: '6379'
-      REDIS_AUTH: I881S0K7GwqTjBmJ2m5Ix05OuZya4mCB
+      REDIS_AUTH: as57Rc6SZfRYFK8YQ5KaGmBcWcdFMyBl
       REDIS_TLS_ENABLED: 'false'
       HOSTNAME: 0.0.0.0
-      NEXTAUTH_SECRET: IcMUAswgDTNA6O5hCxBXCSOHmICwbavk
+      NEXTAUTH_SECRET: VYWu6ADx0Uwul0g8JGNWeaXqiHQExS8V
     ports:
     - target: 3000
       published: "3000"
@@ -182,7 +182,7 @@ x-casaos:
   - amd64
   - arm64
   version: "4"
-  update_at: "2026-12-28"
+  update_at: "2026-12-29"
   website: https://langfuse.com/
   repo: https://github.com/langfuse/langfuse
   docs: https://langfuse.com/self-hosting

@@ -9,13 +9,13 @@ services:
     - USE_PROXY=true
     - PROXY_TRUST_MODE=legacy
     - ADDITIONAL_PROXIES=
-    - SSO_SECRET=2ddf8c6b828d8771bdd498425dd09c5a2162bcac1ef7cac325e9ed05631991ac28db93c337c914a3a7458d8abc0b4b53ce135a2edea29e3a743c5ae1ecc431e7
+    - SSO_SECRET=70a960c1f30c14b4e21d08319f04722b88ddaf8a207803f17ccd2304aa26439aa7e9114c1c0c8f0e11896e8e3fd41ed9453738dd15a63ed3eae14c017d0d6413
     - ATTACHMENT_PATH=/data/attachments
     - DB_TYPE=postgres
     - POSTGRES_HOST=db
     - POSTGRES_PORT=5432
     - POSTGRES_USER=windshift
-    - POSTGRES_PASSWORD=hzFDFptjjqJW6ddTmsD0embkMmKUnIeR
+    - POSTGRES_PASSWORD=xAXedobY0GY7TjUqeoU92PJbRVMJ22Xr
     - POSTGRES_DB=windshift
     - LOG_LEVEL=info
     - LOG_FORMAT=json
@@ -33,7 +33,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=windshift
-    - POSTGRES_PASSWORD=hzFDFptjjqJW6ddTmsD0embkMmKUnIeR
+    - POSTGRES_PASSWORD=xAXedobY0GY7TjUqeoU92PJbRVMJ22Xr
     - POSTGRES_DB=windshift
     volumes:
     - postgres-data:/var/lib/postgresql/data
@@ -67,7 +67,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0-rc3"
-  update_at: "2026-12-28"
+  update_at: "2026-12-29"
   website: https://windshift.sh/
   repo: https://github.com/Windshiftapp/windshift
   docs: https://windshift.sh/docs

@@ -5,7 +5,7 @@ services:
     environment:
     - DATABASE_URL=jdbc:mariadb://mariadb:3306/booklore
     - DATABASE_USERNAME=booklore
-    - DATABASE_PASSWORD=5tPjkWDU6raxv0GfVRwLDFvs5uRdzlas
+    - DATABASE_PASSWORD=lfKYEDpPIEDAwNmYNuUwuXFhXsJTcio2
     depends_on:
       mariadb:
         condition: service_healthy
@@ -25,10 +25,10 @@ services:
     - PUID=1000
     - PGID=1000
     - TZ=Etc/UTC
-    - MYSQL_ROOT_PASSWORD=aUZIrJU2ljvwX7jENr1sSmlQknj442TA
+    - MYSQL_ROOT_PASSWORD=NGl7PgCxgHzXD3qilDRhvjDBrmqZggHU
     - MYSQL_DATABASE=booklore
     - MYSQL_USER=booklore
-    - MYSQL_PASSWORD=5tPjkWDU6raxv0GfVRwLDFvs5uRdzlas
+    - MYSQL_PASSWORD=lfKYEDpPIEDAwNmYNuUwuXFhXsJTcio2
     volumes:
     - mariadb-config:/config
     restart: unless-stopped
@@ -66,7 +66,7 @@ x-casaos:
   - amd64
   - arm64
   version: "${BOOKLORE_IMAGE_TAG}"
-  update_at: "2026-12-28"
+  update_at: "2026-12-29"
   website: https://github.com/booklore-app/BookLore
   repo: https://github.com/booklore-app/BookLore
   docs: https://github.com/booklore-app/BookLore/tree/develop/docs

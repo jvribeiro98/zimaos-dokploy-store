@@ -3,10 +3,10 @@ services:
   db:
     image: mysql:5.7
     environment:
-      MYSQL_ROOT_PASSWORD: myyc3CGevIJZ6ccPtQjAZ9rj2qzV8d2p
+      MYSQL_ROOT_PASSWORD: K6pdH45xUpAzyeTvCIbTXSt06UHfl8vt
       MYSQL_DATABASE: phpmyadmin
       MYSQL_USER: phpmyadmin
-      MYSQL_PASSWORD: bCu0ZMvdW2r8VVKx3MznuB3BzAjLnnv4
+      MYSQL_PASSWORD: htLXzuJSk0gZt0mOHFllUis0oKhRpS9m
     volumes:
     - db_data:/var/lib/mysql
     restart: unless-stopped
@@ -15,7 +15,7 @@ services:
     environment:
       PMA_HOST: db
       PMA_USER: phpmyadmin
-      PMA_PASSWORD: bCu0ZMvdW2r8VVKx3MznuB3BzAjLnnv4
+      PMA_PASSWORD: htLXzuJSk0gZt0mOHFllUis0oKhRpS9m
       PMA_ARBITRARY: '1'
       UPLOAD_LIMIT: 512M
       MAX_EXECUTION_TIME: '600'
@@ -50,7 +50,7 @@ x-casaos:
   - amd64
   - arm64
   version: "5.2.3"
-  update_at: "2026-12-28"
+  update_at: "2026-12-29"
   website: https://www.phpmyadmin.net/
   repo: https://github.com/phpmyadmin/phpmyadmin
   docs: https://www.phpmyadmin.net/docs/

@@ -7,8 +7,8 @@ services:
     - redis
     environment:
     - APP_URL=http://localhost:3000
-    - APP_SECRET=8rBAEKhePMB50YunN5zuHyxkQioGt0Xy
-    - DATABASE_URL=postgresql://docmost:tLBEQbaZxst2G1JER27CjcqTHB6aqMcc@db:5432/docmost?schema=public
+    - APP_SECRET=ih6h2EmL0mcpg51ngBQ469G0Zavf2Rfu
+    - DATABASE_URL=postgresql://docmost:pRSSPUiOmN5kLmpqAYHYkvEcOISYfg7w@db:5432/docmost?schema=public
     - REDIS_URL=redis://redis:6379
     restart: unless-stopped
     volumes:
@@ -22,7 +22,7 @@ services:
     environment:
     - POSTGRES_DB=docmost
     - POSTGRES_USER=docmost
-    - POSTGRES_PASSWORD=tLBEQbaZxst2G1JER27CjcqTHB6aqMcc
+    - POSTGRES_PASSWORD=pRSSPUiOmN5kLmpqAYHYkvEcOISYfg7w
     restart: unless-stopped
     volumes:
     - db_docmost_data:/var/lib/postgresql/data
@@ -56,7 +56,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.4.1"
-  update_at: "2026-12-28"
+  update_at: "2026-12-29"
   website: https://docmost.com/
   repo: https://github.com/docmost/docmost
   docs: https://docmost.com/docs/

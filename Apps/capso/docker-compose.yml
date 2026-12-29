@@ -4,13 +4,13 @@ services:
     image: ghcr.io/capsoftware/cap-web:latest
     restart: unless-stopped
     environment:
-      DATABASE_URL: mysql://root:EVvoZGVxyvIlB0qZWqSKErzMacwqcRai@ps-mysql:3306/planetscale?ssl={"rejectUnauthorized":false}
+      DATABASE_URL: mysql://root:pEagNsYVL6qBzJsYQoyd8hWs7FAYDY5v@ps-mysql:3306/planetscale?ssl={"rejectUnauthorized":false}
       WEB_URL: http://localhost:3000
       NEXTAUTH_URL: http://localhost:3000
-      DATABASE_ENCRYPTION_KEY: RdrZGAR65HCoR77QfWt8XBchRrwHzhb9
-      NEXTAUTH_SECRET: mNET3ldNIdI8GKwBYeHll2bhCiBrsLlL
-      CAP_AWS_ACCESS_KEY: 4I79iMsbhgKOACUF
-      CAP_AWS_SECRET_KEY: I310ZWGjka0nd4l8
+      DATABASE_ENCRYPTION_KEY: nhnUo0KmQzykR8jLcEFqslzvRc1brycC
+      NEXTAUTH_SECRET: Jwz6UxtguaVtvkLxqQUCrKIgZq2e3TQh
+      CAP_AWS_ACCESS_KEY: j24Zwf69rX504sMa
+      CAP_AWS_SECRET_KEY: bXOrBwdYqTe5epbF
       CAP_AWS_BUCKET: capso
       CAP_AWS_REGION: us-east-1
       S3_PUBLIC_ENDPOINT: http://localhost:3902
@@ -29,7 +29,7 @@ services:
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: planetscale
-      MYSQL_ROOT_PASSWORD: HhJjI4HLTJDZWCoo3N1wPsHQ7wfOkTJ5
+      MYSQL_ROOT_PASSWORD: EBdndbrpdnjWMz7Qr7YZrkOCijA9eDKd
       MYSQL_ROOT_HOST: '%'
     command:
     - --max_connections=1000
@@ -43,8 +43,8 @@ services:
     restart: unless-stopped
     command: server /bitnami/minio/data --address ":3902" --console-address ":3903"
     environment:
-      MINIO_ROOT_USER: iJ4OpDmr7aCaznZ5
-      MINIO_ROOT_PASSWORD: 17pSpnNXk65CE8aT
+      MINIO_ROOT_USER: 55TEGvLREugVZ73N
+      MINIO_ROOT_PASSWORD: zySB36HKSDblEzzd
     expose:
     - 3902
     - 3903
@@ -88,7 +88,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2026-12-28"
+  update_at: "2026-12-29"
   website: https://cap.so/
   repo: https://github.com/CapSoftware/Cap
   docs: https://cap.so/docs/

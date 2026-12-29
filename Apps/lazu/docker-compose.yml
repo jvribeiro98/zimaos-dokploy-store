@@ -26,16 +26,16 @@ services:
     volumes:
     - lazu-backend-data:/data
     environment:
-    - DATABASE_URL=postgresql://lazu:4VBermopgEKgl7X2zvL60faavemfrdwq@lazu-postgres:5432/lazu_app?sslmode=disable
-    - TELEMETRY_DATABASE_URL=postgresql://lazu:4VBermopgEKgl7X2zvL60faavemfrdwq@lazu-telemetry:5432/lazu_telemetry?sslmode=disable
-    - REDIS_CONN_STRING=redis://default:l7jxDgxjUL4K2VTY1I7eKeuxEITcjX31@lazu-redis:6379/0
+    - DATABASE_URL=postgresql://lazu:4QxUyXwvwlwqyiyi28WBEqlf1Yy6e4cw@lazu-postgres:5432/lazu_app?sslmode=disable
+    - TELEMETRY_DATABASE_URL=postgresql://lazu:4QxUyXwvwlwqyiyi28WBEqlf1Yy6e4cw@lazu-telemetry:5432/lazu_telemetry?sslmode=disable
+    - REDIS_CONN_STRING=redis://default:MbCJBY8jOsfwcNwrFkHsEzxgfS30vU8t@lazu-redis:6379/0
     - PROCESS_ROLE=api
     - LAZU_RUN_MIGRATIONS_ON_START=true
     - LAZU_BOOTSTRAP_LEDGER_ON_START=true
     - ROOT_USERNAME=root
-    - ROOT_PASSWORD=vkihjvcOIgPPc5Xh2huYVrRI
-    - SESSION_SECRET=Uv081k2Tc8CrwCDWFfaCo5ktDeJOh7aMQJNWbGswzgtZIGEKIhjMtMkbhFd5M5Dm
-    - CRYPTO_SECRET=MWIGIg1HecpweRBMVRZkBZtWL2NzlwNFiLR2vWAhWNtM698e7yUi7gcuuLVpig28
+    - ROOT_PASSWORD=wlJzVOgxZNBtfEuwDNsjmKVO
+    - SESSION_SECRET=YspcUWkuCleXAfh7syBcQOzliPypsTWWpQSBN0Tvzk5tpw9Fr6DxwL7Yo5Is5vip
+    - CRYPTO_SECRET=NqluWLC0Q2sAFtW8cEvtjx235J3BVljpBlTPG7rxBtz2Ya8w9uzIREyvQVUTlZU0
     - FRONTEND_BASE_URL=http://localhost
     - LOG_LEVEL=warn
     - ACCESS_LOG=false
@@ -68,13 +68,13 @@ services:
     volumes:
     - lazu-backend-data:/data
     environment:
-    - DATABASE_URL=postgresql://lazu:4VBermopgEKgl7X2zvL60faavemfrdwq@lazu-postgres:5432/lazu_app?sslmode=disable
-    - TELEMETRY_DATABASE_URL=postgresql://lazu:4VBermopgEKgl7X2zvL60faavemfrdwq@lazu-telemetry:5432/lazu_telemetry?sslmode=disable
-    - REDIS_CONN_STRING=redis://default:l7jxDgxjUL4K2VTY1I7eKeuxEITcjX31@lazu-redis:6379/0
+    - DATABASE_URL=postgresql://lazu:4QxUyXwvwlwqyiyi28WBEqlf1Yy6e4cw@lazu-postgres:5432/lazu_app?sslmode=disable
+    - TELEMETRY_DATABASE_URL=postgresql://lazu:4QxUyXwvwlwqyiyi28WBEqlf1Yy6e4cw@lazu-telemetry:5432/lazu_telemetry?sslmode=disable
+    - REDIS_CONN_STRING=redis://default:MbCJBY8jOsfwcNwrFkHsEzxgfS30vU8t@lazu-redis:6379/0
     - PROCESS_ROLE=worker
     - LAZU_MIGRATION_MODE=validate
-    - SESSION_SECRET=Uv081k2Tc8CrwCDWFfaCo5ktDeJOh7aMQJNWbGswzgtZIGEKIhjMtMkbhFd5M5Dm
-    - CRYPTO_SECRET=MWIGIg1HecpweRBMVRZkBZtWL2NzlwNFiLR2vWAhWNtM698e7yUi7gcuuLVpig28
+    - SESSION_SECRET=YspcUWkuCleXAfh7syBcQOzliPypsTWWpQSBN0Tvzk5tpw9Fr6DxwL7Yo5Is5vip
+    - CRYPTO_SECRET=NqluWLC0Q2sAFtW8cEvtjx235J3BVljpBlTPG7rxBtz2Ya8w9uzIREyvQVUTlZU0
     - LOG_LEVEL=warn
     - GORM_LOG_LEVEL=error
     - TRENDING_CACHE_WARMER_BASE_URL=http://lazu-backend:3000
@@ -110,7 +110,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=lazu
-    - POSTGRES_PASSWORD=4VBermopgEKgl7X2zvL60faavemfrdwq
+    - POSTGRES_PASSWORD=4QxUyXwvwlwqyiyi28WBEqlf1Yy6e4cw
     - POSTGRES_DB=lazu_app
     volumes:
     - lazu-postgres-data:/var/lib/postgresql/data
@@ -127,7 +127,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=lazu
-    - POSTGRES_PASSWORD=4VBermopgEKgl7X2zvL60faavemfrdwq
+    - POSTGRES_PASSWORD=4QxUyXwvwlwqyiyi28WBEqlf1Yy6e4cw
     - POSTGRES_DB=lazu_telemetry
     volumes:
     - lazu-telemetry-data:/var/lib/postgresql/data
@@ -165,7 +165,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.7.304"
-  update_at: "2026-12-28"
+  update_at: "2026-12-29"
   website: https://lazu.ai
   repo: https://github.com/lazu-ai/lazu
   docs: https://lazu.ai/docs

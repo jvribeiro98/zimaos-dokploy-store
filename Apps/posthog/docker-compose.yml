@@ -203,8 +203,8 @@ services:
       SESSION_RECORDING_V2_S3_SECRET_ACCESS_KEY: object_storage_root_password
       RECORDING_API_URL: http://recording-api:6738
       SITE_URL: http://localhost
-      SECRET_KEY: C8erKUVWxEZr4sKThB4L48wJAU755XOe0OgVICkqfW8KhUYWSYXaHYzPNgba36aZ
-      ENCRYPTION_SALT_KEYS: 9700d2568968b000d72f402aa64b0269b9794986cd328ee21e43db958fb3062f
+      SECRET_KEY: JwUDeWqZQhb1GIy1EGojsOoIFJjyR9boUFcKoGfMCNZXN6bo7FSA1k8mu16EON1k
+      ENCRYPTION_SALT_KEYS: a52e4135aaaebae1e3d1302c9827336eaf3e3c942a6acb730e7fda59f9c2ea60
       DEPLOYMENT: hobby
       IS_BEHIND_PROXY: 'true'
       DISABLE_SECURE_SSL_REDIRECT: 'true'
@@ -271,8 +271,8 @@ services:
       SESSION_RECORDING_V2_S3_SECRET_ACCESS_KEY: object_storage_root_password
       RECORDING_API_URL: http://recording-api:6738
       SITE_URL: http://localhost
-      SECRET_KEY: C8erKUVWxEZr4sKThB4L48wJAU755XOe0OgVICkqfW8KhUYWSYXaHYzPNgba36aZ
-      ENCRYPTION_SALT_KEYS: 9700d2568968b000d72f402aa64b0269b9794986cd328ee21e43db958fb3062f
+      SECRET_KEY: JwUDeWqZQhb1GIy1EGojsOoIFJjyR9boUFcKoGfMCNZXN6bo7FSA1k8mu16EON1k
+      ENCRYPTION_SALT_KEYS: a52e4135aaaebae1e3d1302c9827336eaf3e3c942a6acb730e7fda59f9c2ea60
       DEPLOYMENT: hobby
       IS_BEHIND_PROXY: 'true'
       DISABLE_SECURE_SSL_REDIRECT: 'true'
@@ -305,8 +305,8 @@ services:
     environment:
       NODEJS_CAPABILITY_GROUPS: cdp_workflows,realtime_cohorts,feature_flags
       SITE_URL: http://localhost
-      SECRET_KEY: C8erKUVWxEZr4sKThB4L48wJAU755XOe0OgVICkqfW8KhUYWSYXaHYzPNgba36aZ
-      ENCRYPTION_SALT_KEYS: 9700d2568968b000d72f402aa64b0269b9794986cd328ee21e43db958fb3062f
+      SECRET_KEY: JwUDeWqZQhb1GIy1EGojsOoIFJjyR9boUFcKoGfMCNZXN6bo7FSA1k8mu16EON1k
+      ENCRYPTION_SALT_KEYS: a52e4135aaaebae1e3d1302c9827336eaf3e3c942a6acb730e7fda59f9c2ea60
       DATABASE_URL: postgres://posthog:posthog@db:5432/posthog
       PERSONS_DATABASE_URL: postgres://posthog:posthog@db:5432/posthog
       BEHAVIORAL_COHORTS_DATABASE_URL: postgres://posthog:posthog@db:5432/posthog
@@ -352,7 +352,7 @@ services:
         condition: service_completed_successfully
     environment:
       PLUGIN_SERVER_MODE: ingestion-v2-combined
-      ENCRYPTION_SALT_KEYS: 9700d2568968b000d72f402aa64b0269b9794986cd328ee21e43db958fb3062f
+      ENCRYPTION_SALT_KEYS: a52e4135aaaebae1e3d1302c9827336eaf3e3c942a6acb730e7fda59f9c2ea60
       DATABASE_URL: postgres://posthog:posthog@db:5432/posthog
       PERSONS_DATABASE_URL: postgres://posthog:posthog@db:5432/posthog
       BEHAVIORAL_COHORTS_DATABASE_URL: postgres://posthog:posthog@db:5432/posthog
@@ -388,7 +388,7 @@ services:
         condition: service_started
     environment:
       PLUGIN_SERVER_MODE: recordings-blob-ingestion-v2
-      ENCRYPTION_SALT_KEYS: 9700d2568968b000d72f402aa64b0269b9794986cd328ee21e43db958fb3062f
+      ENCRYPTION_SALT_KEYS: a52e4135aaaebae1e3d1302c9827336eaf3e3c942a6acb730e7fda59f9c2ea60
       DATABASE_URL: postgres://posthog:posthog@db:5432/posthog
       KAFKA_HOSTS: kafka:9092
       REDIS_URL: redis://redis7:6379/
@@ -411,7 +411,7 @@ services:
         condition: service_started
     environment:
       PLUGIN_SERVER_MODE: recording-api
-      ENCRYPTION_SALT_KEYS: 9700d2568968b000d72f402aa64b0269b9794986cd328ee21e43db958fb3062f
+      ENCRYPTION_SALT_KEYS: a52e4135aaaebae1e3d1302c9827336eaf3e3c942a6acb730e7fda59f9c2ea60
       DATABASE_URL: postgres://posthog:posthog@db:5432/posthog
       REDIS_URL: redis://redis7:6379/
       SESSION_RECORDING_API_REDIS_HOST: redis7
@@ -506,7 +506,7 @@ services:
       kafka:
         condition: service_healthy
     environment:
-      LIVESTREAM_JWT_SECRET: C8erKUVWxEZr4sKThB4L48wJAU755XOe0OgVICkqfW8KhUYWSYXaHYzPNgba36aZ
+      LIVESTREAM_JWT_SECRET: JwUDeWqZQhb1GIy1EGojsOoIFJjyR9boUFcKoGfMCNZXN6bo7FSA1k8mu16EON1k
     volumes:
     - /DATA/AppData/$AppID/livestream/configs.yml:/configs/configs.yml:ro
   objectstorage:
@@ -622,7 +622,7 @@ x-casaos:
   - amd64
   - arm64
   version: "master-2026-07-14"
-  update_at: "2026-12-28"
+  update_at: "2026-12-29"
   website: https://posthog.com/
   repo: https://github.com/PostHog/posthog
   docs: https://posthog.com/docs/self-host
