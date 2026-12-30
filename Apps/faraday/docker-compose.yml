@@ -9,7 +9,7 @@ services:
     - redis
     environment:
     - PGSQL_USER=postgres
-    - PGSQL_PASSWD=6wmNMQi8zlcL3WFhhuSKpNvwgW91HD4e
+    - PGSQL_PASSWD=5ygCdxImK2i9azHiAMRcWfrw17meDxzP
     - PGSQL_HOST=db
     - PGSQL_DBNAME=faraday
     - REDIS_SERVER=redis
@@ -40,7 +40,7 @@ services:
         condition: service_healthy
     environment:
     - PGSQL_USER=postgres
-    - PGSQL_PASSWD=6wmNMQi8zlcL3WFhhuSKpNvwgW91HD4e
+    - PGSQL_PASSWD=5ygCdxImK2i9azHiAMRcWfrw17meDxzP
     - PGSQL_HOST=db
     - PGSQL_DBNAME=faraday
     - REDIS_SERVER=redis
@@ -56,7 +56,7 @@ services:
         condition: service_healthy
     environment:
     - PGSQL_USER=postgres
-    - PGSQL_PASSWD=6wmNMQi8zlcL3WFhhuSKpNvwgW91HD4e
+    - PGSQL_PASSWD=5ygCdxImK2i9azHiAMRcWfrw17meDxzP
     - PGSQL_HOST=db
     - PGSQL_DBNAME=faraday
     - REDIS_SERVER=redis
@@ -67,7 +67,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=6wmNMQi8zlcL3WFhhuSKpNvwgW91HD4e
+    - POSTGRES_PASSWORD=5ygCdxImK2i9azHiAMRcWfrw17meDxzP
     - POSTGRES_DB=faraday
     volumes:
     - db:/var/lib/postgresql/data
@@ -98,7 +98,7 @@ x-casaos:
   - amd64
   - arm64
   version: "5.26.0"
-  update_at: "2026-12-29"
+  update_at: "2026-12-30"
   website: https://faradaysec.com
   repo: https://github.com/infobyte/faraday
   docs: https://docs.faradaysec.com

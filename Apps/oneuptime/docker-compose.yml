@@ -12,23 +12,23 @@ services:
     - DISABLE_TELEMETRY=true
     - HOST=localhost
     - HTTP_PROTOCOL=http
-    - ONEUPTIME_SECRET=L6r4qJI1FMNvWKlh583ArSccGeFS63sVWrKng6Qjebw2XwIcyoID7iCkKnBLk2IL
-    - ENCRYPTION_SECRET=VqmGjTGvRfpRt8s6gCzMmAaJmp4OMGqVNQQ8vjl28VT4IdrruMBngda7UU5s8qrU
-    - REGISTER_PROBE_KEY=mslzwabCLbCJehyRtqTOGMRfsu4KGW6h
+    - ONEUPTIME_SECRET=iKB88E6BbaMRAN4ZK8q2wjiYZUgS9XQn54O56sRAJurKh9BnhC1T7607wyJ3LI4M
+    - ENCRYPTION_SECRET=o5iIedcKQjaFYswf0El7OhgfE1IFBYvyOTL6UEdE1HhtskW8zxaLQvt4w05LXrOi
+    - REGISTER_PROBE_KEY=EYbBnNB0At70fYQ1STCny4Mz06CMxqlK
     - DATABASE_HOST=postgres
     - DATABASE_PORT=5432
     - DATABASE_USERNAME=postgres
-    - DATABASE_PASSWORD=o00OOgOlyuqYEhtflKTBn9uhN8m09ykU
+    - DATABASE_PASSWORD=qyvN21BNcOr5PevxRsd6SfchCNyA0s6B
     - DATABASE_NAME=oneuptimedb
     - REDIS_HOST=redis
     - REDIS_PORT=6379
     - REDIS_USERNAME=default
-    - REDIS_PASSWORD=LbTIEzX84IAUTmo9MEPLenQL3wF1fplM
+    - REDIS_PASSWORD=yWQYTqiiH4VCIFphjYFLTpx2MegqdIJk
     - REDIS_DB=0
     - CLICKHOUSE_HOST=clickhouse
     - CLICKHOUSE_PORT=8123
     - CLICKHOUSE_USER=default
-    - CLICKHOUSE_PASSWORD=HS0ui0TUAE9tesTv0pqCOGaCv7LLeOVc
+    - CLICKHOUSE_PASSWORD=RnH7IoD5speBYHlZ86iL2fmDsOrMO7wr
     - CLICKHOUSE_DATABASE=oneuptime
     depends_on:
       postgres:
@@ -54,17 +54,17 @@ services:
     - APP_PORT=3002
     - SERVER_HOME_HOSTNAME=home
     - HOME_PORT=1444
-    - ONEUPTIME_SECRET=L6r4qJI1FMNvWKlh583ArSccGeFS63sVWrKng6Qjebw2XwIcyoID7iCkKnBLk2IL
-    - ENCRYPTION_SECRET=VqmGjTGvRfpRt8s6gCzMmAaJmp4OMGqVNQQ8vjl28VT4IdrruMBngda7UU5s8qrU
+    - ONEUPTIME_SECRET=iKB88E6BbaMRAN4ZK8q2wjiYZUgS9XQn54O56sRAJurKh9BnhC1T7607wyJ3LI4M
+    - ENCRYPTION_SECRET=o5iIedcKQjaFYswf0El7OhgfE1IFBYvyOTL6UEdE1HhtskW8zxaLQvt4w05LXrOi
     - DATABASE_HOST=postgres
     - DATABASE_PORT=5432
     - DATABASE_USERNAME=postgres
-    - DATABASE_PASSWORD=o00OOgOlyuqYEhtflKTBn9uhN8m09ykU
+    - DATABASE_PASSWORD=qyvN21BNcOr5PevxRsd6SfchCNyA0s6B
     - DATABASE_NAME=oneuptimedb
     - REDIS_HOST=redis
     - REDIS_PORT=6379
     - REDIS_USERNAME=default
-    - REDIS_PASSWORD=LbTIEzX84IAUTmo9MEPLenQL3wF1fplM
+    - REDIS_PASSWORD=yWQYTqiiH4VCIFphjYFLTpx2MegqdIJk
     - REDIS_DB=0
     depends_on:
       postgres:
@@ -88,8 +88,8 @@ services:
     - PROBE_DESCRIPTION=Default probe for monitors
     - PROBE_MONITORING_WORKERS=3
     - PROBE_MONITOR_FETCH_LIMIT=10
-    - PROBE_KEY=OFoXBTpilX2rHrZKB0Gs31aBJ8UV9dm6
-    - REGISTER_PROBE_KEY=mslzwabCLbCJehyRtqTOGMRfsu4KGW6h
+    - PROBE_KEY=HEAeYflDKs2yYpM7Z5avPoe7IWoRgkts
+    - REGISTER_PROBE_KEY=EYbBnNB0At70fYQ1STCny4Mz06CMxqlK
     depends_on:
       ingress:
         condition: service_started
@@ -98,7 +98,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=o00OOgOlyuqYEhtflKTBn9uhN8m09ykU
+    - POSTGRES_PASSWORD=qyvN21BNcOr5PevxRsd6SfchCNyA0s6B
     - POSTGRES_DB=oneuptimedb
     volumes:
     - postgres-data:/var/lib/postgresql/data
@@ -123,13 +123,13 @@ services:
       retries: 5
       start_period: 10s
     environment:
-    - REDIS_PASSWORD=LbTIEzX84IAUTmo9MEPLenQL3wF1fplM
+    - REDIS_PASSWORD=yWQYTqiiH4VCIFphjYFLTpx2MegqdIJk
   clickhouse:
     image: clickhouse/clickhouse-server:25.7
     restart: unless-stopped
     environment:
     - CLICKHOUSE_USER=default
-    - CLICKHOUSE_PASSWORD=HS0ui0TUAE9tesTv0pqCOGaCv7LLeOVc
+    - CLICKHOUSE_PASSWORD=RnH7IoD5speBYHlZ86iL2fmDsOrMO7wr
     - CLICKHOUSE_DB=oneuptime
     - CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
     volumes:
@@ -168,7 +168,7 @@ x-casaos:
   - amd64
   - arm64
   version: "11.5.6"
-  update_at: "2026-12-29"
+  update_at: "2026-12-30"
   website: https://oneuptime.com/
   repo: https://github.com/OneUptime/oneuptime
   docs: https://oneuptime.com/docs

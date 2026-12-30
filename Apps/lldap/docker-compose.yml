@@ -4,10 +4,10 @@ services:
     image: lldap/lldap:v0.6.4-debian
     restart: unless-stopped
     environment:
-    - LLDAP_JWT_SECRET=<redacted>      - LLDAP_KEY_SEED=AkaP0ik6xAvVegfOinJsD1XUIlMhtxun
+    - LLDAP_JWT_SECRET=<redacted>      - LLDAP_KEY_SEED=UxOHzlllL2lAxnuJIkQaepkTzEffYR3p
     - LLDAP_LDAP_BASE_DN=dc=example,dc=com
     - LLDAP_LDAP_USER_DN=admin
-    - LLDAP_LDAP_USER_PASS=u23nwK0jAmV6SbM1Im7BlxmM
+    - LLDAP_LDAP_USER_PASS=m1uEUhKeO51IWaBwEr9ivdaS
     - LLDAP_LDAP_USER_EMAIL=admin@example.com
     - LLDAP_DATABASE_URL=sqlite:///data/lldap.db?mode=rwc
     expose:
@@ -41,5 +41,5 @@ x-casaos:
   - amd64
   - arm64
   version: "0.6.4"
-  update_at: "2026-12-29"
+  update_at: "2026-12-30"
   repo: https://github.com/lldap/lldap

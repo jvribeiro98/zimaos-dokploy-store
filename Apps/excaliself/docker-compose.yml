@@ -6,8 +6,8 @@ services:
     expose:
     - 3000
     environment:
-      DATABASE_URL: postgresql://excaliself:4ejvPmsTBzv1gqPESYsgvaqnldj3wLTZ@db:5432/excaliself
-      BETTER_AUTH_SECRET: DtuwfzKbKh2SZfJTkbw39eptteWRak3M6XnpMWbPcyurYzu10PY7XgVnEdZuYHdL
+      DATABASE_URL: postgresql://excaliself:CzvuJRUOPz8NVxIhncEboBYeXTWjxDu2@db:5432/excaliself
+      BETTER_AUTH_SECRET: G9e7oj46MT5045sW6k09ce4TneGh4tHPexnp7y8OQCsLRmnY89G3VrpwzNHpqsCC
       BASE_URL: http://localhost
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
@@ -31,7 +31,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: excaliself
-      POSTGRES_PASSWORD: 4ejvPmsTBzv1gqPESYsgvaqnldj3wLTZ
+      POSTGRES_PASSWORD: CzvuJRUOPz8NVxIhncEboBYeXTWjxDu2
       POSTGRES_DB: excaliself
     volumes:
     - excaliself-db:/var/lib/postgresql/data
@@ -65,7 +65,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.15.1"
-  update_at: "2026-12-29"
+  update_at: "2026-12-30"
   website: https://excaliself.com/
   repo: https://github.com/maciekzygmunt/excaliself
   docs: https://excaliself.com/docs/

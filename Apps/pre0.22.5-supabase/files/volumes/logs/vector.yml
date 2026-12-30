@@ -6,7 +6,7 @@ sources:
   docker_host:
     type: docker_logs
     exclude_containers:
-      - supabase-397cf877-vector
+      - supabase-1661fa4d-vector
 
 transforms:
   project_logs:
@@ -16,7 +16,7 @@ transforms:
     source: |-
       .project = "default"
       .event_message = del(.message)
-      .appname = replace!(del(.container_name), "supabase-397cf877", "supabase")
+      .appname = replace!(del(.container_name), "supabase-1661fa4d", "supabase")
       del(.container_created_at)
       del(.container_id)
       del(.source_type)

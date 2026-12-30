@@ -12,7 +12,7 @@ services:
     environment:
     - CODER_ACCESS_URL=
     - CODER_HTTP_ADDRESS=0.0.0.0:7080
-    - CODER_PG_CONNECTION_URL=postgresql://coder:DtbDkuYVRHR9a8hslPzNYeM3BochcetH@db/coder?sslmode=disable
+    - CODER_PG_CONNECTION_URL=postgresql://coder:DaRQ8g6whuywUT4x4jD6bkMX7gsmufM1@db/coder?sslmode=disable
     restart: unless-stopped
     ports:
     - target: 7080
@@ -21,7 +21,7 @@ services:
   db:
     image: postgres:17
     environment:
-    - POSTGRES_PASSWORD=DtbDkuYVRHR9a8hslPzNYeM3BochcetH
+    - POSTGRES_PASSWORD=DaRQ8g6whuywUT4x4jD6bkMX7gsmufM1
     - POSTGRES_USER=coder
     - POSTGRES_DB=coder
     healthcheck:
@@ -56,7 +56,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.15.3"
-  update_at: "2026-12-29"
+  update_at: "2026-12-30"
   website: https://coder.com/
   repo: https://github.com/coder/coder
   docs: https://coder.com/docs
