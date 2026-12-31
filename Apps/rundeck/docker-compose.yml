@@ -1,0 +1,82 @@
+name: rundeck
+services:
+  rundeck:
+    image: rundeck/rundeck:6.4.1
+    restart: unless-stopped
+    depends_on:
+      rundeck-db:
+        condition: service_healthy
+    environment:
+      RUNDECK_GRAILS_URL: https://localhost
+      RUNDECK_DATABASE_DRIVER: org.postgresql.Driver
+      RUNDECK_DATABASE_URL: jdbc:postgresql://rundeck-db:5432/rundeck
+      RUNDECK_DATABASE_USERNAME: rundeck
+      RUNDECK_DATABASE_PASSWORD: dI4dYle9RA4CMJysqOaU
+      RUNDECK_STORAGE_PROVIDER: db
+      RUNDECK_PROJECT_STORAGE_TYPE: db
+      RUNDECK_SERVER_FORWARDED: 'true'
+    volumes:
+    - rundeck-data:/home/rundeck/server/data
+    - /DATA/AppData/$AppID/realm.properties:/home/rundeck/server/config/realm.properties:ro
+    expose:
+    - '4440'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - bash -c 'exec 3<>/dev/tcp/127.0.0.1/4440' || exit 1
+      interval: 15s
+      timeout: 5s
+      retries: 30
+      start_period: 90s
+    ports:
+    - target: 4440
+      published: "4440"
+      protocol: tcp
+  rundeck-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: rundeck
+      POSTGRES_USER: rundeck
+      POSTGRES_PASSWORD: dI4dYle9RA4CMJysqOaU
+    volumes:
+    - rundeck-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U rundeck -d rundeck
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+volumes:
+  rundeck-data: null
+  rundeck-db-data: null
+x-casaos:
+  id: com.dokploy.rundeck
+  main: rundeck
+  index: /
+  port_map: "4440"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/rundeck/icon.svg
+  title:
+    en_US: Rundeck
+  tagline:
+    en_US: Runbook automation and job scheduling with PostgreSQL
+  description:
+    en_US: Runbook automation and job scheduling with PostgreSQL.
+  author: Dokploy Community
+  developer: Rundeck
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "6.4.1"
+  update_at: "2026-12-31"
+  website: https://www.rundeck.com
+  repo: https://github.com/rundeck/rundeck
+  docs: https://docs.rundeck.com
+  tips:
+    before_install:
+      en_US: Imported from Dokploy. Default config files were extracted to the app's files/ folder (realm.properties). Review
+        environment variables before starting.

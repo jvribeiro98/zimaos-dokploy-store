@@ -1,0 +1,110 @@
+name: squidex
+services:
+  squidex:
+    image: squidex/squidex:7.24.0
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_URLS: http://+:80
+      URLS__BASEURL: https://localhost
+      URLS__ENFORCEHTTPS: 'false'
+      EVENTSTORE__TYPE: MongoDb
+      EVENTSTORE__MONGODB__CONFIGURATION: mongodb://squidex-mongo:27017
+      STORE__TYPE: MongoDb
+      STORE__MONGODB__CONFIGURATION: mongodb://squidex-mongo:27017
+      IDENTITY__ADMINEMAIL: admin@example.com
+      IDENTITY__ADMINPASSWORD: Aa1!pS79DPP2HNDw9DUy
+      IDENTITY__GOOGLECLIENT: ''
+      IDENTITY__GOOGLESECRET: ''
+      IDENTITY__GITHUBCLIENT: ''
+      IDENTITY__GITHUBSECRET: ''
+      IDENTITY__MICROSOFTCLIENT: ''
+      IDENTITY__MICROSOFTSECRET: ''
+    volumes:
+    - squidex-assets:/app/Assets
+    depends_on:
+      squidex-mongo:
+        condition: service_healthy
+    expose:
+    - '80'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - bash -c 'exec 3<>/dev/tcp/127.0.0.1/80'
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+  squidex-proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+    - squidex
+    expose:
+    - '8080'
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "cat > /etc/caddy/Caddyfile <<'EOF'\n:8080 {\n    reverse_proxy squidex:80 {\n        header_up X-Forwarded-Proto https\n\
+      \        header_up X-Forwarded-Host {host}\n        header_up X-Forwarded-Port 443\n    }\n}\nEOF\nexec caddy run --config\
+      \ /etc/caddy/Caddyfile --adapter caddyfile\n"
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:2019/config/
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+  squidex-mongo:
+    image: mongo:7.0.48
+    restart: unless-stopped
+    volumes:
+    - squidex-mongo-data:/data/db
+    - squidex-mongo-config:/data/configdb
+    expose:
+    - '27017'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - mongosh --quiet --eval "db.adminCommand('ping').ok" | grep -q 1
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+volumes:
+  squidex-assets: null
+  squidex-mongo-data: null
+  squidex-mongo-config: null
+x-casaos:
+  id: com.dokploy.squidex
+  main: squidex-proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/squidex/icon.svg
+  title:
+    en_US: Squidex
+  tagline:
+    en_US: Headless CMS with MongoDB; admin seeded from generated credentials
+  description:
+    en_US: Headless CMS with MongoDB; admin seeded from generated credentials.
+  author: Dokploy Community
+  developer: Squidex
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "7.24.0"
+  update_at: "2026-12-31"
+  website: https://squidex.io
+  repo: https://github.com/Squidex/squidex
+  docs: https://docs.squidex.io

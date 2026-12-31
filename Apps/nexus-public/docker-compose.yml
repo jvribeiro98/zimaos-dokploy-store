@@ -1,0 +1,41 @@
+name: nexus-public
+services:
+  nexus-public:
+    image: sonatype/nexus3:3.98.1
+    restart: unless-stopped
+    expose:
+    - 8081
+    environment:
+      INSTALL4J_ADD_VM_PARAMS: -Xms1024m -Xmx2048m -XX:MaxDirectMemorySize=2048m -Dnexus.security.randompassword=false
+    volumes:
+    - nexus-data:/nexus-data
+    ports:
+    - target: 8081
+      published: "8081"
+      protocol: tcp
+volumes:
+  nexus-data: null
+x-casaos:
+  id: com.dokploy.nexus-public
+  main: nexus-public
+  index: /
+  port_map: "8081"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/nexus-public/icon.png
+  title:
+    en_US: Sonatype Nexus Repository
+  tagline:
+    en_US: Universal repository manager for Maven, npm, Docker, PyPI, NuGet, and other software ar...
+  description:
+    en_US: Universal repository manager for Maven, npm, Docker, PyPI, NuGet, and other software artifacts with a web UI.
+  author: Dokploy Community
+  developer: Sonatype Nexus Repository
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "3.98.1"
+  update_at: "2026-12-31"
+  website: https://www.sonatype.com/products/repository-oss-download
+  repo: https://github.com/sonatype/nexus-public
+  docs: https://help.sonatype.com/en/sonatype-nexus-repository.html

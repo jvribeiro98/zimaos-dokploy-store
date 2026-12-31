@@ -1,0 +1,47 @@
+name: qinglong
+services:
+  qinglong:
+    image: whyour/qinglong:2.25.0
+    restart: unless-stopped
+    volumes:
+    - qinglong-data:/ql/data
+    expose:
+    - '5700'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:5700/ || exit 1
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+    ports:
+    - target: 5700
+      published: "5700"
+      protocol: tcp
+volumes:
+  qinglong-data: null
+x-casaos:
+  id: com.dokploy.qinglong
+  main: qinglong
+  index: /
+  port_map: "5700"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/qinglong/icon.svg
+  title:
+    en_US: Qinglong
+  tagline:
+    en_US: Timed task management panel for scripts (cron jobs, env vars, notifications)
+  description:
+    en_US: Timed task management panel for scripts (cron jobs, env vars, notifications).
+  author: Dokploy Community
+  developer: Qinglong
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "2.25.0"
+  update_at: "2026-12-31"
+  website: https://qinglong.online
+  repo: https://github.com/whyour/qinglong
+  docs: https://qinglong.online

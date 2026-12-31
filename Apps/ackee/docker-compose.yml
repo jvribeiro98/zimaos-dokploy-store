@@ -6,8 +6,8 @@ services:
     - '3000'
     environment:
     - ACKEE_USERNAME=default
-    - ACKEE_PASSWORD=FBP3MECXC3tj0Fte
-    - ACKEE_MONGODB=mongodb://mongo:ndu2Qb1MUFtUWXr4@mongo:27017
+    - ACKEE_PASSWORD=VtvU7XSxSBsTUIun
+    - ACKEE_MONGODB=mongodb://mongo:rNWwQ0gazLOs01se@mongo:27017
     restart: unless-stopped
     ports:
     - target: 3000
@@ -16,7 +16,7 @@ services:
   mongo:
     image: mongo:4
     environment:
-    - MONGO_INITDB_ROOT_PASSWORD=ndu2Qb1MUFtUWXr4
+    - MONGO_INITDB_ROOT_PASSWORD=rNWwQ0gazLOs01se
     - MONGO_INITDB_ROOT_USERNAME=mongo
     volumes:
     - mongo-data:/data/db
@@ -43,7 +43,7 @@ x-casaos:
   - amd64
   - arm64
   version: "3.4.2"
-  update_at: "2026-12-30"
+  update_at: "2026-12-31"
   website: https://ackee.electerious.com/
   repo: https://github.com/electerious/Ackee
   docs: https://docs.ackee.electerious.com/

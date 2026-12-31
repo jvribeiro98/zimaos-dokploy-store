@@ -11,8 +11,8 @@ services:
     environment:
       NODE_ENV: production
       APP_URL: http://localhost
-      APP_SECRET: 6aab20c8b999fba8a3f6554ff9857d1931fc70d32777a12941e444d6c236ee13cb5d3e351dfcfdb2b6f664a190dc747847de92d25bd46debd723447bc70df3d7
-      DATABASE_URL: postgresql://wrenlore:9df16f871424d180aec827efdf3552bdfa60967f9177865673ae98cab880404164a4703e90a855d251717e48099933d0@db:5432/wrenlore
+      APP_SECRET: d2f0f822b7a93ff7f2038981859b10d2295ecee213984b2878516e701976a64cf7d7d941c697056a25c0701b965cca66a254904c7dd503646080f22dc771b8a9
+      DATABASE_URL: postgresql://wrenlore:f1392ce87bbeffa4866bab0b68c57ce926e5e48417b7171fad6238b291f864e1b6a40824517bc2dc8744a3e0743caa21@db:5432/wrenlore
       REDIS_URL: redis://redis:6379
       MAIL_DRIVER: log
     volumes:
@@ -37,7 +37,7 @@ services:
     environment:
       POSTGRES_DB: wrenlore
       POSTGRES_USER: wrenlore
-      POSTGRES_PASSWORD: 9df16f871424d180aec827efdf3552bdfa60967f9177865673ae98cab880404164a4703e90a855d251717e48099933d0
+      POSTGRES_PASSWORD: f1392ce87bbeffa4866bab0b68c57ce926e5e48417b7171fad6238b291f864e1b6a40824517bc2dc8744a3e0743caa21
     volumes:
     - wrenlore-postgres:/var/lib/postgresql
     healthcheck:
@@ -86,10 +86,11 @@ x-casaos:
   title:
     en_US: WrenLore
   tagline:
-    en_US: A self-hosted team wiki for people and AI agents with real-time editing, SAML and a bui...
+    en_US: A self-hosted team wiki with MCP server support, SAML and real-time editing, where peop...
   description:
-    en_US: A self-hosted team wiki for people and AI agents with real-time editing, SAML and a built-in MCP server. For public
-      use, enable HTTPS and match APP_URL to your domain before signing in.
+    en_US: A self-hosted team wiki with MCP server support, SAML and real-time editing, where people and AI agents maintain
+      one knowledge base for team documentation. For public use, enable HTTPS and match APP_URL to your domain before signing
+      in.
   author: Dokploy Community
   developer: WrenLore
   category: Productivity
@@ -97,7 +98,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.2.0"
-  update_at: "2026-12-30"
+  update_at: "2026-12-31"
   website: https://wrenlore.com/
   repo: https://github.com/wrenlore/wrenlore
   docs: https://wrenlore.com/docs/

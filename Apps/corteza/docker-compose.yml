@@ -1,0 +1,78 @@
+name: corteza
+services:
+  corteza:
+    image: cortezaproject/corteza:2026.9
+    platform: linux/amd64
+    restart: unless-stopped
+    environment:
+      DOMAIN: localhost
+      VIRTUAL_HOST: localhost
+      DB_DSN: postgres://corteza:dHK0wl5JqOPU6lxZPSgg@corteza-postgres:5432/corteza?sslmode=disable
+      HTTP_WEBAPP_ENABLED: 'true'
+      AUTH_JWT_SECRET: 8c7LvCKc8BsVO5GmxE7cwjtVQZS/dD4XtLEKT4ec5I+MOl+tzySomVOAtik6+EhA
+      AUTH_BASE_URL: https://localhost/auth
+    volumes:
+    - corteza-data:/data
+    depends_on:
+      corteza-postgres:
+        condition: service_healthy
+    expose:
+    - '80'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1/healthcheck || curl -fsS -o /dev/null http://127.0.0.1/healthcheck
+      interval: 10s
+      timeout: 5s
+      retries: 24
+      start_period: 60s
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+  corteza-postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: corteza
+      POSTGRES_USER: corteza
+      POSTGRES_PASSWORD: dHK0wl5JqOPU6lxZPSgg
+    volumes:
+    - corteza-postgres-data:/var/lib/postgresql/data
+    expose:
+    - '5432'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U corteza -d corteza
+      interval: 5s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
+volumes:
+  corteza-data: null
+  corteza-postgres-data: null
+x-casaos:
+  id: com.dokploy.corteza
+  main: corteza
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/corteza/icon.png
+  title:
+    en_US: Corteza
+  tagline:
+    en_US: Low-code platform for records-based business applications, with PostgreSQL
+  description:
+    en_US: Low-code platform for records-based business applications, with PostgreSQL.
+  author: Dokploy Community
+  developer: Corteza
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "2026.9"
+  update_at: "2026-12-31"
+  website: https://cortezaproject.org
+  repo: https://github.com/cortezaproject/corteza
+  docs: https://docs.cortezaproject.org

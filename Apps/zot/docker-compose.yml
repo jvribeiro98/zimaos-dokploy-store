@@ -1,0 +1,80 @@
+name: zot
+services:
+  zot-init:
+    image: node:24-alpine
+    restart: unless-stopped
+    command:
+    - sh
+    - -c
+    - "set -eu\nrm -f /tmp/zot-init-done\nif [ -z \"$${ZOT_USER:-}\" ] || [ -z \"$${ZOT_PASSWORD:-}\" ]; then\n  echo \"zot-init:\
+      \ ZOT_USER and ZOT_PASSWORD must both be set and non-empty\" >&2\n  exit 1\nfi\napk add --no-cache openssl\nPASS_HASH=$$(printf\
+      \ '%s' \"$$ZOT_PASSWORD\" | openssl passwd -6 -stdin)\ncase \"$$PASS_HASH\" in\n  '$$6$$'*) ;;\n  *) echo \"zot-init:\
+      \ openssl did not produce an SHA-512-crypt hash\" >&2; exit 1 ;;\nesac\nprintf '%s:%s\\n' \"$$ZOT_USER\" \"$$PASS_HASH\"\
+      \ > /etc/zot/htpasswd.tmp\ncat > /etc/zot/config.json.tmp <<'EOF'\n{\n  \"distSpecVersion\": \"1.1.1\",\n  \"storage\"\
+      : {\n    \"rootDirectory\": \"/var/lib/registry\"\n  },\n  \"http\": {\n    \"address\": \"0.0.0.0\",\n    \"port\"\
+      : \"8080\",\n    \"compat\": [\"docker2s2\"],\n    \"auth\": {\n      \"htpasswd\": {\n        \"path\": \"/etc/zot/htpasswd\"\
+      \n      },\n      \"sessionDriver\": {\n        \"name\": \"local\"\n      },\n      \"failDelay\": 1\n    },\n    \"\
+      accessControl\": {\n      \"repositories\": {\n        \"**\": {\n          \"defaultPolicy\": [\"read\", \"create\"\
+      , \"update\", \"delete\"]\n        }\n      },\n      \"adminPolicy\": {\n        \"users\": [\"admin\"],\n        \"\
+      actions\": [\"read\", \"create\", \"update\", \"delete\"]\n      }\n    }\n  },\n  \"extensions\": {\n    \"ui\": {\n\
+      \      \"enable\": true\n    },\n    \"search\": {\n      \"enable\": true\n    }\n  },\n  \"log\": {\n    \"level\"\
+      : \"info\"\n  }\n}\nEOF\nchown 65532:65532 /etc/zot /etc/zot/htpasswd.tmp /etc/zot/config.json.tmp\nchmod 640 /etc/zot/htpasswd.tmp\
+      \ /etc/zot/config.json.tmp\nif [ \"$$(stat -c %u /var/lib/registry)\" != \"65532\" ]; then\n  chown -R 65532:65532 /var/lib/registry\n\
+      fi\nmv /etc/zot/htpasswd.tmp /etc/zot/htpasswd\nmv /etc/zot/config.json.tmp /etc/zot/config.json\ntouch /tmp/zot-init-done\n\
+      echo \"zot-init: config and htpasswd written for user $$ZOT_USER\"\nsleep infinity\n"
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - test -f /tmp/zot-init-done && test -s /etc/zot/config.json && test -s /etc/zot/htpasswd && grep -q docker2s2 /etc/zot/config.json
+        && grep -qF ':$$6$$' /etc/zot/htpasswd
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    environment:
+      ZOT_USER: admin
+      ZOT_PASSWORD: jaywRSUpf4qH8uasNJLEL5xplNQm89Yq
+    volumes:
+    - zot-config:/etc/zot
+    - zot-data:/var/lib/registry
+  zot:
+    image: ghcr.io/project-zot/zot:v2.1.24-nonroot
+    restart: unless-stopped
+    depends_on:
+      zot-init:
+        condition: service_healthy
+    expose:
+    - '8080'
+    volumes:
+    - zot-data:/var/lib/registry
+    - zot-config:/etc/zot:ro
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  zot-data: null
+  zot-config: null
+x-casaos:
+  id: com.dokploy.zot
+  main: zot
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/zot/icon.svg
+  title:
+    en_US: zot
+  tagline:
+    en_US: Vendor-neutral OCI-native container image and artifact registry with a web UI, search,...
+  description:
+    en_US: Vendor-neutral OCI-native container image and artifact registry with a web UI, search, and basic authentication.
+  author: Dokploy Community
+  developer: zot
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "2.1.24"
+  update_at: "2026-12-31"
+  website: https://zotregistry.dev
+  repo: https://github.com/project-zot/zot
+  docs: https://zotregistry.dev/v2.1.24/admin-guide/admin-configuration/

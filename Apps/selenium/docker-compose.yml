@@ -1,0 +1,73 @@
+name: selenium
+services:
+  chrome:
+    image: selenium/node-chrome:4.55.0-20261212
+    platform: linux/amd64
+    shm_size: 2gb
+    restart: unless-stopped
+    depends_on:
+    - selenium
+    environment:
+    - SE_EVENT_BUS_HOST=selenium
+    - SE_NODE_GRID_URL=http://localhost
+    - SE_REGISTRATION_SECRET=WZTIN6ecKQnD0fCKSEP7v35xnbGGDSQ6
+  edge:
+    image: selenium/node-edge:4.55.0-20261212
+    platform: linux/amd64
+    shm_size: 2gb
+    restart: unless-stopped
+    depends_on:
+    - selenium
+    environment:
+    - SE_EVENT_BUS_HOST=selenium
+    - SE_NODE_GRID_URL=http://localhost
+    - SE_REGISTRATION_SECRET=WZTIN6ecKQnD0fCKSEP7v35xnbGGDSQ6
+  firefox:
+    image: selenium/node-firefox:4.55.0-20261212
+    shm_size: 2gb
+    restart: unless-stopped
+    depends_on:
+    - selenium
+    environment:
+    - SE_EVENT_BUS_HOST=selenium
+    - SE_NODE_GRID_URL=http://localhost
+    - SE_REGISTRATION_SECRET=WZTIN6ecKQnD0fCKSEP7v35xnbGGDSQ6
+  selenium:
+    image: selenium/hub:4.55.0-20261212
+    restart: unless-stopped
+    expose:
+    - '4444'
+    environment:
+    - SE_EXTERNAL_URL=http://localhost
+    - SE_ROUTER_USERNAME=admin
+    - SE_ROUTER_PASSWORD=nINiibnIjX1mnmQCNxtsliykG3c2GcEV
+    - SE_REGISTRATION_SECRET=WZTIN6ecKQnD0fCKSEP7v35xnbGGDSQ6
+    ports:
+    - target: 4444
+      published: "4444"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.selenium
+  main: selenium
+  index: /
+  port_map: "4444"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/selenium/icon.svg
+  title:
+    en_US: Selenium
+  tagline:
+    en_US: Selenium Grid hub with Chrome, Firefox, and Edge nodes for browser automation, plus a w...
+  description:
+    en_US: Selenium Grid hub with Chrome, Firefox, and Edge nodes for browser automation, plus a web UI for sessions and node
+      status.
+  author: Dokploy Community
+  developer: Selenium
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "4.55.0-20261212"
+  update_at: "2026-12-31"
+  website: https://www.selenium.dev
+  repo: https://github.com/SeleniumHQ/selenium
+  docs: https://www.selenium.dev/documentation/grid/

@@ -1,0 +1,168 @@
+name: odysseus
+services:
+  odysseus:
+    image: ghcr.io/odysseus-dev/odysseus:1.0.4-dev.s1.082ce7e
+    restart: unless-stopped
+    expose:
+    - 7000
+    volumes:
+    - odysseus-data:/app/data
+    - odysseus-logs:/app/logs
+    - odysseus-ssh:/app/.ssh
+    - odysseus-huggingface:/app/.cache/huggingface
+    - odysseus-local:/app/.local
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    depends_on:
+      searxng:
+        condition: service_healthy
+      chromadb:
+        condition: service_started
+    environment:
+    - LLM_HOST=localhost
+    - LLM_HOSTS=
+    - OPENAI_API_KEY=
+    - OLLAMA_BASE_URL=
+    - RESEARCH_LLM_ENDPOINT=
+    - HF_TOKEN=
+    - HUGGING_FACE_HUB_TOKEN=
+    - SEARXNG_INSTANCE=http://searxng:8080
+    - CHROMADB_HOST=chromadb
+    - CHROMADB_PORT=8000
+    - DATABASE_URL=sqlite:///./data/app.db
+    - AUTH_ENABLED=true
+    - LOCALHOST_BYPASS=false
+    - COMPANION_BASE_URL=
+    - ODYSSEUS_ADMIN_USER=admin
+    - ODYSSEUS_ADMIN_PASSWORD=tuengfyz1GgQilEZ4tSB18ory0zbOjyJ
+    - ALLOWED_ORIGINS=http://localhost
+    - SECURE_COOKIES=
+    - EMBEDDING_URL=
+    - EMBEDDING_MODEL=
+    - EMBEDDING_API_KEY=
+    - FASTEMBED_MODEL=sentence-transformers/all-MiniLM-L6-v2
+    - FASTEMBED_CACHE_PATH=
+    - CLEANUP_INTERVAL_HOURS=24
+    - ODYSSEUS_INPROCESS_POLLERS=1
+    - ODYSSEUS_INPROCESS_TASKS=1
+    - ODYSSEUS_QWEN_NATIVE_COMPACT_BUILTINS=1
+    - ODYSSEUS_QWEN_SUPPRESS_LOCAL_CONTEXT=0
+    - ODYSSEUS_CAPTURE_MODEL_REQUESTS=0
+    - ODYSSEUS_MCP_EMAIL_OWNER=
+    - ODYSSEUS_SCRIPT_HOST=localhost
+    - ODYSSEUS_LOCAL_MCP_READ_TOOLS=
+    - ODYSSEUS_LOCAL_MCP_WRITE_TOOLS=
+    - ODYSSEUS_CHAT_UPLOAD_MAX_BYTES=10485760
+    - ODYSSEUS_GALLERY_UPLOAD_MAX_BYTES=104857600
+    - ODYSSEUS_GALLERY_TRANSFORM_UPLOAD_MAX_BYTES=26214400
+    - ODYSSEUS_MEMORY_IMPORT_MAX_BYTES=10485760
+    - ODYSSEUS_PERSONAL_UPLOAD_MAX_BYTES=26214400
+    - ODYSSEUS_EMAIL_COMPOSE_UPLOAD_MAX_BYTES=26214400
+    - ODYSSEUS_EDITOR_DRAFT_MAX_BYTES=268435456
+    - ODYSSEUS_STT_MAX_AUDIO_BYTES=26214400
+    - ODYSSEUS_ICS_MAX_BYTES=10485760
+    - ODYSSEUS_TTS_CACHE_MAX_BYTES=524288000
+    - ODYSSEUS_WORKSPACE_HOST_ROOT=
+    - ODYSSEUS_WORKSPACE_CONTAINER_ROOT=/workspace
+    - ODYSSEUS_WORKSPACE_DEFAULT=
+    - ODYSSEUS_FIRST_TOKEN_TIMEOUT=
+    - DATA_BRAVE_API_KEY=
+    - GOOGLE_API_KEY=
+    - GOOGLE_PSE_CX=
+    - GOOGLE_OAUTH_CLIENT_ID=
+    - GOOGLE_OAUTH_CLIENT_SECRET=
+    - GOOGLE_OAUTH_REDIRECT_URI=
+    - OAUTH_REDIRECT_BASE_URL=
+    - TAVILY_API_KEY=
+    - SERPER_API_KEY=
+    - YDC_API_KEY=
+    - PUID=1000
+    - PGID=1000
+    ports:
+    - target: 7000
+      published: "7000"
+      protocol: tcp
+  chromadb:
+    image: docker.io/chromadb/chroma:1.5.9
+    restart: unless-stopped
+    expose:
+    - 8000
+    volumes:
+    - chromadb-data:/data
+    environment:
+    - ANONYMIZED_TELEMETRY=FALSE
+  searxng:
+    image: docker.io/searxng/searxng:2026.10.24-ef0ec03da
+    restart: unless-stopped
+    user: 977:977
+    expose:
+    - 8080
+    entrypoint:
+    - /bin/sh
+    - -c
+    - "if [ ! -s /etc/searxng/settings.yml ]; then\n  cat > /etc/searxng/settings.yml <<EOS\nuse_default_settings: true\n\
+      server:\n  secret_key: \"$$SEARXNG_SECRET\"\nsearch:\n  formats:\n    - html\n    - json\nEOS\nfi\nexec /usr/local/searxng/entrypoint.sh\n"
+    volumes:
+    - searxng-data:/etc/searxng
+    tmpfs:
+    - /var/cache/searxng:uid=977,gid=977,mode=0700
+    environment:
+    - SEARXNG_BASE_URL=http://searxng:8080/
+    - SEARXNG_SECRET=typqIW1xTiewG04FJEvFYMmfIn8JWoR93WFJoFA2txoeLmKA
+    - FORCE_OWNERSHIP=false
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - /usr/local/searxng/.venv/bin/python -c "import urllib.request; urllib.request.build_opener(urllib.request.ProxyHandler({})).open('http://127.0.0.1:8080/healthz',
+        timeout=5).read(1)"
+      interval: 5s
+      timeout: 6s
+      retries: 20
+      start_period: 10s
+  ntfy:
+    image: docker.io/binwiederhier/ntfy:v2.32.0
+    restart: unless-stopped
+    command: serve
+    expose:
+    - 80
+    volumes:
+    - ntfy-cache:/var/cache/ntfy
+    environment:
+    - NTFY_BASE_URL=http://ntfy:80
+volumes:
+  odysseus-data: null
+  odysseus-logs: null
+  odysseus-ssh: null
+  odysseus-huggingface: null
+  odysseus-local: null
+  chromadb-data: null
+  searxng-data: null
+  ntfy-cache: null
+x-casaos:
+  id: com.dokploy.odysseus
+  main: odysseus
+  index: /
+  port_map: "7000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/odysseus/icon.png
+  title:
+    en_US: Odysseus
+  tagline:
+    en_US: Self-hosted AI workspace for chat, agents, research, documents, email, notes, calendar,...
+  description:
+    en_US: Self-hosted AI workspace for chat, agents, research, documents, email, notes, calendar, and local model workflows.
+  author: Dokploy Community
+  developer: Odysseus
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "1.0.4-dev.s1.082ce7e"
+  update_at: "2026-12-31"
+  website: https://odysseus-dev.github.io/odysseus
+  repo: https://github.com/odysseus-dev/odysseus
+  docs: https://github.com/odysseus-dev/odysseus/blob/dev/README.md

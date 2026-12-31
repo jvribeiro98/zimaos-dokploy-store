@@ -1,0 +1,70 @@
+name: gocd
+services:
+  gocd:
+    image: gocd/gocd-server:v26.2.0
+    restart: unless-stopped
+    expose:
+    - 8153
+    volumes:
+    - gocd-data:/godata
+    - gocd-home:/home/go
+  gocd-agent:
+    image: gocd/gocd-agent-alpine:v26.2.0
+    restart: unless-stopped
+    depends_on:
+    - gocd
+    environment:
+    - GO_SERVER_URL=http://gocd:8153/go
+    volumes:
+    - gocd-agent-data:/godata
+    - gocd-agent-home:/home/go
+  proxy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    depends_on:
+    - gocd
+    expose:
+    - '8080'
+    environment:
+      PROXY_USERNAME: admin
+      PROXY_PASSWORD: 2XBzaYUl6ZHYK6SK66fKvQyi
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "HASH=$$(caddy hash-password --plaintext \"$$PROXY_PASSWORD\")\ncat > /etc/caddy/Caddyfile <<EOF\n:8080 {\n    basic_auth\
+      \ {\n        $$PROXY_USERNAME $$HASH\n    }\n    reverse_proxy gocd:8153\n}\nEOF\nexec caddy run --config /etc/caddy/Caddyfile\
+      \ --adapter caddyfile\n"
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  gocd-data: null
+  gocd-home: null
+  gocd-agent-data: null
+  gocd-agent-home: null
+x-casaos:
+  id: com.dokploy.gocd
+  main: proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/gocd/icon.svg
+  title:
+    en_US: GoCD
+  tagline:
+    en_US: Continuous delivery server for automating build, test, and release pipelines with a bro...
+  description:
+    en_US: Continuous delivery server for automating build, test, and release pipelines with a browser dashboard.
+  author: Dokploy Community
+  developer: GoCD
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "26.2.0"
+  update_at: "2026-12-31"
+  website: https://www.gocd.org
+  repo: https://github.com/gocd/gocd
+  docs: https://docs.gocd.org/current/

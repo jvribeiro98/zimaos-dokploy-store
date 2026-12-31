@@ -1,0 +1,39 @@
+name: homelab-diagram
+services:
+  homelab-diagram:
+    image: ghcr.io/goblinmine/homelab-diagram:0.6.1
+    restart: unless-stopped
+    expose:
+    - 8080
+    environment:
+      HOMELAB_MCP_TOKEN: ZEaUtHWdNf3lP2GYe9QhfDTN3C5AgSTf1EU9yhcxPKtCLZFS
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.homelab-diagram
+  main: homelab-diagram
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/homelab-diagram/icon.svg
+  title:
+    en_US: Homelab Diagram
+  tagline:
+    en_US: Homelab Diagram is a browser editor for homelab network diagrams that knows switch port...
+  description:
+    en_US: Homelab Diagram is a browser editor for homelab network diagrams that knows switch ports, VLANs, servers and VMs.
+      Describe your lab or let an AI build it over MCP, then fine-tune by drag and drop. Diagrams stay in each visitor's browser;
+      the server stores nothing.
+  author: Dokploy Community
+  developer: Homelab Diagram
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  version: "0.6.1"
+  update_at: "2026-12-31"
+  website: https://goblinmine.github.io/homelab-diagram/
+  repo: https://github.com/Goblinmine/homelab-diagram
+  docs: https://github.com/Goblinmine/homelab-diagram#readme

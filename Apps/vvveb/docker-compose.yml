@@ -1,0 +1,74 @@
+name: vvveb
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    volumes:
+    - db-data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: sCVVweIZiYbE8CMCZBWjHnKbJYZu2bMo
+      MYSQL_DATABASE: vvveb
+      MYSQL_USER: vvveb
+      MYSQL_PASSWORD: GC5mea0uJrK8EBC1FwFeGqnpElMJ45TQ
+    healthcheck:
+      test:
+      - CMD
+      - mysqladmin
+      - ping
+      - -h
+      - 127.0.0.1
+      - -uroot
+      - -p${MYSQL_ROOT_PASSWORD}
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+  vvveb:
+    image: vvveb/vvvebcms:php8.6-fpm-alpine
+    restart: unless-stopped
+    expose:
+    - '80'
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+    - vvveb-data:/var/www/html/
+    environment:
+      VVVEB_HOST: db
+      VVVEB_PASSWORD: GC5mea0uJrK8EBC1FwFeGqnpElMJ45TQ
+      DB_HOST: db
+      DB_DATABASE: vvveb
+      DB_USER: vvveb
+      DB_PASSWORD: GC5mea0uJrK8EBC1FwFeGqnpElMJ45TQ
+      DB_ENGINE: mysqli
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  db-data: null
+  vvveb-data: null
+x-casaos:
+  id: com.dokploy.vvveb
+  main: vvveb
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/vvveb/icon.png
+  title:
+    en_US: Vvveb CMS
+  tagline:
+    en_US: Powerful drag-and-drop CMS for websites, blogs, and ecommerce with a visual page builde...
+  description:
+    en_US: Powerful drag-and-drop CMS for websites, blogs, and ecommerce with a visual page builder and multi-site support.
+  author: Dokploy Community
+  developer: Vvveb CMS
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "php8.6-fpm-alpine"
+  update_at: "2026-12-31"
+  website: https://www.vvveb.com
+  repo: https://github.com/givanz/Vvveb
+  docs: https://docs.vvveb.com

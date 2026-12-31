@@ -1,0 +1,68 @@
+name: aptum
+services:
+  aptum:
+    image: victorcastro/aptum:${APTUM_VERSION}
+    restart: unless-stopped
+    depends_on:
+      aptum-db:
+        condition: service_healthy
+    expose:
+    - 3000
+    environment:
+      APTUM_BUNDLED_DATABASE_URL: postgresql://aptum:7k0paRndEt9Jcg7zezWl70EXtThVZ7QP@aptum-db:5432/aptum
+      APTUM_SETUP_CODE: sd9e311nbYZN
+      UPDATE_CHECK: 'true'
+    volumes:
+    - data:/data
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  aptum-db:
+    image: pgvector/pgvector:1.0.0-pg18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: aptum
+      POSTGRES_DB: aptum
+      POSTGRES_PASSWORD: 7k0paRndEt9Jcg7zezWl70EXtThVZ7QP
+    volumes:
+    - postgres:/var/lib/postgresql
+    healthcheck:
+      test:
+      - CMD
+      - pg_isready
+      - -h
+      - 127.0.0.1
+      - -U
+      - aptum
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  data: null
+  postgres: null
+x-casaos:
+  id: com.dokploy.aptum
+  main: aptum
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/aptum/icon.svg
+  title:
+    en_US: Aptum
+  tagline:
+    en_US: 'Aptum is a CV builder you host yourself: keep your profiles in one place and export CVs...'
+  description:
+    en_US: 'Aptum is a CV builder you host yourself: keep your profiles in one place and export CVs that applicant tracking
+      systems can read.'
+  author: Dokploy Community
+  developer: Aptum
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.1.2"
+  update_at: "2026-12-31"
+  website: https://github.com/victorcastro/aptum
+  repo: https://github.com/victorcastro/aptum
+  docs: https://github.com/victorcastro/aptum#readme

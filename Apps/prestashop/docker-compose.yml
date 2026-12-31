@@ -1,0 +1,117 @@
+name: prestashop
+services:
+  prestashop:
+    image: prestashop/prestashop:9.2.1-apache
+    restart: unless-stopped
+    environment:
+      DB_SERVER: prestashop-mariadb
+      DB_PORT: '3306'
+      DB_NAME: prestashop
+      DB_USER: prestashop
+      DB_PASSWD: Gia4g1fHPITntPWZFeIx
+      PS_INSTALL_AUTO: '1'
+      PS_DOMAIN: localhost
+      PS_ENABLE_SSL: '1'
+      PS_TRUSTED_PROXIES: 127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+      PS_LANGUAGE: en
+      PS_COUNTRY: US
+      PS_DEV_MODE: '0'
+      ADMIN_MAIL: admin@example.com
+      ADMIN_PASSWD: 9UlyGVfFJkmIDUCkPqu3
+    volumes:
+    - prestashop-data:/var/www/html
+    depends_on:
+      prestashop-mariadb:
+        condition: service_healthy
+    expose:
+    - '80'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl -s -o /dev/null http://127.0.0.1/ || wget -q -O /dev/null http://127.0.0.1/
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 180s
+  prestashop-mariadb:
+    image: mariadb:11.8
+    restart: unless-stopped
+    command:
+    - mariadbd
+    - --character-set-server=utf8mb4
+    environment:
+      MARIADB_ROOT_PASSWORD: 0DgIKeXhxs7xFqmLJljs
+      MARIADB_DATABASE: prestashop
+      MARIADB_USER: prestashop
+      MARIADB_PASSWORD: Gia4g1fHPITntPWZFeIx
+    volumes:
+    - prestashop-mariadb-data:/var/lib/mysql
+    expose:
+    - '3306'
+    healthcheck:
+      test:
+      - CMD
+      - healthcheck.sh
+      - --connect
+      - --innodb_initialized
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 30s
+  prestashop-proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+    - prestashop
+    expose:
+    - '8080'
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "cat > /etc/caddy/Caddyfile <<'EOF'\n:8080 {\n    reverse_proxy prestashop:80 {\n        header_up X-Forwarded-Proto\
+      \ https\n        header_up X-Forwarded-Host {host}\n        header_up X-Forwarded-Port 443\n    }\n}\nEOF\nexec caddy\
+      \ run --config /etc/caddy/Caddyfile --adapter caddyfile\n"
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:2019/config/
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  prestashop-data: null
+  prestashop-mariadb-data: null
+x-casaos:
+  id: com.dokploy.prestashop
+  main: prestashop-proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/prestashop/icon.svg
+  title:
+    en_US: PrestaShop
+  tagline:
+    en_US: Open-source e-commerce platform with MariaDB; unattended install on first start
+  description:
+    en_US: Open-source e-commerce platform with MariaDB; unattended install on first start.
+  author: Dokploy Community
+  developer: PrestaShop
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  version: "9.2.1"
+  update_at: "2026-12-31"
+  website: https://prestashop.com
+  repo: https://github.com/PrestaShop/PrestaShop
+  docs: https://devdocs.prestashop-project.org

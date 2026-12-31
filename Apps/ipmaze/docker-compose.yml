@@ -1,0 +1,61 @@
+name: ipmaze
+services:
+  ipmaze:
+    image: ghcr.io/amaze-labs/ipmaze:3.23.0
+    restart: unless-stopped
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    environment:
+    - SECRET_KEY=NC3Ji52IdDaumUp2ANE7WuQm48IcLRmL
+    - AUTH_MODE=local
+    - FORWARDED_ALLOW_IPS=10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,127.0.0.1
+    - COOKIE_SECURE=false
+    - REGISTRATION_ENABLED=true
+    - PUBLIC_BASE_URL=
+    expose:
+    - '8000'
+    volumes:
+    - ipmaze-data:/data
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -fsS
+      - http://localhost:8000/health
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    ports:
+    - target: 8000
+      published: "8000"
+      protocol: tcp
+volumes:
+  ipmaze-data: null
+x-casaos:
+  id: com.dokploy.ipmaze
+  main: ipmaze
+  index: /
+  port_map: "8000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/ipmaze/icon.svg
+  title:
+    en_US: IPMaze
+  tagline:
+    en_US: 'Self-hosted IP address management for homelabs and small networks: sites, networks, hos...'
+  description:
+    en_US: 'Self-hosted IP address management for homelabs and small networks: sites, networks, hosts, switches, Wi-Fi, and
+      VPNs with a web UI and REST API.'
+  author: Dokploy Community
+  developer: IPMaze
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "3.23.0"
+  update_at: "2026-12-31"
+  website: https://ipmaze.net
+  repo: https://github.com/amaze-labs/IPMaze
+  docs: https://github.com/amaze-labs/IPMaze/blob/master/docs/installation.md

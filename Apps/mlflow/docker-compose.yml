@@ -1,0 +1,82 @@
+name: mlflow
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.0-full
+    restart: unless-stopped
+    environment:
+      MLFLOW_FLASK_SERVER_SECRET_KEY: kz9xcyh2NelNn6Li/j9IF1kWyPnmY7r60IIjrmtF2To=
+      MLFLOW_AUTH_ADMIN_USERNAME: admin
+      MLFLOW_AUTH_ADMIN_PASSWORD: RkMT6gKuW2k48UP67gR3
+      MLFLOW_AUTH_CONFIG_PATH: /mlflow/basic_auth.ini
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: 'false'
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - 'mkdir -p /mlflow/artifacts
+
+      cat > /mlflow/basic_auth.ini <<EOF
+
+      [mlflow]
+
+      default_permission = NO_PERMISSIONS
+
+      database_uri = sqlite:////mlflow/basic_auth.db
+
+      admin_username = admin
+
+      admin_password = $$MLFLOW_AUTH_ADMIN_PASSWORD
+
+      authorization_function = mlflow.server.auth:authenticate_request_basic_auth
+
+      EOF
+
+      exec mlflow server --app-name basic-auth --host 0.0.0.0 --port 5000 --workers 1 --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts --serve-artifacts --allowed-hosts "${main_domain},localhost:*,127.0.0.1:*"
+      --cors-allowed-origins "https://${main_domain}"
+
+      '
+    volumes:
+    - mlflow-data:/mlflow
+    expose:
+    - '5000'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - "python3 - <<'PYEOF'\nimport urllib.request, urllib.error, sys\nreq = urllib.request.Request('http://127.0.0.1:5000/',\
+        \ headers={'Host': '${main_domain}'})\ntry:\n    urllib.request.urlopen(req, timeout=3)\nexcept urllib.error.HTTPError\
+        \ as e:\n    sys.exit(0 if e.code in (200, 401, 403) else 1)\nexcept Exception:\n    sys.exit(1)\nPYEOF\n"
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+    ports:
+    - target: 5000
+      published: "5000"
+      protocol: tcp
+volumes:
+  mlflow-data: null
+x-casaos:
+  id: com.dokploy.mlflow
+  main: mlflow
+  index: /
+  port_map: "5000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/mlflow/icon.svg
+  title:
+    en_US: MLflow
+  tagline:
+    en_US: Open-source platform for machine learning experiment tracking, model registry and AI li...
+  description:
+    en_US: Open-source platform for machine learning experiment tracking, model registry and AI lifecycle management.
+  author: Dokploy Community
+  developer: MLflow
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "3.18.0"
+  update_at: "2026-12-31"
+  website: https://mlflow.org
+  repo: https://github.com/mlflow/mlflow
+  docs: https://mlflow.org/docs/latest/self-hosting/

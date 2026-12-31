@@ -1,0 +1,105 @@
+name: humhub
+services:
+  humhub:
+    image: humhub/humhub:1.19
+    restart: unless-stopped
+    depends_on:
+      humhub-db:
+        condition: service_healthy
+    environment:
+      SERVER_NAME: :80
+      HUMHUB_CONFIG__COMPONENTS__DB__DSN: mysql:host=humhub-db;dbname=humhub
+      HUMHUB_CONFIG__COMPONENTS__DB__USERNAME: humhub
+      HUMHUB_CONFIG__COMPONENTS__DB__PASSWORD: ICzb71uefRRUkTy7BWKS
+    volumes:
+    - humhub-data:/data
+    expose:
+    - '80'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - bash -c 'exec 3<>/dev/tcp/127.0.0.1/80' || exit 1
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+  humhub-db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    command:
+    - --character-set-server=utf8mb4
+    - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MARIADB_ROOT_PASSWORD: LXWHIZaAniIIgNxXCtlI
+      MARIADB_DATABASE: humhub
+      MARIADB_USER: humhub
+      MARIADB_PASSWORD: ICzb71uefRRUkTy7BWKS
+    volumes:
+    - humhub-db-data:/var/lib/mysql
+    healthcheck:
+      test:
+      - CMD
+      - healthcheck.sh
+      - --connect
+      - --innodb_initialized
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+  humhub-proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+    - humhub
+    expose:
+    - '8080'
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "cat > /etc/caddy/Caddyfile <<'EOF'\n:8080 {\n    reverse_proxy humhub:80 {\n        header_up X-Forwarded-Proto https\n\
+      \        header_up X-Forwarded-Host {host}\n        header_up X-Forwarded-Port 443\n        header_down Location \"\
+      ^http://([^/]+)(.*)$$\" \"https://$$1$$2\"\n    }\n}\nEOF\nexec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile\n"
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:2019/config/
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  humhub-data: null
+  humhub-db-data: null
+x-casaos:
+  id: com.dokploy.humhub
+  main: humhub-proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/humhub/icon.svg
+  title:
+    en_US: HumHub
+  tagline:
+    en_US: Open-source social network / intranet platform with MariaDB (official image)
+  description:
+    en_US: Open-source social network / intranet platform with MariaDB (official image).
+  author: Dokploy Community
+  developer: HumHub
+  category: Social
+  architectures:
+  - amd64
+  - arm64
+  version: "1.19"
+  update_at: "2026-12-31"
+  website: https://www.humhub.org
+  repo: https://github.com/humhub/humhub
+  docs: https://docs.humhub.org

@@ -1,0 +1,232 @@
+name: bottlecrm
+services:
+  bottlecrm:
+    image: ghcr.io/django-crm/bottlecrm-frontend:1.45.2
+    restart: unless-stopped
+    environment:
+      PUBLIC_DJANGO_API_URL: http://bottlecrm-api:8000
+      RELAY_SECRET: 8b0f690bac2fe07a321669bb65b40a6ceba065485de23e7ffb99703085280e02022c8c6cadea8a86c5343e00fc3594e75ea858e12eb6ca5345a0d1866da4babe
+      PROTOCOL_HEADER: x-forwarded-proto
+      ADDRESS_HEADER: X-Forwarded-For
+      XFF_DEPTH: '1'
+    expose:
+    - 3000
+    depends_on:
+      bottlecrm-api:
+        condition: service_healthy
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  bottlecrm-api:
+    image: ghcr.io/django-crm/bottlecrm-backend:1.45.2
+    restart: unless-stopped
+    environment:
+      DEBUG: 'False'
+      SECRET_KEY: 4f3ffbb8f4bf398572047cf874ddc7f2dbdd46444e97936241c7e260dde9af89c4e628060f1485ea1f9d984b7e4127a97f3768f8ad23826028cca5cf38b22092
+      RELAY_SECRET: 8b0f690bac2fe07a321669bb65b40a6ceba065485de23e7ffb99703085280e02022c8c6cadea8a86c5343e00fc3594e75ea858e12eb6ca5345a0d1866da4babe
+      ALLOWED_HOSTS: localhost,bottlecrm-api,localhost
+      DOMAIN_NAME: https://localhost
+      FRONTEND_URL: https://localhost
+      CORS_ALLOWED_ORIGINS: https://localhost
+      CSRF_TRUSTED_ORIGINS: https://localhost
+      TRUST_PROXY_SSL_HEADER: 'True'
+      NUM_PROXIES: '1'
+      DBHOST: bottlecrm-db
+      DBPORT: '5432'
+      DBNAME: crm_db
+      DBUSER: crm_user
+      DBPASSWORD: 16c872049167766acd5625852f1f13a13be1ccf5db60aa2fd29324be4a1cb03b
+      CELERY_BROKER_URL: redis://bottlecrm-redis:6379/0
+      CELERY_RESULT_BACKEND: redis://bottlecrm-redis:6379/0
+      CACHE_URL: redis://bottlecrm-redis:6379/1
+      EMAIL_BACKEND: django.core.mail.backends.smtp.EmailBackend
+      EMAIL_HOST: smtp.example.com
+      EMAIL_PORT: '587'
+      EMAIL_HOST_USER: ''
+      EMAIL_HOST_PASSWORD: ''
+      EMAIL_USE_TLS: 'True'
+      DEFAULT_FROM_EMAIL: crm@example.com
+    volumes:
+    - bottlecrm-media:/app/media
+    expose:
+    - 8000
+    healthcheck:
+      test:
+      - CMD
+      - python
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz/', timeout=4)
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 180s
+    depends_on:
+      bottlecrm-db:
+        condition: service_healthy
+      bottlecrm-redis:
+        condition: service_healthy
+  bottlecrm-worker:
+    image: ghcr.io/django-crm/bottlecrm-backend:1.45.2
+    restart: unless-stopped
+    environment:
+      DEBUG: 'False'
+      SECRET_KEY: 4f3ffbb8f4bf398572047cf874ddc7f2dbdd46444e97936241c7e260dde9af89c4e628060f1485ea1f9d984b7e4127a97f3768f8ad23826028cca5cf38b22092
+      RELAY_SECRET: 8b0f690bac2fe07a321669bb65b40a6ceba065485de23e7ffb99703085280e02022c8c6cadea8a86c5343e00fc3594e75ea858e12eb6ca5345a0d1866da4babe
+      ALLOWED_HOSTS: localhost,bottlecrm-api,localhost
+      DOMAIN_NAME: https://localhost
+      FRONTEND_URL: https://localhost
+      CORS_ALLOWED_ORIGINS: https://localhost
+      CSRF_TRUSTED_ORIGINS: https://localhost
+      TRUST_PROXY_SSL_HEADER: 'True'
+      NUM_PROXIES: '1'
+      DBHOST: bottlecrm-db
+      DBPORT: '5432'
+      DBNAME: crm_db
+      DBUSER: crm_user
+      DBPASSWORD: 16c872049167766acd5625852f1f13a13be1ccf5db60aa2fd29324be4a1cb03b
+      CELERY_BROKER_URL: redis://bottlecrm-redis:6379/0
+      CELERY_RESULT_BACKEND: redis://bottlecrm-redis:6379/0
+      CACHE_URL: redis://bottlecrm-redis:6379/1
+      EMAIL_BACKEND: django.core.mail.backends.smtp.EmailBackend
+      EMAIL_HOST: smtp.example.com
+      EMAIL_PORT: '587'
+      EMAIL_HOST_USER: ''
+      EMAIL_HOST_PASSWORD: ''
+      EMAIL_USE_TLS: 'True'
+      DEFAULT_FROM_EMAIL: crm@example.com
+    volumes:
+    - bottlecrm-media:/app/media
+    command: celery -A crm worker --loglevel=info --concurrency=2
+    depends_on:
+      bottlecrm-api:
+        condition: service_healthy
+  bottlecrm-beat:
+    image: ghcr.io/django-crm/bottlecrm-backend:1.45.2
+    restart: unless-stopped
+    environment:
+      DEBUG: 'False'
+      SECRET_KEY: 4f3ffbb8f4bf398572047cf874ddc7f2dbdd46444e97936241c7e260dde9af89c4e628060f1485ea1f9d984b7e4127a97f3768f8ad23826028cca5cf38b22092
+      RELAY_SECRET: 8b0f690bac2fe07a321669bb65b40a6ceba065485de23e7ffb99703085280e02022c8c6cadea8a86c5343e00fc3594e75ea858e12eb6ca5345a0d1866da4babe
+      ALLOWED_HOSTS: localhost,bottlecrm-api,localhost
+      DOMAIN_NAME: https://localhost
+      FRONTEND_URL: https://localhost
+      CORS_ALLOWED_ORIGINS: https://localhost
+      CSRF_TRUSTED_ORIGINS: https://localhost
+      TRUST_PROXY_SSL_HEADER: 'True'
+      NUM_PROXIES: '1'
+      DBHOST: bottlecrm-db
+      DBPORT: '5432'
+      DBNAME: crm_db
+      DBUSER: crm_user
+      DBPASSWORD: 16c872049167766acd5625852f1f13a13be1ccf5db60aa2fd29324be4a1cb03b
+      CELERY_BROKER_URL: redis://bottlecrm-redis:6379/0
+      CELERY_RESULT_BACKEND: redis://bottlecrm-redis:6379/0
+      CACHE_URL: redis://bottlecrm-redis:6379/1
+      EMAIL_BACKEND: django.core.mail.backends.smtp.EmailBackend
+      EMAIL_HOST: smtp.example.com
+      EMAIL_PORT: '587'
+      EMAIL_HOST_USER: ''
+      EMAIL_HOST_PASSWORD: ''
+      EMAIL_USE_TLS: 'True'
+      DEFAULT_FROM_EMAIL: crm@example.com
+    volumes:
+    - bottlecrm-media:/app/media
+    command: celery -A crm beat --loglevel=info --schedule=/tmp/celerybeat-schedule
+    depends_on:
+      bottlecrm-api:
+        condition: service_healthy
+  bottlecrm-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: crm_db
+      POSTGRES_PASSWORD: 2912d3355f078af23db466408bea209b1880fe9bdd85500e7e797ea911c9076a
+      DB_PASSWORD: 16c872049167766acd5625852f1f13a13be1ccf5db60aa2fd29324be4a1cb03b
+    volumes:
+    - bottlecrm-db:/var/lib/postgresql/data
+    - /DATA/AppData/$AppID/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -h 127.0.0.1 -U postgres -d crm_db
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  bottlecrm-redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+    - bottlecrm-redis:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 5s
+      timeout: 3s
+      retries: 5
+x-backend:
+  image: ghcr.io/django-crm/bottlecrm-backend:1.45.2
+  restart: unless-stopped
+  environment:
+    DEBUG: 'False'
+    SECRET_KEY: ${SECRET_KEY}
+    RELAY_SECRET: ${RELAY_SECRET}
+    ALLOWED_HOSTS: ${API_DOMAIN},bottlecrm-api,localhost
+    DOMAIN_NAME: https://${API_DOMAIN}
+    FRONTEND_URL: https://${APP_DOMAIN}
+    CORS_ALLOWED_ORIGINS: https://${APP_DOMAIN}
+    CSRF_TRUSTED_ORIGINS: https://${API_DOMAIN}
+    TRUST_PROXY_SSL_HEADER: 'True'
+    NUM_PROXIES: '1'
+    DBHOST: bottlecrm-db
+    DBPORT: '5432'
+    DBNAME: crm_db
+    DBUSER: crm_user
+    DBPASSWORD: ${DB_PASSWORD}
+    CELERY_BROKER_URL: redis://bottlecrm-redis:6379/0
+    CELERY_RESULT_BACKEND: redis://bottlecrm-redis:6379/0
+    CACHE_URL: redis://bottlecrm-redis:6379/1
+    EMAIL_BACKEND: django.core.mail.backends.smtp.EmailBackend
+    EMAIL_HOST: ${EMAIL_HOST}
+    EMAIL_PORT: ${EMAIL_PORT}
+    EMAIL_HOST_USER: ${EMAIL_HOST_USER}
+    EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD}
+    EMAIL_USE_TLS: ${EMAIL_USE_TLS}
+    DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL}
+  volumes:
+  - bottlecrm-media:/app/media
+volumes:
+  bottlecrm-media: null
+  bottlecrm-db: null
+  bottlecrm-redis: null
+x-casaos:
+  id: com.dokploy.bottlecrm
+  main: bottlecrm
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/bottlecrm/icon.png
+  title:
+    en_US: BottleCRM
+  tagline:
+    en_US: BottleCRM is an open-source CRM with leads, deals, tickets, invoices and a mobile app
+  description:
+    en_US: BottleCRM is an open-source CRM with leads, deals, tickets, invoices and a mobile app. It keeps each organization's
+      data apart with PostgreSQL row-level security.
+  author: Dokploy Community
+  developer: BottleCRM
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "1.45.2"
+  update_at: "2026-12-31"
+  website: https://bottlecrm.io
+  repo: https://github.com/django-crm/Django-CRM
+  docs: https://github.com/django-crm/Django-CRM/tree/master/docs
+  tips:
+    before_install:
+      en_US: Imported from Dokploy. Default config files were extracted to the app's files/ folder (init-db.sh). Review environment
+        variables before starting.

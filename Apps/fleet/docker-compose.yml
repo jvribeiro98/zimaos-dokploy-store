@@ -1,0 +1,158 @@
+name: fleet
+services:
+  fleet:
+    image: fleetdm/fleet:v5.0.1
+    restart: unless-stopped
+    command:
+    - sh
+    - -c
+    - exec fleet serve
+    environment:
+      FLEET_MYSQL_ADDRESS: fleet-mysql:3306
+      FLEET_MYSQL_DATABASE: fleet
+      FLEET_MYSQL_USERNAME: fleet
+      FLEET_MYSQL_PASSWORD: vuLMxXHe6Q1X2L9j1Ie4
+      FLEET_REDIS_ADDRESS: fleet-redis:6379
+      FLEET_SERVER_ADDRESS: 0.0.0.0:8080
+      FLEET_SERVER_TLS: 'false'
+      FLEET_SERVER_PRIVATE_KEY: 2qsFF7aHBRMmgDHXlL34KjejltH4mXj6
+    depends_on:
+      fleet-init:
+        condition: service_completed_successfully
+      fleet-mysql:
+        condition: service_healthy
+      fleet-redis:
+        condition: service_healthy
+    expose:
+    - '8080'
+    healthcheck:
+      test:
+      - CMD
+      - fleet
+      - version
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+  fleet-init:
+    image: fleetdm/fleet:v5.0.1
+    restart: 'no'
+    command:
+    - sh
+    - -c
+    - fleet prepare db --no-prompt
+    environment:
+      FLEET_MYSQL_ADDRESS: fleet-mysql:3306
+      FLEET_MYSQL_DATABASE: fleet
+      FLEET_MYSQL_USERNAME: fleet
+      FLEET_MYSQL_PASSWORD: vuLMxXHe6Q1X2L9j1Ie4
+      FLEET_REDIS_ADDRESS: fleet-redis:6379
+      FLEET_SERVER_ADDRESS: 0.0.0.0:8080
+      FLEET_SERVER_TLS: 'false'
+      FLEET_SERVER_PRIVATE_KEY: 2qsFF7aHBRMmgDHXlL34KjejltH4mXj6
+    depends_on:
+      fleet-mysql:
+        condition: service_healthy
+      fleet-redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - 'true'
+  fleet-mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: RyKJjA4YZM0IVGLjFx7c
+      MYSQL_DATABASE: fleet
+      MYSQL_USER: fleet
+      MYSQL_PASSWORD: vuLMxXHe6Q1X2L9j1Ie4
+    volumes:
+    - fleet-mysql-data:/var/lib/mysql
+    expose:
+    - '3306'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+  fleet-redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+    - redis-server
+    - --appendonly
+    - 'yes'
+    volumes:
+    - fleet-redis-data:/data
+    expose:
+    - '6379'
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+  fleet-proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+    - fleet
+    expose:
+    - '8080'
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "cat > /etc/caddy/Caddyfile <<'EOF'\n:8080 {\n    reverse_proxy fleet:8080 {\n        header_up X-Forwarded-Proto https\n\
+      \        header_up X-Forwarded-Host {host}\n        header_up X-Forwarded-Port 443\n    }\n}\nEOF\nexec caddy run --config\
+      \ /etc/caddy/Caddyfile --adapter caddyfile\n"
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:2019/config/
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  fleet-mysql-data: null
+  fleet-redis-data: null
+x-casaos:
+  id: com.dokploy.fleet
+  main: fleet-proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/fleet/icon.svg
+  title:
+    en_US: Fleet
+  tagline:
+    en_US: Device management and osquery platform (Fleet Free) with MySQL and Redis
+  description:
+    en_US: Device management and osquery platform (Fleet Free) with MySQL and Redis.
+  author: Dokploy Community
+  developer: Fleet
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "5.0.1"
+  update_at: "2026-12-31"
+  website: https://fleetdm.com
+  repo: https://github.com/fleetdm/fleet
+  docs: https://fleetdm.com/docs

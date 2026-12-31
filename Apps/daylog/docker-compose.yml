@@ -8,14 +8,14 @@ services:
     environment:
     - NEXT_PUBLIC_APP_URL=http://localhost
     - INTERNAL_APP_URL=http://127.0.0.1:3000
-    - DATABASE_URL=postgresql://daylog:d55e1ae175e1b9e6c652d4bfd819d578cd09ab6cf29e5128891b2b9375af8488@postgres:5432/daylog?schema=public
-    - REDIS_URL=redis://:e20d4779b73d9a0e271e77bee338c44c75b48e2bc4fa0e4d6161cd6b204f22ab@redis:6379
+    - DATABASE_URL=postgresql://daylog:aff8eb57af5118344120818cbd6fe7575c54a3b6aa73e9a03e5dcd777581a73c@postgres:5432/daylog?schema=public
+    - REDIS_URL=redis://:47e51a6716b00695c1d265f33d6b03341c3e119cc69a1ccfcecb70f4ea929c0f@redis:6379
     - STORAGE_PATH=/app/storage
-    - ENCRYPTION_MASTER_KEY=17a637b922fa236fe7598e3480c25ebb406025a4719ffc171505615704251b49a4cc2783f6ca9a8b0e2828d1e9330821a0d02a128e89c9742aa0350ca8256dfb
+    - ENCRYPTION_MASTER_KEY=6e57bd57affe77a451c8f2830e6d59e415a9099d629d7dc292d02204b5514f9675dce8c1f132485bdc4493b29af485f5ac0f531af04d4687c6611809a0ea913e
     - ADMIN_EMAIL=
     - ADMIN_PASSWORD=
     - ADMIN_NAME=Admin
-    - SETUP_TOKEN=039ec8cf5ed52fb68deec33e242ff4b7701d99ed030951131c4ac109b93a49794e36e6839304f6668d5fc41d03ec7f3d
+    - SETUP_TOKEN=085241cf91dc900504de98eefe198bb6fa8a63b7289e65f91f7108dac2618604eaff84daeba140bc61162502a52980db
     - SMTP_SERVER_HOST=
     - SMTP_SERVER_PORT=587
     - SMTP_SERVER_USER=
@@ -54,7 +54,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=daylog
-    - POSTGRES_PASSWORD=d55e1ae175e1b9e6c652d4bfd819d578cd09ab6cf29e5128891b2b9375af8488
+    - POSTGRES_PASSWORD=aff8eb57af5118344120818cbd6fe7575c54a3b6aa73e9a03e5dcd777581a73c
     - POSTGRES_DB=daylog
     volumes:
     - daylog-postgres:/var/lib/postgresql/data
@@ -73,7 +73,7 @@ services:
     - --requirepass
     - ${REDIS_PASSWORD}
     environment:
-    - REDISCLI_AUTH=e20d4779b73d9a0e271e77bee338c44c75b48e2bc4fa0e4d6161cd6b204f22ab
+    - REDISCLI_AUTH=47e51a6716b00695c1d265f33d6b03341c3e119cc69a1ccfcecb70f4ea929c0f
     volumes:
     - daylog-redis:/data
     healthcheck:
@@ -108,7 +108,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.5.0"
-  update_at: "2026-12-30"
+  update_at: "2026-12-31"
   website: https://daylog.artifacts.mx
   repo: https://github.com/artifacts-oss/daylog
   docs: https://github.com/artifacts-oss/daylog/tree/main/deploy

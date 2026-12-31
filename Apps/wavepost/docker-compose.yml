@@ -1,0 +1,44 @@
+name: wavepost
+services:
+  wavepost:
+    image: ghcr.io/blackshrub/wavepost:1.3.1
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+    - WAVEPOST_BASIC_AUTH=admin:IVdnb4DNr2Y7ngAEzmDpXqkZVIA3KN7q
+    - WAVEPOST_LANGUAGE=auto
+    expose:
+    - 3000
+    volumes:
+    - wavepost-data:/data
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+volumes:
+  wavepost-data: {}
+x-casaos:
+  id: com.dokploy.wavepost
+  main: wavepost
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/wavepost/icon.svg
+  title:
+    en_US: WavePost
+  tagline:
+    en_US: WavePost is a self-hosted WhatsApp gateway with a REST API, webhooks, live events, an M...
+  description:
+    en_US: WavePost is a self-hosted WhatsApp gateway with a REST API, webhooks, live events, an MCP server and a dashboard.
+      It runs as one container without a separate database.
+  author: Dokploy Community
+  developer: WavePost
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "1.3.1"
+  update_at: "2026-12-31"
+  website: https://wavepost.dev
+  repo: https://github.com/blackshrub/wavepost
+  docs: https://wavepost.dev/docs

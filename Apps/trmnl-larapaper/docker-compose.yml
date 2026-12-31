@@ -1,14 +1,13 @@
 name: trmnl-larapaper
 services:
   trmnl-larapaper:
-    image: ghcr.io/usetrmnl/larapaper:0.46.0
+    image: ghcr.io/usetrmnl/larapaper:0.54.0@sha256:10db940b8940fc08b3cb95ee1a44ef7e6ba98c0888499a230dcae8c4280dea5f
     environment:
     - APP_URL=localhost
     - PHP_OPCACHE_ENABLE=1
     - DEPLOY_VARIANT="dokploy"
     - DB_DATABASE=database/storage/database.sqlite
-    - APP_TIMEZONE=UTC
-    - REGISTRATION_ENABLED=1
+    - APP_KEY=base64:vmbL4GMy4bmUMcr4WEsAufe9+qK6pvYO8qOJEF8WT3M=
     - FORCE_HTTPS=0
     restart: always
     volumes:
@@ -40,8 +39,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "0.46.0"
-  update_at: "2026-12-30"
+  version: "0.54.0"
+  update_at: "2026-12-31"
   website: https://docs.usetrmnl.com/go/diy/byos
   repo: https://github.com/usetrmnl/larapaper
   docs: https://github.com/usetrmnl/larapaper/blob/main/README.md

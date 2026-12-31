@@ -1,0 +1,50 @@
+name: quasarr
+services:
+  quasarr:
+    image: ghcr.io/rix1337/quasarr:9.1.11
+    restart: unless-stopped
+    expose:
+    - '8080'
+    volumes:
+    - quasarr-config:/config
+    environment:
+    - TZ=UTC
+    - PORT=8080
+    - INTERNAL_ADDRESS=http://localhost
+    - EXTERNAL_ADDRESS=http://localhost
+    - USER=admin
+    - PASS=3p56f5A6QDdHRC0m6VFCgmOfnlfOxNpj
+    - LOG=INFO
+    - AUTH=form
+    - QUASARR_SECURE_COOKIES=false
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  quasarr-config: null
+x-casaos:
+  id: com.dokploy.quasarr
+  main: quasarr
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/quasarr/icon.png
+  title:
+    en_US: Quasarr
+  tagline:
+    en_US: Quasarr emulates a Newznab indexer and a SABnzbd download client so Radarr, Sonarr, and...
+  description:
+    en_US: Quasarr emulates a Newznab indexer and a SABnzbd download client so Radarr, Sonarr, and related apps can route
+      releases to JDownloader, Haul, or pyLoad, including CAPTCHA-protected links.
+  author: Dokploy Community
+  developer: Quasarr
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "9.1.11"
+  update_at: "2026-12-31"
+  website: https://github.com/rix1337/Quasarr
+  repo: https://github.com/rix1337/Quasarr
+  docs: https://github.com/rix1337/Quasarr#readme

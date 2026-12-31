@@ -1,7 +1,7 @@
 name: dokploy-actions-runner
 services:
   dokploy-actions-runner:
-    image: ghcr.io/simplarix/dokploy-actions-runner:2.338.2-node24.22.3-ubuntu-noble-r4@sha256:d9e6df72e9b9b7dc0616e61c4a9fb4459f22b1b90d0be0b37986862d1fc817f3
+    image: ghcr.io/simplarix/dokploy-actions-runner:2.339.1-node24.24.0-ubuntu-noble-r1@sha256:550e7c5b870756b02473e488b7ccfc452e5574848eaaec6d8d20211cb733681c
     restart: unless-stopped
     user: runner
     init: true
@@ -41,9 +41,8 @@ services:
       \ || fail 'The maintained Node24 runtime is missing; update the image'\n[[ \"$$(command -v node)\" == \"$${node_binary}\"\
       \ ]] || fail 'Default node must use the maintained Node24 runtime'\nnode_version=\"$$(\"$${node_binary}\" --version)\"\
       \n[[ \"$${node_version}\" =~ ^v24\\.([0-9]+)\\.([0-9]+)$$ ]] || fail 'The maintained Node24 runtime is required'\n((\
-      \ 10#$${BASH_REMATCH[1]} > 22 || (10#$${BASH_REMATCH[1]} == 22 && 10#$${BASH_REMATCH[2]} >= 3) )) || fail 'Node24 is\
-      \ below the security baseline; update the image'\n# End runtime gate.\nexec /entrypoint.sh ./bin/Runner.Listener run\
-      \ --startuptype service\n"
+      \ 10#$${BASH_REMATCH[1]} >= 24 )) || fail 'Node24 is below the security baseline; update the image'\n# End runtime gate.\n\
+      exec /entrypoint.sh ./bin/Runner.Listener run --startuptype service\n"
     healthcheck:
       test:
       - CMD-SHELL
@@ -81,8 +80,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "2.338.2-node24.22.3-ubuntu-noble-r4"
-  update_at: "2026-12-30"
+  version: "2.339.1-node24.24.0-ubuntu-noble-r1"
+  update_at: "2026-12-31"
   website: https://docs.github.com/en/actions/concepts/runners/self-hosted-runners
   repo: https://github.com/Simplarix/dokploy-actions-runner
   docs: https://github.com/Simplarix/dokploy-actions-runner#readme

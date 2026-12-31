@@ -1,0 +1,47 @@
+name: tileserver-gl
+services:
+  tileserver-gl:
+    image: maptiler/tileserver-gl:v5.8.0
+    restart: unless-stopped
+    expose:
+    - 8080
+    environment:
+    - TILESERVER_GL_ALLOWED_HOSTS=localhost
+    - TILESERVER_GL_FILE=
+    command:
+    - /bin/bash
+    - -c
+    - "if [ -n \"$$TILESERVER_GL_FILE\" ]; then\n  exec /usr/src/app/docker-entrypoint.sh --file \"$$TILESERVER_GL_FILE\"\n\
+      fi\nexec /usr/src/app/docker-entrypoint.sh\n"
+    volumes:
+    - tileserver-gl-data:/data
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  tileserver-gl-data: null
+x-casaos:
+  id: com.dokploy.tileserver-gl
+  main: tileserver-gl
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/tileserver-gl/icon.svg
+  title:
+    en_US: TileServer GL
+  tagline:
+    en_US: Vector and raster map tile server with GL styles, browser viewer, and server-side rende...
+  description:
+    en_US: Vector and raster map tile server with GL styles, browser viewer, and server-side rendering via MapLibre GL Native.
+  author: Dokploy Community
+  developer: TileServer GL
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "5.8.0"
+  update_at: "2026-12-31"
+  website: https://www.maptiler.com
+  repo: https://github.com/maptiler/tileserver-gl
+  docs: https://tileserver.readthedocs.io/en/latest/

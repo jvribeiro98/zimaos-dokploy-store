@@ -1,0 +1,113 @@
+name: zoneminder
+services:
+  zoneminder:
+    image: ghcr.io/zoneminder/zoneminder:1.38.6
+    restart: unless-stopped
+    expose:
+    - 80
+    depends_on:
+      db:
+        condition: service_healthy
+    stop_grace_period: 60s
+    environment:
+      TZ: UTC
+      ZM_DB_HOST: db
+      ZM_DB_NAME: zm
+      ZM_DB_USER: zmuser
+      ZM_DB_PASS: 3zld0VmRvreX19vPY8vu9vJNj963oTfP
+      PUID: ''
+      PGID: ''
+      ZM_PUBLIC_URL: http://localhost
+      GO2RTC_API_ALLOW: ''
+      SMTP_HOST: ''
+      SMTP_PORT: ''
+      SMTP_TLS: ''
+      SMTP_USER: ''
+      SMTP_PASS: ''
+      SMTP_FROM: ''
+      ZMES_USE_HOOKS: 'no'
+      ZMES_ML_GATEWAY: http://pyzm-serve:5000
+    volumes:
+    - events:/var/cache/zoneminder
+    - logs:/var/log/zm
+    - config:/config
+    tmpfs:
+    - /dev/shm:size=1g
+    - /run:exec,mode=0755
+    - /tmp
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    command:
+    - --transaction-isolation=READ-COMMITTED
+    - --skip-log-bin
+    - --innodb-buffer-pool-size=256M
+    environment:
+      TZ: UTC
+      MARIADB_DATABASE: zm
+      MARIADB_USER: zmuser
+      MARIADB_PASSWORD: 3zld0VmRvreX19vPY8vu9vJNj963oTfP
+      MARIADB_ROOT_PASSWORD: oxqbMmIYhTH6GgeVz0JIiEZnIJ5XDEus
+    volumes:
+    - db-data:/var/lib/mysql
+    healthcheck:
+      test:
+      - CMD
+      - healthcheck.sh
+      - --connect
+      - --innodb_initialized
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  proxy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    depends_on:
+    - zoneminder
+    expose:
+    - '8080'
+    environment:
+      PROXY_USERNAME: admin
+      PROXY_PASSWORD: dgQ499JsoY3oe2yodmFVcU4Z
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "HASH=$$(caddy hash-password --plaintext \"$$PROXY_PASSWORD\")\ncat > /etc/caddy/Caddyfile <<EOF\n:8080 {\n    basic_auth\
+      \ {\n        $$PROXY_USERNAME $$HASH\n    }\n    reverse_proxy zoneminder:80\n}\nEOF\nexec caddy run --config /etc/caddy/Caddyfile\
+      \ --adapter caddyfile\n"
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  events: null
+  logs: null
+  config: null
+  db-data: null
+x-casaos:
+  id: com.dokploy.zoneminder
+  main: proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/zoneminder/icon.png
+  title:
+    en_US: ZoneMinder
+  tagline:
+    en_US: Free, open-source closed-circuit television (CCTV) and video surveillance application s...
+  description:
+    en_US: Free, open-source closed-circuit television (CCTV) and video surveillance application supporting IP, USB, and analog
+      cameras.
+  author: Dokploy Community
+  developer: ZoneMinder
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "1.38.6"
+  update_at: "2026-12-31"
+  website: https://zoneminder.com
+  repo: https://github.com/ZoneMinder/zoneminder
+  docs: https://zoneminder.readthedocs.io

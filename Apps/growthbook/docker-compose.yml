@@ -1,0 +1,96 @@
+name: growthbook
+services:
+  growthbook:
+    image: growthbook/growthbook:5.2.2
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      BACKEND_PORT: '3100'
+      MONGODB_URI: mongodb://growthbook:ml7O8pDiFa61IYXmu6yP@growthbook-mongo:27017/growthbook?authSource=admin
+      JWT_SECRET: x7q1Mlj75I1n5m//upZgyKhlY6+aGO0LGAi22FZtY9k=
+      ENCRYPTION_KEY: xsU+xahwin+pdnTTMZqTSe1lXnRFOhvrg2Iq+t/em0s=
+      APP_ORIGIN: https://localhost
+      API_HOST: https://api-localhost
+      UPLOAD_METHOD: local
+    volumes:
+    - growthbook-uploads:/usr/local/src/app/packages/back-end/uploads
+    depends_on:
+      growthbook-init:
+        condition: service_completed_successfully
+      growthbook-mongo:
+        condition: service_healthy
+    expose:
+    - '3000'
+    - '3100'
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))
+      interval: 15s
+      timeout: 5s
+      retries: 30
+      start_period: 90s
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  growthbook-init:
+    image: busybox:1.37
+    volumes:
+    - growthbook-uploads:/uploads
+    entrypoint:
+    - /bin/sh
+    - -c
+    - chown -R 1000:1000 /uploads
+    restart: unless-stopped
+  growthbook-mongo:
+    image: mongo:7.0.48
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: growthbook
+      MONGO_INITDB_ROOT_PASSWORD: ml7O8pDiFa61IYXmu6yP
+    volumes:
+    - growthbook-mongo-data:/data/db
+    expose:
+    - '27017'
+    healthcheck:
+      test:
+      - CMD
+      - mongosh
+      - --quiet
+      - --eval
+      - db.adminCommand('ping')
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+volumes:
+  growthbook-uploads: null
+  growthbook-mongo-data: null
+x-casaos:
+  id: com.dokploy.growthbook
+  main: growthbook
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/growthbook/icon.svg
+  title:
+    en_US: GrowthBook
+  tagline:
+    en_US: Feature flagging and A/B testing platform with MongoDB (UI + API on two domains)
+  description:
+    en_US: Feature flagging and A/B testing platform with MongoDB (UI + API on two domains).
+  author: Dokploy Community
+  developer: GrowthBook
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "5.2.2"
+  update_at: "2026-12-31"
+  website: https://www.growthbook.io
+  repo: https://github.com/growthbook/growthbook
+  docs: https://docs.growthbook.io

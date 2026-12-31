@@ -1,22 +1,21 @@
 name: ponos
 services:
   ponos:
-    image: ghcr.io/hermez-agency/ponos:0.2.0
+    image: ghcr.io/hermez-agency/ponos:1.0.1
     restart: unless-stopped
     user: ponos
     expose:
     - '8787'
     environment:
       PONOS_WEB_EMAIL: admin@localhost
-      PONOS_WEB_PASSWORD: PyxooRSY2hWp9gPF9zI3YsrGr1rJaR9t
-      PONOS_WEB_TOKEN: lhvn07hMzIo3xtUM9uXcy7UMO71qrQtzSQrfm5bTqAl0VGCN
+      PONOS_WEB_PASSWORD: pMo7rLOM22QB3yV5R7LEvEwOrVW7N70S
+      PONOS_WEB_TOKEN: AjjwUTzg3NFuKk7vFHrJ45I3YgyYgVgLHxABz3a1cRu8tRih
       PONOS_LANGUAGE: en
       TZ: UTC
       CLAUDE_CODE_OAUTH_TOKEN: ''
       ANTHROPIC_API_KEY: ''
       OPENROUTER_API_KEY: ''
       GH_TOKEN: ''
-      PONOS_NOTION_TOKEN: ''
       PONOS_TELEGRAM_TOKEN: ''
       PONOS_SLACK_TOKEN: ''
     volumes:
@@ -57,19 +56,19 @@ x-casaos:
   title:
     en_US: Ponos
   tagline:
-    en_US: A harness around Claude Code that runs your tasks — code or not — from Notion or its ow...
+    en_US: 'A harness around Claude Code that runs your tasks — code or not — from its own board: a...'
   description:
-    en_US: 'A harness around Claude Code that runs your tasks — code or not — from Notion or its own board: a ticket comes
-      back as a pull request on GitHub, a text, an action carried out or a post, and nothing ships until you say yes. Web
-      console, Telegram and Slack.'
+    en_US: 'A harness around Claude Code that runs your tasks — code or not — from its own board: a ticket comes back as a
+      pull request on GitHub, a text, an action carried out or a post, and nothing ships until you say yes. Web console, Telegram
+      and Slack.'
   author: Dokploy Community
   developer: Ponos
   category: AI
   architectures:
   - amd64
   - arm64
-  version: "0.2.0"
-  update_at: "2026-12-30"
+  version: "1.0.1"
+  update_at: "2026-12-31"
   website: https://the-ponos.app/
   repo: https://github.com/hermez-agency/ponos
   docs: https://github.com/hermez-agency/ponos/blob/main/guide/server.md#install-with-dokploy

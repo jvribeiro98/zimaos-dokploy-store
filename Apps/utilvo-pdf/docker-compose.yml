@@ -1,0 +1,48 @@
+name: utilvo-pdf
+services:
+  utilvo-pdf:
+    image: ghcr.io/utilvo/utilvo-pdf:2.0.0
+    restart: unless-stopped
+    expose:
+    - 8080
+    environment:
+    - DISABLE_IPV6=${DISABLE_IPV6:-false}
+    - DISABLE_INDEXING=${DISABLE_INDEXING:-false}
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -qO-
+      - http://127.0.0.1:8080/healthz
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.utilvo-pdf
+  main: utilvo-pdf
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/utilvo-pdf/icon.svg
+  title:
+    en_US: Utilvo Local PDF
+  tagline:
+    en_US: MIT-licensed, air-gapped client-side PDF toolkit, true pixel-burn redactor, visual PDF...
+  description:
+    en_US: MIT-licensed, air-gapped client-side PDF toolkit, true pixel-burn redactor, visual PDF diff, PDF-to-Markdown (RAG),
+      forensic privacy auditor, and ISO 14289-1 (PDF/UA) inspector enforcing CSP connect-src 'none' and IETF Client-Only-Processing.
+  author: Dokploy Community
+  developer: Utilvo Local PDF
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "2.0.0"
+  update_at: "2026-12-31"
+  website: https://utilvo.com/pdf-tools
+  repo: https://github.com/utilvo/utilvo-pdf
+  docs: https://utilvo.com/research/browser-vs-server-pdf-audit

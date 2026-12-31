@@ -12,7 +12,7 @@ services:
     - 80
     environment:
       AUTH_USERNAME: admin
-      AUTH_PASSWORD: WVd6gqXzvgpGiixk0APf7gpI
+      AUTH_PASSWORD: Il8CIxoFhw46tFZ7bREoxK1T
       ADMIN_USERS: admin
       AUTH_TYPE: DB
       USER_CONFIG_TYPE: DB
@@ -22,12 +22,12 @@ services:
       DB_PORT: '3306'
       DB_NAME: cypht
       DB_USER: cypht
-      DB_PASS: Wv9LmBQ9zEoRmwpZZmKDI7o9MXlq3W4P
+      DB_PASS: 0F0KbVlc5B0s3fzjd2HK6v3qsC17goxx
       SESSION_TYPE: REDIS
       ENABLE_REDIS: 'true'
       REDIS_SERVER: cypht-redis
       REDIS_PORT: '6379'
-      REDIS_PASS: g4cCAuwbOdZLMJAvDBiuujyqjNAJcKmp
+      REDIS_PASS: 3PH2M4WjyhyK9iIXo2GO6yUVERbjrqPG
       REDIS_SOCKET: ''
       ENABLE_MEMCACHED: 'false'
       ENCRYPT_LOCAL_STORAGE: 'true'
@@ -43,7 +43,7 @@ services:
     environment:
       MARIADB_DATABASE: cypht
       MARIADB_USER: cypht
-      MARIADB_PASSWORD: Wv9LmBQ9zEoRmwpZZmKDI7o9MXlq3W4P
+      MARIADB_PASSWORD: 0F0KbVlc5B0s3fzjd2HK6v3qsC17goxx
       MARIADB_RANDOM_ROOT_PASSWORD: 'yes'
     volumes:
     - cypht-db:/var/lib/mysql
@@ -60,7 +60,7 @@ services:
     image: redis:7-alpine
     restart: unless-stopped
     environment:
-      REDIS_PASSWORD: g4cCAuwbOdZLMJAvDBiuujyqjNAJcKmp
+      REDIS_PASSWORD: 3PH2M4WjyhyK9iIXo2GO6yUVERbjrqPG
     command:
     - sh
     - -c
@@ -99,7 +99,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.13.0"
-  update_at: "2026-12-30"
+  update_at: "2026-12-31"
   website: https://cypht.org/
   repo: https://github.com/cypht-org/cypht
   docs: https://cypht.org/install.html

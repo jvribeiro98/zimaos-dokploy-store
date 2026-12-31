@@ -1,0 +1,114 @@
+name: misskey
+services:
+  misskey:
+    image: misskey/misskey:2026.12.0
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+    volumes:
+    - /DATA/AppData/$AppID/default.yml:/misskey/.config/default.yml:ro
+    - misskey-files:/misskey/files
+    depends_on:
+      misskey-init:
+        condition: service_completed_successfully
+      misskey-postgres:
+        condition: service_healthy
+      misskey-redis:
+        condition: service_healthy
+    expose:
+    - '3000'
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 15s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  misskey-init:
+    image: busybox:1.37
+    volumes:
+    - misskey-files:/misskey/files
+    entrypoint:
+    - /bin/sh
+    - -c
+    - chown -R 991:991 /misskey/files
+    restart: unless-stopped
+  misskey-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: misskey
+      POSTGRES_USER: misskey
+      POSTGRES_PASSWORD: DG38WVAvg9rbIZX5aLQ5
+    shm_size: 256mb
+    volumes:
+    - misskey-postgres-data:/var/lib/postgresql/data
+    expose:
+    - '5432'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U misskey -d misskey
+      interval: 5s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
+  misskey-redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+    - redis-server
+    - --appendonly
+    - 'yes'
+    volumes:
+    - misskey-redis-data:/data
+    expose:
+    - '6379'
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+volumes:
+  misskey-files: null
+  misskey-postgres-data: null
+  misskey-redis-data: null
+x-casaos:
+  id: com.dokploy.misskey
+  main: misskey
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/misskey/icon.svg
+  title:
+    en_US: Misskey
+  tagline:
+    en_US: Decentralized microblogging server (ActivityPub/fediverse) with PostgreSQL and Redis
+  description:
+    en_US: Decentralized microblogging server (ActivityPub/fediverse) with PostgreSQL and Redis.
+  author: Dokploy Community
+  developer: Misskey
+  category: Social
+  architectures:
+  - amd64
+  - arm64
+  version: "2026.12.0"
+  update_at: "2026-12-31"
+  website: https://misskey-hub.net
+  repo: https://github.com/misskey-dev/misskey
+  docs: https://misskey-hub.net/en/docs/for-admin/
+  tips:
+    before_install:
+      en_US: Imported from Dokploy. Default config files were extracted to the app's files/ folder (default.yml). Review environment
+        variables before starting.

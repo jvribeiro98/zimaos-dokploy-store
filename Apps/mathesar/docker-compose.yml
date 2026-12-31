@@ -1,0 +1,111 @@
+name: mathesar
+services:
+  mathesar:
+    image: mathesar/mathesar:0.12.0
+    restart: unless-stopped
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.production
+      SECRET_KEY: zlZ7No/f5U78iHZioceleHCgQi1IdJZmIgkGo+acNQUQE7Nu3+6w3ZAkGRgpv7J/
+      ALLOWED_HOSTS: localhost
+      DOMAIN_NAME: https://localhost
+      POSTGRES_DB: mathesar_django
+      POSTGRES_USER: mathesar
+      POSTGRES_PASSWORD: SwVl54ykJJ9FZLt55pSK
+      POSTGRES_HOST: mathesar-postgres
+      POSTGRES_PORT: '5432'
+      WEB_CONCURRENCY: '2'
+    volumes:
+    - mathesar-media:/code/.media
+    - mathesar-secrets:/code/.secrets
+    depends_on:
+      mathesar-postgres:
+        condition: service_healthy
+    expose:
+    - '8000'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - "python3 - <<'PYEOF'\nimport urllib.request, urllib.error, sys\nreq = urllib.request.Request('http://127.0.0.1:8000/',\
+        \ headers={'Host': '${main_domain}'})\ntry:\n    urllib.request.urlopen(req, timeout=3)\nexcept urllib.error.HTTPError\
+        \ as e:\n    sys.exit(0 if e.code < 500 else 1)\nexcept Exception:\n    sys.exit(1)\nPYEOF\n"
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 40s
+  mathesar-proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+    - mathesar
+    expose:
+    - '8080'
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "cat > /etc/caddy/Caddyfile <<'EOF'\n:8080 {\n    reverse_proxy mathesar:8000 {\n        header_up X-Forwarded-Proto\
+      \ https\n        header_up X-Forwarded-Host {host}\n        header_up X-Forwarded-Port 443\n    }\n}\nEOF\nexec caddy\
+      \ run --config /etc/caddy/Caddyfile --adapter caddyfile\n"
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:2019/config/
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+  mathesar-postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mathesar_django
+      POSTGRES_USER: mathesar
+      POSTGRES_PASSWORD: SwVl54ykJJ9FZLt55pSK
+    volumes:
+    - mathesar-postgres-data:/var/lib/postgresql/data
+    expose:
+    - '5432'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U mathesar -d mathesar_django
+      interval: 5s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
+volumes:
+  mathesar-media: null
+  mathesar-secrets: null
+  mathesar-postgres-data: null
+x-casaos:
+  id: com.dokploy.mathesar
+  main: mathesar-proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/mathesar/icon.png
+  title:
+    en_US: Mathesar
+  tagline:
+    en_US: Spreadsheet-like web interface for PostgreSQL databases to view, edit and collaborate o...
+  description:
+    en_US: Spreadsheet-like web interface for PostgreSQL databases to view, edit and collaborate on data.
+  author: Dokploy Community
+  developer: Mathesar
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "0.12.0"
+  update_at: "2026-12-31"
+  website: https://mathesar.org
+  repo: https://github.com/mathesar-foundation/mathesar
+  docs: https://docs.mathesar.org

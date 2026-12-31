@@ -1,0 +1,54 @@
+name: mashina
+services:
+  mashina:
+    image: ghcr.io/kosavan/mashina:1.22.1
+    restart: unless-stopped
+    init: true
+    expose:
+    - '8000'
+    environment:
+      MASHINA_ORIGIN: http://localhost
+      MASHINA_SECURE_COOKIES: '0'
+    volumes:
+    - mashina-data:/app/data
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    read_only: true
+    tmpfs:
+    - /tmp:size=128m,mode=1777
+    mem_limit: 512m
+    cpus: 1.0
+    stop_grace_period: 30s
+    ports:
+    - target: 8000
+      published: "8000"
+      protocol: tcp
+volumes:
+  mashina-data: null
+x-casaos:
+  id: com.dokploy.mashina
+  main: mashina
+  index: /
+  port_map: "8000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/mashina/icon.svg
+  title:
+    en_US: MASHINA
+  tagline:
+    en_US: A self-hosted vehicle logbook for fuel, service reminders, receipts and running costs
+  description:
+    en_US: A self-hosted vehicle logbook for fuel, service reminders, receipts and running costs. Drivers can record expenses
+      offline and sync them later.
+  author: Dokploy Community
+  developer: MASHINA
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "1.22.1"
+  update_at: "2026-12-31"
+  website: https://kosavan.github.io/mashina/
+  repo: https://github.com/kosavan/mashina
+  docs: https://github.com/kosavan/mashina/blob/v1.22.1/docs/container-image.md

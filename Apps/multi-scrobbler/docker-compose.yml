@@ -1,0 +1,44 @@
+name: multi-scrobbler
+services:
+  multi-scrobbler:
+    image: foxxmd/multi-scrobbler:0.21.7
+    restart: unless-stopped
+    environment:
+    - TZ=UTC
+    - BASE_URL=http://localhost
+    - ADMIN_SETUP_PW=MTdhuI5iDM8YU12OFllLd7XJsZbl77fK
+    expose:
+    - '9078'
+    volumes:
+    - multi-scrobbler-config:/config
+    ports:
+    - target: 9078
+      published: "9078"
+      protocol: tcp
+volumes:
+  multi-scrobbler-config: null
+x-casaos:
+  id: com.dokploy.multi-scrobbler
+  main: multi-scrobbler
+  index: /
+  port_map: "9078"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/multi-scrobbler/icon.png
+  title:
+    en_US: multi-scrobbler
+  tagline:
+    en_US: Monitor music listening from many sources and scrobble plays to Last
+  description:
+    en_US: Monitor music listening from many sources and scrobble plays to Last.fm, ListenBrainz, and other clients through
+      a mobile-friendly web dashboard.
+  author: Dokploy Community
+  developer: multi-scrobbler
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "0.21.7"
+  update_at: "2026-12-31"
+  website: https://docs.multi-scrobbler.app
+  repo: https://github.com/FoxxMD/multi-scrobbler
+  docs: https://docs.multi-scrobbler.app/installation

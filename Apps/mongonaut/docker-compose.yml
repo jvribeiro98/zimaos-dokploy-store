@@ -1,0 +1,77 @@
+name: mongonaut
+services:
+  mongodb:
+    image: mongo:7.0.50
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongonaut
+      MONGO_INITDB_ROOT_PASSWORD: k0q9Gabmc97WuiJ687GqY8bE1lnGfGcv
+    volumes:
+    - mongodb_data:/data/db
+    healthcheck:
+      test:
+      - CMD
+      - mongosh
+      - --quiet
+      - --eval
+      - db.adminCommand('ping')
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+  mongonaut:
+    image: ghcr.io/withzu/mongonaut:1.4.0
+    restart: unless-stopped
+    environment:
+      MONGO_CONNECTION_URL: mongodb://mongonaut:k0q9Gabmc97WuiJ687GqY8bE1lnGfGcv@mongodb:27017/?authSource=admin
+      MONGONAUT_EXTERNAL_URL: http://localhost
+      MONGONAUT_TRUSTED_PROXY_HOPS: '1'
+      MONGONAUT_READONLY: 'false'
+      MONGONAUT_AUTH_MODE: ACCOUNT
+      MONGONAUT_AUTH_SECRET: WncjcgpDNianDSGoGZkSuIsSqMIqBvdlaQ7A8Qq7qCXRW91DImp448uJHZ1p9vYw
+      MONGONAUT_SESSION_TTL: '86400'
+      MONGONAUT_AUTH_PASSWORD: Iwlzom0n1XsA6JqwFO6MKHuI
+      MONGONAUT_OIDC_ISSUER: ''
+      MONGONAUT_OIDC_CLIENT_ID: ''
+      MONGONAUT_OIDC_CLIENT_SECRET: ''
+      MONGONAUT_OIDC_SCOPES: openid profile email
+      MONGONAUT_OIDC_REDIRECT_URL: ''
+      MONGONAUT_OIDC_ALLOWED_EMAILS: ''
+      MONGONAUT_OIDC_GROUP_CLAIM: groups
+      MONGONAUT_OIDC_ADMIN_GROUPS: ''
+      MONGONAUT_OIDC_GROUP_GRANTS: ''
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    ports:
+    - target: 8081
+      published: "8081"
+      protocol: tcp
+volumes:
+  mongodb_data:
+    driver: local
+x-casaos:
+  id: com.dokploy.mongonaut
+  main: mongonaut
+  index: /
+  port_map: "8081"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/mongonaut/icon.svg
+  title:
+    en_US: Mongonaut
+  tagline:
+    en_US: Mongonaut is an open-source web interface for managing MongoDB databases
+  description:
+    en_US: Mongonaut is an open-source web interface for managing MongoDB databases. Self-host it on your own server with
+      Dokploy, which deploys Mongonaut and MongoDB as a Docker Compose stack in a few clicks.
+  author: Dokploy Community
+  developer: Mongonaut
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "1.4.0"
+  update_at: "2026-12-31"
+  website: https://mongonaut.org
+  repo: https://github.com/withzu/mongonaut
+  docs: https://mongonaut.org/installation

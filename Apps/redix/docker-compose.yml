@@ -1,0 +1,65 @@
+name: redix
+services:
+  redix:
+    build:
+      context: https://github.com/redixhq/redix.git#v1.0.1
+    pull_policy: build
+    restart: unless-stopped
+    expose:
+    - '6380'
+    environment:
+      REDISCLI_AUTH: ${REDIX_PASSWORD:?Set REDIX_PASSWORD}
+    command:
+    - --port
+    - '6380'
+    - --bind
+    - 0.0.0.0
+    - --dir
+    - /data
+    - --shards
+    - '4'
+    - --journal
+    - /data/data.rrj
+    - --requirepass
+    - ${REDIX_PASSWORD:?Set REDIX_PASSWORD}
+    volumes:
+    - redix-data:/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - redis-cli -h 127.0.0.1 -p 6380 PING | grep -qx PONG
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    ports:
+    - target: 6380
+      published: "6380"
+      protocol: tcp
+volumes:
+  redix-data: {}
+x-casaos:
+  id: com.dokploy.redix
+  main: redix
+  index: /
+  port_map: "6380"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/redix/icon.svg
+  title:
+    en_US: Redix
+  tagline:
+    en_US: A Redis-compatible in-memory database written in Rust with shard-per-core execution, pe...
+  description:
+    en_US: A Redis-compatible in-memory database written in Rust with shard-per-core execution, persistent journaling and
+      support for Redis clients.
+  author: Dokploy Community
+  developer: Redix
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "1.0.1"
+  update_at: "2026-12-31"
+  website: https://redixdb.com
+  repo: https://github.com/redixhq/redix
+  docs: https://github.com/redixhq/redix/blob/main/docs/start/01-getting-started.md

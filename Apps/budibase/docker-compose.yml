@@ -7,18 +7,18 @@ services:
       SELF_HOSTED: '1'
       LOG_LEVEL: info
       PORT: '4002'
-      INTERNAL_API_KEY: H80ydS3CiPGDAxCFNA14u2aVwXGUIYL0
-      API_ENCRYPTION_KEY: 17DBLhxrVJhVeSHqGt9CCtwcdLDdmG4I
-      JWT_SECRET: QKgNQHlaium2f8RM5GM9LM2TovQ2cT34
-      MINIO_ACCESS_KEY: 9Kz3GemfAQx0C3LJo1UjwyGEqjgd2ySq
-      MINIO_SECRET_KEY: 3ew1nkKhKTucLL44seXA53TmcMeWcKZI
+      INTERNAL_API_KEY: snYCp9sJLeIGZQfHrMiZQyzPZHpDNUgV
+      API_ENCRYPTION_KEY: ROVCmUAAsAErdqRsKnKUycuU0AtWXTE7
+      JWT_SECRET: wpRWZzZfzKqIs7iqBvSy293ljfxdd3rE
+      MINIO_ACCESS_KEY: HcKO0q5A8DfGYIXKBm4EAaffwbcA4hbJ
+      MINIO_SECRET_KEY: w0WS0QwztxqVXsV9peIiZJqG2A9vD869
       MINIO_URL: http://minio:9000
       REDIS_URL: redis:6379
-      REDIS_PASSWORD: 1Jq9OhMVsDwvF9uYDw0riE9ss6SbZyXQ
+      REDIS_PASSWORD: G9kcPI0yTpXbl4Z5widUdceDeTDEXlwr
       WORKER_URL: http://worker:4003
       COUCH_DB_USERNAME: budibase
-      COUCH_DB_PASSWORD: QkxY89WbmCiGV8qu5O54LTlgdjYHxu0U
-      COUCH_DB_URL: http://budibase:QkxY89WbmCiGV8qu5O54LTlgdjYHxu0U@couchdb:5984
+      COUCH_DB_PASSWORD: lQV0oZNYQVnIqvvGT2me34ml9A8TqJED
+      COUCH_DB_URL: http://budibase:lQV0oZNYQVnIqvvGT2me34ml9A8TqJED@couchdb:5984
       BUDIBASE_ENVIRONMENT: ${BUDIBASE_ENVIRONMENT:-PRODUCTION}
       ENABLE_ANALYTICS: ${ENABLE_ANALYTICS:-true}
       BB_ADMIN_USER_EMAIL: ''
@@ -47,18 +47,18 @@ services:
       LOG_LEVEL: info
       PORT: '4003'
       CLUSTER_PORT: '10000'
-      INTERNAL_API_KEY: H80ydS3CiPGDAxCFNA14u2aVwXGUIYL0
-      API_ENCRYPTION_KEY: 17DBLhxrVJhVeSHqGt9CCtwcdLDdmG4I
-      JWT_SECRET: QKgNQHlaium2f8RM5GM9LM2TovQ2cT34
-      MINIO_ACCESS_KEY: 9Kz3GemfAQx0C3LJo1UjwyGEqjgd2ySq
-      MINIO_SECRET_KEY: 3ew1nkKhKTucLL44seXA53TmcMeWcKZI
+      INTERNAL_API_KEY: snYCp9sJLeIGZQfHrMiZQyzPZHpDNUgV
+      API_ENCRYPTION_KEY: ROVCmUAAsAErdqRsKnKUycuU0AtWXTE7
+      JWT_SECRET: wpRWZzZfzKqIs7iqBvSy293ljfxdd3rE
+      MINIO_ACCESS_KEY: HcKO0q5A8DfGYIXKBm4EAaffwbcA4hbJ
+      MINIO_SECRET_KEY: w0WS0QwztxqVXsV9peIiZJqG2A9vD869
       APPS_URL: http://apps:4002
       MINIO_URL: http://minio:9000
       REDIS_URL: redis:6379
-      REDIS_PASSWORD: 1Jq9OhMVsDwvF9uYDw0riE9ss6SbZyXQ
+      REDIS_PASSWORD: G9kcPI0yTpXbl4Z5widUdceDeTDEXlwr
       COUCH_DB_USERNAME: budibase
-      COUCH_DB_PASSWORD: QkxY89WbmCiGV8qu5O54LTlgdjYHxu0U
-      COUCH_DB_URL: http://budibase:QkxY89WbmCiGV8qu5O54LTlgdjYHxu0U@couchdb:5984
+      COUCH_DB_PASSWORD: lQV0oZNYQVnIqvvGT2me34ml9A8TqJED
+      COUCH_DB_URL: http://budibase:lQV0oZNYQVnIqvvGT2me34ml9A8TqJED@couchdb:5984
       BUDIBASE_ENVIRONMENT: ${BUDIBASE_ENVIRONMENT:-PRODUCTION}
       ENABLE_ANALYTICS: ${ENABLE_ANALYTICS:-true}
     depends_on:
@@ -83,8 +83,8 @@ services:
     volumes:
     - minio_data:/data
     environment:
-      MINIO_ROOT_USER: 9Kz3GemfAQx0C3LJo1UjwyGEqjgd2ySq
-      MINIO_ROOT_PASSWORD: 3ew1nkKhKTucLL44seXA53TmcMeWcKZI
+      MINIO_ROOT_USER: HcKO0q5A8DfGYIXKBm4EAaffwbcA4hbJ
+      MINIO_ROOT_PASSWORD: w0WS0QwztxqVXsV9peIiZJqG2A9vD869
       MINIO_BROWSER: 'False'
     command: server /data --console-address ":9001"
     healthcheck:
@@ -136,7 +136,7 @@ services:
     restart: unless-stopped
     environment:
       COUCHDB_USER: budibase
-      COUCHDB_PASSWORD: QkxY89WbmCiGV8qu5O54LTlgdjYHxu0U
+      COUCHDB_PASSWORD: lQV0oZNYQVnIqvvGT2me34ml9A8TqJED
       TARGETBUILD: docker-compose
     healthcheck:
       test:
@@ -192,7 +192,7 @@ x-casaos:
   - amd64
   - arm64
   version: "3.23.47"
-  update_at: "2026-12-30"
+  update_at: "2026-12-31"
   website: https://budibase.com/
   repo: https://github.com/Budibase/budibase
   docs: https://docs.budibase.com/docs/

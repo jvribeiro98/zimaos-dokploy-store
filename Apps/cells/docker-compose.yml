@@ -1,0 +1,114 @@
+name: cells
+services:
+  cells:
+    image: pydio/cells:4.4.19
+    restart: unless-stopped
+    expose:
+    - 8080
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    environment:
+    - CELLS_BIND=0.0.0.0:8080
+    - CELLS_SITE_BIND=0.0.0.0:8080
+    - CELLS_EXTERNAL=https://localhost
+    - CELLS_SITE_EXTERNAL=https://localhost
+    - CELLS_NO_TLS=1
+    - CELLS_SITE_NO_TLS=1
+    - CELLS_WORKING_DIR=/var/cells
+    - MYSQL_PASSWORD=HvuUXfEhhWtNzVPG9TThVpMFawNEHimE
+    - ADMIN_PASSWORD=MTsAA1JRx4EfcQPIk4rji0NfT3iHNdsS
+    entrypoint:
+    - /bin/sh
+    - -c
+    - 'if ! cells admin config check > /dev/null 2>&1; then
+
+      cat <<EOF > /tmp/install-conf.yml
+
+      dbconnectiontype: tcp
+
+      dbtcphostname: mariadb
+
+      dbtcpport: "3306"
+
+      dbtcpname: cells
+
+      dbtcpuser: pydio
+
+      dbtcppassword: "$${MYSQL_PASSWORD}"
+
+      dbusedefaults: true
+
+      frontendlogin: admin
+
+      frontendpassword: "$${ADMIN_PASSWORD}"
+
+      frontendapplicationtitle: "Pydio Cells"
+
+      frontenddefaultlanguage: en-us
+
+      EOF
+
+      export CELLS_INSTALL_YAML=/tmp/install-conf.yml
+
+      fi
+
+      exec docker-entrypoint.sh cells start
+
+      '
+    volumes:
+    - cells-data:/var/cells
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+  mariadb:
+    image: mariadb:11.4
+    restart: unless-stopped
+    command:
+    - --character-set-server=utf8mb4
+    - --collation-server=utf8mb4_unicode_ci
+    environment:
+    - MYSQL_ROOT_PASSWORD=2l6lfMP5eC2jS8cKWBnEHhp9q7EhlJ0b
+    - MYSQL_DATABASE=cells
+    - MYSQL_USER=pydio
+    - MYSQL_PASSWORD=HvuUXfEhhWtNzVPG9TThVpMFawNEHimE
+    volumes:
+    - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test:
+      - CMD
+      - healthcheck.sh
+      - --connect
+      - --innodb_initialized
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+volumes:
+  cells-data: null
+  mariadb-data: null
+x-casaos:
+  id: com.dokploy.cells
+  main: cells
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/cells/icon.png
+  title:
+    en_US: Pydio Cells
+  tagline:
+    en_US: Self-hosted document sharing and content collaboration platform built in Go with a mode...
+  description:
+    en_US: Self-hosted document sharing and content collaboration platform built in Go with a modern web interface.
+  author: Dokploy Community
+  developer: Pydio Cells
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "4.4.19"
+  update_at: "2026-12-31"
+  website: https://pydio.com
+  repo: https://github.com/pydio/cells
+  docs: https://pydio.com/en/docs/cells/v4

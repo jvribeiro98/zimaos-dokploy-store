@@ -1,0 +1,50 @@
+name: utilvo-pdf-to-markdown
+services:
+  utilvo-pdf-to-markdown:
+    image: ghcr.io/utilvo/pdf-to-markdown-server:1.0.0
+    restart: unless-stopped
+    expose:
+    - 8080
+    environment:
+    - PORT=8080
+    - MAX_FILE_SIZE_MB=${MAX_FILE_SIZE_MB:-50}
+    - API_KEY=${API_KEY:-}
+    - CORS_ORIGIN=${CORS_ORIGIN:-*}
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -qO-
+      - http://127.0.0.1:8080/healthz
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.utilvo-pdf-to-markdown
+  main: utilvo-pdf-to-markdown
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/utilvo-pdf-to-markdown/icon.svg
+  title:
+    en_US: Utilvo PDF-to-Markdown Server
+  tagline:
+    en_US: MIT-licensed, CPU-only, RAM-only PDF-to-Markdown and heading-aware RAG chunking microse...
+  description:
+    en_US: MIT-licensed, CPU-only, RAM-only PDF-to-Markdown and heading-aware RAG chunking microservice (Web UI + REST API
+      + OpenAPI 3.1) for Ollama, Open WebUI, and n8n pipelines.
+  author: Dokploy Community
+  developer: Utilvo PDF-to-Markdown Server
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "1.0.0"
+  update_at: "2026-12-31"
+  website: https://utilvo.com/pdf-tools/pdf-to-markdown
+  repo: https://github.com/utilvo/pdf-to-markdown-server
+  docs: https://utilvo.com/ocr-tools
