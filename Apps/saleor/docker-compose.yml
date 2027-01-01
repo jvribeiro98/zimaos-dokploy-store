@@ -1,0 +1,137 @@
+name: saleor
+services:
+  db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+    - POSTGRES_USER=saleor
+    - POSTGRES_PASSWORD=F11tITS2I9F6mqLYVL5k3ZNM
+    expose:
+    - '5432'
+    volumes:
+    - saleor-db:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U saleor -d saleor
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 5s
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    expose:
+    - '6379'
+    volumes:
+    - saleor-cache:/data
+    healthcheck:
+      test:
+      - CMD
+      - redis-cli
+      - ping
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+  saleor:
+    image: ghcr.io/saleor/saleor:3.23.56
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    environment:
+    - DATABASE_URL=postgres://saleor:F11tITS2I9F6mqLYVL5k3ZNM@db:5432/saleor
+    - CACHE_URL=redis://cache:6379/0
+    - SECRET_KEY=EO6ZKqbRCzCgEjuedJfblDLX0UWWgoBoCmEldI54m09ysTQxTv
+    - ALLOWED_HOSTS=localhost,127.0.0.1,.localhost,localhost
+    - DASHBOARD_URL=http://localhost/
+    - DEFAULT_FROM_EMAIL=noreply@example.com
+    - DJANGO_SUPERUSER_EMAIL=admin@example.com
+    - DJANGO_SUPERUSER_PASSWORD=AvwLBsi5adiO3KfYVYr2bjx5
+    entrypoint:
+    - /bin/sh
+    - -c
+    - "python3 manage.py migrate --noinput &&\npython3 -c '\nimport os, django\nos.environ.setdefault(\"DJANGO_SETTINGS_MODULE\"\
+      , \"saleor.settings\")\ndjango.setup()\nfrom saleor.account.models import User\nemail = os.environ[\"DJANGO_SUPERUSER_EMAIL\"\
+      ]\nif not User.objects.filter(email=email).exists():\n    user = User.objects.create(email=email, is_staff=True, is_superuser=True,\
+      \ is_active=True)\n    user.set_password(os.environ[\"DJANGO_SUPERUSER_PASSWORD\"])\n    user.save()\n' &&\nexec uvicorn\
+      \ saleor.asgi:application --host=0.0.0.0 --port=8000 --workers=2 --lifespan=auto --ws=none --no-server-header --no-access-log\
+      \ --timeout-keep-alive=35 --timeout-graceful-shutdown=30 --limit-max-requests=10000\n"
+    expose:
+    - '8000'
+    volumes:
+    - saleor-media:/app/media
+    - /DATA/AppData/$AppID/usr/local/bin/healthcheck.py:/usr/local/bin/healthcheck.py:ro
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - /usr/local/bin/healthcheck.py
+      interval: 10s
+      timeout: 5s
+      retries: 45
+      start_period: 30s
+  dashboard:
+    image: ghcr.io/saleor/saleor-dashboard:3.23
+    restart: unless-stopped
+    depends_on:
+      saleor:
+        condition: service_healthy
+    environment:
+    - API_URL=/graphql/
+    expose:
+    - '80'
+  saleor-proxy:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      dashboard:
+        condition: service_started
+      saleor:
+        condition: service_healthy
+    expose:
+    - '80'
+    tmpfs:
+    - /var/cache/nginx
+    volumes:
+    - /DATA/AppData/$AppID/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  saleor-db: null
+  saleor-cache: null
+  saleor-media: null
+x-casaos:
+  id: com.dokploy.saleor
+  main: saleor-proxy
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/saleor/icon.svg
+  title:
+    en_US: Saleor
+  tagline:
+    en_US: Saleor is an open-source GraphQL commerce platform with a storefront API and React dash...
+  description:
+    en_US: Saleor is an open-source GraphQL commerce platform with a storefront API and React dashboard, backed by PostgreSQL
+      and Redis.
+  author: Dokploy Community
+  developer: Saleor
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  version: "3.23.56"
+  update_at: "2027-01-01"
+  website: https://saleor.io
+  repo: https://github.com/saleor/saleor
+  docs: https://docs.saleor.io/
+  tips:
+    before_install:
+      en_US: Imported from Dokploy. Default config files were extracted to the app's files/ folder (usr/local/bin/healthcheck.py,
+        ./default.conf). Review environment variables before starting.

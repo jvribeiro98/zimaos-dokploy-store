@@ -1,0 +1,82 @@
+name: dory
+services:
+  dory:
+    image: dorylab/dory:v0.43.1
+    restart: unless-stopped
+    init: true
+    expose:
+    - '3000'
+    environment:
+      DORY_RUNTIME: docker
+      NEXT_PUBLIC_DORY_RUNTIME: docker
+      NEXT_PUBLIC_REQUIRE_EMAIL_VERIFICATION: 'false'
+      DB_TYPE: postgres
+      DATABASE_URL: postgresql://dory:fd4f6aa524892a269b28ce209c84eb5aef5d3bfc518eacf4e64b6e150b8bbb4e419d01722d691d73f39cb5b93a02022a@postgres:5432/dory
+      BETTER_AUTH_URL: http://localhost
+      TRUSTED_ORIGINS: http://localhost
+      BETTER_AUTH_SECRET: 06aaf84c5381f766b48e81083ac889be6126db5b3024c515402e2d7af2ac7c1c0398bfdfa85c4f94d99c9d5b97e032ab6a0b585254d9ad8f9a739cf7816de4b6
+      DS_SECRET_KEY: dYrNlkFurXk4Bianmav0HNKhYNItAHNFwmD3eHTRHjc=
+      DORY_LOCAL_FILES_STORAGE_DIR: /app/localdata/local-files
+    volumes:
+    - dory-localdata:/app/localdata
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+      - CMD
+      - node
+      - -e
+      - 'fetch(''http://127.0.0.1:3000/healthz'').then(r => process.exit(r.ok ? 0 : 1))'
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dory
+      POSTGRES_USER: dory
+      POSTGRES_PASSWORD: fd4f6aa524892a269b28ce209c84eb5aef5d3bfc518eacf4e64b6e150b8bbb4e419d01722d691d73f39cb5b93a02022a
+    volumes:
+    - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U dory -d dory
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  dory-localdata: null
+  postgres-data: null
+x-casaos:
+  id: com.dokploy.dory
+  main: dory
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/dory/icon.png
+  title:
+    en_US: Dory
+  tagline:
+    en_US: Dory is an open-source SQL client and data analysis workspace
+  description:
+    en_US: Dory is an open-source SQL client and data analysis workspace. Explore schemas, run queries, and build charts across
+      PostgreSQL, MySQL, ClickHouse, SQLite, and more.
+  author: Dokploy Community
+  developer: Dory
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "0.43.1"
+  update_at: "2027-01-01"
+  website: https://getdory.dev
+  repo: https://github.com/dorylab/dory
+  docs: https://www.getdory.dev/docs/deploy/self-hosting

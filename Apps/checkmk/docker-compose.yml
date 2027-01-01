@@ -1,0 +1,80 @@
+name: checkmk
+services:
+  checkmk:
+    image: checkmk/check-mk-raw:2.4.0p42
+    restart: unless-stopped
+    environment:
+      CMK_SITE_ID: cmk
+      CMK_PASSWORD: QRx7WOyZjiXQanjaIFDm
+      TZ: UTC
+    volumes:
+    - checkmk-sites:/omd/sites
+    tmpfs:
+    - /opt/omd/sites/cmk/tmp:uid=1000,gid=1000
+    expose:
+    - '5000'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl -fsS -o /dev/null http://127.0.0.1:5000/cmk/check_mk/login.py || wget -q -O /dev/null http://127.0.0.1:5000/cmk/check_mk/login.py
+      interval: 15s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
+  checkmk-proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+    - checkmk
+    expose:
+    - '8080'
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "cat > /etc/caddy/Caddyfile <<'EOF'\n:8080 {\n    reverse_proxy checkmk:5000 {\n        header_up X-Forwarded-Proto\
+      \ https\n        header_up X-Forwarded-Host {host}\n        header_up X-Forwarded-Port 443\n        header_down Location\
+      \ \"^http://([^/]+)(.*)$$\" \"https://$$1$$2\"\n    }\n}\nEOF\nexec caddy run --config /etc/caddy/Caddyfile --adapter\
+      \ caddyfile\n"
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:2019/config/
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  checkmk-sites: null
+x-casaos:
+  id: com.dokploy.checkmk
+  main: checkmk-proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/checkmk/icon.svg
+  title:
+    en_US: Checkmk
+  tagline:
+    en_US: Checkmk Raw infrastructure monitoring (single container, site cmk)
+  description:
+    en_US: Checkmk Raw infrastructure monitoring (single container, site cmk).
+  author: Dokploy Community
+  developer: Checkmk
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "2.4.0p42"
+  update_at: "2027-01-01"
+  website: https://checkmk.com
+  repo: https://github.com/Checkmk/checkmk
+  docs: https://docs.checkmk.com

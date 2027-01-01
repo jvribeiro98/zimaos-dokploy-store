@@ -1,0 +1,112 @@
+name: openemr
+services:
+  openemr:
+    image: openemr/openemr:8.6.0
+    restart: unless-stopped
+    environment:
+      MYSQL_HOST: openemr-mariadb
+      MYSQL_PORT: '3306'
+      MYSQL_DATABASE: openemr
+      MYSQL_USER: openemr
+      MYSQL_PASS: W4HBwza7JYm94ZDbWVhN
+      MYSQL_ROOT_USER: root
+      MYSQL_ROOT_PASS: eoDMlXM8BwbDo5VILUsp
+      OE_USER: admin
+      OE_PASS: vYNAR152x8YC2KkyHOSF
+    volumes:
+    - openemr-sites:/var/www/localhost/htdocs/openemr/sites
+    depends_on:
+      openemr-mariadb:
+        condition: service_healthy
+    expose:
+    - '80'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - curl -s -o /dev/null http://127.0.0.1/ || wget -q -O /dev/null http://127.0.0.1/
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 120s
+  openemr-proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+    - openemr
+    expose:
+    - '8080'
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "cat > /etc/caddy/Caddyfile <<'EOF'\n:8080 {\n    reverse_proxy openemr:80 {\n        header_up X-Forwarded-Proto https\n\
+      \        header_up X-Forwarded-Host {host}\n        header_up X-Forwarded-Port 443\n    }\n}\nEOF\nexec caddy run --config\
+      \ /etc/caddy/Caddyfile --adapter caddyfile\n"
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:2019/config/
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+  openemr-mariadb:
+    image: mariadb:11.8
+    restart: unless-stopped
+    command:
+    - mariadbd
+    - --character-set-server=utf8mb4
+    environment:
+      MARIADB_ROOT_PASSWORD: eoDMlXM8BwbDo5VILUsp
+      MARIADB_DATABASE: openemr
+      MARIADB_USER: openemr
+      MARIADB_PASSWORD: W4HBwza7JYm94ZDbWVhN
+    volumes:
+    - openemr-mariadb-data:/var/lib/mysql
+    expose:
+    - '3306'
+    healthcheck:
+      test:
+      - CMD
+      - healthcheck.sh
+      - --connect
+      - --innodb_initialized
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 30s
+volumes:
+  openemr-sites: null
+  openemr-mariadb-data: null
+x-casaos:
+  id: com.dokploy.openemr
+  main: openemr-proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/openemr/icon.svg
+  title:
+    en_US: OpenEMR
+  tagline:
+    en_US: Electronic health record and practice-management system with MariaDB; first boot auto-i...
+  description:
+    en_US: Electronic health record and practice-management system with MariaDB; first boot auto-installs.
+  author: Dokploy Community
+  developer: OpenEMR
+  category: Home
+  architectures:
+  - amd64
+  - arm64
+  version: "8.6.0"
+  update_at: "2027-01-01"
+  website: https://www.open-emr.org
+  repo: https://github.com/openemr/openemr
+  docs: https://www.open-emr.org/wiki

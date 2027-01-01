@@ -1,0 +1,42 @@
+name: fusion
+services:
+  fusion:
+    image: ghcr.io/0x2e/fusion:1.3.2
+    restart: unless-stopped
+    expose:
+    - 8080
+    environment:
+      FUSION_PASSWORD: XV11q0z9YAUUlmfuz5D5wdZY
+      FUSION_DB_PATH: /data/fusion.db
+    volumes:
+    - fusion-data:/data
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  fusion-data: null
+x-casaos:
+  id: com.dokploy.fusion
+  main: fusion
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/fusion/icon.svg
+  title:
+    en_US: Fusion
+  tagline:
+    en_US: Fusion is a lightweight, self-hosted RSS reader with folders, starred items, full-text...
+  description:
+    en_US: Fusion is a lightweight, self-hosted RSS reader with folders, starred items, full-text search and Fever/Google
+      Reader API compatibility for mobile clients.
+  author: Dokploy Community
+  developer: Fusion
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "1.3.2"
+  update_at: "2027-01-01"
+  repo: https://github.com/0x2E/fusion
+  docs: https://github.com/0x2E/fusion#readme

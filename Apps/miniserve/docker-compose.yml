@@ -1,0 +1,44 @@
+name: miniserve
+services:
+  miniserve:
+    image: svenstaro/miniserve:0.35.0
+    restart: unless-stopped
+    expose:
+    - 8080
+    environment:
+      MINISERVE_PATH: /data
+      MINISERVE_AUTH: admin:xrgdBz8y1TjV25gs8bZ05ckmAITn8Fl9
+      MINISERVE_ALLOWED_UPLOAD_DIR: /
+      MINISERVE_MKDIR_ENABLED: 'true'
+    volumes:
+    - miniserve-data:/data
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  miniserve-data: null
+x-casaos:
+  id: com.dokploy.miniserve
+  main: miniserve
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/miniserve/icon.svg
+  title:
+    en_US: miniserve
+  tagline:
+    en_US: miniserve is a small, self-contained tool that serves files and directories over HTTP
+  description:
+    en_US: miniserve is a small, self-contained tool that serves files and directories over HTTP. Browse, search, upload and
+      download files from a clean web interface, protected by HTTP basic authentication.
+  author: Dokploy Community
+  developer: miniserve
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.35.0"
+  update_at: "2027-01-01"
+  repo: https://github.com/svenstaro/miniserve
+  docs: https://github.com/svenstaro/miniserve#readme

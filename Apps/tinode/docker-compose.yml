@@ -5,9 +5,9 @@ services:
     restart: unless-stopped
     environment:
       WAIT_FOR: tinode-postgres:5432
-      POSTGRES_DSN: postgresql://postgres:TmVPTwTupiU0ETaTjPtH@tinode-postgres:5432/tinode?sslmode=disable&connect_timeout=10
-      AUTH_TOKEN_KEY: ++xMuljzc6bgTmlQ8m6af2Uj43iqx/Oa9rx4eJ/K7oc=
-      UID_ENCRYPTION_KEY: DCPAGtoDVebyveNH5aPfpQ==
+      POSTGRES_DSN: postgresql://postgres:NmUgYIV7YWuS093NlCnR@tinode-postgres:5432/tinode?sslmode=disable&connect_timeout=10
+      AUTH_TOKEN_KEY: Lk8jijZtC+m+vfacXOcl4SvDcj694AaMgYM4Po/Ic0U=
+      UID_ENCRYPTION_KEY: LBRUEBJgAEzyBU/bOPBGBA==
       SAMPLE_DATA: ''
     volumes:
     - tinode-uploads:/opt/tinode/uploads
@@ -35,7 +35,7 @@ services:
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: TmVPTwTupiU0ETaTjPtH
+      POSTGRES_PASSWORD: NmUgYIV7YWuS093NlCnR
     volumes:
     - tinode-postgres-data:/var/lib/postgresql/data
     expose:
@@ -72,7 +72,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.25.3"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://tinode.co
   repo: https://github.com/tinode/chat
   docs: https://github.com/tinode/chat/blob/master/INSTALL.md

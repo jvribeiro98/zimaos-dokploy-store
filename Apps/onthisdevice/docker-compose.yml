@@ -1,0 +1,39 @@
+name: onthisdevice
+services:
+  onthisdevice:
+    image: ghcr.io/zhom/onthisdevice:2026.12.31
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+    - /tmp
+    expose:
+    - 8080
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.onthisdevice
+  main: onthisdevice
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/onthisdevice/icon.png
+  title:
+    en_US: OnThisDevice
+  tagline:
+    en_US: Over 1,200 PDF, image, video, audio, AI and calculator tools that run in the browser
+  description:
+    en_US: Over 1,200 PDF, image, video, audio, AI and calculator tools that run in the browser. The server only sends static
+      files and never receives a document.
+  author: Dokploy Community
+  developer: OnThisDevice
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "2026.12.31"
+  update_at: "2027-01-01"
+  website: https://onthisdevice.com/
+  repo: https://github.com/zhom/onthisdevice-docker
+  docs: https://github.com/zhom/onthisdevice-docker#readme

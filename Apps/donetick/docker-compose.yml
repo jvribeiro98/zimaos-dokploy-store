@@ -1,14 +1,14 @@
 name: donetick
 services:
   donetick:
-    image: donetick/donetick:v0.1.79
+    image: donetick/donetick:v0.1.91
     restart: unless-stopped
     expose:
     - '2021'
     environment:
     - DT_ENV=selfhosted
     - DT_SQLITE_PATH=/donetick-data/donetick.db
-    - DT_JWT_SECRET=HLuBJWoWAQNfEHMtKsCnDFhPDQoRoontaQS+1lv01fVu84PbtO7ewUbXkVdXWeiFiog1tmJVmyop5O8ZN5IGQg==
+    - DT_JWT_SECRET=FCttT7pWYTYkDbeASLtvwjGxDxKFJps5G0FcIgLP8qnV/3mmOIRCFxbEyPCTZnGLJ0AXfoySpR8QyGwaU0ERAQ==
     - DT_SERVER_PUBLIC_HOST=http://localhost
     - TZ=Africa/Cairo
     volumes:
@@ -40,8 +40,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "0.1.79"
-  update_at: "2026-12-31"
+  version: "0.1.91"
+  update_at: "2027-01-01"
   website: https://donetick.com
   repo: https://github.com/donetick/donetick
   docs: https://docs.donetick.com

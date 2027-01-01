@@ -1,0 +1,153 @@
+name: lemmy
+services:
+  lemmy:
+    image: dessalines/lemmy:0.19.21
+    restart: unless-stopped
+    environment:
+      RUST_LOG: warn
+    volumes:
+    - /DATA/AppData/$AppID/lemmy.hjson:/config/config.hjson:ro
+    depends_on:
+      lemmy-postgres:
+        condition: service_healthy
+      lemmy-pictrs:
+        condition: service_started
+    expose:
+    - '8536'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:8536/api/v3/site || curl -fsS -o /dev/null http://127.0.0.1:8536/api/v3/site
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+  lemmy-ui:
+    image: dessalines/lemmy-ui:0.19.21
+    restart: unless-stopped
+    environment:
+      LEMMY_UI_LEMMY_INTERNAL_HOST: lemmy:8536
+      LEMMY_UI_LEMMY_EXTERNAL_HOST: localhost
+      LEMMY_UI_HTTPS: 'true'
+    depends_on:
+    - lemmy
+    expose:
+    - '1234'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - wget -q -O /dev/null http://127.0.0.1:1234/ || curl -fsS -o /dev/null http://127.0.0.1:1234/
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+  lemmy-pictrs:
+    image: asonix/pictrs:0.5.25
+    restart: unless-stopped
+    user: 991:991
+    environment:
+      PICTRS__SERVER__API_KEY: 5DrztMrFcl7jyPteCC4Yipkw2X5bS8Dt
+    volumes:
+    - lemmy-pictrs-data:/mnt
+    depends_on:
+      lemmy-pictrs-init:
+        condition: service_completed_successfully
+    expose:
+    - '8080'
+  lemmy-pictrs-init:
+    image: busybox:1.37
+    volumes:
+    - lemmy-pictrs-data:/mnt
+    entrypoint:
+    - /bin/sh
+    - -c
+    - chown -R 991:991 /mnt
+    restart: unless-stopped
+  lemmy-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: lemmy
+      POSTGRES_USER: lemmy
+      POSTGRES_PASSWORD: q5PtO04Y0ZUZkAlR6b4P
+    shm_size: 256mb
+    volumes:
+    - lemmy-postgres-data:/var/lib/postgresql/data
+    expose:
+    - '5432'
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U lemmy -d lemmy
+      interval: 5s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
+  lemmy-proxy:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+    - lemmy
+    - lemmy-ui
+    expose:
+    - '8080'
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "cat > /etc/nginx/conf.d/default.conf <<'EOF'\nserver {\n    listen 8080;\n    client_max_body_size 64m;\n    resolver\
+      \ 127.0.0.11 valid=10s;\n    location ~ ^/(api|pictrs|feeds|nodeinfo|\\.well-known)(/|$$) {\n        proxy_pass http://lemmy:8536;\n\
+      \        proxy_set_header Host $$host;\n        proxy_set_header X-Real-IP $$remote_addr;\n        proxy_set_header\
+      \ X-Forwarded-For $$proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto https;\n        proxy_set_header\
+      \ X-Forwarded-Host $$host;\n        proxy_set_header X-Forwarded-Port 443;\n    }\n    location = /version {\n     \
+      \   proxy_pass http://lemmy:8536;\n        proxy_set_header Host $$host;\n        proxy_set_header X-Forwarded-Proto\
+      \ https;\n    }\n    location = /sitemap.xml {\n        proxy_pass http://lemmy:8536;\n        proxy_set_header Host\
+      \ $$host;\n        proxy_set_header X-Forwarded-Proto https;\n    }\n    location / {\n        set $$upstream lemmy-ui:1234;\n\
+      \        if ($$http_accept ~* \"application/(activity|ld)\\+json\") { set $$upstream lemmy:8536; }\n        if ($$request_method\
+      \ !~ ^(GET|HEAD)$$) { set $$upstream lemmy:8536; }\n        proxy_pass http://$$upstream;\n        proxy_set_header\
+      \ Host $$host;\n        proxy_set_header X-Real-IP $$remote_addr;\n        proxy_set_header X-Forwarded-For $$proxy_add_x_forwarded_for;\n\
+      \        proxy_set_header X-Forwarded-Proto https;\n        proxy_set_header X-Forwarded-Host $$host;\n        proxy_set_header\
+      \ X-Forwarded-Port 443;\n    }\n}\nEOF\nexec nginx -g 'daemon off;'\n"
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - 'wget -q -O /dev/null --header="Host: ${main_domain}" http://127.0.0.1:8080/'
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  lemmy-pictrs-data: null
+  lemmy-postgres-data: null
+x-casaos:
+  id: com.dokploy.lemmy
+  main: lemmy-proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/lemmy/icon.svg
+  title:
+    en_US: Lemmy
+  tagline:
+    en_US: Federated link aggregator and forum for the Fediverse, with the web UI, pict-rs image h...
+  description:
+    en_US: Federated link aggregator and forum for the Fediverse, with the web UI, pict-rs image hosting and PostgreSQL.
+  author: Dokploy Community
+  developer: Lemmy
+  category: Social
+  architectures:
+  - amd64
+  - arm64
+  version: "0.19.21"
+  update_at: "2027-01-01"
+  website: https://join-lemmy.org
+  repo: https://github.com/LemmyNet/lemmy
+  docs: https://join-lemmy.org/docs
+  tips:
+    before_install:
+      en_US: Imported from Dokploy. Default config files were extracted to the app's files/ folder (lemmy.hjson). Review environment
+        variables before starting.

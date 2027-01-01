@@ -7,9 +7,9 @@ services:
     environment:
       DOMAIN: localhost
       VIRTUAL_HOST: localhost
-      DB_DSN: postgres://corteza:dHK0wl5JqOPU6lxZPSgg@corteza-postgres:5432/corteza?sslmode=disable
+      DB_DSN: postgres://corteza:bYIrsaMH9oDLDr7yPmm3@corteza-postgres:5432/corteza?sslmode=disable
       HTTP_WEBAPP_ENABLED: 'true'
-      AUTH_JWT_SECRET: 8c7LvCKc8BsVO5GmxE7cwjtVQZS/dD4XtLEKT4ec5I+MOl+tzySomVOAtik6+EhA
+      AUTH_JWT_SECRET: hfAL1RxvMff5msm6tRarFYLaFKFf05Pd3plgCVnQnRaDLbOi1ByahBk05SR34gSK
       AUTH_BASE_URL: https://localhost/auth
     volumes:
     - corteza-data:/data
@@ -36,7 +36,7 @@ services:
     environment:
       POSTGRES_DB: corteza
       POSTGRES_USER: corteza
-      POSTGRES_PASSWORD: dHK0wl5JqOPU6lxZPSgg
+      POSTGRES_PASSWORD: bYIrsaMH9oDLDr7yPmm3
     volumes:
     - corteza-postgres-data:/var/lib/postgresql/data
     expose:
@@ -72,7 +72,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2026.9"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://cortezaproject.org
   repo: https://github.com/cortezaproject/corteza
   docs: https://docs.cortezaproject.org

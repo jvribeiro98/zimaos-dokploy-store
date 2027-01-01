@@ -10,8 +10,8 @@ services:
       DB_HOST: romm-db
       DB_NAME: romm
       DB_USER: romm-user
-      DB_PASSWD: LJObZy7HjUaLAWXiBlrG
-      ROMM_AUTH_SECRET_KEY: nFUpIuL+vJ+BLUQ77R36EoTFuaz4m15+lI88hnzL/q4=
+      DB_PASSWD: hpncI8tQylToTCLkgrYC
+      ROMM_AUTH_SECRET_KEY: A1kCcD7XDgRJcpCo3Dg1hvieKOAYrWWBGa3Jcbw3Evw=
       ROMM_BASE_URL: https://localhost
       ROMM_SESSION_SECURE_COOKIE: 'true'
       HASHEOUS_API_ENABLED: 'true'
@@ -40,10 +40,10 @@ services:
     image: mariadb:11.8
     restart: unless-stopped
     environment:
-      MARIADB_ROOT_PASSWORD: 26Mzl0CU1iywzG70fW7k
+      MARIADB_ROOT_PASSWORD: FgQrrNWLjFxWT2VFOcdb
       MARIADB_DATABASE: romm
       MARIADB_USER: romm-user
-      MARIADB_PASSWORD: LJObZy7HjUaLAWXiBlrG
+      MARIADB_PASSWORD: hpncI8tQylToTCLkgrYC
     volumes:
     - romm-db-data:/var/lib/mysql
     healthcheck:
@@ -83,7 +83,7 @@ x-casaos:
   - amd64
   - arm64
   version: "5.5.2"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://romm.app
   repo: https://github.com/rommapp/romm
   docs: https://docs.romm.app

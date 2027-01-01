@@ -1,7 +1,7 @@
 name: orbit-coollabs
 services:
   orbit:
-    image: ghcr.io/coollabsio/orbit:0.3.0
+    image: ghcr.io/coollabsio/orbit:0.6.0
     restart: unless-stopped
     read_only: true
     cap_drop:
@@ -15,7 +15,7 @@ services:
     - ORBIT_ENV=production
     - ORBIT_PUBLIC_ORIGIN=https://localhost
     - ORBIT_TRUSTED_PROXIES=127.0.0.1/32,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
-    - ORBIT_APP_KEY=SnGnv8XiG+2ggRHYp8QRf4BrQgHs9JEJgMdrbs4sZUo=
+    - ORBIT_APP_KEY=R0AzOJwd8+aJx9wwSJ0dJNgCNwQEgNY/5n4w66Zaaxk=
     expose:
     - '8080'
     volumes:
@@ -48,8 +48,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "0.3.0"
-  update_at: "2026-12-31"
+  version: "0.6.0"
+  update_at: "2027-01-01"
   website: https://orbit.so
   repo: https://github.com/coollabsio/orbit
   docs: https://github.com/coollabsio/orbit/blob/main/docs/operations.md

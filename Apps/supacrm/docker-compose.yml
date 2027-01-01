@@ -7,9 +7,9 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://supacrm:z4NcdlR1xULHU7pN0JSfZxiDeKS0pAJc@postgres:5432/supacrm
-      SECRETS_KEY: 82f06859dffefaa67131b187e555b850ce04e9366524a8fd976eeb8139e6fcd85a8f46fff2f5f9e604317cec720efdef085be63356c3776d4f6160af6ff06339
-      OWNER_KEY: bk_63653217646737619168e528fde19531ba9a581d35acf65718717a722ef01064854a0c2d1b1bc646
+      DATABASE_URL: postgres://supacrm:uukSdDRWpVcldJOqTPA5UrNgGJCiq0rB@postgres:5432/supacrm
+      SECRETS_KEY: a8f33915d37ce02c17301ec3c8ecb4f6673a97f30b146dea47897b9069de406c8708ec288cc82584d6f420123be0becf0382815c536f67665fcc4773e272eb1e
+      OWNER_KEY: bk_76256094cc53b37a8ce7f39a08e872488354c2b1b89fd1cbad54cdf9a38a9ab02811f2c2188ffcc7
       TEAM_NAME: ''
       OWNER_NAME: ''
       OWNER_EMAIL: ''
@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: supacrm
-      POSTGRES_PASSWORD: z4NcdlR1xULHU7pN0JSfZxiDeKS0pAJc
+      POSTGRES_PASSWORD: uukSdDRWpVcldJOqTPA5UrNgGJCiq0rB
       POSTGRES_DB: supacrm
     volumes:
     - postgres-data:/var/lib/postgresql/data
@@ -69,7 +69,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.2.2"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://supacrm.ai
   repo: https://github.com/alexandre-sarfati/supacrm
   docs: https://github.com/alexandre-sarfati/supacrm#readme

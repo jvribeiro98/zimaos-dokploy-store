@@ -1,14 +1,14 @@
 name: pgbackweb
 services:
   pgbackweb:
-    image: eduardolat/pgbackweb:0.5.2
+    image: eduardolat/pgbackweb:0.6.2
     restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
     environment:
-    - PBW_ENCRYPTION_KEY=QMMZSrsj8sGYvpmIJV3+rGTNeWN2//kVr1zyOmzrB5g=
-    - PBW_POSTGRES_CONN_STRING=postgresql://postgres:PNWn5c3GKYcX7NQt2sLAY6L9FpBMnz1o@postgres:5432/pgbackweb?sslmode=disable
+    - PBW_ENCRYPTION_KEY=QGWFsWA+eC7pmuhmCjB5LmNIpWoysiOTNbi7F4Hp/tQ=
+    - PBW_POSTGRES_CONN_STRING=postgresql://postgres:oBIMlQVpggWLPJiTbD65yUdAqSLauU4V@postgres:5432/pgbackweb?sslmode=disable
     volumes:
     - backups:/backups
     expose:
@@ -23,7 +23,7 @@ services:
     environment:
     - POSTGRES_USER=postgres
     - POSTGRES_DB=pgbackweb
-    - POSTGRES_PASSWORD=PNWn5c3GKYcX7NQt2sLAY6L9FpBMnz1o
+    - POSTGRES_PASSWORD=oBIMlQVpggWLPJiTbD65yUdAqSLauU4V
     volumes:
     - pgdata:/var/lib/postgresql
     healthcheck:
@@ -57,8 +57,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "0.5.2"
-  update_at: "2026-12-31"
+  version: "0.6.2"
+  update_at: "2027-01-01"
   website: https://github.com/eduardolat/pgbackweb
   repo: https://github.com/eduardolat/pgbackweb
   docs: https://github.com/eduardolat/pgbackweb#readme

@@ -1,0 +1,102 @@
+name: openstock
+services:
+  openstock:
+    image: ghcr.io/open-dev-society/openstock:2026.11.22
+    restart: unless-stopped
+    environment:
+    - MONGODB_URI=mongodb://root:wdk8z5asbjfMziJ4OIC747as6eHHFmeS@mongodb:27017/openstock?authSource=admin
+    - MONGO_ROOT_PASSWORD=wdk8z5asbjfMziJ4OIC747as6eHHFmeS
+    - BETTER_AUTH_SECRET=2f5bf265aca4607aa0f8197a313a9205e5468dbd5bed61a7032520da41b5827a
+    - BETTER_AUTH_URL=http://openstock.localhost
+    - FINNHUB_API_KEY=
+    - ADANOS_API_KEY=
+    - ADANOS_API_BASE_URL=
+    - ALPHAI_API_KEY=
+    - INNGEST_SIGNING_KEY=
+    - INNGEST_EVENT_KEY=
+    - AI_PROVIDER=
+    - GEMINI_API_KEY=
+    - GEMINI_MODEL=
+    - MINIMAX_API_KEY=
+    - MINIMAX_MODEL=
+    - MINIMAX_BASE_URL=
+    - SIRAY_API_KEY=
+    - NODEMAILER_EMAIL=
+    - NODEMAILER_PASSWORD=
+    - KIT_API_KEY=
+    - KIT_API_SECRET=
+    - KIT_WELCOME_FORM_ID=
+    - GOOGLE_CLIENT_ID=
+    - GOOGLE_CLIENT_SECRET=
+    - GITHUB_CLIENT_ID=
+    - GITHUB_CLIENT_SECRET=
+    expose:
+    - '3000'
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    command:
+    - sh
+    - -c
+    - "node -e '\n  const mongoose = require(\"mongoose\");\n  const { hashPassword } = require(\"better-auth/crypto\");\n\
+      \  (async () => {\n    let connected = false;\n    for (let attempt = 0; attempt < 30 && !connected; attempt++) {\n\
+      \      try {\n        await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 2000 });\n       \
+      \ connected = true;\n      } catch (error) {\n        if (attempt === 29) throw error;\n        await new Promise((resolve)\
+      \ => setTimeout(resolve, 1000));\n      }\n    }\n    const db = mongoose.connection.db;\n    const email = \"admin@openstock.local\"\
+      ;\n    const existing = await db.collection(\"user\").findOne({ email });\n    if (!existing) {\n      const now = new\
+      \ Date();\n      const id = new mongoose.Types.ObjectId();\n      const password = await hashPassword(process.env.MONGO_ROOT_PASSWORD);\n\
+      \      await db.collection(\"user\").insertOne({ _id: id, name: \"Admin\", email, emailVerified: false, createdAt: now,\
+      \ updatedAt: now });\n      await db.collection(\"account\").insertOne({ _id: new mongoose.Types.ObjectId(), accountId:\
+      \ id.toString(), providerId: \"credential\", userId: id, password, createdAt: now, updatedAt: now });\n    }\n    await\
+      \ mongoose.disconnect();\n  })().catch((error) => { console.error(error); process.exit(1); });\n' && exec npm start\n"
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+    - MONGO_INITDB_ROOT_USERNAME=root
+    - MONGO_INITDB_ROOT_PASSWORD=wdk8z5asbjfMziJ4OIC747as6eHHFmeS
+    volumes:
+    - mongo-data:/data/db
+    - mongo-configdb:/data/configdb
+    healthcheck:
+      test:
+      - CMD
+      - mongosh
+      - --quiet
+      - --eval
+      - db.adminCommand('ping')
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  mongo-data: null
+  mongo-configdb: null
+x-casaos:
+  id: com.dokploy.openstock
+  main: openstock
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/openstock/icon.png
+  title:
+    en_US: OpenStock
+  tagline:
+    en_US: OpenStock is an open-source market platform for tracking prices, watching a personalize...
+  description:
+    en_US: OpenStock is an open-source market platform for tracking prices, watching a personalized watchlist, and exploring
+      company insights across global markets.
+  author: Dokploy Community
+  developer: OpenStock
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  version: "2026.11.22"
+  update_at: "2027-01-01"
+  website: https://openstock.opendevsociety.org
+  repo: https://github.com/Open-Dev-Society/OpenStock
+  docs: https://github.com/Open-Dev-Society/OpenStock#self-hosting

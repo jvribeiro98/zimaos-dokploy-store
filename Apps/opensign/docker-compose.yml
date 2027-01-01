@@ -9,8 +9,8 @@ services:
       NODE_ENV: production
       APP_ID: opensign
       appName: OpenSign
-      MASTER_KEY: KOJWltIfOtKGZifr2wFOlKdo
-      MONGODB_URI: mongodb://opensign:i617SA8WBbOv1Uki9UC1@opensign-mongo:27017/OpenSignDB?authSource=admin
+      MASTER_KEY: yb62kXufNzjJaycOfkLXpgKM
+      MONGODB_URI: mongodb://opensign:EpZqXhkx6vvUSG0J4gk1@opensign-mongo:27017/OpenSignDB?authSource=admin
       PARSE_MOUNT: /app
       USE_LOCAL: 'TRUE'
       SERVER_URL: https://localhost/api/app
@@ -25,7 +25,7 @@ services:
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: opensign
-      MONGO_INITDB_ROOT_PASSWORD: i617SA8WBbOv1Uki9UC1
+      MONGO_INITDB_ROOT_PASSWORD: EpZqXhkx6vvUSG0J4gk1
     volumes:
     - opensign-mongo-data:/data/db
   opensign-client:
@@ -77,7 +77,7 @@ x-casaos:
   - amd64
   - arm64
   version: "3.3.3"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://www.opensignlabs.com
   repo: https://github.com/OpenSignLabs/OpenSign
   docs: https://github.com/OpenSignLabs/OpenSign

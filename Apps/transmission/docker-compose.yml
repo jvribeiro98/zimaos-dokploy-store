@@ -1,7 +1,7 @@
 name: transmission
 services:
   transmission:
-    image: linuxserver/transmission:4.0.6
+    image: linuxserver/transmission:4.1.5
     restart: unless-stopped
     expose:
     - '9091'
@@ -11,7 +11,7 @@ services:
     - PGID=1000
     - TZ=Africa/Cairo
     - USER=
-    - PASS=N352B6l2quX8wdQG
+    - PASS=y5SEuFosA0Sr2i0J
     volumes:
     - config:/config
     - downloads:/downloads
@@ -44,8 +44,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "4.0.6"
-  update_at: "2026-12-31"
+  version: "4.1.5"
+  update_at: "2027-01-01"
   website: https://transmissionbt.com/
   repo: https://github.com/transmission/transmission
   docs: https://github.com/linuxserver/docker-transmission

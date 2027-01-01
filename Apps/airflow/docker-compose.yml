@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: airflow
-      POSTGRES_PASSWORD: 5e160bb334f0e07655dcad456276759694b086321bf1e44ce8ccd879fb376573
+      POSTGRES_PASSWORD: dc9ef79de24cb231b01ea89a0ef8fa7741bf6daf33807681f2d9984dbeb0bb1f
       POSTGRES_DB: airflow
     volumes:
     - postgres-db-volume:/var/lib/postgresql/data
@@ -39,14 +39,14 @@ services:
       AIRFLOW_UID: '50000'
       AIRFLOW__CORE__EXECUTOR: CeleryExecutor
       AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:5e160bb334f0e07655dcad456276759694b086321bf1e44ce8ccd879fb376573@postgres/airflow
-      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://airflow:5e160bb334f0e07655dcad456276759694b086321bf1e44ce8ccd879fb376573@postgres/airflow
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:dc9ef79de24cb231b01ea89a0ef8fa7741bf6daf33807681f2d9984dbeb0bb1f@postgres/airflow
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://airflow:dc9ef79de24cb231b01ea89a0ef8fa7741bf6daf33807681f2d9984dbeb0bb1f@postgres/airflow
       AIRFLOW__CELERY__BROKER_URL: redis://:@redis:6379/0
-      AIRFLOW__CORE__FERNET_KEY: bCn9Po5j569fLJGPd84jLOKLeJOVWJmc+sfRGmqCF20=
+      AIRFLOW__CORE__FERNET_KEY: nRVUM4hixhoSeSfUhEMPzGaE9SJ1YX0ad0YJ+XE3ymE=
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
       AIRFLOW__CORE__LOAD_EXAMPLES: 'true'
       AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow:8080/execution/
-      AIRFLOW__API_AUTH__JWT_SECRET: 3b48c9ebf88c6d444a8f64960f51f27101480783b129878ebc236c0aceb8cdc3
+      AIRFLOW__API_AUTH__JWT_SECRET: e7e808276cc2df6c1f50271db00d132c92c4b2aaf188a957932472a418709653
       AIRFLOW__API_AUTH__JWT_ISSUER: airflow
       AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
       _PIP_ADDITIONAL_REQUIREMENTS: ''
@@ -88,14 +88,14 @@ services:
       AIRFLOW_UID: '50000'
       AIRFLOW__CORE__EXECUTOR: CeleryExecutor
       AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:5e160bb334f0e07655dcad456276759694b086321bf1e44ce8ccd879fb376573@postgres/airflow
-      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://airflow:5e160bb334f0e07655dcad456276759694b086321bf1e44ce8ccd879fb376573@postgres/airflow
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:dc9ef79de24cb231b01ea89a0ef8fa7741bf6daf33807681f2d9984dbeb0bb1f@postgres/airflow
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://airflow:dc9ef79de24cb231b01ea89a0ef8fa7741bf6daf33807681f2d9984dbeb0bb1f@postgres/airflow
       AIRFLOW__CELERY__BROKER_URL: redis://:@redis:6379/0
-      AIRFLOW__CORE__FERNET_KEY: bCn9Po5j569fLJGPd84jLOKLeJOVWJmc+sfRGmqCF20=
+      AIRFLOW__CORE__FERNET_KEY: nRVUM4hixhoSeSfUhEMPzGaE9SJ1YX0ad0YJ+XE3ymE=
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
       AIRFLOW__CORE__LOAD_EXAMPLES: 'true'
       AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow:8080/execution/
-      AIRFLOW__API_AUTH__JWT_SECRET: 3b48c9ebf88c6d444a8f64960f51f27101480783b129878ebc236c0aceb8cdc3
+      AIRFLOW__API_AUTH__JWT_SECRET: e7e808276cc2df6c1f50271db00d132c92c4b2aaf188a957932472a418709653
       AIRFLOW__API_AUTH__JWT_ISSUER: airflow
       AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
       _PIP_ADDITIONAL_REQUIREMENTS: ''
@@ -127,14 +127,14 @@ services:
       AIRFLOW_UID: '50000'
       AIRFLOW__CORE__EXECUTOR: CeleryExecutor
       AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:5e160bb334f0e07655dcad456276759694b086321bf1e44ce8ccd879fb376573@postgres/airflow
-      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://airflow:5e160bb334f0e07655dcad456276759694b086321bf1e44ce8ccd879fb376573@postgres/airflow
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:dc9ef79de24cb231b01ea89a0ef8fa7741bf6daf33807681f2d9984dbeb0bb1f@postgres/airflow
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://airflow:dc9ef79de24cb231b01ea89a0ef8fa7741bf6daf33807681f2d9984dbeb0bb1f@postgres/airflow
       AIRFLOW__CELERY__BROKER_URL: redis://:@redis:6379/0
-      AIRFLOW__CORE__FERNET_KEY: bCn9Po5j569fLJGPd84jLOKLeJOVWJmc+sfRGmqCF20=
+      AIRFLOW__CORE__FERNET_KEY: nRVUM4hixhoSeSfUhEMPzGaE9SJ1YX0ad0YJ+XE3ymE=
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
       AIRFLOW__CORE__LOAD_EXAMPLES: 'true'
       AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow:8080/execution/
-      AIRFLOW__API_AUTH__JWT_SECRET: 3b48c9ebf88c6d444a8f64960f51f27101480783b129878ebc236c0aceb8cdc3
+      AIRFLOW__API_AUTH__JWT_SECRET: e7e808276cc2df6c1f50271db00d132c92c4b2aaf188a957932472a418709653
       AIRFLOW__API_AUTH__JWT_ISSUER: airflow
       AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
       _PIP_ADDITIONAL_REQUIREMENTS: ''
@@ -166,14 +166,14 @@ services:
       AIRFLOW_UID: '50000'
       AIRFLOW__CORE__EXECUTOR: CeleryExecutor
       AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:5e160bb334f0e07655dcad456276759694b086321bf1e44ce8ccd879fb376573@postgres/airflow
-      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://airflow:5e160bb334f0e07655dcad456276759694b086321bf1e44ce8ccd879fb376573@postgres/airflow
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:dc9ef79de24cb231b01ea89a0ef8fa7741bf6daf33807681f2d9984dbeb0bb1f@postgres/airflow
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://airflow:dc9ef79de24cb231b01ea89a0ef8fa7741bf6daf33807681f2d9984dbeb0bb1f@postgres/airflow
       AIRFLOW__CELERY__BROKER_URL: redis://:@redis:6379/0
-      AIRFLOW__CORE__FERNET_KEY: bCn9Po5j569fLJGPd84jLOKLeJOVWJmc+sfRGmqCF20=
+      AIRFLOW__CORE__FERNET_KEY: nRVUM4hixhoSeSfUhEMPzGaE9SJ1YX0ad0YJ+XE3ymE=
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
       AIRFLOW__CORE__LOAD_EXAMPLES: 'true'
       AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow:8080/execution/
-      AIRFLOW__API_AUTH__JWT_SECRET: 3b48c9ebf88c6d444a8f64960f51f27101480783b129878ebc236c0aceb8cdc3
+      AIRFLOW__API_AUTH__JWT_SECRET: e7e808276cc2df6c1f50271db00d132c92c4b2aaf188a957932472a418709653
       AIRFLOW__API_AUTH__JWT_ISSUER: airflow
       AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
       _PIP_ADDITIONAL_REQUIREMENTS: ''
@@ -209,14 +209,14 @@ services:
       AIRFLOW_UID: '50000'
       AIRFLOW__CORE__EXECUTOR: CeleryExecutor
       AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:5e160bb334f0e07655dcad456276759694b086321bf1e44ce8ccd879fb376573@postgres/airflow
-      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://airflow:5e160bb334f0e07655dcad456276759694b086321bf1e44ce8ccd879fb376573@postgres/airflow
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:dc9ef79de24cb231b01ea89a0ef8fa7741bf6daf33807681f2d9984dbeb0bb1f@postgres/airflow
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://airflow:dc9ef79de24cb231b01ea89a0ef8fa7741bf6daf33807681f2d9984dbeb0bb1f@postgres/airflow
       AIRFLOW__CELERY__BROKER_URL: redis://:@redis:6379/0
-      AIRFLOW__CORE__FERNET_KEY: bCn9Po5j569fLJGPd84jLOKLeJOVWJmc+sfRGmqCF20=
+      AIRFLOW__CORE__FERNET_KEY: nRVUM4hixhoSeSfUhEMPzGaE9SJ1YX0ad0YJ+XE3ymE=
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
       AIRFLOW__CORE__LOAD_EXAMPLES: 'true'
       AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow:8080/execution/
-      AIRFLOW__API_AUTH__JWT_SECRET: 3b48c9ebf88c6d444a8f64960f51f27101480783b129878ebc236c0aceb8cdc3
+      AIRFLOW__API_AUTH__JWT_SECRET: e7e808276cc2df6c1f50271db00d132c92c4b2aaf188a957932472a418709653
       AIRFLOW__API_AUTH__JWT_ISSUER: airflow
       AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
       _PIP_ADDITIONAL_REQUIREMENTS: ''
@@ -248,14 +248,14 @@ services:
       AIRFLOW_UID: '50000'
       AIRFLOW__CORE__EXECUTOR: CeleryExecutor
       AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
-      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:5e160bb334f0e07655dcad456276759694b086321bf1e44ce8ccd879fb376573@postgres/airflow
-      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://airflow:5e160bb334f0e07655dcad456276759694b086321bf1e44ce8ccd879fb376573@postgres/airflow
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:dc9ef79de24cb231b01ea89a0ef8fa7741bf6daf33807681f2d9984dbeb0bb1f@postgres/airflow
+      AIRFLOW__CELERY__RESULT_BACKEND: db+postgresql+psycopg://airflow:dc9ef79de24cb231b01ea89a0ef8fa7741bf6daf33807681f2d9984dbeb0bb1f@postgres/airflow
       AIRFLOW__CELERY__BROKER_URL: redis://:@redis:6379/0
-      AIRFLOW__CORE__FERNET_KEY: bCn9Po5j569fLJGPd84jLOKLeJOVWJmc+sfRGmqCF20=
+      AIRFLOW__CORE__FERNET_KEY: nRVUM4hixhoSeSfUhEMPzGaE9SJ1YX0ad0YJ+XE3ymE=
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
       AIRFLOW__CORE__LOAD_EXAMPLES: 'true'
       AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow:8080/execution/
-      AIRFLOW__API_AUTH__JWT_SECRET: 3b48c9ebf88c6d444a8f64960f51f27101480783b129878ebc236c0aceb8cdc3
+      AIRFLOW__API_AUTH__JWT_SECRET: e7e808276cc2df6c1f50271db00d132c92c4b2aaf188a957932472a418709653
       AIRFLOW__API_AUTH__JWT_ISSUER: airflow
       AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
       _PIP_ADDITIONAL_REQUIREMENTS: ''
@@ -263,7 +263,7 @@ services:
       _AIRFLOW_DB_MIGRATE: 'true'
       _AIRFLOW_WWW_USER_CREATE: 'true'
       _AIRFLOW_WWW_USER_USERNAME: airflow
-      _AIRFLOW_WWW_USER_PASSWORD: KaLiGmZ0iPlcCueqWege07STbT6vJ8rO
+      _AIRFLOW_WWW_USER_PASSWORD: v8XDUAyy0lwghcdsrwTqtvJADVD9Jb0M
     volumes:
     - airflow-dags:/opt/airflow/dags
     - airflow-logs:/opt/airflow/logs
@@ -342,7 +342,7 @@ x-casaos:
   - amd64
   - arm64
   version: "3.4.1"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://airflow.apache.org/
   repo: https://github.com/apache/airflow
   docs: https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html

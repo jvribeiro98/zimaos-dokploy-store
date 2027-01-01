@@ -1,0 +1,38 @@
+name: drawdb
+services:
+  drawdb:
+    image: ghcr.io/drawdb-io/drawdb:v1.9.0
+    restart: unless-stopped
+    expose:
+    - 80
+    environment:
+      VITE_BACKEND_URL: ''
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.drawdb
+  main: drawdb
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/drawdb/icon.svg
+  title:
+    en_US: drawDB
+  tagline:
+    en_US: drawDB is a free, browser-based database diagram editor and SQL generator
+  description:
+    en_US: drawDB is a free, browser-based database diagram editor and SQL generator. Design entity-relationship diagrams
+      visually and export SQL for MySQL, PostgreSQL, SQLite, MariaDB, SQL Server and Oracle, with no account needed.
+  author: Dokploy Community
+  developer: drawDB
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "1.9.0"
+  update_at: "2027-01-01"
+  website: https://drawdb.app
+  repo: https://github.com/drawdb-io/drawdb
+  docs: https://github.com/drawdb-io/drawdb#readme

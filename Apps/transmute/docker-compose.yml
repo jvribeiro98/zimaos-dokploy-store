@@ -1,0 +1,45 @@
+name: transmute
+services:
+  transmute:
+    image: ghcr.io/transmute-app/transmute:v2.5.0
+    restart: unless-stopped
+    expose:
+    - 3313
+    environment:
+      AUTH_SECRET_KEY: 3hjbeff8hUBcilc3wP7r5UmfTHNwvTX8faU8O7kdvcJydG9dHcL91VqZ5ZxHi50a
+      ALLOW_UNAUTHENTICATED: 'false'
+      APP_URL: https://localhost
+      PORT: '3313'
+    volumes:
+    - transmute-data:/app/data
+    ports:
+    - target: 3313
+      published: "3313"
+      protocol: tcp
+volumes:
+  transmute-data: null
+x-casaos:
+  id: com.dokploy.transmute
+  main: transmute
+  index: /
+  port_map: "3313"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/transmute/icon.svg
+  title:
+    en_US: Transmute
+  tagline:
+    en_US: Transmute is a self-hosted file converter and compressor for images, video, audio, docu...
+  description:
+    en_US: Transmute is a self-hosted file converter and compressor for images, video, audio, documents, data and 3D models,
+      with built-in user accounts and a REST API — no file size limits or watermarks.
+  author: Dokploy Community
+  developer: Transmute
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "2.5.0"
+  update_at: "2027-01-01"
+  website: https://transmute.sh
+  repo: https://github.com/transmute-app/transmute
+  docs: https://transmute.sh/docs

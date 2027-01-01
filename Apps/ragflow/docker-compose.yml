@@ -22,23 +22,23 @@ services:
     - METADATA_DB_PROFILE=mysql
     - DEVICE=cpu
     - COMPOSE_PROFILES=infinity,cpu,metadata-mysql
-    - ADMIN_DEFAULT_PASSWORD=eX8EUq4oVpaRHEBIgGaS0K4QCV6OtQb0
+    - ADMIN_DEFAULT_PASSWORD=WUAUGqLG9BA2jevpqJx4uS8tOv1DZKI0
     - MYSQL_HOST=mysql
     - MYSQL_DBNAME=rag_flow
-    - MYSQL_PASSWORD=o0hIG3KamVfL6KCZ4XiobXU9pKoZwAlU
+    - MYSQL_PASSWORD=g5TWFY6yhA3jhbsMWzMdtuzTGblh9xkn
     - MYSQL_MAX_PACKET=1073741824
     - MYSQL_TLS=
     - MYSQL_TLS_CA_FILE=
     - MINIO_HOST=minio
     - MINIO_USER=rag_flow
-    - MINIO_PASSWORD=lJmPQRVgGNlQ1tTDkRTiF4EqWRFqUCxS
+    - MINIO_PASSWORD=cSgbN8bl8S9ruNTdR8RKbaMZGOnPDkL3
     - MINIO_HEALTH_PATH=/minio/health/live
     - INFINITY_HOST=infinity
     - KVROCKS_HOST=kvrocks
     - KVROCKS_PORT=6379
-    - REDIS_PASSWORD=P4uPvh8Y0dsusrYX0J0lw6n84zrmw2J2
+    - REDIS_PASSWORD=LF70ZkZxlCjeYLgvqVU9Psa5nBNYxvDb
     - NATS_HOST=nats
-    - RAGFLOW_CONNECTOR_KEY=pNYJMymIcwVoWL2uOS5Ylqn9dH/VLEZiwDHGNGFYYSc=
+    - RAGFLOW_CONNECTOR_KEY=XZQPNFb8aS8A+3QcLgME3pOJugIJgR4QG2rHll58Cog=
     - REGISTER_ENABLED=0
     - ENABLE_REGISTER=0
     - DISABLE_PASSWORD_LOGIN=false
@@ -96,7 +96,7 @@ services:
     image: mysql:8.0.40
     restart: unless-stopped
     environment:
-    - MYSQL_ROOT_PASSWORD=o0hIG3KamVfL6KCZ4XiobXU9pKoZwAlU
+    - MYSQL_ROOT_PASSWORD=g5TWFY6yhA3jhbsMWzMdtuzTGblh9xkn
     entrypoint:
     - /bin/bash
     - -ec
@@ -128,7 +128,7 @@ services:
     - 9000
     environment:
     - MINIO_ROOT_USER=rag_flow
-    - MINIO_ROOT_PASSWORD=lJmPQRVgGNlQ1tTDkRTiF4EqWRFqUCxS
+    - MINIO_ROOT_PASSWORD=cSgbN8bl8S9ruNTdR8RKbaMZGOnPDkL3
     volumes:
     - minio_data:/data
     healthcheck:
@@ -145,7 +145,7 @@ services:
     restart: unless-stopped
     user: 0:0
     environment:
-    - REDIS_PASSWORD=P4uPvh8Y0dsusrYX0J0lw6n84zrmw2J2
+    - REDIS_PASSWORD=LF70ZkZxlCjeYLgvqVU9Psa5nBNYxvDb
     entrypoint:
     - /bin/sh
     - -ec
@@ -207,7 +207,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.1.0"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://ragflow.io
   repo: https://github.com/infiniflow/ragflow
   docs: https://github.com/infiniflow/ragflow/blob/v1.1.0/docker/README.md

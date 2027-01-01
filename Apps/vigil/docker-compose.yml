@@ -1,0 +1,143 @@
+name: vigil
+services:
+  vigil:
+    image: valeriansaliou/vigil:v1.29.1
+    restart: unless-stopped
+    expose:
+    - 8080
+    environment:
+      VIGIL_MANAGER_TOKEN: VVxTD3uUAcyx9bYGiGGBsryUjGjAF2TaJgL8rUfmkC76A898
+      VIGIL_REPORTER_TOKEN: PPWZOfvIZXaiOm8ksqDTnZgURgGbnDdnOMDRWKMB94KLfGQV
+    configs:
+    - source: vigil-cfg
+      target: /etc/vigil.cfg
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+configs:
+  vigil-cfg:
+    content: '[server]
+
+      log_level = "info"
+
+      inet = "0.0.0.0:8080"
+
+      workers = 4
+
+      mcp_server = false
+
+      manager_token = "$${VIGIL_MANAGER_TOKEN}"
+
+      reporter_token = "$${VIGIL_REPORTER_TOKEN}"
+
+      [assets]
+
+      path = "./res/assets/"
+
+      [branding]
+
+      page_title = "Status"
+
+      page_url = "https://${VIGIL_DOMAIN}/"
+
+      company_name = "My Services"
+
+      icon_color = "#1972F5"
+
+      icon_url = "https://valeriansaliou.github.io/vigil/images/crisp-icon.png"
+
+      logo_color = "#1972F5"
+
+      logo_url = "https://valeriansaliou.github.io/vigil/images/crisp-logo.svg"
+
+      website_url = "https://${VIGIL_DOMAIN}/"
+
+      support_url = "https://${VIGIL_DOMAIN}/"
+
+      [metrics]
+
+      poll_interval = 120
+
+      poll_retry = 2
+
+      poll_retry_wait = 500
+
+      poll_http_status_healthy_above = 200
+
+      poll_http_status_healthy_below = 400
+
+      poll_delay_dead = 10
+
+      poll_delay_sick = 5
+
+      poll_parallelism = 4
+
+      push_delay_dead = 20
+
+      push_system_cpu_sick_above = 0.90
+
+      push_system_ram_sick_above = 0.90
+
+      script_interval = 300
+
+      script_parallelism = 2
+
+      local_delay_dead = 40
+
+      [notify]
+
+      startup_notification = false
+
+      reminder_interval = 300
+
+      reminder_backoff_function = "linear"
+
+      reminder_backoff_limit = 3
+
+      reminder_escalate = false
+
+      [probe]
+
+      [[probe.service]]
+
+      id = "example"
+
+      label = "Example"
+
+      [[probe.service.node]]
+
+      id = "example-web"
+
+      label = "Example Website"
+
+      mode = "poll"
+
+      replicas = ["https://example.com"]
+
+      '
+x-casaos:
+  id: com.dokploy.vigil
+  main: vigil
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/vigil/icon.svg
+  title:
+    en_US: Vigil
+  tagline:
+    en_US: 'Vigil is a microservices status page: it polls or receives pushes from your services an...'
+  description:
+    en_US: 'Vigil is a microservices status page: it polls or receives pushes from your services and publishes a public health
+      page with announcements through its manager API.'
+  author: Dokploy Community
+  developer: Vigil
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "1.29.1"
+  update_at: "2027-01-01"
+  website: https://valeriansaliou.github.io/vigil
+  repo: https://github.com/valeriansaliou/vigil
+  docs: https://github.com/valeriansaliou/vigil#readme

@@ -1,7 +1,7 @@
 name: ejabberd
 services:
   ejabberd:
-    image: ghcr.io/processone/ejabberd:26.09
+    image: ghcr.io/processone/ejabberd:26.12
     restart: unless-stopped
     expose:
     - '1880'
@@ -9,7 +9,7 @@ services:
     - '5280'
     environment:
       EJABBERD_MACRO_HOST: localhost
-      REGISTER_ADMIN_PASSWORD: ePht0T62aH4CB8DxCwma
+      REGISTER_ADMIN_PASSWORD: BtKqXgdvbp5XGYNLuw1L
     volumes:
     - ejabberd-database:/opt/ejabberd/database
     - ejabberd-logs:/opt/ejabberd/logs
@@ -41,8 +41,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "26.09"
-  update_at: "2026-12-31"
+  version: "26.12"
+  update_at: "2027-01-01"
   website: https://www.ejabberd.im
   repo: https://github.com/processone/ejabberd
   docs: https://docs.ejabberd.im

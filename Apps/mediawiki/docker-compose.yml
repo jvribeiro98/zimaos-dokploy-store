@@ -1,7 +1,7 @@
 name: mediawiki
 services:
   mediawiki:
-    image: mediawiki:1.47.0
+    image: mediawiki:1.47.1
     restart: unless-stopped
     depends_on:
       mediawiki-mariadb:
@@ -22,7 +22,7 @@ services:
       MARIADB_RANDOM_ROOT_PASSWORD: '1'
       MARIADB_DATABASE: mediawiki
       MARIADB_USER: mediawiki
-      MARIADB_PASSWORD: 1DRu9mRfbqYJ0fFKbqdh
+      MARIADB_PASSWORD: Le7aMhh9xR1QeuXNpart
     volumes:
     - mediawiki-mariadb-data:/var/lib/mysql
     healthcheck:
@@ -56,8 +56,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "1.47.0"
-  update_at: "2026-12-31"
+  version: "1.47.1"
+  update_at: "2027-01-01"
   website: https://www.mediawiki.org
   repo: https://github.com/wikimedia/mediawiki
   docs: https://www.mediawiki.org

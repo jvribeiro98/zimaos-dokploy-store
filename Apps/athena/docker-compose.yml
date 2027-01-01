@@ -1,0 +1,90 @@
+name: athena
+services:
+  athena:
+    image: ghcr.io/jannismilz/athena:2.3.0
+    restart: unless-stopped
+    depends_on:
+      athena-db:
+        condition: service_healthy
+    expose:
+    - '3000'
+    environment:
+      TZ: UTC
+      PUBLIC_URL: http://localhost
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: RoFHyfJ4Yvip7B1xTYtQoCbV
+      DATABASE_URL: postgres://athena:bcf7f4511981c888db6af4d98e1ae652ec39f739ef7ae5969648105c3c559b14f392823fae26c988b77a645ccdb9b642@athena-db:5432/athena
+      EMBEDDINGS_URL: http://athena-tei:80
+      TRUST_PROXY: '1'
+    healthcheck:
+      test:
+      - CMD
+      - bun
+      - -e
+      - const r = await fetch('http://127.0.0.1:3000/health'); if (!r.ok) process.exit(1)
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+  athena-db:
+    image: pgvector/pgvector:1.0.0-pg18
+    restart: unless-stopped
+    environment:
+      TZ: UTC
+      POSTGRES_USER: athena
+      POSTGRES_PASSWORD: bcf7f4511981c888db6af4d98e1ae652ec39f739ef7ae5969648105c3c559b14f392823fae26c988b77a645ccdb9b642
+      POSTGRES_DB: athena
+    volumes:
+    - athena-db:/var/lib/postgresql
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U athena -d athena
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  athena-tei:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9.4
+    platform: linux/amd64
+    restart: unless-stopped
+    command:
+    - --model-id
+    - intfloat/multilingual-e5-small
+    - --port
+    - '80'
+    expose:
+    - '80'
+    volumes:
+    - athena-tei:/data
+volumes:
+  athena-db: null
+  athena-tei: null
+x-casaos:
+  id: com.dokploy.athena
+  main: athena
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/athena/icon.svg
+  title:
+    en_US: Athena
+  tagline:
+    en_US: A personal wiki with a built-in MCP server, so Claude, ChatGPT, Cursor and other AI ass...
+  description:
+    en_US: A personal wiki with a built-in MCP server, so Claude, ChatGPT, Cursor and other AI assistants can search, read
+      and write the same Markdown pages you edit in the browser.
+  author: Dokploy Community
+  developer: Athena
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "2.3.0"
+  update_at: "2027-01-01"
+  website: https://jannismilz.github.io/athena/
+  repo: https://github.com/jannismilz/athena
+  docs: https://github.com/jannismilz/athena#reference

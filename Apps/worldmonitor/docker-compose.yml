@@ -1,0 +1,155 @@
+name: worldmonitor
+services:
+  worldmonitor:
+    image: ghcr.io/koala73/worldmonitor-selfhosted:2.11.11
+    restart: unless-stopped
+    expose:
+    - 8080
+    depends_on:
+      redis-rest:
+        condition: service_started
+      ais-relay:
+        condition: service_started
+    environment:
+      UPSTASH_REDIS_REST_URL: http://redis-rest:80
+      UPSTASH_REDIS_REST_TOKEN: dqUNtoPbFcRD8q7BYuSEQcK6uIpSnhYbz3m0slC4N6GaIcBeVkl5fTvui5uWumDL
+      INCIDENTS_CURSOR_SECRET: 4UlzDCfVbJSlyikkavwoRERrPKgMaPYhEeSsfXMJGW3XzF3D
+      WM_SESSION_SECRET: bbkwlztiAREaEMcxttS68S3MnJbnkq2LscJ0TeWvHdyg0NjlNLF4WYCAoVLbqd3T
+      LOCAL_API_PORT: '46123'
+      LOCAL_API_MODE: docker
+      LOCAL_API_CLOUD_FALLBACK: 'false'
+      WM_TRUSTED_PROXY_CIDRS: ''
+      WS_RELAY_URL: http://ais-relay:3004
+      WORLDMONITOR_VALID_KEYS: uj1O9xr65VCALiQ06pCr46mdjuIM0Er6
+      RELAY_SHARED_SECRET: kJp5gpKKdb0IMO92VaC9sLWapr7raM4rpa6IXjxlVB8Ep1zq
+      WORLDMONITOR_RELAY_KEY: pKFTUX6morQnONfboDOix6EgIj1KRsasLzzUltYOwYN3vAzt
+      WORLDMONITOR_SELFHOST_RELAY: ''
+      WORLDMONITOR_PUBLIC_HTTPS: ''
+      LLM_API_URL: ''
+      LLM_API_KEY: ''
+      LLM_MODEL: ''
+      OPENROUTER_API_KEY: ''
+      AISSTREAM_API_KEY: ''
+      FINNHUB_API_KEY: ''
+      ALPHA_VANTAGE_API_KEY: ''
+      EIA_API_KEY: ''
+      FRED_API_KEY: ''
+      ACLED_EMAIL: ''
+      ACLED_PASSWORD: ''
+      ACLED_ACCESS_TOKEN: ''
+      NASA_FIRMS_API_KEY: ''
+      CLOUDFLARE_API_TOKEN: ''
+      AVIATIONSTACK_API: ''
+      TRAVELPAYOUTS_API_TOKEN: ''
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+  ais-relay:
+    image: ghcr.io/koala73/worldmonitor-ais-relay:2.11.11
+    restart: unless-stopped
+    depends_on:
+      redis-rest:
+        condition: service_started
+    environment:
+      RELAY_SHARED_SECRET: kJp5gpKKdb0IMO92VaC9sLWapr7raM4rpa6IXjxlVB8Ep1zq
+      AISSTREAM_API_KEY: ''
+      FINNHUB_API_KEY: ''
+      MARKET_YAHOO_REFRESH_INTERVAL_MS: '900000'
+      UPSTASH_REDIS_REST_URL: http://redis-rest:80
+      UPSTASH_REDIS_REST_TOKEN: dqUNtoPbFcRD8q7BYuSEQcK6uIpSnhYbz3m0slC4N6GaIcBeVkl5fTvui5uWumDL
+      UPSTASH_ALLOW_INSECURE_HTTP: 'true'
+      RELAY_NOTIFICATIONS_ENABLED: 'false'
+      UCDP_ACCESS_TOKEN: ''
+      TYPESAFE_API_KEY: ''
+      TYPESAFE_BASE_URL: ''
+      JEV_SHADOW_ROUTE: ''
+      JEV_SHADOW_OPENROUTER_API_KEY: ''
+      API_BASE_URL: http://worldmonitor:8080
+      WORLDMONITOR_RELAY_KEY: pKFTUX6morQnONfboDOix6EgIj1KRsasLzzUltYOwYN3vAzt
+      PORT: '3004'
+  seeders:
+    image: ghcr.io/koala73/worldmonitor-seeders:main@sha256:ec2efc25a26b83eba9bcda9846856ff7fbd7de64cfa2a302a77797ce8df2a607
+    restart: unless-stopped
+    init: true
+    depends_on:
+      redis-rest:
+        condition: service_started
+    environment:
+      UPSTASH_REDIS_REST_URL: http://redis-rest:80
+      REDIS_TOKEN: dqUNtoPbFcRD8q7BYuSEQcK6uIpSnhYbz3m0slC4N6GaIcBeVkl5fTvui5uWumDL
+      SEED_INTERVAL_SECONDS: '1800'
+      SEED_TIMEOUT: '1800'
+      RELAY_NOTIFICATIONS_ENABLED: 'false'
+      NASA_FIRMS_API_KEY: ''
+      FIRMS_API_KEY: ''
+      AISSTREAM_API_KEY: ''
+      FRED_API_KEY: ''
+      FINNHUB_API_KEY: ''
+      EIA_API_KEY: ''
+      ALPHA_VANTAGE_API_KEY: ''
+      ACLED_ACCESS_TOKEN: ''
+      ACLED_EMAIL: ''
+      ACLED_PASSWORD: ''
+      CLOUDFLARE_API_TOKEN: ''
+      AVIATIONSTACK_API: ''
+      OPENSKY_CLIENT_ID: ''
+      OPENSKY_CLIENT_SECRET: ''
+      UCDP_ACCESS_TOKEN: ''
+      OPENAQ_API_KEY: ''
+      WAQI_API_KEY: ''
+      OPENROUTER_API_KEY: ''
+      LLM_API_URL: ''
+      LLM_API_KEY: ''
+      LLM_MODEL: ''
+      OLLAMA_API_URL: ''
+      OLLAMA_MODEL: ''
+  redis:
+    image: docker.io/redis:7-alpine
+    restart: unless-stopped
+    command: 'redis-server --requirepass "${REDIS_PASSWORD}" --maxmemory 256mb --maxmemory-policy allkeys-lru --appendonly
+      yes --appendfsync everysec
+
+      '
+    volumes:
+    - redis-data:/data
+  redis-rest:
+    image: ghcr.io/koala73/worldmonitor-redis-rest:2.11.11
+    restart: unless-stopped
+    expose:
+    - 80
+    mem_limit: 512m
+    sysctls:
+      net.ipv4.ip_unprivileged_port_start: 0
+    depends_on:
+    - redis
+    environment:
+      SRH_TOKEN: dqUNtoPbFcRD8q7BYuSEQcK6uIpSnhYbz3m0slC4N6GaIcBeVkl5fTvui5uWumDL
+      SRH_CONNECTION_STRING: redis://:pUfUOfQi4YZ0KClNPlC4zRCTfi9DfLjX66vlE505sk4Hbhfz@redis:6379
+volumes:
+  redis-data: null
+x-casaos:
+  id: com.dokploy.worldmonitor
+  main: worldmonitor
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/worldmonitor/icon.png
+  title:
+    en_US: World Monitor
+  tagline:
+    en_US: Open-source real-time global intelligence dashboard with live geopolitics, conflicts, s...
+  description:
+    en_US: Open-source real-time global intelligence dashboard with live geopolitics, conflicts, shipping, markets, and country
+      risk on one map.
+  author: Dokploy Community
+  developer: World Monitor
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "2.11.11"
+  update_at: "2027-01-01"
+  website: https://www.worldmonitor.app
+  repo: https://github.com/koala73/worldmonitor
+  docs: https://www.worldmonitor.app/docs/documentation

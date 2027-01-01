@@ -1,0 +1,83 @@
+name: obscreen-postgres
+services:
+  obscreen:
+    image: obscreen/obscreen:v2026.12.63
+    restart: unless-stopped
+    expose:
+    - 5000
+    volumes:
+    - obscreen-data:/app/data
+    - obscreen-license:/app/license
+    environment:
+      PORT: '5000'
+      NO_ZEROCONF: 'true'
+      BEHIND_REVERSE_PROXY: 'true'
+      SECRET_KEY: 38ad075ad251f118b04bce0961092e15ad00b952b5c754456c93d462b64c1fce
+      DATABASE_URL: postgres://admin:nao3Sr4F7MyQwkquksK2DXbofxhb55VI@postgres:5432/obscreen
+      FROZEN_VAR_EXTERNAL_URL: http://localhost
+      MALLOC_MMAP_THRESHOLD_: '1048576'
+      MALLOC_TRIM_THRESHOLD_: '1048576'
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -fsS
+      - -o
+      - /dev/null
+      - http://localhost:5000/
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+    - target: 5000
+      published: "5000"
+      protocol: tcp
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    volumes:
+    - obscreen-db:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: obscreen
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: nao3Sr4F7MyQwkquksK2DXbofxhb55VI
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 5s
+      retries: 5
+volumes:
+  obscreen-data: null
+  obscreen-license: null
+  obscreen-db: null
+x-casaos:
+  id: com.dokploy.obscreen-postgres
+  main: obscreen
+  index: /
+  port_map: "5000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/obscreen-postgres/icon.png
+  title:
+    en_US: Obscreen with Postgres
+  tagline:
+    en_US: A self-hosted digital signage platform to manage playlists and display images, videos,...
+  description:
+    en_US: A self-hosted digital signage platform to manage playlists and display images, videos, and web pages on TVs, computers,
+      tablets, or any browser, powered by PostgreSQL.
+  author: Dokploy Community
+  developer: Obscreen with Postgres
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "2026.12.63"
+  update_at: "2027-01-01"
+  website: https://obscreen.com/
+  repo: https://github.com/obscreen/obscreen
+  docs: https://docs.obscreen.com/

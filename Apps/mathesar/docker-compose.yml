@@ -5,12 +5,12 @@ services:
     restart: unless-stopped
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.production
-      SECRET_KEY: zlZ7No/f5U78iHZioceleHCgQi1IdJZmIgkGo+acNQUQE7Nu3+6w3ZAkGRgpv7J/
+      SECRET_KEY: stB7Dv6cUTFiktREAZ30JfwiFOqOG7c4arrJIOk5t1l6m8HKmFf5J/zZHOuJAqEK
       ALLOWED_HOSTS: localhost
       DOMAIN_NAME: https://localhost
       POSTGRES_DB: mathesar_django
       POSTGRES_USER: mathesar
-      POSTGRES_PASSWORD: SwVl54ykJJ9FZLt55pSK
+      POSTGRES_PASSWORD: o0ojwulyLTLWXXAEubCx
       POSTGRES_HOST: mathesar-postgres
       POSTGRES_PORT: '5432'
       WEB_CONCURRENCY: '2'
@@ -68,7 +68,7 @@ services:
     environment:
       POSTGRES_DB: mathesar_django
       POSTGRES_USER: mathesar
-      POSTGRES_PASSWORD: SwVl54ykJJ9FZLt55pSK
+      POSTGRES_PASSWORD: o0ojwulyLTLWXXAEubCx
     volumes:
     - mathesar-postgres-data:/var/lib/postgresql/data
     expose:
@@ -105,7 +105,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.12.0"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://mathesar.org
   repo: https://github.com/mathesar-foundation/mathesar
   docs: https://docs.mathesar.org

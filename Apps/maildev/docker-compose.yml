@@ -1,0 +1,46 @@
+name: maildev
+services:
+  maildev:
+    image: maildev/maildev:3.0.1
+    restart: unless-stopped
+    expose:
+    - 1080
+    - 1025
+    environment:
+      MAILDEV_WEB_USER: admin
+      MAILDEV_WEB_PASS: Ugo2KedibrI0SqpQNDA79Krv
+      MAILDEV_MAIL_DIRECTORY: /home/node/mail
+      MAILDEV_MAX_EMAILS: '500'
+    volumes:
+    - maildev-mail:/home/node/mail
+    ports:
+    - target: 1080
+      published: "1080"
+      protocol: tcp
+volumes:
+  maildev-mail: null
+x-casaos:
+  id: com.dokploy.maildev
+  main: maildev
+  index: /
+  port_map: "1080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/maildev/icon.svg
+  title:
+    en_US: MailDev
+  tagline:
+    en_US: MailDev is an SMTP server with a web inbox for viewing and testing emails during develo...
+  description:
+    en_US: MailDev is an SMTP server with a web inbox for viewing and testing emails during development. Point your app at
+      it and read every generated email in the browser instead of sending real mail.
+  author: Dokploy Community
+  developer: MailDev
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "3.0.1"
+  update_at: "2027-01-01"
+  website: https://maildev.github.io/maildev/
+  repo: https://github.com/maildev/maildev
+  docs: https://maildev.github.io/maildev/docs/guides/docker/

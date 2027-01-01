@@ -1,7 +1,7 @@
 name: moodle
 services:
   moodle:
-    image: erseco/alpine-moodle:5.3
+    image: erseco/alpine-moodle:5.3.2
     restart: unless-stopped
     depends_on:
     - db
@@ -12,9 +12,9 @@ services:
     - DB_HOST=db
     - DB_NAME=moodle
     - DB_USER=moodle
-    - DB_PASS=jhHV9Yxovo6nxpSIKmhciegvcGX24ulu
+    - DB_PASS=c1LznoGJLOJPzoIUGs2ZXGsCm5AW3MEA
     - MOODLE_USERNAME=admin
-    - MOODLE_PASSWORD=Md1!BObQH0VUflNq9WRpeOhI1O4u
+    - MOODLE_PASSWORD=Md1!r5XdrWqkXEnl4xSPdg8J7L4p
     volumes:
     - moodledata:/var/www/moodledata
     - moodlehtml:/var/www/html
@@ -30,7 +30,7 @@ services:
     environment:
     - POSTGRES_DB=moodle
     - POSTGRES_USER=moodle
-    - POSTGRES_PASSWORD=jhHV9Yxovo6nxpSIKmhciegvcGX24ulu
+    - POSTGRES_PASSWORD=c1LznoGJLOJPzoIUGs2ZXGsCm5AW3MEA
     volumes:
     - pgdata:/var/lib/postgresql
 volumes:
@@ -57,8 +57,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "5.3"
-  update_at: "2026-12-31"
+  version: "5.3.2"
+  update_at: "2027-01-01"
   website: https://moodle.org
   repo: https://github.com/moodle/moodle
   docs: https://docs.moodle.org

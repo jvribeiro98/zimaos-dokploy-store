@@ -6,7 +6,7 @@ services:
     environment:
     - POSTGRES_DB=tududi
     - POSTGRES_USER=tududi
-    - POSTGRES_PASSWORD=RBCtE9yt1FZ73X2m
+    - POSTGRES_PASSWORD=GHkNaMOouHG7Sbv2
     volumes:
     - tududi-postgres:/var/lib/postgresql/data
     healthcheck:
@@ -17,21 +17,21 @@ services:
       timeout: 5s
       retries: 10
   tududi:
-    image: chrisvel/tududi:2.1.7
+    image: chrisvel/tududi:2.1.8
     restart: unless-stopped
     expose:
     - '3002'
     environment:
     - TUDUDI_USER_EMAIL=admin@example.com
-    - TUDUDI_USER_PASSWORD=JkQ1E5VcFuZbtjLY
-    - TUDUDI_SESSION_SECRET=HWFoqxTfq/X879GuDO3o5FeO+PIkcHMbOzVoDsAewjFNbI3K4MwuHA8Y+JIvlwesZlQu8Ro8B8wX9Uzbv2/qew==
+    - TUDUDI_USER_PASSWORD=5i0mS8GgzUV7ahyP
+    - TUDUDI_SESSION_SECRET=+5h4Z36hQkvPrPr50S/EvYNr6UBxJG6/mdM0CZLXt62lHZgbe+pMXcyNXtHDegaTtl0AgAD1nz7z/qeMojEgeQ==
     - TUDUDI_ALLOWED_ORIGINS=http://localhost
     - TUDUDI_TRUST_PROXY=true
     - BASE_URL=http://localhost
     - DB_HOST=tududi-db
     - DB_NAME=tududi
     - DB_USER=tududi
-    - DB_PASSWORD=RBCtE9yt1FZ73X2m
+    - DB_PASSWORD=GHkNaMOouHG7Sbv2
     volumes:
     - tududi-uploads:/app/uploads
     - tududi-backups:/app/backups
@@ -65,8 +65,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "2.1.7"
-  update_at: "2026-12-31"
+  version: "2.1.8"
+  update_at: "2027-01-01"
   website: https://tududi.com
   repo: https://github.com/chrisvel/tududi
   docs: https://github.com/chrisvel/tududi

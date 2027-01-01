@@ -1,0 +1,51 @@
+name: wireseal
+services:
+  wireseal:
+    image: ghcr.io/arshiaxbt/wireseal:8.0.0
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: development
+      RECEIPT_STORE_DRIVER: memory
+      WIRESEAL_ED25519_PRIVATE_KEY: ''
+      WIRESEAL_BYOK_MASTER_KEY: 3szvTC9Djrkog3HXNNCLIzGqkGvDkZwC71foRR6440Y=
+      DATABASE_URL: ''
+    expose:
+    - 8787
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -qO-
+      - http://127.0.0.1:8787/health
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    ports:
+    - target: 8787
+      published: "8787"
+      protocol: tcp
+x-casaos:
+  id: com.dokploy.wireseal
+  main: wireseal
+  index: /
+  port_map: "8787"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/wireseal/icon.png
+  title:
+    en_US: Wireseal
+  tagline:
+    en_US: Open-source OpenAI, Anthropic, Responses, and MCP AI gateway routing zero-card free pro...
+  description:
+    en_US: Open-source OpenAI, Anthropic, Responses, and MCP AI gateway routing zero-card free providers with Ed25519 receipts,
+      :redact secret scrubbing, :zdr, and 0% BYOK markup.
+  author: Dokploy Community
+  developer: Wireseal
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "8.0.0"
+  update_at: "2027-01-01"
+  website: https://wireseal.dev
+  repo: https://github.com/arshiaxbt/wireseal
+  docs: https://wireseal.dev/developers

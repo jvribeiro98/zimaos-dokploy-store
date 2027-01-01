@@ -7,8 +7,8 @@ services:
     - tickets-mysql-data:/var/lib/mysql
     environment:
       MYSQL_DATABASE: tickets
-      MYSQL_PASSWORD: ZmCWS4vpuYZ3mgFDcUaKRjGYW6weLp4R
-      MYSQL_ROOT_PASSWORD: BXC8Lc0PDO1eQMpSjZUCezmLfwmQM4PK
+      MYSQL_PASSWORD: JRhuKotSE5xtgWofj9WmSmmEchayanjx
+      MYSQL_ROOT_PASSWORD: 3rjKEqFfLyyvou6hzRmfBGB1WZtwgWMs
       MYSQL_USER: tickets
     healthcheck:
       test:
@@ -35,10 +35,10 @@ services:
     tty: true
     stdin_open: true
     environment:
-      DB_CONNECTION_URL: mysql://tickets:ZmCWS4vpuYZ3mgFDcUaKRjGYW6weLp4R@tickets-postgres/tickets
+      DB_CONNECTION_URL: mysql://tickets:JRhuKotSE5xtgWofj9WmSmmEchayanjx@tickets-postgres/tickets
       DISCORD_SECRET: ''
       DISCORD_TOKEN: ''
-      ENCRYPTION_KEY: Q03QpBPSDje4T4K0mMkB67iBapqcQigXQImNMd4XT4rDIPrH
+      ENCRYPTION_KEY: b6Xan08pICjFjQAxdJ12SJRZa4jliu50x5JZzzb6X0Aibu8Z
       DB_PROVIDER: mysql
       HTTP_EXTERNAL: https://localhost
       HTTP_HOST: 0.0.0.0
@@ -74,7 +74,7 @@ x-casaos:
   - amd64
   - arm64
   version: "4.0.21"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://discordtickets.app
   repo: https://github.com/discord-tickets/bot
   docs: https://discordtickets.app/self-hosting/installation/docker/

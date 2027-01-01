@@ -9,13 +9,13 @@ services:
       cache:
         condition: service_healthy
     environment:
-    - SECRET_KEY=qpLBckZ8DjNYpwHtSRB8pWu2eBEE5sMnA6t38NgN6Uu9u5pqf7
+    - SECRET_KEY=T7U4ULyxZxVCkGQln5d4LgcLn0BSjK68RjPTgWV51zDWGEoZVR
     - SITE_URL=http://localhost
     - JWT_PUBLIC_KEY=
     - JWT_PRIVATE_KEY=
     - TIME_ZONE=UTC
     - TZ=UTC
-    - PS_STORAGE_PG_URI=postgres://powersync_storage:VUcZN8JLmrJPZ4mNWIgnx7h1Bwudht4W@db:5432/wger
+    - PS_STORAGE_PG_URI=postgres://powersync_storage:qOmgahsnfPqpwE8FSl9dV2xed0iMIL49@db:5432/wger
     - PS_PORT=8080
     - POWERSYNC_URL_PATH=ps
     - CSRF_TRUSTED_ORIGINS=http://localhost
@@ -37,12 +37,12 @@ services:
     - USE_CELERY=True
     - CELERY_BROKER=redis://cache:6379/2
     - CELERY_BACKEND=redis://cache:6379/2
-    - CELERY_FLOWER_PASSWORD=FfRnyKxYyvyZHrIPYHR0nQRM3V41Dmd2
+    - CELERY_FLOWER_PASSWORD=na0YjMKoKhtz0wyY7wHHjgZ2hOj9Rqdi
     - CELERY_WORKER_CONCURRENCY=4
     - POSTGRES_USER=wger
-    - POSTGRES_PASSWORD=QW0BbdJ1H1kj7kfCUx08mi2wKZTDGXaP
+    - POSTGRES_PASSWORD=hA2rgSdWw0OELgs15lbAIYn2LgHT8ICT
     - POSTGRES_DB=wger
-    - PS_DATABASE_URI=postgres://wger:QW0BbdJ1H1kj7kfCUx08mi2wKZTDGXaP@db:5432/wger
+    - PS_DATABASE_URI=postgres://wger:hA2rgSdWw0OELgs15lbAIYn2LgHT8ICT@db:5432/wger
     - DJANGO_PERFORM_MIGRATIONS=True
     - DJANGO_CACHE_BACKEND=django_redis.cache.RedisCache
     - DJANGO_CACHE_LOCATION=redis://cache:6379/1
@@ -134,7 +134,7 @@ services:
     environment:
     - TZ=UTC
     - POSTGRES_USER=wger
-    - POSTGRES_PASSWORD=QW0BbdJ1H1kj7kfCUx08mi2wKZTDGXaP
+    - POSTGRES_PASSWORD=hA2rgSdWw0OELgs15lbAIYn2LgHT8ICT
     - POSTGRES_DB=wger
     volumes:
     - postgres-data:/var/lib/postgresql/data/
@@ -191,13 +191,13 @@ services:
     - "for i in $$(seq 1 90); do\n  [ -s /home/wger/.jwt-keys/jwt.env ] && break\n  sleep 4\ndone\nset -a\n. /home/wger/.jwt-keys/jwt.env\n\
       set +a\nexec /start-worker\n"
     environment:
-    - SECRET_KEY=qpLBckZ8DjNYpwHtSRB8pWu2eBEE5sMnA6t38NgN6Uu9u5pqf7
+    - SECRET_KEY=T7U4ULyxZxVCkGQln5d4LgcLn0BSjK68RjPTgWV51zDWGEoZVR
     - SITE_URL=http://localhost
     - JWT_PUBLIC_KEY=
     - JWT_PRIVATE_KEY=
     - TIME_ZONE=UTC
     - TZ=UTC
-    - PS_STORAGE_PG_URI=postgres://powersync_storage:VUcZN8JLmrJPZ4mNWIgnx7h1Bwudht4W@db:5432/wger
+    - PS_STORAGE_PG_URI=postgres://powersync_storage:qOmgahsnfPqpwE8FSl9dV2xed0iMIL49@db:5432/wger
     - PS_PORT=8080
     - POWERSYNC_URL_PATH=ps
     - CSRF_TRUSTED_ORIGINS=http://localhost
@@ -219,12 +219,12 @@ services:
     - USE_CELERY=True
     - CELERY_BROKER=redis://cache:6379/2
     - CELERY_BACKEND=redis://cache:6379/2
-    - CELERY_FLOWER_PASSWORD=FfRnyKxYyvyZHrIPYHR0nQRM3V41Dmd2
+    - CELERY_FLOWER_PASSWORD=na0YjMKoKhtz0wyY7wHHjgZ2hOj9Rqdi
     - CELERY_WORKER_CONCURRENCY=4
     - POSTGRES_USER=wger
-    - POSTGRES_PASSWORD=QW0BbdJ1H1kj7kfCUx08mi2wKZTDGXaP
+    - POSTGRES_PASSWORD=hA2rgSdWw0OELgs15lbAIYn2LgHT8ICT
     - POSTGRES_DB=wger
-    - PS_DATABASE_URI=postgres://wger:QW0BbdJ1H1kj7kfCUx08mi2wKZTDGXaP@db:5432/wger
+    - PS_DATABASE_URI=postgres://wger:hA2rgSdWw0OELgs15lbAIYn2LgHT8ICT@db:5432/wger
     - DJANGO_PERFORM_MIGRATIONS=True
     - DJANGO_CACHE_BACKEND=django_redis.cache.RedisCache
     - DJANGO_CACHE_LOCATION=redis://cache:6379/1
@@ -280,13 +280,13 @@ services:
     - "for i in $$(seq 1 90); do\n  [ -s /home/wger/.jwt-keys/jwt.env ] && break\n  sleep 4\ndone\nset -a\n. /home/wger/.jwt-keys/jwt.env\n\
       set +a\nexec /start-beat\n"
     environment:
-    - SECRET_KEY=qpLBckZ8DjNYpwHtSRB8pWu2eBEE5sMnA6t38NgN6Uu9u5pqf7
+    - SECRET_KEY=T7U4ULyxZxVCkGQln5d4LgcLn0BSjK68RjPTgWV51zDWGEoZVR
     - SITE_URL=http://localhost
     - JWT_PUBLIC_KEY=
     - JWT_PRIVATE_KEY=
     - TIME_ZONE=UTC
     - TZ=UTC
-    - PS_STORAGE_PG_URI=postgres://powersync_storage:VUcZN8JLmrJPZ4mNWIgnx7h1Bwudht4W@db:5432/wger
+    - PS_STORAGE_PG_URI=postgres://powersync_storage:qOmgahsnfPqpwE8FSl9dV2xed0iMIL49@db:5432/wger
     - PS_PORT=8080
     - POWERSYNC_URL_PATH=ps
     - CSRF_TRUSTED_ORIGINS=http://localhost
@@ -308,12 +308,12 @@ services:
     - USE_CELERY=True
     - CELERY_BROKER=redis://cache:6379/2
     - CELERY_BACKEND=redis://cache:6379/2
-    - CELERY_FLOWER_PASSWORD=FfRnyKxYyvyZHrIPYHR0nQRM3V41Dmd2
+    - CELERY_FLOWER_PASSWORD=na0YjMKoKhtz0wyY7wHHjgZ2hOj9Rqdi
     - CELERY_WORKER_CONCURRENCY=4
     - POSTGRES_USER=wger
-    - POSTGRES_PASSWORD=QW0BbdJ1H1kj7kfCUx08mi2wKZTDGXaP
+    - POSTGRES_PASSWORD=hA2rgSdWw0OELgs15lbAIYn2LgHT8ICT
     - POSTGRES_DB=wger
-    - PS_DATABASE_URI=postgres://wger:QW0BbdJ1H1kj7kfCUx08mi2wKZTDGXaP@db:5432/wger
+    - PS_DATABASE_URI=postgres://wger:hA2rgSdWw0OELgs15lbAIYn2LgHT8ICT@db:5432/wger
     - DJANGO_PERFORM_MIGRATIONS=True
     - DJANGO_CACHE_BACKEND=django_redis.cache.RedisCache
     - DJANGO_CACHE_LOCATION=redis://cache:6379/1
@@ -365,13 +365,13 @@ services:
     - -r
     - unified
     environment:
-    - SECRET_KEY=qpLBckZ8DjNYpwHtSRB8pWu2eBEE5sMnA6t38NgN6Uu9u5pqf7
+    - SECRET_KEY=T7U4ULyxZxVCkGQln5d4LgcLn0BSjK68RjPTgWV51zDWGEoZVR
     - SITE_URL=http://localhost
     - JWT_PUBLIC_KEY=
     - JWT_PRIVATE_KEY=
     - TIME_ZONE=UTC
     - TZ=UTC
-    - PS_STORAGE_PG_URI=postgres://powersync_storage:VUcZN8JLmrJPZ4mNWIgnx7h1Bwudht4W@db:5432/wger
+    - PS_STORAGE_PG_URI=postgres://powersync_storage:qOmgahsnfPqpwE8FSl9dV2xed0iMIL49@db:5432/wger
     - PS_PORT=8080
     - POWERSYNC_URL_PATH=ps
     - CSRF_TRUSTED_ORIGINS=http://localhost
@@ -393,12 +393,12 @@ services:
     - USE_CELERY=True
     - CELERY_BROKER=redis://cache:6379/2
     - CELERY_BACKEND=redis://cache:6379/2
-    - CELERY_FLOWER_PASSWORD=FfRnyKxYyvyZHrIPYHR0nQRM3V41Dmd2
+    - CELERY_FLOWER_PASSWORD=na0YjMKoKhtz0wyY7wHHjgZ2hOj9Rqdi
     - CELERY_WORKER_CONCURRENCY=4
     - POSTGRES_USER=wger
-    - POSTGRES_PASSWORD=QW0BbdJ1H1kj7kfCUx08mi2wKZTDGXaP
+    - POSTGRES_PASSWORD=hA2rgSdWw0OELgs15lbAIYn2LgHT8ICT
     - POSTGRES_DB=wger
-    - PS_DATABASE_URI=postgres://wger:QW0BbdJ1H1kj7kfCUx08mi2wKZTDGXaP@db:5432/wger
+    - PS_DATABASE_URI=postgres://wger:hA2rgSdWw0OELgs15lbAIYn2LgHT8ICT@db:5432/wger
     - DJANGO_PERFORM_MIGRATIONS=True
     - DJANGO_CACHE_BACKEND=django_redis.cache.RedisCache
     - DJANGO_CACHE_LOCATION=redis://cache:6379/1
@@ -466,7 +466,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.7"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://wger.de
   repo: https://github.com/wger-project/wger
   docs: https://wger.readthedocs.io/en/latest/installation/docker.html

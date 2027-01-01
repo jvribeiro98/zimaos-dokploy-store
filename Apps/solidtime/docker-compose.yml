@@ -11,7 +11,7 @@ services:
     - solidtime-storage:/storage
     restart: unless-stopped
   solidtime:
-    image: solidtime/solidtime:0.24.0
+    image: solidtime/solidtime:0.25.0
     restart: unless-stopped
     user: 1000:1000
     depends_on:
@@ -30,7 +30,7 @@ services:
       APP_URL: https://localhost
       APP_FORCE_HTTPS: 'true'
       TRUSTED_PROXIES: 0.0.0.0/0
-      APP_KEY: base64:/MisO0ulDCr4Wnjt8zPQYffA2S8j0jTtl33Q2FkRUJs=
+      APP_KEY: base64:lbnu8rQXuGzZPqtvX7NWbRF/M9NWzrYlZ1PmYTvNwYc=
       APP_ENABLE_REGISTRATION: 'off'
       SUPER_ADMINS: admin@localhost
       LOG_CHANNEL: stderr_daily
@@ -40,7 +40,7 @@ services:
       DB_SSL_MODE: prefer
       DB_DATABASE: solidtime
       DB_USERNAME: solidtime
-      DB_PASSWORD: qHEzC8tQUNyqsksv8P2x
+      DB_PASSWORD: xrbYQYlvTSXbus781oag
       MAIL_MAILER: log
       MAIL_FROM_ADDRESS: no-reply@localhost
       MAIL_FROM_NAME: solidtime
@@ -51,7 +51,7 @@ services:
     volumes:
     - solidtime-storage:/var/www/html/storage
   solidtime-scheduler:
-    image: solidtime/solidtime:0.24.0
+    image: solidtime/solidtime:0.25.0
     restart: unless-stopped
     user: 1000:1000
     healthcheck:
@@ -74,7 +74,7 @@ services:
       APP_URL: https://localhost
       APP_FORCE_HTTPS: 'true'
       TRUSTED_PROXIES: 0.0.0.0/0
-      APP_KEY: base64:/MisO0ulDCr4Wnjt8zPQYffA2S8j0jTtl33Q2FkRUJs=
+      APP_KEY: base64:lbnu8rQXuGzZPqtvX7NWbRF/M9NWzrYlZ1PmYTvNwYc=
       APP_ENABLE_REGISTRATION: 'off'
       SUPER_ADMINS: admin@localhost
       LOG_CHANNEL: stderr_daily
@@ -84,7 +84,7 @@ services:
       DB_SSL_MODE: prefer
       DB_DATABASE: solidtime
       DB_USERNAME: solidtime
-      DB_PASSWORD: qHEzC8tQUNyqsksv8P2x
+      DB_PASSWORD: xrbYQYlvTSXbus781oag
       MAIL_MAILER: log
       MAIL_FROM_ADDRESS: no-reply@localhost
       MAIL_FROM_NAME: solidtime
@@ -95,7 +95,7 @@ services:
     volumes:
     - solidtime-storage:/var/www/html/storage
   solidtime-worker:
-    image: solidtime/solidtime:0.24.0
+    image: solidtime/solidtime:0.25.0
     restart: unless-stopped
     user: 1000:1000
     healthcheck:
@@ -119,7 +119,7 @@ services:
       APP_URL: https://localhost
       APP_FORCE_HTTPS: 'true'
       TRUSTED_PROXIES: 0.0.0.0/0
-      APP_KEY: base64:/MisO0ulDCr4Wnjt8zPQYffA2S8j0jTtl33Q2FkRUJs=
+      APP_KEY: base64:lbnu8rQXuGzZPqtvX7NWbRF/M9NWzrYlZ1PmYTvNwYc=
       APP_ENABLE_REGISTRATION: 'off'
       SUPER_ADMINS: admin@localhost
       LOG_CHANNEL: stderr_daily
@@ -129,7 +129,7 @@ services:
       DB_SSL_MODE: prefer
       DB_DATABASE: solidtime
       DB_USERNAME: solidtime
-      DB_PASSWORD: qHEzC8tQUNyqsksv8P2x
+      DB_PASSWORD: xrbYQYlvTSXbus781oag
       MAIL_MAILER: log
       MAIL_FROM_ADDRESS: no-reply@localhost
       MAIL_FROM_NAME: solidtime
@@ -140,7 +140,7 @@ services:
     volumes:
     - solidtime-storage:/var/www/html/storage
   solidtime-admin-init:
-    image: solidtime/solidtime:0.24.0
+    image: solidtime/solidtime:0.25.0
     restart: 'no'
     user: 1000:1000
     depends_on:
@@ -154,10 +154,10 @@ services:
       APP_DEBUG: 'false'
       APP_URL: https://localhost
       APP_FORCE_HTTPS: 'true'
-      APP_KEY: base64:/MisO0ulDCr4Wnjt8zPQYffA2S8j0jTtl33Q2FkRUJs=
+      APP_KEY: base64:lbnu8rQXuGzZPqtvX7NWbRF/M9NWzrYlZ1PmYTvNwYc=
       SUPER_ADMINS: admin@localhost
       ADMIN_EMAIL: admin@localhost
-      ADMIN_PASSWORD: ux3wlOF2beVr3Qw2lovX
+      ADMIN_PASSWORD: ZeZyG9Qv6xJKdMAncewe
       LOG_CHANNEL: stderr_daily
       DB_CONNECTION: pgsql
       DB_HOST: solidtime-postgres
@@ -165,7 +165,7 @@ services:
       DB_SSL_MODE: prefer
       DB_DATABASE: solidtime
       DB_USERNAME: solidtime
-      DB_PASSWORD: qHEzC8tQUNyqsksv8P2x
+      DB_PASSWORD: xrbYQYlvTSXbus781oag
       MAIL_MAILER: log
       QUEUE_CONNECTION: database
     entrypoint:
@@ -187,7 +187,7 @@ services:
     environment:
       POSTGRES_DB: solidtime
       POSTGRES_USER: solidtime
-      POSTGRES_PASSWORD: qHEzC8tQUNyqsksv8P2x
+      POSTGRES_PASSWORD: xrbYQYlvTSXbus781oag
     volumes:
     - solidtime-postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -240,8 +240,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "0.24.0"
-  update_at: "2026-12-31"
+  version: "0.25.0"
+  update_at: "2027-01-01"
   website: https://solidtime.io
   repo: https://github.com/solidtime-io/solidtime
   docs: https://docs.solidtime.io

@@ -1,0 +1,45 @@
+name: enclosed
+services:
+  enclosed:
+    image: corentinth/enclosed:1.16.1
+    restart: unless-stopped
+    expose:
+    - 8787
+    environment:
+      PORT: '8787'
+      PUBLIC_IS_AUTHENTICATION_REQUIRED: 'false'
+      AUTHENTICATION_USERS: ''
+      AUTHENTICATION_JWT_SECRET: 9U68zaf6L2GuLNZX0T0YPhA5M2KQvA7DELzPvmKVJmrJ9DE8
+    volumes:
+    - enclosed-data:/app/.data
+    ports:
+    - target: 8787
+      published: "8787"
+      protocol: tcp
+volumes:
+  enclosed-data: null
+x-casaos:
+  id: com.dokploy.enclosed
+  main: enclosed
+  index: /
+  port_map: "8787"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/enclosed/icon.svg
+  title:
+    en_US: Enclosed
+  tagline:
+    en_US: Enclosed is a minimalist web app for sending private, encrypted notes that self-destruc...
+  description:
+    en_US: Enclosed is a minimalist web app for sending private, encrypted notes that self-destruct after reading or expiry.
+      Notes are encrypted in the browser before they reach the server.
+  author: Dokploy Community
+  developer: Enclosed
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "1.16.1"
+  update_at: "2027-01-01"
+  website: https://enclosed.cc
+  repo: https://github.com/CorentinTh/enclosed
+  docs: https://docs.enclosed.cc

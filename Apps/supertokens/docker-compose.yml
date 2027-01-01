@@ -1,12 +1,12 @@
 name: supertokens
 services:
   supertokens:
-    image: registry.supertokens.io/supertokens/supertokens-postgresql:12.5.1
+    image: registry.supertokens.io/supertokens/supertokens-postgresql:12.6.0
     restart: unless-stopped
     expose:
     - '3567'
     environment:
-    - POSTGRESQL_CONNECTION_URI=postgresql://supertokens:SjbEttYxKFPpuZpIATBJxXEpLiYsedKi@postgres:5432/supertokens
+    - POSTGRESQL_CONNECTION_URI=postgresql://supertokens:nAaELYIPocvTTpqUBd7MGUXM8tte49PF@postgres:5432/supertokens
     depends_on:
       postgres:
         condition: service_healthy
@@ -19,7 +19,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=supertokens
-    - POSTGRES_PASSWORD=SjbEttYxKFPpuZpIATBJxXEpLiYsedKi
+    - POSTGRES_PASSWORD=nAaELYIPocvTTpqUBd7MGUXM8tte49PF
     - POSTGRES_DB=supertokens
     volumes:
     - pg-data:/var/lib/postgresql/data
@@ -52,8 +52,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "12.5.1"
-  update_at: "2026-12-31"
+  version: "12.6.0"
+  update_at: "2027-01-01"
   website: https://supertokens.com
   repo: https://github.com/supertokens/supertokens-core
   docs: https://supertokens.com/docs

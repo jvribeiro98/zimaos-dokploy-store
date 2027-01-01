@@ -1,0 +1,45 @@
+name: ciao
+services:
+  ciao:
+    image: brotandgames/ciao:1.12.0
+    restart: unless-stopped
+    expose:
+    - 3000
+    environment:
+      SECRET_KEY_BASE: wRX5TCk1f3itZkx4RqE0ias985IxwFWa1ZOs1bbfaPuPB2aTKLiqnbyqOnT17vww
+      BASIC_AUTH_USERNAME: admin
+      BASIC_AUTH_PASSWORD: gztb1sohiDX4SnCulEKy4kXm
+      TIME_ZONE: UTC
+      CIAO_BASE_URL: https://localhost
+    volumes:
+    - ciao-data:/app/db/sqlite
+    ports:
+    - target: 3000
+      published: "3000"
+      protocol: tcp
+volumes:
+  ciao-data: null
+x-casaos:
+  id: com.dokploy.ciao
+  main: ciao
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/ciao/icon.svg
+  title:
+    en_US: ciao
+  tagline:
+    en_US: ciao checks HTTP(S) URL endpoints on a cron schedule and notifies you by email or webho...
+  description:
+    en_US: ciao checks HTTP(S) URL endpoints on a cron schedule and notifies you by email or webhook when the status changes,
+      with a web UI, a REST API and TLS certificate expiry checks.
+  author: Dokploy Community
+  developer: ciao
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "1.12.0"
+  update_at: "2027-01-01"
+  repo: https://github.com/brotandgames/ciao
+  docs: https://github.com/brotandgames/ciao#readme

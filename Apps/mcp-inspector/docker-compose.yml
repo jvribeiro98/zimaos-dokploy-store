@@ -1,14 +1,14 @@
 name: mcp-inspector
 services:
   mcp-inspector:
-    image: ghcr.io/modelcontextprotocol/inspector:2.18.0
+    image: ghcr.io/modelcontextprotocol/inspector:2.20.0
     restart: unless-stopped
     expose:
     - '6274'
     - '6275'
     environment:
       HOST: 0.0.0.0
-      MCP_INSPECTOR_API_TOKEN: Xsn6JoSwPbtCGjchTIAsq0Ux
+      MCP_INSPECTOR_API_TOKEN: WNkGpLILhO7M7oQ8BN8MsxR3
       ALLOWED_ORIGINS: https://localhost
   proxy:
     image: caddy:2.11.9-alpine
@@ -19,7 +19,7 @@ services:
     - '8080'
     environment:
       INSPECTOR_USERNAME: admin
-      INSPECTOR_PASSWORD: ZxOGCh3MML6VwXfGRDQVds9i
+      INSPECTOR_PASSWORD: VWTcm7a1vhYtqkwUmps34jk6
     entrypoint:
     - /bin/sh
     - -c
@@ -50,8 +50,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "2.18.0"
-  update_at: "2026-12-31"
+  version: "2.20.0"
+  update_at: "2027-01-01"
   website: https://modelcontextprotocol.io
   repo: https://github.com/modelcontextprotocol/inspector
   docs: https://modelcontextprotocol.io/docs/tools/inspector

@@ -1,0 +1,49 @@
+name: qwenpaw
+services:
+  qwenpaw:
+    image: agentscope/qwenpaw:v2.3.1.post1
+    restart: unless-stopped
+    init: true
+    expose:
+    - 8088
+    environment:
+    - QWENPAW_AUTH_ENABLED=true
+    - QWENPAW_AUTH_USERNAME=admin
+    - QWENPAW_AUTH_PASSWORD=2HCEASE4p9j8XD1RBnIr3i12nAmsWmBQ
+    volumes:
+    - qwenpaw-data:/app/working
+    - qwenpaw-secrets:/app/working.secret
+    - qwenpaw-backups:/app/working.backups
+    ports:
+    - target: 8088
+      published: "8088"
+      protocol: tcp
+volumes:
+  qwenpaw-data: null
+  qwenpaw-secrets: null
+  qwenpaw-backups: null
+x-casaos:
+  id: com.dokploy.qwenpaw
+  main: qwenpaw
+  index: /
+  port_map: "8088"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/qwenpaw/icon.png
+  title:
+    en_US: QwenPaw
+  tagline:
+    en_US: Personal AI assistant with a browser Console, three-layer memory, skills and plugins, l...
+  description:
+    en_US: Personal AI assistant with a browser Console, three-layer memory, skills and plugins, local model runtime, and
+      multi-channel messaging.
+  author: Dokploy Community
+  developer: QwenPaw
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "2.3.1.post1"
+  update_at: "2027-01-01"
+  website: http://qwenpaw.agentscope.io
+  repo: https://github.com/agentscope-ai/QwenPaw
+  docs: https://qwenpaw.agentscope.io/docs/quickstart

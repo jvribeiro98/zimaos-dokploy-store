@@ -1,0 +1,61 @@
+name: vane
+services:
+  vane:
+    image: itzcrazykns1337/vane:v1.12.2
+    command:
+    - sh
+    - -c
+    - unset HOSTNAME; exec /home/vane/entrypoint.sh
+    restart: unless-stopped
+    expose:
+    - 3000
+    volumes:
+    - vane_data:/home/vane/data
+  proxy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    depends_on:
+    - vane
+    expose:
+    - '8080'
+    environment:
+      PROXY_USERNAME: admin
+      PROXY_PASSWORD: QWzC8gyCnpdX5Nw6f0mAQijJ
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "HASH=$$(caddy hash-password --plaintext \"$$PROXY_PASSWORD\")\ncat > /etc/caddy/Caddyfile <<EOF\n:8080 {\n    basic_auth\
+      \ {\n        $$PROXY_USERNAME $$HASH\n    }\n    reverse_proxy vane:3000\n}\nEOF\nexec caddy run --config /etc/caddy/Caddyfile\
+      \ --adapter caddyfile\n"
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  vane_data: null
+x-casaos:
+  id: com.dokploy.vane
+  main: proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/vane/icon.png
+  title:
+    en_US: Vane
+  tagline:
+    en_US: Privacy-focused AI answering engine with bundled SearxNG web search, cited answers, fil...
+  description:
+    en_US: Privacy-focused AI answering engine with bundled SearxNG web search, cited answers, file uploads, and local or
+      cloud LLM support.
+  author: Dokploy Community
+  developer: Vane
+  category: AI
+  architectures:
+  - amd64
+  - arm64
+  version: "1.12.2"
+  update_at: "2027-01-01"
+  website: https://github.com/ItzCrazyKns/Vane
+  repo: https://github.com/ItzCrazyKns/Vane
+  docs: https://github.com/ItzCrazyKns/Vane/tree/master/docs/installation

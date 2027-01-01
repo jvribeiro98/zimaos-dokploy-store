@@ -1,7 +1,7 @@
 name: openarchiver
 services:
   open-archiver:
-    image: logiclabshq/open-archiver:v0.6.2
+    image: logiclabshq/open-archiver:v0.7.0
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -9,18 +9,18 @@ services:
       PORT_FRONTEND: '3000'
       APP_URL: http://localhost
       ORIGIN: http://localhost
-      DATABASE_URL: postgres://admin:Yb2Oh6zUN2EE3mznBvQkTnIKl4fL10gA@postgres:5432/open_archive
+      DATABASE_URL: postgres://admin:we0Nl8eT27RZatYE8Z0ecLRPuWbB3tNF@postgres:5432/open_archive
       MEILI_HOST: http://meilisearch:7700
-      MEILI_MASTER_KEY: JbfB4Ri4VXNgabwLIsFU0dSAGJE14zbA
+      MEILI_MASTER_KEY: VwvYqdKNOL6kVimeTgjzaIzQWu7guj41
       REDIS_HOST: valkey
       REDIS_PORT: '6379'
-      REDIS_PASSWORD: qZzcHfXHGvbsmZyaqnRbeEx0LuHk1rYc
+      REDIS_PASSWORD: wcAzTLO5SIh7yrMFDnRi2xBgRczeviOR
       STORAGE_TYPE: local
       STORAGE_LOCAL_ROOT_PATH: /var/data/open-archiver
       BODY_SIZE_LIMIT: 100M
-      JWT_SECRET: HKNa4oNIVoHykA7jjae68XlY9My6PrXn7KLLxV4FhNfTsWBq5j7CjQAAsRtG5MW1
+      JWT_SECRET: qpPb3xCBEIUIENbwcjXCgAuDDSOvPIML9shuJPovjmjN90zCxepQhdC07MdkBItT
       JWT_EXPIRES_IN: 7d
-      ENCRYPTION_KEY: uh3bd7LPQHkkYhPZjmqPCJJKM7GfDeZ1PdNdRg8Ek6T2bg2LAfCa0FfGWAZwgEBu
+      ENCRYPTION_KEY: OiretK15qbWoWtabwJ8g6QVaniEXliEm0osZymVSyfRhViYm98OTk46oBT7Ri1F4
       TIKA_URL: http://tika:9998
     volumes:
     - oa-data:/var/data/open-archiver
@@ -39,7 +39,7 @@ services:
     environment:
       POSTGRES_DB: open_archive
       POSTGRES_USER: admin
-      POSTGRES_PASSWORD: Yb2Oh6zUN2EE3mznBvQkTnIKl4fL10gA
+      POSTGRES_PASSWORD: we0Nl8eT27RZatYE8Z0ecLRPuWbB3tNF
     volumes:
     - oa-pgdata:/var/lib/postgresql/data
   valkey:
@@ -52,7 +52,7 @@ services:
     image: getmeili/meilisearch:v1.59.0
     restart: unless-stopped
     environment:
-      MEILI_MASTER_KEY: JbfB4Ri4VXNgabwLIsFU0dSAGJE14zbA
+      MEILI_MASTER_KEY: VwvYqdKNOL6kVimeTgjzaIzQWu7guj41
     volumes:
     - oa-meili:/meili_data
   tika:
@@ -83,8 +83,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "0.6.2"
-  update_at: "2026-12-31"
+  version: "0.7.0"
+  update_at: "2027-01-01"
   website: https://openarchiver.com
   repo: https://github.com/LogicLabs-OU/OpenArchiver
   docs: https://docs.openarchiver.com

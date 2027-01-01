@@ -1,0 +1,62 @@
+name: bagisto
+services:
+  bagisto:
+    image: webkul/bagisto:2.5.3
+    restart: unless-stopped
+    environment:
+    - APP_URL=http://localhost
+    - APP_KEY=5H1VnnRbjKIKTTFwAyy7iu2lmRHD7blP
+    - APP_LOCALE=en
+    - APP_CURRENCY=USD
+    - APP_TIMEZONE=UTC
+    expose:
+    - '80'
+    extra_hosts:
+    - host.docker.internal:host-gateway
+    volumes:
+    - bagisto-app:/var/www/bagisto
+    - bagisto-db:/var/lib/mysql
+    - bagisto-logs:/var/log/bagisto
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -fsS
+      - http://127.0.0.1:80/
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  bagisto-app: null
+  bagisto-db: null
+  bagisto-logs: null
+x-casaos:
+  id: com.dokploy.bagisto
+  main: bagisto
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/bagisto/icon.svg
+  title:
+    en_US: Bagisto
+  tagline:
+    en_US: Bagisto is an open-source Laravel e-commerce platform with a storefront and admin panel...
+  description:
+    en_US: Bagisto is an open-source Laravel e-commerce platform with a storefront and admin panel, shipped here as a single-container
+      production appliance with bundled MySQL.
+  author: Dokploy Community
+  developer: Bagisto
+  category: Finance
+  architectures:
+  - amd64
+  - arm64
+  version: "2.5.3"
+  update_at: "2027-01-01"
+  website: https://bagisto.com
+  repo: https://github.com/bagisto/bagisto
+  docs: https://devdocs.bagisto.com/

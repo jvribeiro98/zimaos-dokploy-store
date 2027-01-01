@@ -1,14 +1,14 @@
 name: newapi
 services:
   newapi:
-    image: calciumion/new-api:v0.9.3.0
+    image: calciumion/new-api:v0.13.2
     restart: unless-stopped
     expose:
     - '3000'
     environment:
-    - SQL_DSN=postgres://newapi:JUwIFM9xsXMJaNSuRcR5XdRFVsHvSaqf@postgresql:5432/newapi?sslmode=disable&TimeZone=UTC
+    - SQL_DSN=postgres://newapi:mPYbrXJvYrBvI97ZhUqXW5RqK1wgivN0@postgresql:5432/newapi?sslmode=disable&TimeZone=UTC
     - REDIS_CONN_STRING=redis://redis:6379
-    - SESSION_SECRET=27ac2178c523708200807d4ab497f24172e696ccc62e7e75124c2fc1c0cbbdabcf48afb4692ada5d404b5d75fa942f088c2bc5a590162614d1f4a847ee8a00d9
+    - SESSION_SECRET=de6059fa2ffafa6a467b0f545f31b6eb71b16aee774a128a48e2496ce4308a3a475f4b35a41cfa98f98be494f54daf28d51b7cc7e176f2f7544bc2cc4e32324f
     - TZ=UTC
     - ERROR_LOG_ENABLED=true
     volumes:
@@ -27,7 +27,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=newapi
-    - POSTGRES_PASSWORD=JUwIFM9xsXMJaNSuRcR5XdRFVsHvSaqf
+    - POSTGRES_PASSWORD=mPYbrXJvYrBvI97ZhUqXW5RqK1wgivN0
     - POSTGRES_DB=newapi
     volumes:
     - pg-data:/var/lib/postgresql/data
@@ -75,8 +75,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "0.9.3.0"
-  update_at: "2026-12-31"
+  version: "0.13.2"
+  update_at: "2027-01-01"
   website: https://www.newapi.ai
   repo: https://github.com/QuantumNous/new-api
   docs: https://docs.newapi.ai

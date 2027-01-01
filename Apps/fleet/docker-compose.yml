@@ -11,11 +11,11 @@ services:
       FLEET_MYSQL_ADDRESS: fleet-mysql:3306
       FLEET_MYSQL_DATABASE: fleet
       FLEET_MYSQL_USERNAME: fleet
-      FLEET_MYSQL_PASSWORD: vuLMxXHe6Q1X2L9j1Ie4
+      FLEET_MYSQL_PASSWORD: YS7CPUGW2CFZlOwvebE2
       FLEET_REDIS_ADDRESS: fleet-redis:6379
       FLEET_SERVER_ADDRESS: 0.0.0.0:8080
       FLEET_SERVER_TLS: 'false'
-      FLEET_SERVER_PRIVATE_KEY: 2qsFF7aHBRMmgDHXlL34KjejltH4mXj6
+      FLEET_SERVER_PRIVATE_KEY: QLN7CW9KYv62E2jTQbyA4lctXVu4TBZd
     depends_on:
       fleet-init:
         condition: service_completed_successfully
@@ -45,11 +45,11 @@ services:
       FLEET_MYSQL_ADDRESS: fleet-mysql:3306
       FLEET_MYSQL_DATABASE: fleet
       FLEET_MYSQL_USERNAME: fleet
-      FLEET_MYSQL_PASSWORD: vuLMxXHe6Q1X2L9j1Ie4
+      FLEET_MYSQL_PASSWORD: YS7CPUGW2CFZlOwvebE2
       FLEET_REDIS_ADDRESS: fleet-redis:6379
       FLEET_SERVER_ADDRESS: 0.0.0.0:8080
       FLEET_SERVER_TLS: 'false'
-      FLEET_SERVER_PRIVATE_KEY: 2qsFF7aHBRMmgDHXlL34KjejltH4mXj6
+      FLEET_SERVER_PRIVATE_KEY: QLN7CW9KYv62E2jTQbyA4lctXVu4TBZd
     depends_on:
       fleet-mysql:
         condition: service_healthy
@@ -63,10 +63,10 @@ services:
     image: mysql:8.4
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: RyKJjA4YZM0IVGLjFx7c
+      MYSQL_ROOT_PASSWORD: i6ic1wsj2lzKYGSjyjI1
       MYSQL_DATABASE: fleet
       MYSQL_USER: fleet
-      MYSQL_PASSWORD: vuLMxXHe6Q1X2L9j1Ie4
+      MYSQL_PASSWORD: YS7CPUGW2CFZlOwvebE2
     volumes:
     - fleet-mysql-data:/var/lib/mysql
     expose:
@@ -152,7 +152,7 @@ x-casaos:
   - amd64
   - arm64
   version: "5.0.1"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://fleetdm.com
   repo: https://github.com/fleetdm/fleet
   docs: https://fleetdm.com/docs

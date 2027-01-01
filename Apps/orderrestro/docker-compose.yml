@@ -1,7 +1,7 @@
 name: orderrestro
 services:
   orderrestro:
-    image: ghcr.io/raktim94/nodedr-restaurant-pos-web:1.49.0
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-web:1.58.3
     restart: unless-stopped
     depends_on:
     - backend
@@ -14,13 +14,13 @@ services:
       published: "3000"
       protocol: tcp
   backend:
-    image: ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.49.0
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.58.3
     restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://nodedr:YyCIIAoso9TsgiS8pO2hIAwwmd0JqTUH@db:5432/nodedr_restaurant
+      DATABASE_URL: postgresql://nodedr:YB0aRshPG67maPoPPHe1cLrgzVAyALlS@db:5432/nodedr_restaurant
       JWT_EXPIRES_IN: 12h
       PORT: '4000'
       CORS_ORIGIN: https://localhost
@@ -34,7 +34,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: nodedr
-      POSTGRES_PASSWORD: YyCIIAoso9TsgiS8pO2hIAwwmd0JqTUH
+      POSTGRES_PASSWORD: YB0aRshPG67maPoPPHe1cLrgzVAyALlS
       POSTGRES_DB: nodedr_restaurant
     volumes:
     - orderrestro-pg:/var/lib/postgresql/data
@@ -69,8 +69,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "1.49.0"
-  update_at: "2026-12-31"
+  version: "1.58.3"
+  update_at: "2027-01-01"
   website: https://orderrestro.nodedr.com
   repo: https://github.com/Raktim94/nodedr-restaurant-pos
   docs: https://github.com/Raktim94/nodedr-restaurant-pos#readme

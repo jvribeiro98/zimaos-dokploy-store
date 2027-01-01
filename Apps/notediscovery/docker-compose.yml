@@ -1,0 +1,45 @@
+name: notediscovery
+services:
+  notediscovery:
+    image: ghcr.io/gamosoft/notediscovery:0.37.0
+    restart: unless-stopped
+    expose:
+    - 8000
+    environment:
+      TZ: UTC
+      AUTHENTICATION_ENABLED: 'true'
+      AUTHENTICATION_PASSWORD: cjWblMqZAbfELISm1YxUb2gU
+      AUTHENTICATION_SECRET_KEY: 2ho56BOy5hOUbS7mXyVDyGDh1VaD0KEWGjaz4WfdJNbwJcV2INTkqjJXzHofIypw
+    volumes:
+    - notediscovery-data:/app/data
+    ports:
+    - target: 8000
+      published: "8000"
+      protocol: tcp
+volumes:
+  notediscovery-data: null
+x-casaos:
+  id: com.dokploy.notediscovery
+  main: notediscovery
+  index: /
+  port_map: "8000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/notediscovery/icon.svg
+  title:
+    en_US: NoteDiscovery
+  tagline:
+    en_US: 'NoteDiscovery is a lightweight self-hosted knowledge base: Markdown notes stored as pla...'
+  description:
+    en_US: 'NoteDiscovery is a lightweight self-hosted knowledge base: Markdown notes stored as plain files, with folders,
+      full-text search, tags, backlinks, a graph view, templates and themes.'
+  author: Dokploy Community
+  developer: NoteDiscovery
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.37.0"
+  update_at: "2027-01-01"
+  website: https://notediscovery.com
+  repo: https://github.com/gamosoft/NoteDiscovery
+  docs: https://github.com/gamosoft/NoteDiscovery#readme

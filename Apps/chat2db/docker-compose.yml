@@ -1,0 +1,66 @@
+name: chat2db
+services:
+  chat2db:
+    image: chat2db/chat2db:5.3.8
+    restart: unless-stopped
+    entrypoint:
+    - /bin/sh
+    - -c
+    - "if [ ! -s /root/.chat2db-community/encryption.key ]; then\n  openssl rand -base64 -out /root/.chat2db-community/encryption.key\
+      \ 32\n  chmod 600 /root/.chat2db-community/encryption.key\nfi\nif [ ! -s /root/.chat2db-community/jdbc-lib/sqlite-jdbc-3.39.3.0.jar\
+      \ ]; then\n  mkdir -p /root/.chat2db-community/jdbc-lib\n  curl -fsSL https://cdn.chat2db-ai.com/lib/sqlite-jdbc-3.39.3.0.jar\
+      \ -o /root/.chat2db-community/jdbc-lib/sqlite-jdbc-3.39.3.0.jar\n  echo '7abc3c24d94af944794ccf31b2d3ac706c018dcc99cbfa17150f631593dfadf5\
+      \  /root/.chat2db-community/jdbc-lib/sqlite-jdbc-3.39.3.0.jar' | sha256sum -c -\nfi\nexec java -Dloader.path=/app/lib\
+      \ -Dserver.forward-headers-strategy=framework -Dchat2db.gui=false -Dchat2db.runtime.mode=community -Dchat2db.network.status=OFFLINE\
+      \ -Dserver.address=0.0.0.0 -Dserver.port=10825 -Dspring.profiles.active=dev -Dchat2db.community.encryption-key-file=/root/.chat2db-community/encryption.key\
+      \ -jar /app/chat2db-community.jar\n"
+    expose:
+    - '10825'
+    volumes:
+    - chat2db-data:/root/.chat2db-community
+  chat2db-proxy:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+    - chat2db
+    expose:
+    - '80'
+    tmpfs:
+    - /var/cache/nginx
+    volumes:
+    - /DATA/AppData/$AppID/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  chat2db-data: null
+x-casaos:
+  id: com.dokploy.chat2db
+  main: chat2db-proxy
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/chat2db/icon.png
+  title:
+    en_US: Chat2DB
+  tagline:
+    en_US: Chat2DB is an open-source database management and SQL client with a web UI for browsing...
+  description:
+    en_US: Chat2DB is an open-source database management and SQL client with a web UI for browsing schemas, running queries,
+      and visualizing data.
+  author: Dokploy Community
+  developer: Chat2DB
+  category: Developer
+  architectures:
+  - amd64
+  - arm64
+  version: "5.3.8"
+  update_at: "2027-01-01"
+  website: https://chat2db.ai
+  repo: https://github.com/OtterMind/Chat2DB
+  docs: https://github.com/OtterMind/Chat2DB/tree/96428d5a6598fc3a78f7fb47553f47ce4e71b02a/docs
+  tips:
+    before_install:
+      en_US: Imported from Dokploy. Default config files were extracted to the app's files/ folder (./default.conf). Review
+        environment variables before starting.

@@ -1,0 +1,44 @@
+name: swingmusic
+services:
+  swingmusic:
+    image: ghcr.io/swingmx/swingmusic:v3.1.0
+    restart: unless-stopped
+    expose:
+    - 1970
+    environment:
+      SWINGMUSIC_PORT: 1970
+    volumes:
+    - swingmusic-config:/config
+    - swingmusic-music:/music
+    ports:
+    - target: 1970
+      published: "1970"
+      protocol: tcp
+volumes:
+  swingmusic-config: null
+  swingmusic-music: null
+x-casaos:
+  id: com.dokploy.swingmusic
+  main: swingmusic
+  index: /
+  port_map: "1970"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/swingmusic/icon.svg
+  title:
+    en_US: SwingMusic
+  tagline:
+    en_US: SwingMusic is a self-hosted music streaming server and player for your own library, wit...
+  description:
+    en_US: SwingMusic is a self-hosted music streaming server and player for your own library, with albums, artists, playlists,
+      favorites and listening stats in a clean web interface.
+  author: Dokploy Community
+  developer: SwingMusic
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "3.1.0"
+  update_at: "2027-01-01"
+  website: https://swingmusic.vercel.app
+  repo: https://github.com/swingmx/swingmusic
+  docs: https://github.com/swingmx/swingmusic#readme

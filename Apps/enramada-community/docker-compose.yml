@@ -1,0 +1,42 @@
+name: enramada-community
+services:
+  enramada-community:
+    image: ghcr.io/sharpccess/enramada-community:v0.84.4
+    restart: unless-stopped
+    environment:
+    - ENRAMADA_DATA_DIR=/var/lib/enramada
+    expose:
+    - 80
+    volumes:
+    - enramada-data:/var/lib/enramada
+    ports:
+    - target: 80
+      published: "80"
+      protocol: tcp
+volumes:
+  enramada-data: {}
+x-casaos:
+  id: com.dokploy.enramada-community
+  main: enramada-community
+  index: /
+  port_map: "80"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/enramada-community/icon.svg
+  title:
+    en_US: Enramada Community
+  tagline:
+    en_US: Self-hosted mind maps that look alive — full visual editor, maps stored only on your se...
+  description:
+    en_US: Self-hosted mind maps that look alive — full visual editor, maps stored only on your server. AGPL-3.0, no accounts,
+      no telemetry, no database.
+  author: Dokploy Community
+  developer: Enramada Community
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "0.84.4"
+  update_at: "2027-01-01"
+  website: https://enramada.tropikalstudio.com/
+  repo: https://github.com/sharpccess/Enramada-Community
+  docs: https://github.com/sharpccess/Enramada-Community

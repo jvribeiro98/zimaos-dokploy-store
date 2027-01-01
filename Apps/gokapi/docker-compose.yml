@@ -1,0 +1,44 @@
+name: gokapi
+services:
+  gokapi:
+    image: f0rc3/gokapi:v2.2.4
+    restart: unless-stopped
+    environment:
+    - GOKAPI_PORT=53842
+    expose:
+    - '53842'
+    volumes:
+    - gokapi-data:/app/data
+    - gokapi-config:/app/config
+    ports:
+    - target: 53842
+      published: "53842"
+      protocol: tcp
+volumes:
+  gokapi-data: null
+  gokapi-config: null
+x-casaos:
+  id: com.dokploy.gokapi
+  main: gokapi
+  index: /
+  port_map: "53842"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/gokapi/icon.png
+  title:
+    en_US: Gokapi
+  tagline:
+    en_US: Gokapi is a lightweight self-hosted file sharing server
+  description:
+    en_US: Gokapi is a lightweight self-hosted file sharing server. Authenticated users upload files that expire after a set
+      number of downloads or days.
+  author: Dokploy Community
+  developer: Gokapi
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "2.2.4"
+  update_at: "2027-01-01"
+  website: https://github.com/Forceu/Gokapi/releases
+  repo: https://github.com/Forceu/Gokapi
+  docs: https://github.com/Forceu/Gokapi/blob/master/README.md

@@ -227,10 +227,10 @@ services:
     - sites:/home/frappe/frappe-bench/sites
     environment:
       SITE_NAME: localhost
-      ADMIN_PASSWORD: bEI1M9oklbFfWLDkyiOr6NFiNND9K55R
+      ADMIN_PASSWORD: nABy2LRKoaZj8pS3lgH5jB3Dach6Q92i
       DB_HOST: db
       DB_PORT: ${DB_PORT:-3306}
-      DB_ROOT_PASSWORD: tt3rVOpAdBT7iIFWLvo4cLeFddzXrIHW
+      DB_ROOT_PASSWORD: My2qZ375pWHAfZP5xMFWMCSzh0CTIYpb
       INSTALL_APP_ARGS: --install-app lms
       ENABLE_SCHEDULER: '1'
     restart: unless-stopped
@@ -277,7 +277,7 @@ services:
     - --collation-server=utf8mb4_unicode_ci
     - --skip-character-set-client-handshake
     environment:
-    - MARIADB_ROOT_PASSWORD=tt3rVOpAdBT7iIFWLvo4cLeFddzXrIHW
+    - MARIADB_ROOT_PASSWORD=My2qZ375pWHAfZP5xMFWMCSzh0CTIYpb
     volumes:
     - db-data:/var/lib/mysql
     restart: unless-stopped
@@ -364,7 +364,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.52.0"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://frappe.io/learning
   repo: https://github.com/frappe/lms
   docs: https://docs.frappe.io/learning

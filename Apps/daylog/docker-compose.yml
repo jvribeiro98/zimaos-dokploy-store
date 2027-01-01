@@ -1,21 +1,21 @@
 name: daylog
 services:
   daylog:
-    image: davidartifacts/daylog:v1.5.0
+    image: davidartifacts/daylog:v1.5.1
     restart: unless-stopped
     expose:
     - 3000
     environment:
     - NEXT_PUBLIC_APP_URL=http://localhost
     - INTERNAL_APP_URL=http://127.0.0.1:3000
-    - DATABASE_URL=postgresql://daylog:aff8eb57af5118344120818cbd6fe7575c54a3b6aa73e9a03e5dcd777581a73c@postgres:5432/daylog?schema=public
-    - REDIS_URL=redis://:47e51a6716b00695c1d265f33d6b03341c3e119cc69a1ccfcecb70f4ea929c0f@redis:6379
+    - DATABASE_URL=postgresql://daylog:e51df30934c3255c9e3ed3c1f00d2f427a0b51afeee28b72733d0bcc5bbd1dab@postgres:5432/daylog?schema=public
+    - REDIS_URL=redis://:473e56545e82f109135ddab1cde82be5db932ecab1cf713daf3e9260d983130c@redis:6379
     - STORAGE_PATH=/app/storage
-    - ENCRYPTION_MASTER_KEY=6e57bd57affe77a451c8f2830e6d59e415a9099d629d7dc292d02204b5514f9675dce8c1f132485bdc4493b29af485f5ac0f531af04d4687c6611809a0ea913e
+    - ENCRYPTION_MASTER_KEY=167302035a3a8cb37e052cceee8f82368554340be9de4c4f5de6c645c295ee0128d6502417db4ace37df6d3ef15efb3a15e0d7aaac26065d8a1184ce77507262
     - ADMIN_EMAIL=
     - ADMIN_PASSWORD=
     - ADMIN_NAME=Admin
-    - SETUP_TOKEN=085241cf91dc900504de98eefe198bb6fa8a63b7289e65f91f7108dac2618604eaff84daeba140bc61162502a52980db
+    - SETUP_TOKEN=68b4b0630063794d30e6ad890a6d30b6fb2df69e22c4bc61b5fc3b0507614158b06fa8096ffed6590c8fce2e2275da71
     - SMTP_SERVER_HOST=
     - SMTP_SERVER_PORT=587
     - SMTP_SERVER_USER=
@@ -54,7 +54,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=daylog
-    - POSTGRES_PASSWORD=aff8eb57af5118344120818cbd6fe7575c54a3b6aa73e9a03e5dcd777581a73c
+    - POSTGRES_PASSWORD=e51df30934c3255c9e3ed3c1f00d2f427a0b51afeee28b72733d0bcc5bbd1dab
     - POSTGRES_DB=daylog
     volumes:
     - daylog-postgres:/var/lib/postgresql/data
@@ -73,7 +73,7 @@ services:
     - --requirepass
     - ${REDIS_PASSWORD}
     environment:
-    - REDISCLI_AUTH=47e51a6716b00695c1d265f33d6b03341c3e119cc69a1ccfcecb70f4ea929c0f
+    - REDISCLI_AUTH=473e56545e82f109135ddab1cde82be5db932ecab1cf713daf3e9260d983130c
     volumes:
     - daylog-redis:/data
     healthcheck:
@@ -107,8 +107,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "1.5.0"
-  update_at: "2026-12-31"
+  version: "1.5.1"
+  update_at: "2027-01-01"
   website: https://daylog.artifacts.mx
   repo: https://github.com/artifacts-oss/daylog
   docs: https://github.com/artifacts-oss/daylog/tree/main/deploy

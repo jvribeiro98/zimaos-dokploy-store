@@ -8,7 +8,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: '2113'
-      DB_PASSWORD: FkEQXk9xRq7ppLSoHEiGSR6BjVuMNs5O
+      DB_PASSWORD: i7KONN41S4uuBmKUOob7hjdhPouk4c39
       UPLOAD_LOCATION: /data/files
       STAAASH_PUBLIC_URL: ${STAAASH_PUBLIC_URL:-}
     volumes:
@@ -39,7 +39,7 @@ services:
     - /worker/dist/index.js
     environment:
       NODE_ENV: production
-      DB_PASSWORD: FkEQXk9xRq7ppLSoHEiGSR6BjVuMNs5O
+      DB_PASSWORD: i7KONN41S4uuBmKUOob7hjdhPouk4c39
       UPLOAD_LOCATION: /data/files
     volumes:
     - staaash-files:/data/files
@@ -51,7 +51,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: FkEQXk9xRq7ppLSoHEiGSR6BjVuMNs5O
+      POSTGRES_PASSWORD: i7KONN41S4uuBmKUOob7hjdhPouk4c39
       POSTGRES_DB: staaash
     volumes:
     - staaash-db:/var/lib/postgresql
@@ -86,7 +86,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.3.0"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://staaash.org
   repo: https://github.com/itsmeares/staaash
   docs: https://staaash.org/docs/

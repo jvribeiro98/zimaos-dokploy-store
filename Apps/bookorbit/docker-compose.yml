@@ -1,7 +1,7 @@
 name: bookorbit
 services:
   app:
-    image: ghcr.io/bookorbit/bookorbit:3.8.0
+    image: ghcr.io/bookorbit/bookorbit:3.13.0
     restart: unless-stopped
     init: true
     depends_on:
@@ -10,14 +10,14 @@ services:
     environment:
     - NODE_ENV=production
     - PORT=3000
-    - DATABASE_URL=postgresql://bookorbit:QM8gyfeEotjNgWpAvmajzqUIjmqjIV7j@postgres:5432/bookorbit
+    - DATABASE_URL=postgresql://bookorbit:ElnhBc4dEM9v2ACk3LJSh22vVpgEpchr@postgres:5432/bookorbit
     - POSTGRES_HOST=postgres
     - POSTGRES_PORT=5432
     - POSTGRES_USER=bookorbit
-    - POSTGRES_PASSWORD=QM8gyfeEotjNgWpAvmajzqUIjmqjIV7j
+    - POSTGRES_PASSWORD=ElnhBc4dEM9v2ACk3LJSh22vVpgEpchr
     - POSTGRES_DB=bookorbit
-    - JWT_SECRET=0UWn0baomCpUJsTu8D9NtGpRi0xiQFjN
-    - SETUP_BOOTSTRAP_TOKEN=6cNydINMNCb3R4X0AXA2q2cI6NW1B9rt
+    - JWT_SECRET=DztuYuwR3bpR55DCuXKaBtGweFweJCPe
+    - SETUP_BOOTSTRAP_TOKEN=0Az0AVVcL76AqSrhex5H0NwFNy2cherV
     - APP_URL=https://localhost
     - CLIENT_URL=https://localhost
     - PUID=1000
@@ -50,7 +50,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=bookorbit
-    - POSTGRES_PASSWORD=QM8gyfeEotjNgWpAvmajzqUIjmqjIV7j
+    - POSTGRES_PASSWORD=ElnhBc4dEM9v2ACk3LJSh22vVpgEpchr
     - POSTGRES_DB=bookorbit
     - PGDATA=/var/lib/postgresql/data/pgdata
     volumes:
@@ -87,8 +87,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "3.8.0"
-  update_at: "2026-12-31"
+  version: "3.13.0"
+  update_at: "2027-01-01"
   website: https://bookorbit.app
   repo: https://github.com/bookorbit/bookorbit
   docs: https://bookorbit.app/installation

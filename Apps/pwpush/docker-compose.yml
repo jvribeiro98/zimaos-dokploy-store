@@ -1,11 +1,11 @@
 name: pwpush
 services:
   pwpush:
-    image: pglombardo/pwpush:2.20.0
+    image: pglombardo/pwpush:2.20.3
     restart: unless-stopped
     environment:
     - DATABASE_URL=sqlite3:/opt/PasswordPusher/db/db.sqlite3
-    - SECRET_KEY_BASE=nNcQTgdRW33cb26qUdZuNqGdEXajzhu8LDfI3nVI3rf3zjgjU3BHsXVAsKd7v0OB
+    - SECRET_KEY_BASE=53NwYRehfKibsFQFIIRTNWehpLSvErsV5Vo992IiePm90cQZfICETw4XtX0VYbsn
     expose:
     - '5100'
     volumes:
@@ -36,8 +36,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "2.20.0"
-  update_at: "2026-12-31"
+  version: "2.20.3"
+  update_at: "2027-01-01"
   website: https://pwpush.com/
   repo: https://github.com/pglombardo/PasswordPusher
   docs: https://docs.pwpush.com/

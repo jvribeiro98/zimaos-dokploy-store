@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: montara
-      POSTGRES_PASSWORD: juL4DbmQx6aLZVvpS6F2vFNr2iyqZ113
+      POSTGRES_PASSWORD: SVjvEpSdbYgEj5URhbVJqyeMvb2VLub3
       POSTGRES_DB: montara_pass
     volumes:
     - postgres-data:/var/lib/postgresql
@@ -47,11 +47,11 @@ services:
       ENV: production
       PORT: '8080'
       APP_NAME: montara-pass
-      APP_SECRET: CUj3YFShZO0lBbS8ZPeftoEhbC5eHEm+jyHsj8JGddA=
-      DB_DSN: postgres://montara:juL4DbmQx6aLZVvpS6F2vFNr2iyqZ113@postgres:5432/montara_pass?sslmode=disable
+      APP_SECRET: P+PQcQHTwrI10DKZTfd4TRPp7l07zf5tgw1Cyar0OSQ=
+      DB_DSN: postgres://montara:SVjvEpSdbYgEj5URhbVJqyeMvb2VLub3@postgres:5432/montara_pass?sslmode=disable
       MIGRATE_ON_BOOT: 'true'
       SEED_ON_BOOT: 'true'
-      SUPER_USER: admin@example.com:iORstcfsS6WMg9hgYMvab7XD
+      SUPER_USER: admin@example.com:KFRJsDgGbqjv6mKwCg3Rjrsc
       API_PUBLIC_URL: https://api.localhost
       AUTH_BASE_URL: https://api.localhost
       CORS_ALLOWED_ORIGINS: https://localhost
@@ -104,7 +104,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.17.0"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://montarapass.com
   repo: https://github.com/montara-project/montara-pass
   docs: https://docs.montarapass.com

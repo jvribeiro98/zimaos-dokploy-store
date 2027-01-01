@@ -1,18 +1,20 @@
 name: bdr
 services:
   bdr:
-    image: ghcr.io/juansoler/bdr-control:v0.33.0
+    image: ghcr.io/juansoler/bdr-control:v0.35.1
     restart: unless-stopped
     stop_grace_period: 30s
     environment:
-    - BDR_ADMIN_TOKEN=ed7a50aa7f58508475937c9b74c329b21d53c4861dbd4e06c62ff9b687c430d3
-    - BDR_SECRET_KEY=T4WhK6wYEW6XEKZkIZL3jV+3hIb1I4O/TeXnsGMtNPE=
-    - BDR_KOPIA_PASSWORD=8c3cc0adc9c70aba8ff5de4a66b946626c20d03abf11f41a58bdb4adb25fac27
-    - BDR_KOPIA_CONTROL_PASSWORD=19eb3bef0f3c1175f6001109d872786bed45c121f6d8d7a8ce0e3d94baefeed8
-    - BDR_PUBLIC_HOST=localhost
-    - BDR_PUBLIC_URL=https://localhost
+    - BDR_ADMIN_TOKEN=f2b769ce1e72962cbeab52d8e7ce26c00d3a160e767025f05b15a895584ea1c7
+    - BDR_SECRET_KEY=N8JfKbXavkFGWNLHTTcO4FyS5jQL8RfPSoRdwoHRMu0=
+    - BDR_KOPIA_PASSWORD=b2dcbe0291592ecfe117a8c11bb8d472b9cf92ae95980a3b4ad5d4221894fdd0
+    - BDR_KOPIA_CONTROL_PASSWORD=83b5c6590dfe93a64432e3506047b68dbef8d87ad3923f13e3d4a41c59596c13
+    - BDR_PUBLIC_HOST=127.0.0.1
+    - BDR_PUBLIC_URL=
+    - BDR_PORT=8080
     - BDR_AGENT_PORT=8443
     - BDR_KOPIA_PORT=51515
+    - BDR_TRUST_PROXY=false
     - BDR_ADMIN_EMAIL=${BDR_ADMIN_EMAIL:-}
     - BDR_ADMIN_PASSWORD=${BDR_ADMIN_PASSWORD:-}
     entrypoint:
@@ -20,18 +22,18 @@ services:
     - -c
     command:
     - "set -e\n[ -n \"$$BDR_ADMIN_TOKEN\" ] && [ -n \"$$BDR_SECRET_KEY\" ] && [ -n \"$$BDR_KOPIA_PASSWORD\" ] && [ -n \"$$BDR_KOPIA_CONTROL_PASSWORD\"\
-      \ ] && [ -n \"$$BDR_PUBLIC_HOST\" ] && [ -n \"$$BDR_PUBLIC_URL\" ] || {\n  echo \"bdr: BDR_ADMIN_TOKEN, BDR_SECRET_KEY,\
-      \ BDR_KOPIA_PASSWORD, BDR_KOPIA_CONTROL_PASSWORD, BDR_PUBLIC_HOST and BDR_PUBLIC_URL are required\" >&2\n  exit 1\n\
-      }\nset -a\n. /data/krs.env\nset +a\nexport BDR_KOPIA_KIND=server \\\n  BDR_KOPIA_SERVER_URL=\"https://$$BDR_PUBLIC_HOST:$$BDR_KOPIA_PORT\"\
+      \ ] && [ -n \"$$BDR_PUBLIC_HOST\" ] || {\n  echo \"bdr: BDR_ADMIN_TOKEN, BDR_SECRET_KEY, BDR_KOPIA_PASSWORD, BDR_KOPIA_CONTROL_PASSWORD\
+      \ and BDR_PUBLIC_HOST are required\" >&2\n  exit 1\n}\nif [ -z \"$$BDR_PUBLIC_URL\" ]; then\n  BDR_PUBLIC_URL=\"http://$$BDR_PUBLIC_HOST:$$BDR_PORT\"\
+      \nfi\nset -a\n. /data/krs.env\nset +a\nexport BDR_KOPIA_KIND=server \\\n  BDR_KOPIA_SERVER_URL=\"https://$$BDR_PUBLIC_HOST:$$BDR_KOPIA_PORT\"\
       \ \\\n  BDR_KOPIA_SERVER_CONTROL_USER=bdr-control \\\n  BDR_KOPIA_SERVER_CONTROL_PASSWORD=\"$$BDR_KOPIA_CONTROL_PASSWORD\"\
-      \nexec /opt/bdr/bin/bdr-control \\\n  --addr 0.0.0.0:8080 \\\n  --agent-addr 0.0.0.0:8443 \\\n  --public-url \"$$BDR_PUBLIC_URL\"\
-      \ \\\n  --agent-url \"https://$$BDR_PUBLIC_HOST:$$BDR_AGENT_PORT\" \\\n  --agent-tls-names \"$$BDR_PUBLIC_HOST,localhost\"\
-      \ \\\n  --data-dir /data \\\n  --downloads-dir /opt/bdr/agents \\\n  --kopia-binary /opt/bdr/bin/kopia \\\n  --trust-proxy\n"
+      \nset -- \\\n  --addr 0.0.0.0:8080 \\\n  --agent-addr 0.0.0.0:8443 \\\n  --public-url \"$$BDR_PUBLIC_URL\" \\\n  --agent-url\
+      \ \"https://$$BDR_PUBLIC_HOST:$$BDR_AGENT_PORT\" \\\n  --agent-tls-names \"$$BDR_PUBLIC_HOST,localhost\" \\\n  --data-dir\
+      \ /data \\\n  --downloads-dir /opt/bdr/agents \\\n  --kopia-binary /opt/bdr/bin/kopia\nif [ \"$$BDR_TRUST_PROXY\" =\
+      \ \"true\" ] || [ \"$$BDR_TRUST_PROXY\" = \"1\" ]; then\n  set -- \"$$@\" --trust-proxy\nfi\nexec /opt/bdr/bin/bdr-control\
+      \ \"$$@\"\n"
     ports:
+    - '8080'
     - '8443'
-    - target: 8080
-      published: "8080"
-      protocol: tcp
     expose:
     - 8080
     volumes:
@@ -50,11 +52,11 @@ services:
       kopia-server:
         condition: service_healthy
   kopia-server:
-    image: ghcr.io/juansoler/bdr-control:v0.33.0
+    image: ghcr.io/juansoler/bdr-control:v0.35.1
     restart: unless-stopped
     environment:
-    - BDR_KOPIA_PASSWORD=8c3cc0adc9c70aba8ff5de4a66b946626c20d03abf11f41a58bdb4adb25fac27
-    - BDR_KOPIA_CONTROL_PASSWORD=19eb3bef0f3c1175f6001109d872786bed45c121f6d8d7a8ce0e3d94baefeed8
+    - BDR_KOPIA_PASSWORD=b2dcbe0291592ecfe117a8c11bb8d472b9cf92ae95980a3b4ad5d4221894fdd0
+    - BDR_KOPIA_CONTROL_PASSWORD=83b5c6590dfe93a64432e3506047b68dbef8d87ad3923f13e3d4a41c59596c13
     entrypoint:
     - /bin/sh
     - -c
@@ -124,8 +126,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "0.33.0"
-  update_at: "2026-12-31"
+  version: "0.35.1"
+  update_at: "2027-01-01"
   website: https://juansoler.github.io/bdr/
   repo: https://github.com/juansoler/bdr
   docs: https://juansoler.github.io/bdr/docs/

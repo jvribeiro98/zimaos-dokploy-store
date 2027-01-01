@@ -1,7 +1,7 @@
 name: invoice-ninja
 services:
   app:
-    image: invoiceninja/invoiceninja-debian:5.13.56
+    image: invoiceninja/invoiceninja-debian:5.14.1
     restart: unless-stopped
     depends_on:
     - mysql
@@ -10,7 +10,7 @@ services:
     - APP_ENV=production
     - APP_DEBUG=false
     - APP_URL=https://localhost
-    - APP_KEY=IoXsweJe7elkQ0cwEvgAYhP5rFq0cF6v
+    - APP_KEY=112gl9JRLYFVCeomsvsh85NBt5uskh0a
     - REQUIRE_HTTPS=false
     - TRUSTED_PROXIES=*
     - PDF_GENERATOR=snappdf
@@ -25,9 +25,9 @@ services:
     - DB_PORT=3306
     - DB_DATABASE=ninja
     - DB_USERNAME=ninja
-    - DB_PASSWORD=ZcAjHwEoDCmkqs5fCSjNgwMrJeD2BQdq
+    - DB_PASSWORD=pu65q7CIZ3EbJaLXlWkYWYrYKa1rA9T5
     - IN_USER_EMAIL=admin@example.com
-    - IN_PASSWORD=NzdY7XjadR0eSSsb
+    - IN_PASSWORD=hiJkuIjRYZWvEGaP
     volumes:
     - app_public:/var/www/html/public
     - app_storage:/var/www/html/storage
@@ -60,8 +60,8 @@ services:
     environment:
     - MYSQL_DATABASE=ninja
     - MYSQL_USER=ninja
-    - MYSQL_PASSWORD=ZcAjHwEoDCmkqs5fCSjNgwMrJeD2BQdq
-    - MYSQL_ROOT_PASSWORD=hm3AfU0m8ajvMjtM5OjGXvLG42Z0NjyF
+    - MYSQL_PASSWORD=pu65q7CIZ3EbJaLXlWkYWYrYKa1rA9T5
+    - MYSQL_ROOT_PASSWORD=8ItTd9UlXGnxHtyJuv9yY9axfSUBdkoI
     volumes:
     - mysql_data:/var/lib/mysql
   redis:
@@ -94,8 +94,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "5.13.56"
-  update_at: "2026-12-31"
+  version: "5.14.1"
+  update_at: "2027-01-01"
   website: https://invoiceninja.com
   repo: https://github.com/invoiceninja/invoiceninja
   docs: https://invoiceninja.github.io

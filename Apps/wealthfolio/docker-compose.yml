@@ -1,14 +1,14 @@
 name: wealthfolio
 services:
   wealthfolio:
-    image: wealthfolio/wealthfolio:3.13.1
+    image: wealthfolio/wealthfolio:3.14.1
     restart: unless-stopped
     expose:
     - '8088'
     environment:
       WF_LISTEN_ADDR: 0.0.0.0:8088
       WF_DB_PATH: /data/wealthfolio.db
-      WF_SECRET_KEY: PSvjAC0zC2dLn4zaCXJS+sQUi2hXT/FT7QgXodpOc3Q=
+      WF_SECRET_KEY: LU5xP5Xvz1Bl0JYNeGkwu779c6andiErpmv+agcSxDI=
       WF_AUTH_PASSWORD_HASH: ''
       WF_AUTH_REQUIRED: 'false'
       WF_CORS_ALLOW_ORIGINS: https://localhost
@@ -44,8 +44,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "3.13.1"
-  update_at: "2026-12-31"
+  version: "3.14.1"
+  update_at: "2027-01-01"
   website: https://wealthfolio.ai
   repo: https://github.com/wealthfolio/wealthfolio
   docs: https://wealthfolio.ai/docs/guide/self-hosting/docker-compose/

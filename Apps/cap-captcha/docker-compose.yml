@@ -1,12 +1,12 @@
 name: cap-captcha
 services:
   cap-captcha:
-    image: tiago2/cap:4.0.22
+    image: tiago2/cap:4.1.5
     restart: unless-stopped
     expose:
     - '3000'
     environment:
-    - ADMIN_KEY=AdT5imIGSvzOwbPMndZhqcjPkaSdUc9J
+    - ADMIN_KEY=3gpXSV3eI8YzJaqZZiTPiGCT1ZXG9bjY
     - REDIS_URL=redis://valkey:6379
     volumes:
     - cap-data:/usr/src/app/data
@@ -54,8 +54,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "4.0.22"
-  update_at: "2026-12-31"
+  version: "4.1.5"
+  update_at: "2027-01-01"
   website: https://trycap.dev
   repo: https://github.com/tiagozip/cap
   docs: https://trycap.dev

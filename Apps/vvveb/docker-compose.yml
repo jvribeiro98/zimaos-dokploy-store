@@ -6,10 +6,10 @@ services:
     volumes:
     - db-data:/var/lib/mysql
     environment:
-      MYSQL_ROOT_PASSWORD: sCVVweIZiYbE8CMCZBWjHnKbJYZu2bMo
+      MYSQL_ROOT_PASSWORD: 2wYMUNRglfmUmZTyFJ27UQvJGcdzHZAG
       MYSQL_DATABASE: vvveb
       MYSQL_USER: vvveb
-      MYSQL_PASSWORD: GC5mea0uJrK8EBC1FwFeGqnpElMJ45TQ
+      MYSQL_PASSWORD: GtYd2kqlOurUQtP9UUJRdcvIUW7NfQXh
     healthcheck:
       test:
       - CMD
@@ -35,11 +35,11 @@ services:
     - vvveb-data:/var/www/html/
     environment:
       VVVEB_HOST: db
-      VVVEB_PASSWORD: GC5mea0uJrK8EBC1FwFeGqnpElMJ45TQ
+      VVVEB_PASSWORD: GtYd2kqlOurUQtP9UUJRdcvIUW7NfQXh
       DB_HOST: db
       DB_DATABASE: vvveb
       DB_USER: vvveb
-      DB_PASSWORD: GC5mea0uJrK8EBC1FwFeGqnpElMJ45TQ
+      DB_PASSWORD: GtYd2kqlOurUQtP9UUJRdcvIUW7NfQXh
       DB_ENGINE: mysqli
     ports:
     - target: 80
@@ -68,7 +68,7 @@ x-casaos:
   - amd64
   - arm64
   version: "php8.6-fpm-alpine"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://www.vvveb.com
   repo: https://github.com/givanz/Vvveb
   docs: https://docs.vvveb.com

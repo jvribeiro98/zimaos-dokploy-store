@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=senddock
-    - POSTGRES_PASSWORD=GiOrfeoFFVll6TiC5F5vdmqBTQZ5d5FN
+    - POSTGRES_PASSWORD=4QRABiVUOsrpfTWNBwlCRGBwe8Nzf5gp
     - POSTGRES_DB=senddock
     volumes:
     - pgdata:/var/lib/postgresql/data
@@ -30,7 +30,7 @@ services:
       timeout: 3s
       retries: 5
   senddock:
-    image: ghcr.io/senddock/senddock:0.8.3
+    image: ghcr.io/senddock/senddock:0.9.0
     restart: unless-stopped
     depends_on:
       postgres:
@@ -38,10 +38,10 @@ services:
       redis:
         condition: service_healthy
     environment:
-    - DATABASE_URL=postgres://senddock:GiOrfeoFFVll6TiC5F5vdmqBTQZ5d5FN@postgres:5432/senddock?sslmode=disable
+    - DATABASE_URL=postgres://senddock:4QRABiVUOsrpfTWNBwlCRGBwe8Nzf5gp@postgres:5432/senddock?sslmode=disable
     - REDIS_URL=redis://redis:6379
-    - JWT_SECRET=rrLkGldA3kWNyXXL0T0cLUjisHl1PDd7wwtTECZrT3CnG0keEffuwTbF0INqfd9L
-    - PUBLIC_URL=https://localhost
+    - JWT_SECRET=EKWfwj0EiU1gbJoNJIpBUFzmlqHw2I7LxutNknVgKB1F6No1IymozLjdgNyLVPPb
+    - ENCRYPTION_KEY=cEm1YF73zOnSnW4naaBF3bw3JiRUxkNTFVmQ3mIf1ys4z4XfIrvhe5FZMEpqgtim
     - FRONTEND_URL=https://localhost
     - PORT=8080
     expose:
@@ -83,8 +83,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "0.8.3"
-  update_at: "2026-12-31"
+  version: "0.9.0"
+  update_at: "2027-01-01"
   website: https://senddock.dev
   repo: https://github.com/SendDock/senddock
   docs: https://docs.senddock.dev

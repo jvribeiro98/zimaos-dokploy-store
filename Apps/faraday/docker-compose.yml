@@ -1,7 +1,7 @@
 name: faraday
 services:
   faraday:
-    image: faradaysec/faraday:5.26.0
+    image: faradaysec/faraday:5.26.1
     restart: unless-stopped
     entrypoint: /entrypoint.sh
     depends_on:
@@ -9,7 +9,7 @@ services:
     - redis
     environment:
     - PGSQL_USER=postgres
-    - PGSQL_PASSWD=5OXrtE5m5ckOOd6nthZQQ7ef5YSINYnF
+    - PGSQL_PASSWD=GwYUvTw1cIOrKuKctlb9oYBR29Uw9FCy
     - PGSQL_HOST=db
     - PGSQL_DBNAME=faraday
     - REDIS_SERVER=redis
@@ -31,7 +31,7 @@ services:
       published: "5985"
       protocol: tcp
   faraday-worker:
-    image: faradaysec/faraday:5.26.0
+    image: faradaysec/faraday:5.26.1
     restart: unless-stopped
     command:
     - faraday-worker
@@ -40,14 +40,14 @@ services:
         condition: service_healthy
     environment:
     - PGSQL_USER=postgres
-    - PGSQL_PASSWD=5OXrtE5m5ckOOd6nthZQQ7ef5YSINYnF
+    - PGSQL_PASSWD=GwYUvTw1cIOrKuKctlb9oYBR29Uw9FCy
     - PGSQL_HOST=db
     - PGSQL_DBNAME=faraday
     - REDIS_SERVER=redis
     volumes:
     - faraday:/home/faraday/.faraday
   faraday-beat:
-    image: faradaysec/faraday:5.26.0
+    image: faradaysec/faraday:5.26.1
     restart: unless-stopped
     command:
     - faraday-beat
@@ -56,7 +56,7 @@ services:
         condition: service_healthy
     environment:
     - PGSQL_USER=postgres
-    - PGSQL_PASSWD=5OXrtE5m5ckOOd6nthZQQ7ef5YSINYnF
+    - PGSQL_PASSWD=GwYUvTw1cIOrKuKctlb9oYBR29Uw9FCy
     - PGSQL_HOST=db
     - PGSQL_DBNAME=faraday
     - REDIS_SERVER=redis
@@ -67,7 +67,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=5OXrtE5m5ckOOd6nthZQQ7ef5YSINYnF
+    - POSTGRES_PASSWORD=GwYUvTw1cIOrKuKctlb9oYBR29Uw9FCy
     - POSTGRES_DB=faraday
     volumes:
     - db:/var/lib/postgresql/data
@@ -97,8 +97,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "5.26.0"
-  update_at: "2026-12-31"
+  version: "5.26.1"
+  update_at: "2027-01-01"
   website: https://faradaysec.com
   repo: https://github.com/infobyte/faraday
   docs: https://docs.faradaysec.com

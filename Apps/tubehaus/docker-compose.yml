@@ -1,0 +1,66 @@
+name: tubehaus
+services:
+  web:
+    image: ghcr.io/biolend83/tubehaus-web:3.1.1
+    restart: unless-stopped
+    expose:
+    - 8080
+    environment:
+      TUBEHAUS_AUTH: auto
+      TUBEHAUS_TRUSTED_PROXIES: ''
+    depends_on:
+    - tubehaus
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+  tubehaus:
+    image: ghcr.io/biolend83/tubehaus:3.1.1
+    init: true
+    restart: unless-stopped
+    environment:
+      HT_WARP: '0'
+      HT_PROXY: ''
+      HT_PUBLIC_URL: http://localhost
+    volumes:
+    - tubehaus-data:/data
+    healthcheck:
+      test:
+      - CMD
+      - curl
+      - -fsS
+      - -m
+      - '5'
+      - -o
+      - /dev/null
+      - http://127.0.0.1:3010/api/p/health
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+volumes:
+  tubehaus-data: null
+x-casaos:
+  id: com.dokploy.tubehaus
+  main: web
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/tubehaus/icon.svg
+  title:
+    en_US: TubeHaus
+  tagline:
+    en_US: TubeHaus is a private, self-hosted YouTube client with no Google account, ads or tracking
+  description:
+    en_US: TubeHaus is a private, self-hosted YouTube client with no Google account, ads or tracking. Watch with SponsorBlock
+      and DeArrow, and keep subscriptions, playlists and history synced for your whole household.
+  author: Dokploy Community
+  developer: TubeHaus
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "3.1.1"
+  update_at: "2027-01-01"
+  repo: https://github.com/biolend83/tubehaus
+  docs: https://github.com/biolend83/tubehaus#readme

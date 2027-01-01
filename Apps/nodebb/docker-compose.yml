@@ -1,7 +1,7 @@
 name: nodebb
 services:
   nodebb:
-    image: ghcr.io/nodebb/nodebb:4.16.9
+    image: ghcr.io/nodebb/nodebb:4.17.1
     restart: unless-stopped
     depends_on:
     - mongo
@@ -20,7 +20,7 @@ services:
     restart: unless-stopped
     environment:
     - MONGO_INITDB_ROOT_USERNAME=nodebb
-    - MONGO_INITDB_ROOT_PASSWORD=XxKLAW3b3xGrtGl0hfr55WnYRwuDmlPO
+    - MONGO_INITDB_ROOT_PASSWORD=ARHmb0QCrTZaBZNrf6WuZdG3OzFSjtZm
     - MONGO_INITDB_DATABASE=nodebb
     volumes:
     - mongo-data:/data/db
@@ -59,8 +59,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "4.16.9"
-  update_at: "2026-12-31"
+  version: "4.17.1"
+  update_at: "2027-01-01"
   website: https://nodebb.org
   repo: https://github.com/NodeBB/NodeBB
   docs: https://docs.nodebb.org

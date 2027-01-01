@@ -1,9 +1,9 @@
 name: openwa
 services:
   openwa:
-    image: ghcr.io/rmyndharis/openwa:0.25.0
+    image: ghcr.io/rmyndharis/openwa:0.42.1
     restart: unless-stopped
-    stop_grace_period: 75s
+    stop_grace_period: 90s
     security_opt:
     - no-new-privileges:true
     cap_drop:
@@ -62,8 +62,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "0.25.0"
-  update_at: "2026-12-31"
+  version: "0.42.1"
+  update_at: "2027-01-01"
   website: https://www.open-wa.org
   repo: https://github.com/rmyndharis/OpenWA
   docs: https://github.com/rmyndharis/OpenWA/tree/main/docs

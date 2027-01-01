@@ -1,7 +1,7 @@
 name: smtp4dev
 services:
   smtp4dev:
-    image: rnwood/smtp4dev:v3.16
+    image: rnwood/smtp4dev:3.16.1
     restart: unless-stopped
     expose:
     - '80'
@@ -10,7 +10,7 @@ services:
     - ServerOptions__HostName=smtp4dev
     - ServerOptions__WebAuthenticationRequired=true
     - ServerOptions__Users__0__Username=admin
-    - ServerOptions__Users__0__Password=OQ0D3MAPAO4RnQYwyUwFNmgQ
+    - ServerOptions__Users__0__Password=zZjYevnLeXNvYIdsAWux88y1
     volumes:
     - smtp4dev-data:/smtp4dev
     ports:
@@ -38,7 +38,7 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "3.16"
-  update_at: "2026-12-31"
+  version: "3.16.1"
+  update_at: "2027-01-01"
   repo: https://github.com/rnwood/smtp4dev
   docs: https://github.com/rnwood/smtp4dev/wiki

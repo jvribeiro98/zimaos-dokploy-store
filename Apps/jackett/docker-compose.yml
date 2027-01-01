@@ -1,0 +1,60 @@
+name: jackett
+services:
+  jackett:
+    image: lscr.io/linuxserver/jackett:0.25.360
+    restart: unless-stopped
+    expose:
+    - 9117
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: UTC
+      AUTO_UPDATE: 'false'
+    volumes:
+    - jackett-config:/config
+    - jackett-downloads:/downloads
+  jackett-proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+    - jackett
+    expose:
+    - 8080
+    entrypoint:
+    - /bin/sh
+    - -c
+    command:
+    - "cat > /etc/caddy/Caddyfile <<'EOF'\n:8080 {\n    reverse_proxy jackett:9117 {\n        header_up X-Forwarded-Proto\
+      \ https\n        header_up X-Forwarded-Host {host}\n        header_up X-Forwarded-Port 443\n    }\n}\nEOF\nexec caddy\
+      \ run --config /etc/caddy/Caddyfile --adapter caddyfile\n"
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  jackett-config: null
+  jackett-downloads: null
+x-casaos:
+  id: com.dokploy.jackett
+  main: jackett-proxy
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/jackett/icon.svg
+  title:
+    en_US: Jackett
+  tagline:
+    en_US: Jackett works as a proxy server between media-automation apps like Sonarr and Radarr an...
+  description:
+    en_US: Jackett works as a proxy server between media-automation apps like Sonarr and Radarr and torrent tracker sites,
+      translating queries into tracker-specific requests and returning Torznab results.
+  author: Dokploy Community
+  developer: Jackett
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "0.25.360"
+  update_at: "2027-01-01"
+  repo: https://github.com/Jackett/Jackett
+  docs: https://docs.linuxserver.io/images/docker-jackett/

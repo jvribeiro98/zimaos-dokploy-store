@@ -1,7 +1,7 @@
 name: semaphore
 services:
   semaphore:
-    image: semaphoreui/semaphore:v2.20.23
+    image: semaphoreui/semaphore:v2.20.26
     restart: unless-stopped
     expose:
     - '3000'
@@ -12,8 +12,8 @@ services:
       SEMAPHORE_ADMIN: admin
       SEMAPHORE_ADMIN_NAME: Admin
       SEMAPHORE_ADMIN_EMAIL: admin@localhost
-      SEMAPHORE_ADMIN_PASSWORD: gcOpghhUKPIefxW2
-      SEMAPHORE_ACCESS_KEY_ENCRYPTION: unVvengxi1qswL9wIxUmEn/jyY5RWPfU58wIhqax+Sw=
+      SEMAPHORE_ADMIN_PASSWORD: FmlvFMYzGmxyd3qO
+      SEMAPHORE_ACCESS_KEY_ENCRYPTION: WQXQsElHidLtpswxH0Xy8g4VdKBFvGnsDvlEM28fdUk=
     volumes:
     - semaphore-data:/var/lib/semaphore
     ports:
@@ -41,8 +41,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "2.20.23"
-  update_at: "2026-12-31"
+  version: "2.20.26"
+  update_at: "2027-01-01"
   website: https://semaphoreui.com
   repo: https://github.com/semaphoreui/semaphore
   docs: https://semaphoreui.com/docs

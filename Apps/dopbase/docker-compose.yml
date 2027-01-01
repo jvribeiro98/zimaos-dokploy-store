@@ -1,0 +1,62 @@
+name: dopbase
+services:
+  dopbase:
+    image: dopbase/dopbase:0.2.6
+    restart: unless-stopped
+    init: true
+    environment:
+      DOPBASE_PUBLIC_URL: http://localhost
+      DOPBASE_TRUSTED_PROXIES: 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+    expose:
+    - 8840
+    volumes:
+    - dopbase-data:/data
+    healthcheck:
+      test:
+      - CMD
+      - wget
+      - -q
+      - -O
+      - /dev/null
+      - http://127.0.0.1:8840/api/v1/health
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 10s
+    stop_grace_period: 15s
+    cap_drop:
+    - ALL
+    security_opt:
+    - no-new-privileges:true
+    ports:
+    - target: 8840
+      published: "8840"
+      protocol: tcp
+volumes:
+  dopbase-data: {}
+x-casaos:
+  id: com.dokploy.dopbase
+  main: dopbase
+  index: /
+  port_map: "8840"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/dopbase/icon.svg
+  title:
+    en_US: Dopbase
+  tagline:
+    en_US: Dopbase is an open-source, self-hosted secrets manager for developers and AI coding agents
+  description:
+    en_US: Dopbase is an open-source, self-hosted secrets manager for developers and AI coding agents. It encrypts secrets
+      per project and environment and injects them into your app at startup, so your repository needs no .env file. After
+      deploy, open the service logs and follow the setup link to create the root account.
+  author: Dokploy Community
+  developer: Dopbase
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "0.2.6"
+  update_at: "2027-01-01"
+  website: https://dopbase.com/
+  repo: https://github.com/dophq/dopbase
+  docs: https://docs.dopbase.com/self-hosting/

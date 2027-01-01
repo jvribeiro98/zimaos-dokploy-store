@@ -1,0 +1,54 @@
+name: onshelf
+services:
+  onshelf:
+    image: ghcr.io/jduncan-rva/onshelf:v2026.12.28-d0d7404
+    restart: unless-stopped
+    expose:
+    - '8089'
+    environment:
+      TZ: UTC
+      ONSHELF_MASTER_KEY_BASE64: 8R2++ibMvTkky85w4GmEj8+bcH7k7A0vBf55zLenFPs=
+      ONSHELF_COOKIE_SECURE: '0'
+      ONSHELF_TRUSTED_PROXIES: 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+    volumes:
+    - onshelf-data:/data
+    healthcheck:
+      test:
+      - CMD
+      - /usr/local/bin/onshelf
+      - healthcheck
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    ports:
+    - target: 8089
+      published: "8089"
+      protocol: tcp
+volumes:
+  onshelf-data: null
+x-casaos:
+  id: com.dokploy.onshelf
+  main: onshelf
+  index: /
+  port_map: "8089"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/onshelf/icon.svg
+  title:
+    en_US: OnShelf
+  tagline:
+    en_US: A home library and reading tracker for households
+  description:
+    en_US: A home library and reading tracker for households. Scan a book's barcode to see whether you already own it, and
+      keep each person's reading history, ratings and notes private.
+  author: Dokploy Community
+  developer: OnShelf
+  category: Media
+  architectures:
+  - amd64
+  - arm64
+  version: "2026.12.28-d0d7404"
+  update_at: "2027-01-01"
+  website: https://onshelf.cc/
+  repo: https://github.com/jduncan-rva/onshelf
+  docs: https://onshelf.cc/docs/

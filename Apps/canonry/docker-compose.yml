@@ -1,0 +1,59 @@
+name: canonry
+services:
+  canonry:
+    build:
+      context: https://github.com/Canonry/canonry.git#22fb58c5e3862c0e505d7e8527b32f1c1de63337
+    restart: unless-stopped
+    expose:
+    - '4100'
+    environment:
+      CANONRY_PUBLIC_URL: https://localhost
+      CANONRY_DASHBOARD_PASSWORD: UFcvWGgSaHlxBKAy0cP8xTnu
+      CANONRY_TRUST_PROXY: 'true'
+    entrypoint:
+    - sh
+    - -c
+    - "set -eu\nexport CANONRY_CONFIG_DIR=/data/canonry\nmkdir -p \"$$CANONRY_CONFIG_DIR\"\nnode /app/bin/canonry.mjs bootstrap\n\
+      config=\"$$CANONRY_CONFIG_DIR/config.yaml\"\nif [ -n \"$${CANONRY_PUBLIC_URL:-}\" ]; then\n  if grep -q '^publicUrl:'\
+      \ \"$$config\"; then\n    sed -i \"s|^publicUrl:.*|publicUrl: $$CANONRY_PUBLIC_URL|\" \"$$config\"\n  else\n    printf\
+      \ 'publicUrl: %s\\n' \"$$CANONRY_PUBLIC_URL\" >> \"$$config\"\n  fi\nfi\nif [ -n \"$${CANONRY_DASHBOARD_PASSWORD:-}\"\
+      \ ] && ! grep -q '^dashboardPasswordHash:' \"$$config\"; then\n  hash=$$(printf '%s' \"$$CANONRY_DASHBOARD_PASSWORD\"\
+      \ | sha256sum | cut -d' ' -f1)\n  printf 'dashboardPasswordHash: %s\\n' \"$$hash\" >> \"$$config\"\nfi\nexec node /app/bin/canonry.mjs\
+      \ serve --host 0.0.0.0 --port 4100\n"
+    volumes:
+    - canonry-data:/data/canonry
+    ports:
+    - target: 4100
+      published: "4100"
+      protocol: tcp
+volumes:
+  canonry-data: {}
+x-casaos:
+  id: com.dokploy.canonry
+  main: canonry
+  index: /
+  port_map: "4100"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/canonry/icon.svg
+  title:
+    en_US: Canonry
+  tagline:
+    en_US: Canonry is a self-hosted, MIT-licensed AEO and AI SEO operating platform
+  description:
+    en_US: Canonry is a self-hosted, MIT-licensed AEO and AI SEO operating platform. It brings AI brand mentions, server-side
+      AI request logs, search and site analytics, ads, and audit workflows together for agents and operators.
+  author: Dokploy Community
+  developer: Canonry
+  category: Networking
+  architectures:
+  - amd64
+  - arm64
+  version: "7.207.0"
+  update_at: "2027-01-01"
+  website: https://canonry.ai/
+  repo: https://github.com/Canonry/canonry
+  docs: https://docs.canonry.ai/
+  tips:
+    before_install:
+      en_US: Imported from Dokploy. Default config files were extracted to the app's files/ folder (README.md). Review environment
+        variables before starting.

@@ -1,0 +1,42 @@
+name: spoolman
+services:
+  spoolman:
+    image: ghcr.io/donkie/spoolman:0.27.1
+    restart: unless-stopped
+    expose:
+    - 8000
+    environment:
+      TZ: UTC
+      SPOOLMAN_ALLOWED_HOSTS: localhost
+    volumes:
+    - spoolman-data:/home/app/.local/share/spoolman
+    ports:
+    - target: 8000
+      published: "8000"
+      protocol: tcp
+volumes:
+  spoolman-data: null
+x-casaos:
+  id: com.dokploy.spoolman
+  main: spoolman
+  index: /
+  port_map: "8000"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/spoolman/icon.svg
+  title:
+    en_US: Spoolman
+  tagline:
+    en_US: 'Spoolman keeps track of your inventory of 3D-printer filament spools: manufacturers, fi...'
+  description:
+    en_US: 'Spoolman keeps track of your inventory of 3D-printer filament spools: manufacturers, filaments and spools with
+      remaining weight, plus a REST API and integrations for Klipper/Moonraker and OctoPrint.'
+  author: Dokploy Community
+  developer: Spoolman
+  category: Others
+  architectures:
+  - amd64
+  - arm64
+  version: "0.27.1"
+  update_at: "2027-01-01"
+  repo: https://github.com/Donkie/Spoolman
+  docs: https://github.com/Donkie/Spoolman/wiki

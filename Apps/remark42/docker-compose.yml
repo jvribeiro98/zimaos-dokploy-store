@@ -1,0 +1,49 @@
+name: remark42
+services:
+  remark42:
+    image: umputun/remark42:v1.19.0
+    restart: unless-stopped
+    expose:
+    - 8080
+    environment:
+      REMARK_URL: http://localhost
+      SITE: remark
+      SECRET: bHcxtpXEH5q2B4tgIC5+7QEJGGCYKTylehGqteLpLMk=
+      AUTH_ANON: 'true'
+      ADMIN_PASSWD: Jfd1uAuMrXNHWpSKhzV8gwVm
+      ADMIN_SHARED_ID: ''
+      ALLOWED_HOSTS: ''
+      TRUSTED_PROXY: 172.16.0.0/12
+    volumes:
+    - remark42-data:/srv/var
+    ports:
+    - target: 8080
+      published: "8080"
+      protocol: tcp
+volumes:
+  remark42-data: null
+x-casaos:
+  id: com.dokploy.remark42
+  main: remark42
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://raw.githubusercontent.com/jvribeiro98/zimaos-dokploy-store/main/Apps/remark42/icon.svg
+  title:
+    en_US: Remark42
+  tagline:
+    en_US: Remark42 is a lightweight, self-hosted comment engine that doesn't spy on users
+  description:
+    en_US: Remark42 is a lightweight, self-hosted comment engine that doesn't spy on users. Embed it in blogs, articles or
+      any page where readers leave comments, and keep every comment on your own server.
+  author: Dokploy Community
+  developer: Remark42
+  category: Productivity
+  architectures:
+  - amd64
+  - arm64
+  version: "1.19.0"
+  update_at: "2027-01-01"
+  website: https://remark42.com
+  repo: https://github.com/umputun/remark42
+  docs: https://remark42.com/docs/configuration/parameters/

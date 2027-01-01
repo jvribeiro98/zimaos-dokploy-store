@@ -7,11 +7,11 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: user=miniflux password=FCRVStGMoukirisE0sqk0KRl4RRhIQN3 dbname=miniflux host=db sslmode=disable
+      DATABASE_URL: user=miniflux password=phzFS6fhG9dNQfJqypcZJF7YrHtdNjUX dbname=miniflux host=db sslmode=disable
       RUN_MIGRATIONS: '1'
       CREATE_ADMIN: '1'
       ADMIN_USERNAME: admin
-      ADMIN_PASSWORD: zrYfw2A79cBoFWzIuB1a8VTNIC0SpJUx
+      ADMIN_PASSWORD: Vo3xRBukph3vfKRV4IsuKHakSZXWmbAE
       BASE_URL: https://localhost
     expose:
     - '8080'
@@ -34,7 +34,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: miniflux
-      POSTGRES_PASSWORD: FCRVStGMoukirisE0sqk0KRl4RRhIQN3
+      POSTGRES_PASSWORD: phzFS6fhG9dNQfJqypcZJF7YrHtdNjUX
       POSTGRES_DB: miniflux
     expose:
     - '5432'
@@ -70,7 +70,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2.2.19"
-  update_at: "2026-12-31"
+  update_at: "2027-01-01"
   website: https://miniflux.app/
   repo: https://github.com/miniflux/v2
   docs: https://miniflux.app/docs/

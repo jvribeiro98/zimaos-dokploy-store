@@ -1,7 +1,7 @@
 name: grimmory
 services:
   grimmory:
-    image: grimmory/grimmory:v3.5.1
+    image: grimmory/grimmory:v3.7.0
     restart: unless-stopped
     environment:
       USER_ID: '1000'
@@ -9,7 +9,7 @@ services:
       TZ: Etc/UTC
       DATABASE_URL: jdbc:mariadb://mariadb:3306/grimmory?useSSL=false&allowPublicKeyRetrieval=true
       DATABASE_USERNAME: grimmory
-      DATABASE_PASSWORD: 8k8dYhsPfiy1U3YY9z7I5GnjBJjxMOnj
+      DATABASE_PASSWORD: SWJgCXKaexWpFVtGeRkAcMv6j5PkMqlP
     volumes:
     - grimmory-data:/app/data
     - grimmory-books:/books
@@ -27,10 +27,10 @@ services:
       PUID: '1000'
       PGID: '1000'
       TZ: Etc/UTC
-      MYSQL_ROOT_PASSWORD: AlU3aN3lBkOHKFlLuuMZfLT9UKuahXzO
+      MYSQL_ROOT_PASSWORD: sza5YWi0meVllcVTlwCQT9OhsBM6WEdp
       MYSQL_DATABASE: grimmory
       MYSQL_USER: grimmory
-      MYSQL_PASSWORD: 8k8dYhsPfiy1U3YY9z7I5GnjBJjxMOnj
+      MYSQL_PASSWORD: SWJgCXKaexWpFVtGeRkAcMv6j5PkMqlP
     volumes:
     - grimmory-mariadb:/config
 volumes:
@@ -58,8 +58,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "3.5.1"
-  update_at: "2026-12-31"
+  version: "3.7.0"
+  update_at: "2027-01-01"
   website: https://grimmory.org
   repo: https://github.com/grimmory-tools/grimmory
   docs: https://grimmory.org/docs

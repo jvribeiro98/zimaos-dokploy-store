@@ -1,11 +1,12 @@
 name: 2fauth
 services:
   2fauth:
-    image: 2fauth/2fauth:9.0.1
+    image: 2fauth/2fauth:10.0.0
     restart: unless-stopped
     environment:
     - APP_URL=https://localhost
-    - APP_KEY=OxejzMcNSaGGIVfOpC0UPcR7Wq7Y1Kd7
+    - APP_KEY=mEIvRf2yO9i5caOoKNxBbht6cjMCaluH
+    - ENFORCE_EMAIL_VERIFICATION=false
     volumes:
     - 2fauth_data:/2fauth
     expose:
@@ -36,8 +37,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "9.0.1"
-  update_at: "2026-12-31"
+  version: "10.0.0"
+  update_at: "2027-01-01"
   website: https://2fauth.app
   repo: https://github.com/Bubka/2FAuth
   docs: https://docs.2fauth.app

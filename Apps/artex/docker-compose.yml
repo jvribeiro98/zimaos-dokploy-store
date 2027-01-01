@@ -1,7 +1,7 @@
 name: artex
 services:
   artex:
-    image: ghcr.io/baarai/artex:0.7.1
+    image: ghcr.io/baarai/artex:0.7.2
     restart: unless-stopped
     security_opt:
     - no-new-privileges:true
@@ -14,13 +14,13 @@ services:
     - ARTEX_PG_HOST=postgres
     - ARTEX_PG_PORT=5432
     - ARTEX_PG_USER=artex
-    - ARTEX_PG_PASSWORD=EWrQlYb4REjt3FUZwi9dQz41r2smvW11
+    - ARTEX_PG_PASSWORD=FEKMSlohA17fEpw5B1ke7D6YZ5tAZ8Ob
     - ARTEX_PG_DBNAME=artex
     - ARTEX_PG_SSLMODE=disable
     - ARTEX_JWT_KEY_DIR=/app/keys
     - ARTEX_SANDBOX=required
     - ARTEX_RUNNER_URL=http://artex-runner:8789
-    - ARTEX_RUNNER_TOKEN=u13LDsBqDRLnHJUhnOpvR7kFsUxw5DAY
+    - ARTEX_RUNNER_TOKEN=uEbqswqKZqE6SUKGqZOhERLrTaO0gzE1
     expose:
     - '8787'
     volumes:
@@ -31,11 +31,11 @@ services:
       published: "8787"
       protocol: tcp
   artex-runner:
-    image: ghcr.io/baarai/artex-runner:0.7.1
+    image: ghcr.io/baarai/artex-runner:0.7.2
     restart: unless-stopped
     environment:
     - DOCKER_SOCK=/var/run/docker.sock
-    - ARTEX_RUNNER_TOKEN=u13LDsBqDRLnHJUhnOpvR7kFsUxw5DAY
+    - ARTEX_RUNNER_TOKEN=uEbqswqKZqE6SUKGqZOhERLrTaO0gzE1
     - ARTEX_WORKER_IMAGE=ghcr.io/baarai/artex-worker:0.7.1
     - ARTEX_EGRESS_PROXY_IMAGE=ghcr.io/baarai/artex-egress-proxy:0.7.1
     - ARTEX_WORKSPACE_ROOT=/app/data/tasks
@@ -57,7 +57,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=artex
-    - POSTGRES_PASSWORD=EWrQlYb4REjt3FUZwi9dQz41r2smvW11
+    - POSTGRES_PASSWORD=FEKMSlohA17fEpw5B1ke7D6YZ5tAZ8Ob
     - POSTGRES_DB=artex
     volumes:
     - pgdata:/var/lib/postgresql/data
@@ -69,12 +69,12 @@ services:
       timeout: 3s
       retries: 10
   artex-worker:
-    image: ghcr.io/baarai/artex-worker:0.7.1
+    image: ghcr.io/baarai/artex-worker:0.7.2
     profiles:
     - build-only
     restart: unless-stopped
   artex-egress-proxy:
-    image: ghcr.io/baarai/artex-egress-proxy:0.7.1
+    image: ghcr.io/baarai/artex-egress-proxy:0.7.2
     profiles:
     - build-only
     restart: unless-stopped
@@ -103,8 +103,8 @@ x-casaos:
   architectures:
   - amd64
   - arm64
-  version: "0.7.1"
-  update_at: "2026-12-31"
+  version: "0.7.2"
+  update_at: "2027-01-01"
   website: https://github.com/baarai/artex
   repo: https://github.com/baarai/artex
   docs: https://github.com/baarai/artex/blob/main/INSTALL.md
