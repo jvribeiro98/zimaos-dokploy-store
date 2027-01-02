@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: plunk
       POSTGRES_USER: plunk
-      POSTGRES_PASSWORD: 4F4MmOrrXaGIF8KWfHb1RZvpnHCRM6b9
+      POSTGRES_PASSWORD: YbZtMiGMKtyxj9R2A2JHT8mQBFToZjto
     volumes:
     - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -36,7 +36,7 @@ services:
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: plunk
-      MINIO_ROOT_PASSWORD: BzyiAGbKLSPyCA94IgdovOiSFS26sNmJ
+      MINIO_ROOT_PASSWORD: ru1Qzt1j2RCR9w0vI8j57wakNoTzCFVq
     volumes:
     - minio_data:/data
     expose:
@@ -57,10 +57,10 @@ services:
     environment:
       SERVICE: all
       NODE_ENV: production
-      DATABASE_URL: postgresql://plunk:4F4MmOrrXaGIF8KWfHb1RZvpnHCRM6b9@postgres:5432/plunk
-      DIRECT_DATABASE_URL: postgresql://plunk:4F4MmOrrXaGIF8KWfHb1RZvpnHCRM6b9@postgres:5432/plunk
+      DATABASE_URL: postgresql://plunk:YbZtMiGMKtyxj9R2A2JHT8mQBFToZjto@postgres:5432/plunk
+      DIRECT_DATABASE_URL: postgresql://plunk:YbZtMiGMKtyxj9R2A2JHT8mQBFToZjto@postgres:5432/plunk
       REDIS_URL: redis://redis:6379
-      JWT_SECRET: uYaFITm7nartgPDy2Akg7a85KjXtavOJKdihgPyG1L79rTd7mwQCyb4FlPWD6dmJ
+      JWT_SECRET: 8SgMHnTfgx86afy7LGr7wtRB2idpncCsCGjnx2tPERHiFi1NAVTmHm1eHybvUMQf
       NGINX_PORT: '80'
       API_DOMAIN: localhost
       DASHBOARD_DOMAIN: localhost
@@ -83,7 +83,7 @@ services:
       STRIPE_METER_EVENT_NAME: emails
       S3_ENDPOINT: http://minio:9000
       S3_ACCESS_KEY_ID: plunk
-      S3_ACCESS_KEY_SECRET: BzyiAGbKLSPyCA94IgdovOiSFS26sNmJ
+      S3_ACCESS_KEY_SECRET: ru1Qzt1j2RCR9w0vI8j57wakNoTzCFVq
       S3_BUCKET: uploads
       S3_PUBLIC_URL: https://localhost/uploads
       S3_FORCE_PATH_STYLE: 'true'
@@ -149,7 +149,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.0.0"
-  update_at: "2027-01-01"
+  update_at: "2027-01-02"
   website: https://www.useplunk.com/
   repo: https://github.com/useplunk/plunk
   docs: https://docs.useplunk.com

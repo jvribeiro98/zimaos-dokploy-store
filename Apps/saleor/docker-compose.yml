@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=saleor
-    - POSTGRES_PASSWORD=F11tITS2I9F6mqLYVL5k3ZNM
+    - POSTGRES_PASSWORD=ls34CGUZJE9pItTnf1eGeKUT
     expose:
     - '5432'
     volumes:
@@ -43,14 +43,14 @@ services:
       cache:
         condition: service_healthy
     environment:
-    - DATABASE_URL=postgres://saleor:F11tITS2I9F6mqLYVL5k3ZNM@db:5432/saleor
+    - DATABASE_URL=postgres://saleor:ls34CGUZJE9pItTnf1eGeKUT@db:5432/saleor
     - CACHE_URL=redis://cache:6379/0
-    - SECRET_KEY=EO6ZKqbRCzCgEjuedJfblDLX0UWWgoBoCmEldI54m09ysTQxTv
+    - SECRET_KEY=0WJtTiFznVXGVfu4Tu7CtmM3gXKTlb1EVxeEQpLRirFx6Y4DUn
     - ALLOWED_HOSTS=localhost,127.0.0.1,.localhost,localhost
     - DASHBOARD_URL=http://localhost/
     - DEFAULT_FROM_EMAIL=noreply@example.com
     - DJANGO_SUPERUSER_EMAIL=admin@example.com
-    - DJANGO_SUPERUSER_PASSWORD=AvwLBsi5adiO3KfYVYr2bjx5
+    - DJANGO_SUPERUSER_PASSWORD=lretJjf1ER6nx68A6qpFlKfw
     entrypoint:
     - /bin/sh
     - -c
@@ -127,7 +127,7 @@ x-casaos:
   - amd64
   - arm64
   version: "3.23.56"
-  update_at: "2027-01-01"
+  update_at: "2027-01-02"
   website: https://saleor.io
   repo: https://github.com/saleor/saleor
   docs: https://docs.saleor.io/

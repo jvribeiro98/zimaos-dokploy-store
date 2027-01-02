@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_USER: obstack
       POSTGRES_DB: obstack
-      POSTGRES_PASSWORD: R5TPgILlY1ywq262vv5BSmuM6ZeH8qEg51Y8YOcaWGbFuJ7u
+      POSTGRES_PASSWORD: T9y37XQ2IrXIT2Kl7yNzvRhDdMaBJOO10Fanx99jLSPx5c0l
     volumes:
     - postgres-data:/var/lib/postgresql/data
     shm_size: 256m
@@ -28,8 +28,8 @@ services:
     image: ghcr.io/zigudist/obstack-clickhouse:sha-be0fcbb0325db5bfa311ba7c2a3cfc948d301273
     restart: unless-stopped
     environment:
-      OBSTACK_CLICKHOUSE_INGEST_PASSWORD: 6PadxUQo34tMnyKbV0j4hRHc2vQQHN3L9NGJX3ZRqa1Cjwy0
-      OBSTACK_CLICKHOUSE_WEB_PASSWORD: Q7HVbFVcNA4xmk6vDf6LVzXOc5rgloTbjITt6RRwlZ8LiHjG
+      OBSTACK_CLICKHOUSE_INGEST_PASSWORD: kHUtkUXgtbr6QACJ8viwKfmaYIhi1ySRU016x8pVMqMMmQDr
+      OBSTACK_CLICKHOUSE_WEB_PASSWORD: 3GGhyQ6Q9TtyE0pkPB1Av1Bh63jKNQEqx1tgyeqpyHKccnjW
     volumes:
     - clickhouse-data:/var/lib/clickhouse
     - /DATA/AppData/$AppID/clickhouse/zz-obstack.xml:/etc/clickhouse-server/config.d/zz-obstack.xml:ro
@@ -59,8 +59,8 @@ services:
         condition: service_healthy
     environment:
       OBSTACK_TELEMETRY_STORE: clickhouse
-      OBSTACK_POSTGRES_DSN: postgres://obstack:R5TPgILlY1ywq262vv5BSmuM6ZeH8qEg51Y8YOcaWGbFuJ7u@postgres:5432/obstack
-      CLICKHOUSE_DSN: clickhouse://obstack_ingest:6PadxUQo34tMnyKbV0j4hRHc2vQQHN3L9NGJX3ZRqa1Cjwy0@clickhouse:9000/obstack
+      OBSTACK_POSTGRES_DSN: postgres://obstack:T9y37XQ2IrXIT2Kl7yNzvRhDdMaBJOO10Fanx99jLSPx5c0l@postgres:5432/obstack
+      CLICKHOUSE_DSN: clickhouse://obstack_ingest:kHUtkUXgtbr6QACJ8viwKfmaYIhi1ySRU016x8pVMqMMmQDr@clickhouse:9000/obstack
       OBSTACK_REVOKE_DEV_KEY: 'true'
       OBSTACK_BILLING_MODE: 'off'
       OBSTACK_RETENTION_DAYS: '30'
@@ -90,11 +90,11 @@ services:
     environment:
       OBSTACK_DATA_MODE: live
       OBSTACK_TELEMETRY_STORE: clickhouse
-      OBSTACK_POSTGRES_DSN: postgres://obstack:R5TPgILlY1ywq262vv5BSmuM6ZeH8qEg51Y8YOcaWGbFuJ7u@postgres:5432/obstack
+      OBSTACK_POSTGRES_DSN: postgres://obstack:T9y37XQ2IrXIT2Kl7yNzvRhDdMaBJOO10Fanx99jLSPx5c0l@postgres:5432/obstack
       CLICKHOUSE_URL: http://clickhouse:8123
       CLICKHOUSE_USER: obstack_web
-      CLICKHOUSE_PASSWORD: Q7HVbFVcNA4xmk6vDf6LVzXOc5rgloTbjITt6RRwlZ8LiHjG
-      BETTER_AUTH_SECRET: DL3Iybbh7pfDMC1III9Ls56p7F3YdMYB8aQIKQTekGTXchqY8NatK6O87md0uqQn
+      CLICKHOUSE_PASSWORD: 3GGhyQ6Q9TtyE0pkPB1Av1Bh63jKNQEqx1tgyeqpyHKccnjW
+      BETTER_AUTH_SECRET: XLQKJP1tXvxfggTvWdcW12em7oStgi8CdogwGNoUdWnkJ7byj7Yg7BotmNDMACMs
       BETTER_AUTH_URL: http://localhost
       OBSTACK_PUBLIC_MCP_ENDPOINT: http://localhost/mcp
       OBSTACK_PUBLIC_OTLP_HTTP_ENDPOINT: http://localhost
@@ -144,7 +144,7 @@ x-casaos:
   - amd64
   - arm64
   version: "be0fcbb0"
-  update_at: "2027-01-01"
+  update_at: "2027-01-02"
   website: https://obstack.dev/
   repo: https://github.com/ZiGudist/obstack
   docs: https://obstack.dev/docs

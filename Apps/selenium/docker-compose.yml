@@ -10,7 +10,7 @@ services:
     environment:
     - SE_EVENT_BUS_HOST=selenium
     - SE_NODE_GRID_URL=http://localhost
-    - SE_REGISTRATION_SECRET=NRkzfucjG7TUYbGLXUze792ShYBNhb10
+    - SE_REGISTRATION_SECRET=YuppUdirqxWcOmjAgeIWJrKzp9FRxCC7
   edge:
     image: selenium/node-edge:4.55.0-20261212
     platform: linux/amd64
@@ -21,7 +21,7 @@ services:
     environment:
     - SE_EVENT_BUS_HOST=selenium
     - SE_NODE_GRID_URL=http://localhost
-    - SE_REGISTRATION_SECRET=NRkzfucjG7TUYbGLXUze792ShYBNhb10
+    - SE_REGISTRATION_SECRET=YuppUdirqxWcOmjAgeIWJrKzp9FRxCC7
   firefox:
     image: selenium/node-firefox:4.55.0-20261212
     shm_size: 2gb
@@ -31,7 +31,7 @@ services:
     environment:
     - SE_EVENT_BUS_HOST=selenium
     - SE_NODE_GRID_URL=http://localhost
-    - SE_REGISTRATION_SECRET=NRkzfucjG7TUYbGLXUze792ShYBNhb10
+    - SE_REGISTRATION_SECRET=YuppUdirqxWcOmjAgeIWJrKzp9FRxCC7
   selenium:
     image: selenium/hub:4.55.0-20261212
     restart: unless-stopped
@@ -40,8 +40,8 @@ services:
     environment:
     - SE_EXTERNAL_URL=http://localhost
     - SE_ROUTER_USERNAME=admin
-    - SE_ROUTER_PASSWORD=yyPW9XKsDCwVxCPa59Fw3xYcmbeeFqoA
-    - SE_REGISTRATION_SECRET=NRkzfucjG7TUYbGLXUze792ShYBNhb10
+    - SE_ROUTER_PASSWORD=hjzPOjhvYqwdfjxCBpIn7LEoxgphJhxa
+    - SE_REGISTRATION_SECRET=YuppUdirqxWcOmjAgeIWJrKzp9FRxCC7
     ports:
     - target: 4444
       published: "4444"
@@ -67,7 +67,7 @@ x-casaos:
   - amd64
   - arm64
   version: "4.55.0-20261212"
-  update_at: "2027-01-01"
+  update_at: "2027-01-02"
   website: https://www.selenium.dev
   repo: https://github.com/SeleniumHQ/selenium
   docs: https://www.selenium.dev/documentation/grid/

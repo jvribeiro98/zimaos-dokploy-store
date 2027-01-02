@@ -12,10 +12,10 @@ services:
         condition: service_completed_successfully
     environment:
       OPENPENCIL_CLOUD_CONFIG: /etc/openpencil/openpencil-cloud.toml
-      DATABASE_URL: postgresql://openpencil:34ufEQtK9hrb4YNvXSauNJIrYcmTzgie@postgres:5432/openpencil
-      BETTER_AUTH_SECRET: CB5ruTHWrcH2iZhqNuHEc3fq1hVUTjotvGDHqPfMmXPxp8QtLRf4KVTVxbZcqV8i
+      DATABASE_URL: postgresql://openpencil:zz7fqQc3nqT7XpaDUwgRHszALGd99EyR@postgres:5432/openpencil
+      BETTER_AUTH_SECRET: GBkZe9ojjstrOx2deIywwLQ9pGZr26ubBlu5mLWmxyTxcMP1cLrj3sEZifXrUJN0
       S3_ACCESS_KEY_ID: openpencil
-      S3_SECRET_ACCESS_KEY: 9FVsBzkvINboNLN5jHc5Orx3xXRePghC
+      S3_SECRET_ACCESS_KEY: 687nSXGvJxEy4iNUlu6Tmjcn4LgEDscP
     configs:
     - source: cloud_toml
       target: /etc/openpencil/openpencil-cloud.toml
@@ -29,7 +29,7 @@ services:
     environment:
       POSTGRES_DB: openpencil
       POSTGRES_USER: openpencil
-      POSTGRES_PASSWORD: 34ufEQtK9hrb4YNvXSauNJIrYcmTzgie
+      POSTGRES_PASSWORD: zz7fqQc3nqT7XpaDUwgRHszALGd99EyR
     healthcheck:
       test:
       - CMD-SHELL
@@ -73,7 +73,7 @@ services:
         condition: service_healthy
     environment:
       AWS_ACCESS_KEY_ID: openpencil
-      AWS_SECRET_ACCESS_KEY: 9FVsBzkvINboNLN5jHc5Orx3xXRePghC
+      AWS_SECRET_ACCESS_KEY: 687nSXGvJxEy4iNUlu6Tmjcn4LgEDscP
       AWS_DEFAULT_REGION: us-east-1
     entrypoint:
     - /bin/sh
@@ -90,7 +90,7 @@ services:
     environment:
       MP_DISABLE_VERSION_CHECK: 'true'
       MP_SMTP_DISABLE_RDNS: 'true'
-      MP_UI_AUTH: admin:APhfzGRdD6qsO3qFKPXZ6xZQgxguPrV7
+      MP_UI_AUTH: admin:4NZIjtCEwSLX9wCutx7FS2FZS4BdPqwy
 configs:
   cloud_toml:
     content: 'schema_version = 2
@@ -293,7 +293,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.17.0"
-  update_at: "2027-01-01"
+  update_at: "2027-01-02"
   website: https://openpencil.dev/
   repo: https://github.com/open-pencil/open-pencil
   docs: https://openpencil.dev/cloud/self-hosting/

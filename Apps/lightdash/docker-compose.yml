@@ -13,11 +13,11 @@ services:
       PGHOST: lightdash-db
       PGPORT: '5432'
       PGUSER: postgres
-      PGPASSWORD: Hndn3AZ85QMNw71CQkSc
+      PGPASSWORD: f676Km1KG7KBI3xqzq0c
       PGDATABASE: postgres
       SECURE_COOKIES: 'true'
       TRUST_PROXY: 'true'
-      LIGHTDASH_SECRET: rS6qAAqJgVoc71Iks9wnRnOcW5DqSGOg0JQTbl3F4uQ=
+      LIGHTDASH_SECRET: mrwoYe8Tjc73IfC288Szny7jRwFMywI0uVoBdss782k=
       PORT: '8080'
       SITE_URL: https://localhost
       SCHEDULER_ENABLED: 'true'
@@ -26,7 +26,7 @@ services:
       S3_REGION: us-east-1
       S3_BUCKET: default
       S3_ACCESS_KEY: minioadmin
-      S3_SECRET_KEY: 8MWsaIOz1w4ncN13bPd7
+      S3_SECRET_KEY: DQh6QYf0JDiZmayO8sGm
       S3_FORCE_PATH_STYLE: 'true'
     expose:
     - '8080'
@@ -43,7 +43,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: Hndn3AZ85QMNw71CQkSc
+      POSTGRES_PASSWORD: f676Km1KG7KBI3xqzq0c
       POSTGRES_DB: postgres
     volumes:
     - lightdash-db-data:/var/lib/postgresql/data
@@ -63,7 +63,7 @@ services:
     - /init-minio.sh
     environment:
       MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: 8MWsaIOz1w4ncN13bPd7
+      MINIO_ROOT_PASSWORD: DQh6QYf0JDiZmayO8sGm
       MINIO_DEFAULT_BUCKETS: default
       MINIO_EXPIRATION_DAYS: '0'
     volumes:
@@ -133,7 +133,7 @@ x-casaos:
   - amd64
   - arm64
   version: "3.554.0"
-  update_at: "2027-01-01"
+  update_at: "2027-01-02"
   website: https://www.lightdash.com
   repo: https://github.com/lightdash/lightdash
   docs: https://docs.lightdash.com

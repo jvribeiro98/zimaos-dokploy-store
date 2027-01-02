@@ -11,11 +11,11 @@ services:
       NEXT_PUBLIC_DORY_RUNTIME: docker
       NEXT_PUBLIC_REQUIRE_EMAIL_VERIFICATION: 'false'
       DB_TYPE: postgres
-      DATABASE_URL: postgresql://dory:fd4f6aa524892a269b28ce209c84eb5aef5d3bfc518eacf4e64b6e150b8bbb4e419d01722d691d73f39cb5b93a02022a@postgres:5432/dory
+      DATABASE_URL: postgresql://dory:7dd9b0bea86afe1570de072166de0c726b4f36bea45672baccfb24f03c54e50303665abffe9e475a931e65d27f1d1b7a@postgres:5432/dory
       BETTER_AUTH_URL: http://localhost
       TRUSTED_ORIGINS: http://localhost
-      BETTER_AUTH_SECRET: 06aaf84c5381f766b48e81083ac889be6126db5b3024c515402e2d7af2ac7c1c0398bfdfa85c4f94d99c9d5b97e032ab6a0b585254d9ad8f9a739cf7816de4b6
-      DS_SECRET_KEY: dYrNlkFurXk4Bianmav0HNKhYNItAHNFwmD3eHTRHjc=
+      BETTER_AUTH_SECRET: 1bc7c5d4b84e8bb3db3d30a1dab768095f663fe0a1cf6b23342ed2283d6a500d83298a691d427fd223cd0263dc323f18f55bafcab332efd055c49c29cc022e9f
+      DS_SECRET_KEY: qObm/IxokuH+0+M2hywc5QXj5TlR9fnQ0BpRHEk0f80=
       DORY_LOCAL_FILES_STORAGE_DIR: /app/localdata/local-files
     volumes:
     - dory-localdata:/app/localdata
@@ -42,7 +42,7 @@ services:
     environment:
       POSTGRES_DB: dory
       POSTGRES_USER: dory
-      POSTGRES_PASSWORD: fd4f6aa524892a269b28ce209c84eb5aef5d3bfc518eacf4e64b6e150b8bbb4e419d01722d691d73f39cb5b93a02022a
+      POSTGRES_PASSWORD: 7dd9b0bea86afe1570de072166de0c726b4f36bea45672baccfb24f03c54e50303665abffe9e475a931e65d27f1d1b7a
     volumes:
     - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -76,7 +76,7 @@ x-casaos:
   - amd64
   - arm64
   version: "0.43.1"
-  update_at: "2027-01-01"
+  update_at: "2027-01-02"
   website: https://getdory.dev
   repo: https://github.com/dorylab/dory
   docs: https://www.getdory.dev/docs/deploy/self-hosting

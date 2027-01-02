@@ -25,9 +25,9 @@ services:
     environment:
       CONFIG_PATH: /data/config.json
       AUTH_URL: https://localhost
-      AUTH_SECRET: +h8gE0i/wPqVT3vwbOxn5fq2qCJ0iKVeI3niSBY1uWw8
-      SOURCEBOT_ENCRYPTION_KEY: hpSdsdLLHdOLsKuV7MR/Anbh6jgvWc5X
-      DATABASE_URL: postgresql://postgres:5XYbhmh7Lisq2cItjnl5@sourcebot-postgres:5432/postgres
+      AUTH_SECRET: W7bXPd1IW5MrQHASaAczPpCo5syzhFLOWYKD9DWq6PwI
+      SOURCEBOT_ENCRYPTION_KEY: 7R4Fsmwyb+6Powqx+zcV4f8boQJneJTX
+      DATABASE_URL: postgresql://postgres:qOdDGq0QF7bmCbOo4s8L@sourcebot-postgres:5432/postgres
       REDIS_URL: redis://sourcebot-redis:6379
     volumes:
     - sourcebot-data:/data
@@ -40,7 +40,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 5XYbhmh7Lisq2cItjnl5
+      POSTGRES_PASSWORD: qOdDGq0QF7bmCbOo4s8L
       POSTGRES_DB: postgres
     volumes:
     - sourcebot-postgres-data:/var/lib/postgresql/data
@@ -88,7 +88,7 @@ x-casaos:
   - amd64
   - arm64
   version: "4.0.1"
-  update_at: "2027-01-01"
+  update_at: "2027-01-02"
   website: https://sourcebot.dev
   repo: https://github.com/sourcebot-dev/sourcebot
   docs: https://docs.sourcebot.dev

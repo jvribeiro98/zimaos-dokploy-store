@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: mongonaut
-      MONGO_INITDB_ROOT_PASSWORD: FASAXvoL2OWy721xmsBlUkOMFVTsCtn4
+      MONGO_INITDB_ROOT_PASSWORD: dznpATvyViCHrbUGYhpcVY6r80BqlJkM
     volumes:
     - mongodb_data:/data/db
     healthcheck:
@@ -23,14 +23,14 @@ services:
     image: ghcr.io/withzu/mongonaut:1.4.0
     restart: unless-stopped
     environment:
-      MONGO_CONNECTION_URL: mongodb://mongonaut:FASAXvoL2OWy721xmsBlUkOMFVTsCtn4@mongodb:27017/?authSource=admin
+      MONGO_CONNECTION_URL: mongodb://mongonaut:dznpATvyViCHrbUGYhpcVY6r80BqlJkM@mongodb:27017/?authSource=admin
       MONGONAUT_EXTERNAL_URL: http://localhost
       MONGONAUT_TRUSTED_PROXY_HOPS: '1'
       MONGONAUT_READONLY: 'false'
       MONGONAUT_AUTH_MODE: ACCOUNT
-      MONGONAUT_AUTH_SECRET: 3M6YXgZaS34jnuYpfyg6JnmhchbggXeui1DIjOunAjZcu9yguaqOMhUFoM9OaWXo
+      MONGONAUT_AUTH_SECRET: M2VqzvPHyKPeWGpDYeYMHIMsIPxCrRrOQvuicHGJqGN4PWKrYMDqvp6UtNvTDqoB
       MONGONAUT_SESSION_TTL: '86400'
-      MONGONAUT_AUTH_PASSWORD: oNgrhdIbJKmGKfJDJoDysyw3
+      MONGONAUT_AUTH_PASSWORD: hztTHVw05Szp3mfLT4rcNdM0
       MONGONAUT_OIDC_ISSUER: ''
       MONGONAUT_OIDC_CLIENT_ID: ''
       MONGONAUT_OIDC_CLIENT_SECRET: ''
@@ -71,7 +71,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.4.0"
-  update_at: "2027-01-01"
+  update_at: "2027-01-02"
   website: https://mongonaut.org
   repo: https://github.com/withzu/mongonaut
   docs: https://mongonaut.org/installation

@@ -8,11 +8,11 @@ services:
       MYSQL_PORT: '3306'
       MYSQL_DATABASE: openemr
       MYSQL_USER: openemr
-      MYSQL_PASS: W4HBwza7JYm94ZDbWVhN
+      MYSQL_PASS: zvj5Y2ojMfk1fDqmKO7f
       MYSQL_ROOT_USER: root
-      MYSQL_ROOT_PASS: eoDMlXM8BwbDo5VILUsp
+      MYSQL_ROOT_PASS: ZLiiEcmiQCANmIUfuCjG
       OE_USER: admin
-      OE_PASS: vYNAR152x8YC2KkyHOSF
+      OE_PASS: qbo8mu7qRxBbQVz4K3LV
     volumes:
     - openemr-sites:/var/www/localhost/htdocs/openemr/sites
     depends_on:
@@ -65,10 +65,10 @@ services:
     - mariadbd
     - --character-set-server=utf8mb4
     environment:
-      MARIADB_ROOT_PASSWORD: eoDMlXM8BwbDo5VILUsp
+      MARIADB_ROOT_PASSWORD: ZLiiEcmiQCANmIUfuCjG
       MARIADB_DATABASE: openemr
       MARIADB_USER: openemr
-      MARIADB_PASSWORD: W4HBwza7JYm94ZDbWVhN
+      MARIADB_PASSWORD: zvj5Y2ojMfk1fDqmKO7f
     volumes:
     - openemr-mariadb-data:/var/lib/mysql
     expose:
@@ -106,7 +106,7 @@ x-casaos:
   - amd64
   - arm64
   version: "8.6.0"
-  update_at: "2027-01-01"
+  update_at: "2027-01-02"
   website: https://www.open-emr.org
   repo: https://github.com/openemr/openemr
   docs: https://www.open-emr.org/wiki

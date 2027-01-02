@@ -7,9 +7,9 @@ services:
       NODE_ENV: production
       PORT: '3000'
       BACKEND_PORT: '3100'
-      MONGODB_URI: mongodb://growthbook:WyFDZOen9RzKyyhBU4xU@growthbook-mongo:27017/growthbook?authSource=admin
-      JWT_SECRET: 8ewlVWZurJvKOe9iLAO+qDiAVd0fS4NoEtT5kneRpnE=
-      ENCRYPTION_KEY: +8BTgyEB93NXMuqZwgT4GzKVxEPwfS5JwyA8B4QNRuw=
+      MONGODB_URI: mongodb://growthbook:OcPi0st9hHxYGB0gMav4@growthbook-mongo:27017/growthbook?authSource=admin
+      JWT_SECRET: UT5PH3DiZzMKZuFk4jdpeXamA7ZLpPIxmOVYq7aPWc8=
+      ENCRYPTION_KEY: 6FOLhlBghKjnDqaldBdDkMgn8KMtSAyJ6Nv05JHY0p0=
       APP_ORIGIN: https://localhost
       API_HOST: https://api-localhost
       UPLOAD_METHOD: local
@@ -51,7 +51,7 @@ services:
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: growthbook
-      MONGO_INITDB_ROOT_PASSWORD: WyFDZOen9RzKyyhBU4xU
+      MONGO_INITDB_ROOT_PASSWORD: OcPi0st9hHxYGB0gMav4
     volumes:
     - growthbook-mongo-data:/data/db
     expose:
@@ -90,7 +90,7 @@ x-casaos:
   - amd64
   - arm64
   version: "5.2.2"
-  update_at: "2027-01-01"
+  update_at: "2027-01-02"
   website: https://www.growthbook.io
   repo: https://github.com/growthbook/growthbook
   docs: https://docs.growthbook.io

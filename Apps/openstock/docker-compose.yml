@@ -4,9 +4,9 @@ services:
     image: ghcr.io/open-dev-society/openstock:2026.11.22
     restart: unless-stopped
     environment:
-    - MONGODB_URI=mongodb://root:wdk8z5asbjfMziJ4OIC747as6eHHFmeS@mongodb:27017/openstock?authSource=admin
-    - MONGO_ROOT_PASSWORD=wdk8z5asbjfMziJ4OIC747as6eHHFmeS
-    - BETTER_AUTH_SECRET=2f5bf265aca4607aa0f8197a313a9205e5468dbd5bed61a7032520da41b5827a
+    - MONGODB_URI=mongodb://root:VPbg8iDiPYCBSebv5c5DqD9Tr57c7LIk@mongodb:27017/openstock?authSource=admin
+    - MONGO_ROOT_PASSWORD=VPbg8iDiPYCBSebv5c5DqD9Tr57c7LIk
+    - BETTER_AUTH_SECRET=92a6e619f141f6dfc9bdb2879c38c27bcb31a6982d4de0aa9d4c188a2508b691
     - BETTER_AUTH_URL=http://openstock.localhost
     - FINNHUB_API_KEY=
     - ADANOS_API_KEY=
@@ -58,7 +58,7 @@ services:
     restart: unless-stopped
     environment:
     - MONGO_INITDB_ROOT_USERNAME=root
-    - MONGO_INITDB_ROOT_PASSWORD=wdk8z5asbjfMziJ4OIC747as6eHHFmeS
+    - MONGO_INITDB_ROOT_PASSWORD=VPbg8iDiPYCBSebv5c5DqD9Tr57c7LIk
     volumes:
     - mongo-data:/data/db
     - mongo-configdb:/data/configdb
@@ -96,7 +96,7 @@ x-casaos:
   - amd64
   - arm64
   version: "2026.11.22"
-  update_at: "2027-01-01"
+  update_at: "2027-01-02"
   website: https://openstock.opendevsociety.org
   repo: https://github.com/Open-Dev-Society/OpenStock
   docs: https://github.com/Open-Dev-Society/OpenStock#self-hosting

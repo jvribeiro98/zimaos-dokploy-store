@@ -7,7 +7,7 @@ services:
       database:
         condition: service_healthy
     environment:
-    - CMD_DB_URL=postgres://hedgedoc:meCgSxJksgMXc3pJzIggQScygB0l97ER@database:5432/hedgedoc
+    - CMD_DB_URL=postgres://hedgedoc:rzm7Zrwykuyc9VryobrhzbyDSqJozIFB@database:5432/hedgedoc
     - CMD_DOMAIN=localhost
     - CMD_PROTOCOL_USESSL=true
     - CMD_URL_ADDPORT=false
@@ -24,7 +24,7 @@ services:
     restart: unless-stopped
     environment:
     - POSTGRES_USER=hedgedoc
-    - POSTGRES_PASSWORD=meCgSxJksgMXc3pJzIggQScygB0l97ER
+    - POSTGRES_PASSWORD=rzm7Zrwykuyc9VryobrhzbyDSqJozIFB
     - POSTGRES_DB=hedgedoc
     volumes:
     - hedgedoc_database:/var/lib/postgresql/data
@@ -58,7 +58,7 @@ x-casaos:
   - amd64
   - arm64
   version: "1.10.8"
-  update_at: "2027-01-01"
+  update_at: "2027-01-02"
   website: https://hedgedoc.org/
   repo: https://github.com/hedgedoc/hedgedoc
   docs: https://docs.hedgedoc.org/
